@@ -2195,6 +2195,40 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.zhsted{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.22))} .zhsted svg{display:block;width:100%;overflow:visible}
 .chr.zhsli>.bb{scale:-1 1}
 /*<ZUHAUSECSS*/
+/*LANGEWEILECSS>*/
+/* Ehfje hat Langeweile (all classes start with "lwl"); "bored" is a new mood for Ehfje: half-closed eyes and a wavy mouth */
+.eef[data-mood=bored] .betmd,.eef[data-mood=bored] .m-worry{display:inline}
+.lwltv svg,.lwlfb svg,.lwlfe svg,.lwlkt>svg,.lwlwk svg,.lwlpf svg,.lwlbg svg,.lwlkn svg,.lwlartx svg{display:block;width:100%;overflow:visible}
+.tp2.lwltv,.tp2.lwlfe,.tp2.lwlkt{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.22))} .tp2.lwlfb,.tp2.lwlwk,.tp2.lwlkn{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.22))}
+.tp2.lwltv:not(.aus){filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.22)) drop-shadow(0 0 2.6vh rgba(140,220,255,.55))}
+.lwltv .lwldunkel{opacity:0;transition:opacity .25s} .lwltv.aus .lwldunkel{opacity:1}
+.lwltv .lwlhops{animation:lwlhops .9s ease-in-out infinite} @keyframes lwlhops{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.lwltv .lwlzieh{animation:lwlzieh 6s linear infinite} @keyframes lwlzieh{0%{transform:translateX(-30px)}100%{transform:translateX(40px)}}
+.lwltv .lwlflim{animation:lwlflim 2.2s steps(3) infinite} @keyframes lwlflim{50%{opacity:.08}}
+.lwltv.aus .lwlhops,.lwltv.aus .lwlzieh,.lwltv.aus .lwlflim{animation-play-state:paused}
+.lwltv.lwlweg .lwlbild{transform-origin:110px 75px;animation:lwlweg .55s ease-in forwards} @keyframes lwlweg{55%{transform:scale(1,.03)}100%{transform:scale(0,.03)}}
+.lwltv.lwlweg .lwlstrich{animation:lwlstrich .6s ease-in forwards} @keyframes lwlstrich{40%{opacity:0}55%{opacity:1}100%{opacity:0;transform:scale(0,1);transform-origin:110px 75px}}
+.lwlfb .lwlrot{transform-box:fill-box;transform-origin:center;animation:lwlrot 1.4s ease-in-out infinite} @keyframes lwlrot{50%{transform:scale(1.15);filter:drop-shadow(0 0 4px #ff8a9a)}}
+.lwlfe .lwlfog{opacity:0;transition:opacity 1s} .lwlfe.lwlbeschl .lwlfog{opacity:.84} .lwlfe.lwlbeschl.dusty .lwlfog{opacity:calc(var(--g,1)*.84);transition:opacity .25s}
+.lwlfe .lwlrain path{animation:lwlrain 1.1s linear infinite} @keyframes lwlrain{0%{transform:translate(0,-30px);opacity:0}20%{opacity:1}100%{transform:translate(-8px,50px);opacity:0}}
+.lwlfe .dust.snowy{width:40%;background:radial-gradient(circle,rgba(240,245,250,.97) 0,rgba(232,240,248,.9) 42%,rgba(232,240,248,0) 70%)}
+.lwlkt .lwlant,.lwlkt .lwldeko{opacity:0;transition:opacity .8s} .lwlkt.tv .lwlant,.lwlkt.tv .lwldeko{opacity:1}
+.lwlkt .lwlzu{transform-box:fill-box;transform-origin:50% 100%} .lwlkt.lwlauf .lwlzu{animation:lwlzu 1s ease-in forwards} .lwlkt.tv .lwlzu{opacity:0}
+@keyframes lwlzu{0%{transform:none}35%{transform:rotate(-5deg) translateY(-4px)}100%{transform:translateY(160px) rotate(16deg);opacity:0}}
+.lwlkt .lwlkn{opacity:0;scale:.3;transition:opacity .6s,scale .6s cubic-bezier(.3,1.6,.5,1)} .lwlkt.tv .lwlkn{opacity:1;scale:1}
+.lwlkt .lwlkn:nth-of-type(2){transition-delay:.15s} .lwlkt .lwlkn:nth-of-type(3){transition-delay:.3s}
+.lwlscr,.lwlclip{position:absolute;border-radius:9%/12%;overflow:hidden;pointer-events:none}
+.lwlscr{opacity:0;transition:opacity .3s;z-index:1} .lwlscr.on{opacity:1} .lwlscr svg{width:100%;height:100%;display:block}
+.lwlpp{position:absolute;bottom:0;width:34%;translate:-50% 115%;transition:translate .7s cubic-bezier(.3,1.4,.5,1)} .lwlpp.auf{translate:-50% 12%} .lwlpp+.lwlpp{transition-delay:.15s}
+.lwlpp svg{width:100%;display:block;overflow:visible;transform-origin:50% 100%}
+.lwlpp.tanz svg{animation:lwltanz calc(.9s / var(--tz,1)) ease-in-out infinite} .lwlpp+.lwlpp.tanz svg{animation-delay:-.45s}
+@keyframes lwltanz{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg) translateY(-8%)}}
+.lwlpp.hopp{animation:lwlhopp .55s ease-out} @keyframes lwlhopp{40%{transform:translateY(-22%) scale(1.05,.95)}}
+.tp2.lwlwk>svg{transform-origin:50% -90%;animation:lwlsway 4s ease-in-out infinite} .tp2.lwlwk+.lwlwk>svg{animation-delay:-1.4s} @keyframes lwlsway{50%{transform:rotate(4deg)}}
+.lwlpf .lwlring{opacity:0;transform-box:fill-box;transform-origin:center} .lwlpf.lwlwell .lwlring{animation:lwlring .9s ease-out} @keyframes lwlring{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+.tp2.lwlpf{filter:none} .tp2.lwlbg{opacity:0;transition:opacity 2.4s;filter:none} .tp2.lwlbg.on{opacity:.85}
+.lwlclip{transition:background-color .4s} .lwlkt.lwlpuppen .lwlclip{background:linear-gradient(180deg,#5a3c22,#7a5432)}
+/*<LANGEWEILECSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -18373,6 +18407,462 @@ function zhsSterne(){ const R=TB.els.room; if(R) R.classList.add('zhslit'); FX.d
 function zhsRein(id,pt,cls,w){ const E=TB.els[id]; if(!E) return; const [x,y]=zhsHoeAt(pt[0],pt[1]); if(w){ E.style.transition='width 1.3s ease-in-out'; E.style.width=w+'vh'; }
   if(id==='uni') return kiPath(E,[[x,y]],1300); zhsHin(id,x,y,1400,cls); }
 /*<ZUHAUSE*/
+/*LANGEWEILE>*/
+/* ================= Ehfje hat Langeweile: drawn props, rooms, sets, sounds and helpers (all classes and helpers start with "lwl";
+   checked: no lwl… name existed before) ================= */
+
+/* ---------- the rooms: the living room of the drawing tale (rain at the window), the same after the rain (blue sky, rainbow) and in
+   the evening (dark window with the moon, the lamp is on) ---------- */
+function lwlWohnSVG(kind){ let s=malRoomSVG('wohn'); if(!kind||kind==='regen') return s;
+  const id='lwr'+(++LANC);
+  s=s.replace(/<g stroke="#e8f2ff" stroke-width="3" opacity=".7">[\s\S]*?<\/g>/,kind==='abend'
+    ?`<g fill="#fff">${[[170,200,2.6],[230,260,1.8],[290,190,2],[410,230,2.4],[470,320,1.8],[200,380,1.6],[380,400,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" opacity=".9"/>`).join('')}</g>
+      <path d="M455 180 A34 34 0 1 0 455 248 A26 26 0 1 1 455 180Z" fill="#fff3c0"/><circle cx="448" cy="214" r="58" fill="#fff6c8" opacity=".14"/>`
+    :`<defs><clipPath id="${id}"><rect x="137" y="157" width="366" height="286"/></clipPath></defs><g clip-path="url(#${id})">${['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'].map((c,i)=>`<path d="M${150+i*13} 450 A${170-i*13} ${170-i*13} 0 0 1 ${490-i*13} 450" stroke="${c}" stroke-width="13" fill="none" opacity=".9"/>`).join('')}
+      <circle cx="455" cy="200" r="30" fill="#fff2a0"/><circle cx="455" cy="200" r="48" fill="#fff6c0" opacity=".45"/><path d="M150 236 Q170 212 196 222 Q210 202 236 214 Q256 210 254 236Z" fill="#fff"/></g>`);
+  s=kind==='abend'?s.replace('stop-color="#8a9ab0"','stop-color="#141c5a"').replace('stop-color="#c0cad8"','stop-color="#3a3a8a"')
+                  :s.replace('stop-color="#8a9ab0"','stop-color="#6ab8f0"').replace('stop-color="#c0cad8"','stop-color="#dff2ff"');
+  if(kind==='abend') s=s.replace('<ellipse cx="1080" cy="150" rx="120" ry="40" fill="#fff2b0" opacity=".35"/>','<ellipse cx="1080" cy="150" rx="150" ry="60" fill="#fff2b0" opacity=".7"/><ellipse cx="1080" cy="620" rx="260" ry="60" fill="#fff2b0" opacity=".25"/>');
+  return s; }
+const LWLROOM={regen:()=>lwlWohnSVG('regen'), sonne:()=>lwlWohnSVG('sonne'), abend:()=>lwlWohnSVG('abend')};
+
+/* ---------- the television on its little cabinet. The screen shows a cartoon (.lwlbild: a bouncing star, clouds); with .aus on the
+   prop it is switched off (dark glass), .lwlweg plays the "pling" (the picture shrinks to a line and a dot). viewBox 0 0 220 200 ---------- */
+function lwlTvSVG(){ const id='lwt'+(++LANC);
+  return `<svg viewBox="0 0 220 200" style="overflow:visible"><defs><clipPath id="${id}c"><rect x="42" y="32" width="136" height="86" rx="10"/></clipPath>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ad0ff"/><stop offset="1" stop-color="#c8f0ff"/></linearGradient>
+    <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89a5e"/><stop offset="1" stop-color="#b8763a"/></linearGradient></defs>
+   <ellipse cx="110" cy="196" rx="96" ry="5" fill="rgba(0,0,0,.18)"/>
+   <path d="M86 22 L66 0 M134 22 L156 2" stroke="#3a3f4e" stroke-width="4" stroke-linecap="round"/><circle cx="66" cy="0" r="5" fill="#ff6a7a"/><circle cx="156" cy="2" r="5" fill="#5ab4ff"/>
+   <rect x="28" y="18" width="164" height="114" rx="16" fill="#4a5064" stroke="#232634" stroke-width="5"/>
+   <rect x="36" y="26" width="148" height="98" rx="12" fill="#2a2e3a"/>
+   <g clip-path="url(#${id}c)">
+    <g class="lwlbild"><rect x="42" y="32" width="136" height="86" fill="url(#${id}s)"/>
+     <g class="lwlzieh"><path d="M60 52 Q62 42 74 46 Q80 38 90 46 Q100 46 98 56Z" fill="#fff"/><path d="M140 48 Q142 40 152 43 Q158 36 166 44 Q174 44 172 52Z" fill="#fff"/></g>
+     <path d="M42 118 V96 Q80 84 110 94 Q146 82 178 96 V118Z" fill="#6ad27a"/><path d="M42 118 V104 Q90 96 178 106 V118Z" fill="#4ab85a"/>
+     <g class="lwlhops"><g transform="translate(110 78)">${betStar5(0,0,15,'#ffd84a','#c8961a')}<circle cx="-5" cy="-2" r="2" fill="#2a1a2e"/><circle cx="5" cy="-2" r="2" fill="#2a1a2e"/><path d="M-5 4 Q0 8 5 4" stroke="#2a1a2e" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g>
+     <rect class="lwlflim" x="42" y="32" width="136" height="86" fill="#fff" opacity="0"/></g>
+    <rect class="lwldunkel" x="42" y="32" width="136" height="86" fill="#1c202c"/>
+    <path class="lwlstrich" d="M50 75 H170" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0"/>
+   </g>
+   <path d="M50 38 Q90 34 120 40 L60 100 Q50 70 50 38Z" fill="#fff" opacity=".09"/>
+   <circle cx="174" cy="126" r="0" fill="none"/>
+   <rect x="14" y="132" width="192" height="58" rx="8" fill="url(#${id}h)" stroke="#8a5424" stroke-width="4"/>
+   <path d="M110 136 V186" stroke="#8a5424" stroke-width="3"/><circle cx="96" cy="160" r="4" fill="#ffe0a0" stroke="#8a5424" stroke-width="2"/><circle cx="124" cy="160" r="4" fill="#ffe0a0" stroke="#8a5424" stroke-width="2"/>
+   <path d="M24 190 V198 M196 190 V198" stroke="#6a4222" stroke-width="6" stroke-linecap="round"/></svg>`; }
+/* the remote control with the big red button. viewBox 0 0 44 96 */
+function lwlFbSVG(){ return `<svg viewBox="0 0 44 96" style="overflow:visible"><ellipse cx="24" cy="93" rx="18" ry="3" fill="rgba(0,0,0,.16)"/>
+   <rect x="4" y="2" width="36" height="88" rx="14" fill="#5a6278" stroke="#262a38" stroke-width="3"/><rect x="9" y="7" width="26" height="78" rx="10" fill="#6c7590"/>
+   <circle class="lwlrot" cx="22" cy="22" r="10" fill="#ff3a4a" stroke="#a81e2a" stroke-width="2.4"/><path d="M22 15 V22 M17 18 A7 7 0 1 0 27 18" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <g fill="#c8d0e4">${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${13+c*11}" y="${40+r*13}" width="8" height="8" rx="2.4"/>`).join('')).join('')}</g>
+   <rect x="13" y="78" width="18" height="4" rx="2" fill="#8a94b0"/></svg>`; }
+
+/* ---------- the patio door: two glass panes, outside the rainy garden and on the terrace the big empty box. The fog (.lwlfog) covers
+   the glass while .lwlbeschl is on; rubbing (rub) clears it. viewBox 0 0 300 440 ---------- */
+function lwlTuerSVG(){ const id='lwd'+(++LANC), r=seeded(4411); let rain='';
+  for(let i=0;i<26;i++){ const x=20+r()*260, y=r()*380; rain+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} l-5 16" style="animation-delay:${(-r()*1.2).toFixed(2)}s"/>`; }
+  let drops=''; for(let i=0;i<18;i++){ const x=26+r()*248, y=30+r()*360; drops+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(2+r()*2).toFixed(1)}" ry="${(3+r()*3).toFixed(1)}"/>`; }
+  const pane=(x)=>`<rect x="${x}" y="24" width="122" height="380" rx="6"/>`;
+  return `<svg viewBox="0 0 300 440" style="overflow:visible"><defs><clipPath id="${id}c">${pane(22)}${pane(156)}</clipPath>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a98b0"/><stop offset=".55" stop-color="#b4c0d0"/><stop offset="1" stop-color="#ccd4de"/></linearGradient></defs>
+   <rect x="6" y="8" width="288" height="428" rx="10" fill="#f6f0e4" stroke="#b8a88a" stroke-width="6"/>
+   <g clip-path="url(#${id}c)"><rect x="0" y="0" width="300" height="440" fill="url(#${id}s)"/>
+    <path d="M0 230 Q60 210 120 222 Q190 206 300 226 V440 H0Z" fill="#7aa86a"/><path d="M0 250 Q90 236 300 252 V440 H0Z" fill="#5e9456"/>
+    <circle cx="60" cy="214" r="34" fill="#4e8a4a"/><circle cx="86" cy="200" r="26" fill="#5e9a56"/><path d="M70 230 V262" stroke="#6a4a2a" stroke-width="8"/>
+    <path d="M0 312 H300 V440 H0Z" fill="#a8a8b4"/><g stroke="#8a8a98" stroke-width="2.6"><path d="M0 344 H300 M0 384 H300 M0 424 H300 M60 312 L40 440 M140 312 L136 440 M220 312 L234 440"/></g>
+    <ellipse cx="90" cy="370" rx="40" ry="8" fill="#8ab4d8" opacity=".8"/>
+    <g transform="translate(166 262)"><path d="M6 28 L0 2 L44 14Z M110 28 L118 0 L74 14Z" fill="#e8b878" stroke="#a8743e" stroke-width="3" stroke-linejoin="round"/>
+     <rect x="4" y="24" width="110" height="96" rx="4" fill="#d8a76a" stroke="#a8743e" stroke-width="4"/><path d="M4 50 H114" stroke="#c8925a" stroke-width="3"/>
+     <path d="M30 64 V94 M22 72 L30 62 L38 72 M84 64 V94 M76 72 L84 62 L92 72" stroke="#8a5a2e" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g class="lwlrain" stroke="#eef4ff" stroke-width="2.4" stroke-linecap="round" opacity=".8">${rain}</g>
+    <g fill="#e8f2ff" opacity=".55">${drops}</g>
+    <rect class="lwlfog" x="0" y="0" width="300" height="440" fill="#eef3f8"/>
+   </g>
+   <path d="M144 24 V404" stroke="#e8dcc4" stroke-width="14"/><path d="M144 24 V404" stroke="#b8a88a" stroke-width="2"/>
+   <rect x="22" y="24" width="122" height="380" rx="6" fill="none" stroke="#e8dcc4" stroke-width="6"/><rect x="156" y="24" width="122" height="380" rx="6" fill="none" stroke="#e8dcc4" stroke-width="6"/>
+   <rect x="162" y="200" width="8" height="40" rx="4" fill="#c8a040" stroke="#8a6a1a" stroke-width="2"/>
+   <path d="M30 40 Q60 34 84 44 L40 150 Q30 90 30 40Z" fill="#fff" opacity=".14"/></svg>`; }
+
+/* ---------- the big box that becomes her own television. Front with a window cut out (.lwlzu is the cardboard still in it), knobs and
+   paint (.lwldeko) appear when the box is a TV (.tv on the prop). The window is really see-through, so Ehfje standing behind the box
+   looks out of it. viewBox 0 0 400 360; the window is x 54..274, y 92..262 ---------- */
+const LWLLOCH=[54,92,274,262];
+function lwlKartonSVG(){ const [a,b,c,d]=LWLLOCH, R=20;
+  const hole=`M${a+R} ${b} H${c-R} Q${c} ${b} ${c} ${b+R} V${d-R} Q${c} ${d} ${c-R} ${d} H${a+R} Q${a} ${d} ${a} ${d-R} V${b+R} Q${a} ${b} ${a+R} ${b}Z`;
+  return `<svg viewBox="0 0 400 360" style="overflow:visible"><ellipse cx="200" cy="354" rx="186" ry="7" fill="rgba(0,0,0,.2)"/>
+   <path d="M22 62 L4 14 L150 40 L170 64Z" fill="#e8b878" stroke="#a8743e" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M378 62 L396 10 L250 38 L230 64Z" fill="#e8b878" stroke="#a8743e" stroke-width="4" stroke-linejoin="round"/>
+   <g class="lwlant"><path d="M150 58 L118 -38 M250 58 L290 -34" stroke="#ff8ac0" stroke-width="7" stroke-linecap="round"/><path d="M150 58 L118 -38 M250 58 L290 -34" stroke="#ffd0e8" stroke-width="2.4" stroke-linecap="round"/>
+    ${betStar5(118,-40,14,'#ffe25a','#c8961a')}${betStar5(290,-36,14,'#7ad8ff','#2a8ac0')}</g>
+   <path fill-rule="evenodd" d="M24 60 H376 Q382 60 382 66 V346 Q382 352 376 352 H24 Q18 352 18 346 V66 Q18 60 24 60Z ${hole}" fill="#d8a76a" stroke="#a8743e" stroke-width="5" stroke-linejoin="round"/>
+   <path d="${hole}" fill="none" stroke="#8a5a2e" stroke-width="9" opacity=".55"/><path d="${hole}" fill="none" stroke="#f0c890" stroke-width="2.6" transform="translate(2 3)" opacity=".8"/>
+   <path class="lwlzu" d="${hole}" fill="#e0b27a" stroke="#a8743e" stroke-width="3"/>
+   <g class="lwlzu"><path d="M110 150 V200 M98 164 L110 148 L122 164 M218 150 V200 M206 164 L218 148 L230 164" stroke="#8a5a2e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 222 H190" stroke="#c8925a" stroke-width="5" stroke-linecap="round"/></g>
+   <path d="M30 300 H370" stroke="#c8925a" stroke-width="3" opacity=".7"/>
+   <g class="lwldeko">${betStar5(44,322,11,'#ff7aa8','#c8466a')}${betStar5(354,322,11,'#ffe25a','#c8961a')}${betStar5(290,80,9,'#7ad8ff','#2a8ac0')}${betStar5(36,84,8,'#b48aff','#6a3ac8')}
+    ${['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff'].map((k,i)=>`<path d="M${120+i*5} 326 A${80-i*5} ${30-i*3} 0 0 1 ${280-i*5} 326" stroke="${k}" stroke-width="5" fill="none" stroke-linecap="round"/>`).join('')}
+    <path d="M300 280 H360" stroke="#8a5a2e" stroke-width="6" stroke-linecap="round"/></g></svg>`; }
+/* a knob of her cardboard TV (k 0..2: red, yellow, blue). viewBox 0 0 40 40 */
+const LWLKNC=[['#ff5a6a','#a8243a'],['#ffd23a','#b8860b'],['#4a9aff','#1e5ab8']];
+function lwlKnopfSVG(k){ const [c,d]=LWLKNC[k]; return `<svg viewBox="0 0 40 40" style="overflow:visible"><circle cx="20" cy="21" r="17" fill="rgba(0,0,0,.18)"/>
+   <circle cx="20" cy="19" r="16" fill="${c}" stroke="${d}" stroke-width="3"/><g class="lwlzeig"><path d="M20 19 V6" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></g><circle cx="15" cy="13" r="3.4" fill="#fff" opacity=".5"/></svg>`; }
+/* the knob places (fractions of the box) */
+const LWLKN=[[.81,.34],[.81,.52],[.81,.7]];
+/* what her TV shows: 1 the witch weather, 2 the sock theatre, 3 the unicorn dance */
+function lwlKanalSVG(k){
+  if(k===1) return `<svg viewBox="0 0 220 170" preserveAspectRatio="xMidYMid slice"><rect width="220" height="170" fill="#8ad0ff"/><circle cx="150" cy="62" r="30" fill="#ffe25a"/>${[0,1,2,3,4,5,6,7].map(i=>{ const a=i*Math.PI/4; return `<path d="M${150+Math.cos(a)*38} ${62+Math.sin(a)*38} L${150+Math.cos(a)*50} ${62+Math.sin(a)*50}" stroke="#ffb43a" stroke-width="6" stroke-linecap="round"/>`; }).join('')}
+    <path d="M30 102 Q32 78 56 84 Q66 64 90 76 Q112 74 108 102Z" fill="#fff" stroke="#c8dcf0" stroke-width="3"/>${[44,62,80,98].map((x,i)=>`<path d="M${x} 112 l-4 12" stroke="#5ab4ff" stroke-width="4" stroke-linecap="round"/>`).join('')}
+    <path d="M0 150 Q110 130 220 150 V170 H0Z" fill="#6ad27a"/></svg>`;
+  if(k===2) return `<svg viewBox="0 0 220 170" preserveAspectRatio="xMidYMid slice"><rect width="220" height="170" fill="#ffe0ea"/><path d="M0 0 H220 V30 Q190 50 160 30 Q130 50 110 30 Q80 50 50 30 Q20 50 0 30Z" fill="#ff5a6a"/>
+    <g transform="translate(70 70) scale(.8)">${lwlPuppeG(0)}</g><g transform="translate(130 74) scale(.8)">${lwlPuppeG(1)}</g></svg>`;
+  return `<svg viewBox="0 0 220 170" preserveAspectRatio="xMidYMid slice"><rect width="220" height="170" fill="#3a3a8a"/>${['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'].map((c,i)=>`<path d="M${20+i*10} 160 A${90-i*10} ${90-i*10} 0 0 1 ${200-i*10} 160" stroke="${c}" stroke-width="10" fill="none"/>`).join('')}
+    ${betStar5(40,36,10,'#fff3a0','#fff')}${betStar5(180,30,8,'#fff3a0','#fff')}${betStar5(110,20,7,'#fff','#fff')}<path d="M90 120 C70 96 64 76 80 70 C90 66 98 74 98 82 C98 74 106 66 116 70 C132 76 126 96 106 120Z" fill="#ff7aa8" transform="translate(2 -6)"/></svg>`; }
+
+/* ---------- a paper cloud on a string (scene 4: the witch weather). viewBox 0 0 130 90; the string goes up to y -80 ---------- */
+function lwlWolkeSVG(){ return `<svg viewBox="0 0 130 90" style="overflow:visible"><path d="M65 14 V-80" stroke="#8a7a6a" stroke-width="2"/>
+   <path d="M14 72 Q2 70 6 54 Q8 40 26 42 Q30 20 54 24 Q66 6 88 16 Q108 14 110 36 Q128 40 124 58 Q122 74 104 72Z" fill="#fff" stroke="#9ab8d8" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="9 4"/>
+   <circle cx="50" cy="50" r="3.6" fill="#2a1a2e"/><circle cx="80" cy="50" r="3.6" fill="#2a1a2e"/><path d="M56 60 Q65 68 74 60" stroke="#2a1a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <ellipse cx="40" cy="60" rx="6" ry="3.4" fill="#ffb0c8" opacity=".7"/><ellipse cx="90" cy="60" rx="6" ry="3.4" fill="#ffb0c8" opacity=".7"/></svg>`; }
+/* her paper sun (scene 4, after the clouds). viewBox 0 0 100 100 */
+function lwlSonneSVG(){ let r=''; for(let i=0;i<10;i++){ const a=i*Math.PI/5; r+=`<path d="M${50+Math.cos(a)*30} ${50+Math.sin(a)*30} L${50+Math.cos(a+.16)*46} ${50+Math.sin(a+.16)*46} L${50+Math.cos(a+.32)*30} ${50+Math.sin(a+.32)*30}Z"/>`; }
+  return `<svg viewBox="0 0 100 100" style="overflow:visible"><path d="M50 14 V-60" stroke="#8a7a6a" stroke-width="2"/><g fill="#ffb43a" stroke="#c8781a" stroke-width="2" stroke-linejoin="round">${r}</g>
+   <circle cx="50" cy="50" r="28" fill="#ffe25a" stroke="#c8961a" stroke-width="3" stroke-dasharray="8 3"/>
+   <circle cx="40" cy="46" r="3.4" fill="#8a4a10"/><circle cx="60" cy="46" r="3.4" fill="#8a4a10"/><path d="M38 58 Q50 68 62 58" stroke="#8a4a10" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`; }
+
+/* ---------- outside: a puddle (scene 5) and the rainbow over the garden ---------- */
+function lwlPfuetzeSVG(){ const id='lwp'+(++LANC); return `<svg viewBox="0 0 220 70" style="overflow:visible"><defs><radialGradient id="${id}" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#bfe4fa"/><stop offset=".6" stop-color="#7ab8e4"/><stop offset="1" stop-color="#5a98cc"/></radialGradient></defs>
+   <path d="M18 38 Q10 16 50 14 Q80 4 120 10 Q170 6 200 22 Q218 36 200 52 Q170 66 120 62 Q70 70 36 60 Q14 54 18 38Z" fill="url(#${id})" stroke="#4a84b8" stroke-width="2.6"/>
+   <path d="M50 26 Q90 18 130 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M140 42 Q160 40 176 44" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+   <g class="lwlring" fill="none" stroke="#fff" stroke-width="2.4"><ellipse cx="110" cy="38" rx="20" ry="6"/><ellipse cx="110" cy="38" rx="40" ry="12"/></g></svg>`; }
+function lwlBogenSVG(){ return `<svg viewBox="0 0 600 300" style="overflow:visible">${['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'].map((c,i)=>`<path d="M${30+i*18} 300 A${270-i*18} ${270-i*18} 0 0 1 ${570-i*18} 300" stroke="${c}" stroke-width="18" fill="none" opacity=".8"/>`).join('')}</svg>`; }
+
+/* ---------- a sock puppet: a sock over her hand, with googly eyes and a mouth (k 0 pink with stripes, 1 green with dots).
+   viewBox of the group: about -30..30 x -50..60 ---------- */
+function lwlPuppeG(k){ const c=k?'#6ad87a':'#ff8ac0', d=k?'#2e8a4a':'#c8466a', p=k?`<g fill="#fff" opacity=".85"><circle cx="-12" cy="30" r="4"/><circle cx="10" cy="18" r="3.6"/><circle cx="6" cy="44" r="4"/><circle cx="-8" cy="6" r="3"/></g>`
+     :`<g stroke="#fff" stroke-width="5" opacity=".85"><path d="M-22 14 H22 M-22 32 H22 M-22 50 H22"/></g>`;
+  return `<path d="M-22 60 V-14 Q-22 -48 4 -48 Q28 -48 26 -18 L24 60Z" fill="${c}" stroke="${d}" stroke-width="3.4" stroke-linejoin="round"/>${p}
+   <path d="M-10 -10 Q6 0 24 -12" stroke="${d}" stroke-width="3" fill="#c8264a" stroke-linecap="round"/>
+   <circle cx="-6" cy="-30" r="9" fill="#fff" stroke="${d}" stroke-width="2"/><circle cx="14" cy="-32" r="8" fill="#fff" stroke="${d}" stroke-width="2"/>
+   <g class="lwlpup"><circle cx="-4" cy="-28" r="4" fill="#2a1a2e"/><circle cx="16" cy="-30" r="3.6" fill="#2a1a2e"/></g>
+   ${k?`<path d="M0 -48 Q-4 -60 4 -62 M4 -48 Q8 -60 14 -58" stroke="#ffd23a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`:`<circle cx="4" cy="-50" r="6" fill="#ffd23a" stroke="#b8860b" stroke-width="2"/>`}`; }
+function lwlPuppeSVG(k){ return `<svg viewBox="-34 -66 68 128" style="overflow:visible">${lwlPuppeG(k)}</svg>`; }
+
+Object.assign(SVGP,{
+  LWLTV:[lwlTvSVG,1],LWLFB:[lwlFbSVG,1],LWLTUER:[lwlTuerSVG,1],LWLKARTON:[lwlKartonSVG,1],LWLWOLKE:[lwlWolkeSVG,1],LWLSONNE:[lwlSonneSVG,1],
+  LWLPFUETZE:[lwlPfuetzeSVG,1],LWLBOGEN:[lwlBogenSVG,1]
+});
+
+/* ---------- the sets ---------- */
+Object.assign(SETS2,{
+  lwlregen:{clean:1, sky:'#e8f4e4', lroom:'regen'},
+  lwlsonne:{clean:1, sky:'#e8f4e4', lroom:'sonne'},
+  lwlabend:{clean:1, sky:'#e8f4e4', lroom:'abend'},
+  lwlgarten:{clean:1, sky:'linear-gradient(180deg,#78b4e8 0%,#b4d8f2 50%,#f4f0dc 100%)', sun:[14,13], farp:[['CLD',34,24,7],['CLD',74,14,6]],
+    far:SETS2.famgarten.far, gnd:'linear-gradient(180deg,#8ccc6a 0%,#68b058 48%,#468c42 100%)',
+    act:[['haus','HEXHAUS',90,47,44]], mid:[['🌳',6,52,16]], fore:[['🌼',4,97,9],['🌷',97,98,9]]}
+});
+Object.assign(TSYL,{SOFA:TSYL.SOFA||'SO-FA',FENSTER:TSYL.FENSTER||'FENS-TER',KARTON:TSYL.KARTON||'KAR-TON',WOLKE:TSYL.WOLKE||'WOL-KE','PFÜTZE':TSYL['PFÜTZE']||'PFÜT-ZE',SOCKE:TSYL.SOCKE||'SO-CKE',PAPA:TSYL.PAPA||'PA-PA'});
+
+/* ---------- sounds: the TV tune, switching off, the idea, cutting cardboard, the knobs, a puddle, a puppet ---------- */
+const lwlLate=()=>!tale||!tale.t||tale.t.id!=='langeweile'||!taleOn();
+function lwlTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||lwlLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function lwlNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||lwlLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+/* the cartoon tune: a little melody, quietly, while the TV is on */
+const LWLMEL=[784,659,784,880,784,659,523,587];
+function lwlMelodie(x){ LWLMEL.forEach((f,i)=>lwlTone(x,f,f*.99,170,.028,'square',i*.2)); }
+function lwlPling(x){ lwlTone(x,1400,260,320,.07,'triangle'); lwlTone(x,180,90,140,.05,'square',.02); }
+function lwlIdee(x){ [1047,1319,1568,2093].forEach((f,i)=>lwlTone(x,f,f,420,.05,'sine',i*.09)); }
+function lwlSchnipp(x){ for(let i=0;i<5;i++) lwlNoise(x,.06,2600,1800,70,'bandpass',i*.09); }
+function lwlKnack(x){ lwlTone(x,900,600,50,.08,'square'); lwlNoise(x,.05,3000,2000,40,'bandpass',.02); }
+function lwlPlatsch(x,k){ lwlNoise(x,.12+(k||0)*.03,1400,260,300,'lowpass'); lwlTone(x,300,120,200,.06,'sine'); lwlNoise(x,.05,3000,900,380,'bandpass',.08); }
+function lwlBoing(x){ lwlTone(x,220,520,260,.06,'triangle'); }
+function lwlSchuettel(x){ for(let i=0;i<6;i++) lwlNoise(x,.05,2200,1400,60,'bandpass',i*.07); }
+
+/* ---------- helpers ---------- */
+/* the television: on (cartoon and tune) or off; off with ms plays the "pling" */
+function lwlTv(on,pling){ const T=TB&&TB.els.tv; if(!T) return; TST.tv=on?1:0;
+  if(on){ T.classList.remove('aus','lwlweg'); lwlTvLoop(); return; }
+  if(pling){ T.classList.add('lwlweg'); lwlPling(ctr(T)[0]); bLater(()=>{ T.classList.add('aus'); T.classList.remove('lwlweg'); },700); }
+  else T.classList.add('aus'); }
+function lwlTvLoop(){ const T=TB&&TB.els.tv; if(!T||!TST.tv||lwlLate()) return; lwlMelodie(ctr(T)[0]); bLater(()=>lwlTvLoop(),2400); }
+/* the room changes (rain stops, evening): the new room fades in over the old one */
+function lwlRoom(kind){ const R=TB.els.room; if(!R) return; const N=el('div','eikroom lwlroom',LWLROOM[kind]()); N.style.opacity=0; N.style.transition='opacity 1.6s'; R.after(N);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{ N.style.opacity=1; })); TB.els.room=N; setTimeout(()=>R.remove(),1800); }
+/* a character jumps (h in % of its height) */
+function lwlHop(id,h,ms){ const E=TB.els[id], B=E&&(E.querySelector(':scope>.bb')||E); if(!B) return;
+  try{ B.animate([{transform:'none'},{transform:'scale(1.06,.9)',offset:.15},{transform:`translateY(-${h||20}%) scale(.96,1.06)`,offset:.5},{transform:'scale(1.08,.88)',offset:.85},{transform:'none'}],{duration:ms||700,easing:'ease-out'}); }catch(e){} }
+/* water splashes up at x,y (screen px) */
+function lwlSpritz(x,y,n,big){ const u=vu(); for(let i=0;i<(n||14);i++){ const a=-Math.PI/2+(Math.random()-.5)*2.4, v=(big?40:26)*u*(.5+Math.random()*.7);
+    fxAdd({k:'spark',x:x+(Math.random()-.5)*u*8,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.8+Math.random()*.5,s:.8+Math.random()*.9,c:rnd(['rgba(120,180,240,.95)','rgba(180,220,255,.95)','rgba(255,255,255,.9)'])}); }
+  fxBurst(x,y,8,['rgba(200,230,255,.9)']); }
+/* a character shakes the water off (Boris) */
+function lwlAbschuetteln(id){ const E=TB.els[id], B=E&&E.querySelector('.bb'); if(!B) return; try{ B.animate([{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(8deg)'},{transform:'rotate(-4deg)'},{transform:'none'}],{duration:900,easing:'ease-in-out'}); }catch(e){}
+  const [x,y]=relEl(B,[.5,.4]), u=vu(); for(let i=0;i<26;i++){ const a=Math.random()*6.28, v=(18+Math.random()*24)*u; fxAdd({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-u*10,life:.9,s:.7+Math.random()*.7,c:rnd(['rgba(120,180,240,.95)','rgba(200,230,255,.95)'])}); }
+  lwlSchuettel(x); }
+/* the box: its window as screen px rect */
+function lwlLochRect(){ const K=TB.els.karton, r=K.querySelector(':scope>svg').getBoundingClientRect(), [a,b,c,d]=LWLLOCH, sx=r.width/400, sy=r.height/360;
+  return {l:r.left+a*sx, t:r.top+b*sy, r:r.left+c*sx, b:r.top+d*sy}; }
+/* the path to trace around the window (in % of the stage), with the corners doubled so they stay sharp */
+function lwlLochPfad(){ const q=lwlLochRect(), P=[[q.l,q.t],[q.r,q.t],[q.r,q.b],[q.l,q.b],[q.l,q.t]].map(p=>wpos(...p)); const out=[];
+  P.forEach((p,i)=>{ out.push(p); if(i&&i<P.length-1) out.push(p); }); return out; }
+/* the box becomes a TV (knobs and paint appear) */
+function lwlTvKarton(on){ const K=TB.els.karton; if(K) K.classList.toggle('tv',!!on); }
+/* what her TV shows (0 = nothing, her face through the window) */
+function lwlKanal(k){ const S=TB.els.schirm; if(!S) return; S.innerHTML=k?lwlKanalSVG(k):''; S.classList.toggle('on',!!k);
+  if(k){ try{ S.firstChild.animate([{opacity:0,transform:'scale(1,.05)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'}); }catch(e){} } }
+/* the sock puppets come up into the window of her TV / go down again */
+function lwlPuppen(on){ const K=TB.els.karton; if(K) K.classList.toggle('lwlpuppen',!!on); ['pp0','pp1'].forEach((id,i)=>{ const P=TB.els[id]; if(!P) return; P.classList.toggle('auf',!!on); }); if(on) lwlBoing(ctr(TB.els.karton)[0]); }
+/* glitter rain under a paper cloud */
+function lwlGlitzerRegen(E,ms){ const sc=TB.sc, t0=now(); const iv=setInterval(()=>{ if(!TB||TB.sc!==sc||now()-t0>(ms||1500)){ clearInterval(iv); return; } const r=E.getBoundingClientRect(), u=vu();
+  fxAdd({k:'glit',x:r.left+r.width*(.2+Math.random()*.6),y:r.top+r.height*.8,vy:(10+Math.random()*10)*u,ph:Math.random()*6,s:.8+Math.random()*.6,life:1.6,c:rnd(GLCOL)}); },45); taleT.push(iv); }
+/* rain falls behind the patio door glass (only the drawn lines move; this adds a few drips on the glass outside) */
+function lwlHin(id,x,y,ms,cb){ const E=TB.els[id]; if(!E) return; kiPath(E,[[x,y]],ms||1500,cb); }
+function lwlDa(id,x,y,w){ const E=TB.els[id]; if(!E) return; E.getAnimations().forEach(q=>q.cancel()); E.style.left=x+'%'; E.style.top=y+'%'; if(w) E.style.width=w+'vh'; }
+/* ================= Ehfje hat Langeweile ================= */
+/* heart: a rainy day. Ehfje watches one show after the other – "Mir ist sooo langweilig!" Mama: "Jetzt ist genug Fernsehen für heute.
+   Sonst bekommst du noch viereckige Augen!" The child switches the TV off. Now it is even more boring – but Mama says: "Langeweile ist
+   wie ein Ei. Wenn man ein bisschen wartet, schlüpft eine Idee heraus." Wiping the fogged patio door, Ehfje sees the big empty box on
+   the terrace – pling, the idea: she builds her own TV. She plays the witch weather (and outside the rain really stops), jumps into
+   puddles with Boris (Socke stays dry and offended), makes sock-puppet TV for crying Janneke, and in the evening the whole family
+   watches Ehfje-Fernsehen. Mama: "Ganz rund. Keine viereckigen Augen." – "Langeweile ist gar nicht langweilig. Da schlüpfen nämlich
+   Ideen heraus!" */
+/* Ehfje moves behind the box so that her face looks out of its window (ms 0 = at once); duck: only the tip of her hat peeks out */
+function lwlInsKarton(ms,duck,cb){ const E=TB.els.hexe, K=TB.els.karton; if(!E||!K) return; const q=lwlLochRect(), h=E.offsetHeight, kr=K.querySelector(':scope>svg').getBoundingClientRect();
+  const x=(q.l+q.r)/2, y=duck? kr.top+kr.height*60/360-h*.36+h/2 : (q.t+q.b)/2+h*.17, [px,py]=wpos(x,y);
+  if(!ms){ lwlDa('hexe',px,py); if(cb) cb(); return; } kiPath(E,[[px,py]],ms,cb); }
+const LWL2={id:'langeweile', v2:true, eef:1, fam:1, dur:{}, title:'Eefje hat Langeweile', vtitle:'Ehfje hat Langeweile', icon:'📺',
+ cover:'linear-gradient(180deg,#7a8ab8 0%,#9ac0e8 40%,#f8d0a8 75%,#ffe8b0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  const lr=SETS2[sc.set].lroom; if(lr){ const R=el('div','eikroom lwlroom',LWLROOM[lr]()); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  if(sc.karton){ const [x,y,w]=sc.karton, K=el('div','tp2 lwlkt'+(TST.kt?' tv':''),lwlKartonSVG()); K.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; A.appendChild(K); TB.els.karton=K;
+    const [a,b,c,d]=LWLLOCH, S=el('div','lwlscr'); S.style.cssText=`left:${a/4}%;top:${b/3.6}%;width:${(c-a)/4}%;height:${(d-b)/3.6}%`; K.appendChild(S); TB.els.schirm=S;
+    const C=el('div','lwlclip'); C.style.cssText=S.style.cssText; K.appendChild(C);
+    [0,1].forEach(k=>{ const P=el('div','lwlpp',lwlPuppeSVG(k)); P.style.left=(k?66:30)+'%'; C.appendChild(P); TB.els['pp'+k]=P; });
+    LWLKN.forEach(([fx,fy],k)=>{ const N=el('div','tp2 kid lwlkn',lwlKnopfSVG(k)); N.style.cssText=`left:${fx*100}%;top:${fy*100}%;width:9%`; K.appendChild(N); TB.els['k'+k]=N; }); }
+  FAM2.cast.call(this,sc);
+  (sc.hinter||[]).forEach(id=>{ const E=TB.els[id], B=TB.els[sc.hinter_vor||'sofa']; if(E&&B) A.insertBefore(E,B); });
+  if(TB.els.karton) A.appendChild(TB.els.karton);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); });
+  if(TB.els.tv&&!TST.tv) TB.els.tv.classList.add('aus'); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='tv'){ sqs(b); lwlKnack(x); return true; }
+  if(id==='fb'){ sqs(b); lwlKnack(x); return true; }
+  if(id==='karton'||id==='schirm'){ sqs(TB.els.karton); chime([523,784]); fxBurst(x,y,8,GLCOL); return true; }
+  if(/^k\d$/.test(id)){ sqs(b); lwlKnack(x); const z=b.querySelector('.lwlzeig'); if(z){ z.style.transition='transform .3s'; z.style.transformOrigin='20px 19px'; z.style.transform=`rotate(${(+(z.dataset.r||0)+60)}deg)`; z.dataset.r=+(z.dataset.r||0)+60; } return true; }
+  if(/^c\d$/.test(id)){ wiggle(b); chime([880,1175]); return true; }
+  if(id==='sonne'){ wiggle(b); chime([1175,1568]); return true; }
+  if(id==='pf'){ lwlSpritz(x,y,8); lwlPlatsch(x); return true; }
+  if(id==='tuer'){ sqs(b); chime([784]); return true; }
+  if(id==='sofa'){ sqs(b); lwlFlausch(x); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – a rainy day: Ehfje lies on the sofa, this way round and the other way round – "Mir ist sooo langweilig!" One show after the other.
+    Mama: "Jetzt ist genug Fernsehen für heute. Sonst bekommst du noch viereckige Augen!" Tap the red button (tapall) – pling, off */
+ {set:'lwlregen', dark:0, u:[7,84,12], ef:[35,63,28,'sitb'], sk:[51,71,7.5], boris:[63,90,15,'lie'], mama:[114,58,24],
+  p:[['sofa','MALSOFA',36,74,64],['tv','LWLTV',80,62,30,'lwltv'],['fb','LWLFB',47,79,4.4,'lwlfb']],
+  st:{efm:'bored',efa:'dn',mam:'smile',maa:'dn',skm:'smile',bom:'smile',tv:1,kt:0},
+  enter(){ const E=TB.els.hexe; lwlTv(true);
+    onPh('regnete es',()=>{ mood('hexe','bored'); });
+    onPh('anders herum',()=>{ try{ E.querySelector('.bb').animate([{transform:'none'},{transform:'rotate(-150deg) translateY(-20%)',offset:.4},{transform:'rotate(-150deg) translateY(-20%)',offset:.7},{transform:'none'}],{duration:1900,easing:'ease-in-out'}); }catch(e){} lwlFlausch(ctr(E)[0]); });
+    talk('hexe','Mir ist','Im Fernsehen'); onPh('Mir ist',()=>{ mood('hexe','worry'); }); onPh('langweilig',()=>{ mood('hexe','bored'); });
+    onPh('Im Fernsehen',()=>{ const T=TB.els.tv; sqs(T); const [x,y]=relEl(T,[.5,.35]); fxBurst(x,y,8,GLCOL); mood('hexe','smile'); mood('socke','oh'); });
+    talk('hexe','Noch eine','Da kam Mama'); onPh('Noch eine',()=>{ mood('hexe','happy'); efArm('up'); }); onPh('Und noch eine',()=>{ efArm('dn'); mood('hexe','smile'); });
+    onPh('Da kam Mama',()=>{ lwlHin('mama',68,58,1700); });
+    talk('mama','Jetzt ist genug','Drück'); onPh('Jetzt ist genug',()=>{ famArm('mama','up'); mood('mama','smile'); mood('hexe','oh'); });
+    onPh('viereckige Augen',()=>{ famArm('mama','dn'); mood('hexe','worry'); });
+    onPh('Drück den',()=>{ const F=TB.els.fb; sqs(F); mood('mama','happy'); }); },
+  ready(){ efReady(); lwlDa('mama',68,58); famArm('mama','dn'); mood('mama','happy'); mood('hexe','worry'); },
+  a:{t:'tapall',ids:['fb'],w:'SOFA'},
+  h:'Tipp auf den roten Knopf!',
+  s:'Draußen regnete es schon den ganzen Tag. Ehfje lag auf dem Sofa, mal so herum und mal anders herum. Mir ist sooo langweilig! Im Fernsehen lief eine Sendung nach der anderen. Noch eine, bettelte Ehfje. Und noch eine! Da kam Mama ins Wohnzimmer. Jetzt ist genug Fernsehen für heute, sagte Mama. Sonst bekommst du noch viereckige Augen! Drück den roten Knopf, dann geht der Fernseher aus!',
+  item(id,b){ lwlTv(false,true); mood('socke','oh'); mood('hexe','oh'); },
+  done(){ mood('hexe','oh'); mood('mama','smile'); },
+  d:[()=>{ onPh('Pling',()=>{ const T=TB.els.tv; sqs(T); },'d1');
+       onPh('Viereckige Augen',()=>{ mood('hexe','oh'); efArm('up'); },'d1');
+       onPh('Augen zu',()=>{ const E=TB.els.hexe; E.dataset.arm='up'; mood('hexe','asleep'); sqs(E); mood('mama','laugh'); famArm('mama','wide'); mood('socke','happy'); },'d1'); },
+     'Pling! Der Fernseher war aus. Viereckige Augen? Schnell hielt sich Ehfje die Augen zu.',
+     ()=>{ talk('hexe','Aber jetzt','jammerte','d2'); talk('hexe','Was soll',null,'d2');
+       onPh('Aber jetzt',()=>{ mood('hexe','worry'); efArm('dn'); famArm('mama','dn'); mood('mama','smile'); },'d2'); onPh('noch langweiliger',()=>{ mood('hexe','bored'); },'d2');
+       onPh('Was soll',()=>{ mood('hexe','worry'); efArm('fwd'); },'d2'); },
+     'Aber jetzt ist es ja noch langweiliger! jammerte Ehfje. Was soll ich denn machen?', 700]},
+
+ /* 2 – the patio door: she presses her nose to the glass. Mama: "Langeweile ist wie ein Ei. Wenn man ein bisschen wartet, schlüpft eine
+    Idee heraus." The glass is fogged – wipe it clear (rub): out on the terrace there is a huge empty box. Pling – the idea! */
+ {set:'lwlregen', dark:0, u:[90,84,11], ef:[22,66,26,'st'], sk:[10,89,7.5], boris:[64,90,14,'lie'], mama:[114,58,24],
+  p:[['tuer','LWLTUER',46,46,40,'lwlfe lwlbeschl']],
+  st:{efm:'bored',efa:'dn',mam:'smile',maa:'dn',skm:'smile',bom:'smile',tv:0},
+  enter(){ onPh('schlurfte',()=>{ lwlHin('hexe',29,66,1400); mood('hexe','bored'); });
+    onPh('Nase an die Scheibe',()=>{ const E=TB.els.hexe; efArm('fwd'); sqs(E); });
+    onPh('Mama kam zu ihr',()=>{ lwlHin('mama',72,58,1700); });
+    talk('mama','Weißt du','Ehfje wartete'); onPh('Weißt du',()=>{ mood('mama','happy'); famArm('mama','up'); mood('hexe','oh'); });
+    onPh('wie ein Ei',()=>{ const [x,y]=relEl(TB.els.mama,[.62,.12]); bubble('🥚',x,y,4.6,'#fff'); });
+    onPh('schlüpft eine Idee',()=>{ famArm('mama','dn'); mood('hexe','smile'); });
+    onPh('Ehfje wartete',()=>{ mood('hexe','bored'); efArm('dn'); });
+    onPh('ganz beschlagen',()=>{ const T=TB.els.tuer; sqs(T); mood('hexe','oh'); });
+    onPh('Wisch das',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); lwlDa('hexe',29,66); lwlDa('mama',72,58); famArm('mama','dn'); mood('hexe','happy'); efArm('fwd'); },
+  a:{t:'rub',id:'tuer',snow:1,w:'FENSTER'},
+  h:'Wisch mit dem Finger über das Fenster!',
+  s:'Ehfje schlurfte zur Terrassentür und drückte die Nase an die Scheibe. Mama kam zu ihr. Weißt du, sagte Mama, Langeweile ist wie ein Ei. Wenn man ein bisschen wartet, schlüpft eine Idee heraus. Ehfje wartete. Aber die Scheibe war ganz beschlagen. Wisch das Fenster frei!',
+  rubStep(cl){ mood('hexe',cl>.4?'laugh':'happy'); },
+  done(){ const T=TB.els.tuer; T.classList.remove('lwlbeschl'); mood('hexe','oh'); efArm('dn'); },
+  d:[()=>{ onPh('riesengroßer Karton',()=>{ const T=TB.els.tuer, [x,y]=relEl(T,[.74,.78]); glitterBurst(x,y,16,14); chime([784,988]); mood('hexe','oh'); },'d1');
+       onPh('pling',()=>{ const E=TB.els.hexe, [x,y]=relEl(E,[.5,0]); lwlIdee(x); glitterBurst(x,y,24,20); fxBurst(x,y,16,GLCOL); bubble('💡',x,y-vu()*2,6,'#fff'); mood('hexe','laugh'); efArm('up'); },'d1'); },
+     'Draußen auf der Terrasse stand ein riesengroßer Karton. Und da machte es pling! Da schlüpfte die Idee heraus.',
+     ()=>{ talk('hexe','Ich baue','rief Ehfje','d2'); onPh('Ich baue',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(12); uniHop(); },'d2');
+       onPh('eigenen Fernseher',()=>{ mood('mama','laugh'); famArm('mama','wide'); famWag(1); },'d2'); },
+     'Ich baue mir meinen eigenen Fernseher! rief Ehfje.', 700]},
+
+ /* 3 – the unicorn carries the big box in. She walks round it: "Hier kommt mein Fernseher hin" – trace the window (trace); her spell:
+    the cardboard falls out, knobs, stars and a rainbow appear. She climbs in: "Guten Tag! Hier ist das Ehfje-Fernsehen!" */
+ {set:'lwlregen', dark:0, u:[88,84,11], ef:[18,66,26,'st'], sk:[32,89,7.5], boris:[76,91,14,'lie'], mama:[94,58,24], karton:[52,58,52],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'smile',bom:'smile',kt:0},
+  enter(){ const K=TB.els.karton; try{ K.animate([{transform:'translateX(70vw) rotate(8deg)'},{transform:'translateX(70vw) rotate(8deg)',offset:.25},{transform:'translateX(-2vw) rotate(-3deg)',offset:.85},{transform:'none'}],{duration:2600,easing:'ease-out'}); }catch(e){}
+    try{ TB.els.uni.animate([{transform:'translateX(40vw)'},{transform:'translateX(40vw)',offset:.25},{transform:'none'}],{duration:2600,easing:'ease-out'}); }catch(e){}
+    bLater(()=>{ lwlBums(ctr(K)[0]); sqs(K); },2300);
+    onPh('Ehfje lief',()=>{ const E=TB.els.hexe; TB.act.appendChild(E); kiPath(E,[[30,72],[44,88],[64,88],[78,72],[22,66]],3400); mood('hexe','laugh'); });
+    talk('hexe','Hier kommt','sagte sie'); onPh('Hier kommt',()=>{ mood('hexe','happy'); efArm('up'); });
+    onPh('in die Luft',()=>{ const [x,y]=efFinger(); glitterBurst(x,y,10,10); efSpell(8); });
+    onPh('Fahr mit',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); TB.act.appendChild(TB.els.hexe); lwlDa('hexe',22,66); mood('hexe','happy'); efArm('fwd'); },
+  a:{t:'trace',rainbow:1,get path(){ return lwlLochPfad(); },w:'KARTON'},
+  h:'Fahr mit dem Finger an den Punkten entlang!',
+  s:'Dein Einhorn trug den großen Karton ins Wohnzimmer. Ehfje lief einmal um ihn herum. Hier kommt mein Fernseher hin, sagte sie, und malte mit dem Finger ein Fenster in die Luft. Fahr mit dem Finger um das Fenster herum!',
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Kribbel','Da fiel','d1'); onPh('Kribbel',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(22); },'d1');
+       onPh('Fernseher sein',()=>{ const [x,y]=efFinger(); glitterBurst(x,y,16,16); chime([988,1318,1568]); },'d1');
+       onPh('Da fiel',()=>{ const K=TB.els.karton; [TB.rbw,TB.lead,...TB.act.querySelectorAll('.tdot')].forEach(e=>{ if(e){ e.style.transition='opacity .6s'; e.style.opacity=0; } }); K.classList.add('lwlauf'); lwlSchnipp(ctr(K)[0]); bLater(()=>lwlBums(ctr(K)[0]),500); mood('mama','oh'); },'d1');
+       onPh('Knöpfe',()=>{ const K=TB.els.karton; lwlTvKarton(true); TST.kt=1; const [x,y]=ctr(K); glitterBurst(x,y,30,30); fxBurst(x,y,24,GLCOL); chime([784,988,1175,1568]); mood('mama','laugh'); },'d1'); },
+     'Kribbel, krabbel, Pappe fein – du sollst mein Fernseher sein! Da fiel die Pappe aus dem Fenster heraus. Und auf dem Karton waren auf einmal Knöpfe, Sterne und ein Regenbogen.',
+     ()=>{ onPh('kletterte',()=>{ mood('hexe','laugh'); TB.act.appendChild(TB.els.karton); lwlInsKarton(1600); },'d2');
+       talk('hexe','Guten Tag','rief sie','d2'); onPh('Guten Tag',()=>{ mood('hexe','laugh'); uniHop(); famWag(1); mood('socke','happy'); },'d2');
+       onPh('Ehfje-Fernsehen',()=>{ const q=lwlLochRect(); glitterBurst((q.l+q.r)/2,q.t,16,20); chime([1175,1568]); },'d2'); },
+     'Ehfje kletterte hinein und schaute aus dem Fenster. Guten Tag! Hier ist das Ehfje-Fernsehen! rief sie.', 700]},
+
+ /* 4 – the witch weather: Socke and Boris sit on the sofa, they are the audience. "Guten Tag, hier ist das Hexen-Wetter!" Tap the three
+    paper clouds (tapall): glitter rain. Then her paper sun – and outside the rain really stops. "Mein Wetterbericht hat gezaubert!" */
+ {set:'lwlregen', dark:0, u:[92,84,11], ef:[64,63,28,'st'], sk:[10,70,7.5], boris:[20,73,14,'lie'], karton:[64,58,52],
+  p:[['sofa','MALSOFA',22,74,56],['c1','LWLWOLKE',44,24,15,'lwlwk'],['c2','LWLWOLKE',64,17,15,'lwlwk'],['c3','LWLWOLKE',84,24,15,'lwlwk'],['sonne','LWLSONNE',93,-30,11,'lwlwk']],
+  st:{efm:'happy',efa:'dn',skm:'smile',bom:'smile',kt:1},
+  enter(){ lwlInsKarton(0); const S=TB.els.socke, B=TB.els.boris;
+    onPh('setzten sich',()=>{ sqs(S); sqs(B); famWag(1); }); onPh('die Zuschauer',()=>{ mood('socke','happy'); mood('boris','happy'); });
+    talk('hexe','Guten Tag','rief Ehfje'); onPh('Guten Tag',()=>{ mood('hexe','laugh'); const q=lwlLochRect(); glitterBurst((q.l+q.r)/2,q.t,12,16); });
+    talk('hexe','Heute gibt','Tipp'); onPh('Heute gibt',()=>{ mood('hexe','happy'); ['c1','c2','c3'].forEach((id,i)=>bLater(()=>wiggle(TB.els[id]),i*220)); }); },
+  ready(){ efReady(); lwlInsKarton(0); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['c1','c2','c3'],w:'WOLKE'},
+  h:'Tipp auf die Wolken!',
+  s:'Socke und Boris setzten sich aufs Sofa. Sie waren die Zuschauer. Guten Tag, hier ist das Hexen-Wetter! rief Ehfje aus dem Fernseher. Heute gibt es Wolken. Tipp die Wolken an, dann zaubert Ehfje das Wetter!',
+  item(id,b){ lwlGlitzerRegen(b,1600); wiggle(b); const n=3-TB.left.length; mood('hexe',n%2?'laugh':'happy'); if(n===2){ mood('socke','oh'); } if(n===3){ mood('boris','happy'); famWag(1); } },
+  done(){ mood('hexe','laugh'); mood('socke','happy'); },
+  d:[()=>{ onPh('Glitzerregen',()=>{ ['c1','c2','c3'].forEach(id=>lwlGlitzerRegen(TB.els[id],1200)); },'d1');
+       onPh('kommt die Sonne',()=>{ const S=TB.els.sonne; S.style.transition='top 1.2s cubic-bezier(.3,1.4,.5,1)'; S.style.top='40%'; bLater(()=>{ const [x,y]=ctr(S); glitterBurst(x,y,18,16); chime([1047,1319,1568]); },1000); mood('hexe','laugh'); },'d1'); },
+     'Glitzerregen! Und jetzt kommt die Sonne!',
+     ()=>{ onPh('hörte draußen',()=>{ lwlRoom('sonne'); chime([784,988,1175,1318,1568]); mood('socke','oh'); mood('boris','oh'); },'d2');
+       onPh('echte Sonne',()=>{ const [x,y]=rfmRoomPt(455,200); glitterBurst(x,y,20,20); light({x,y,r0:2,rT:14,k0:.5,kT:.5}); },'d2');
+       talk('hexe','Mein Wetterbericht','staunte','d2'); onPh('Mein Wetterbericht',()=>{ mood('hexe','laugh'); uniHop(); mood('socke','happy'); mood('boris','happy'); famWag(1); },'d2'); },
+     'Da hörte draußen der Regen auf, und die echte Sonne kam heraus. Mein Wetterbericht hat gezaubert! staunte Ehfje.', 700]},
+
+ /* 5 – out into the garden: puddles everywhere. Boris comes along, Socke stays at the door – cats don't like water. Tap the puddle
+    (pat): Platsch, platsch, platsch! Boris shakes himself and everybody gets even wetter. A rainbow over the garden */
+ {set:'lwlgarten', dark:0, u:[11,80,13], ef:[42,75,28,'st'], boris:[70,86,17], sk:[89,68,7],
+  p:[['bogen','LWLBOGEN',40,36,90,'lwlbg'],['pf','LWLPFUETZE',42,90,40,'lwlpf'],['pf2','LWLPFUETZE',72,95,22,'lwlpf']],
+  front:['hexe'],
+  st:{efm:'laugh',efa:'dn',skm:'oh',bom:'happy'},
+  enter(){ onPh('nach draußen',()=>{ lwlHop('hexe',14,600); mood('hexe','laugh'); efArm('up'); });
+    onPh('überall Pfützen',()=>{ efArm('dn'); sqs(TB.els.pf); sqs(TB.els.pf2); });
+    onPh('Boris rannte',()=>{ const B=TB.els.boris; famWag(1); B.classList.add('famrun'); bLater(()=>B.classList.remove('famrun'),900); famWoof(ctr(B)[0]); });
+    onPh('Nur Socke',()=>{ const S=TB.els.socke; sqs(S); mood('socke','oh'); });
+    onPh('kein Wasser',()=>{ const [x,y]=relEl(TB.els.socke,[.5,0]); bubble('miau!',x,y,3.2,'#e0e0f0'); mood('hexe','laugh'); });
+    onPh('Tipp auf',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); mood('hexe','happy'); },
+  a:{t:'pat',id:'pf',at:[.5,.45],n:3,wait:900,w:'PFÜTZE'},
+  h:'Tipp auf die Pfütze!',
+  s:'Schnell nach draußen! Im Garten waren überall Pfützen. Boris rannte mit. Nur Socke blieb an der Tür sitzen. Katzen mögen nämlich kein Wasser. Tipp auf die Pfütze, dann springt Ehfje hinein!',
+  patStep(k){ const P=TB.els.pf, [x,y]=relEl(P,[.5,.4]); lwlHop('hexe',14+k*6,650); bLater(()=>{ lwlSpritz(x,y,12+k*8,k===3); lwlPlatsch(x,k); P.classList.remove('lwlwell'); void P.offsetWidth; P.classList.add('lwlwell'); },330);
+    mood('hexe','laugh'); efArm(k%2?'up':'dn'); if(k===2){ const B=TB.els.boris; famWag(1); lwlHop('boris',22,600); bLater(()=>{ const [bx,by]=relEl(TB.els.pf2,[.5,.4]); lwlSpritz(bx,by,10); lwlPlatsch(bx); },330); famWoof(ctr(B)[0]); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Platsch, platsch',()=>{ const [x,y]=relEl(TB.els.pf,[.5,.4]); [0,1,2].forEach(i=>bLater(()=>{ lwlSpritz(x+(i-1)*vu()*8,y,10); lwlPlatsch(x); },i*300)); },'d1');
+       onPh('bis zu den Knien',()=>{ mood('hexe','laugh'); efArm('dn'); },'d1');
+       onPh('Der schüttelte',()=>{ lwlAbschuetteln('boris'); bLater(()=>{ mood('hexe','oh'); sqs(TB.els.hexe); },400); },'d1');
+       onPh('noch nasser',()=>{ mood('hexe','laugh'); famWag(1); uniHop(); },'d1'); },
+     'Platsch, platsch, platsch! Ehfje war nass bis zu den Knien. Und Boris? Der schüttelte sich – und alle wurden noch nasser!',
+     ()=>{ onPh('beleidigtes',()=>{ const S=TB.els.socke; mood('socke','oh'); sqs(S); bubble('pfff!',...relEl(S,[.5,0]),3.2,'#e0e0f0'); },'d2');
+       onPh('Regenbogen',()=>{ const G=TB.els.bogen; G.classList.add('on'); chime([784,988,1175,1318,1568]); bLater(()=>{ const [x,y]=relEl(G,[.5,.15]); glitterBurst(x,y,20,30); },800); mood('hexe','happy'); mood('socke','smile'); },'d2'); },
+     'Socke machte ein beleidigtes Gesicht. Und über dem Garten leuchtete ein Regenbogen.', 900]},
+
+ /* 6 – back inside Janneke wakes up and cries. "Ich mache Janneke-Fernsehen!" Two socks over her hands, she hides in her TV. Wiggle
+    (shake): the sock puppets dance. Janneke laughs. Socke stares at them: "Hallo, Socke! Wir sind auch Socken!" – "Miau?" */
+ {set:'lwlsonne', dark:0, u:[90,84,11], ef:[32,66,26,'st'], boris:[86,91,14,'lie'], sk:[112,88,7.5], jn:[22,83,14], karton:[58,58,52],
+  p:[['matte','MALMATTE',22,92,32]],
+  st:{efm:'happy',efa:'dn',skm:'smile',bom:'smile',jam:'cry',kt:1},
+  enter(){ onPh('weinte',()=>{ const J=TB.els.janneke; mood('janneke','cry'); sqs(J); mood('hexe','oh'); });
+    talk('hexe','Ich mache','sagte Ehfje'); onPh('Ich mache',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(10); });
+    onPh('zwei bunte Socken',()=>{ efArm('fwd'); const [x,y]=relEl(TB.els.hexe,[.5,.55]); glitterBurst(x,y,10,8); });
+    onPh('versteckte sich',()=>{ mood('hexe','happy'); lwlInsKarton(1500,true); });
+    onPh('Wackel',()=>{ lwlPuppen(true); }); },
+  ready(){ efReady(); lwlInsKarton(0,true); lwlPuppen(true); },
+  a:{t:'shake',id:'karton',up:10,n:9,w:'SOCKE'},
+  h:'Wackel mit dem Finger hin und her!',
+  s:'Wieder drinnen wachte Janneke auf und weinte. Ich mache Janneke-Fernsehen! sagte Ehfje. Sie zog sich zwei bunte Socken über die Hände und versteckte sich in ihrem Fernseher. Wackel mit dem Finger am Fernseher, dann tanzen die Sockenpuppen!',
+  shaking(p){ const q=Math.floor(p*4); TB.els.karton.style.setProperty('--tz',(.4+p).toFixed(2)); ['pp0','pp1'].forEach(id=>TB.els[id].classList.add('tanz'));
+    if(q>(TB.lq||0)){ TB.lq=q; lwlBoing(ctr(TB.els.karton)[0]); mood('janneke',['cry','oh','smile','happy'][q]||'laugh'); if(q===3){ famGiggle(ctr(TB.els.janneke)[0],3); } } },
+  done(){ mood('janneke','laugh'); ['pp0','pp1'].forEach(id=>TB.els[id].classList.add('tanz')); },
+  d:[()=>{ onPh('Hallo, Janneke',()=>{ ['pp0','pp1'].forEach((id,i)=>bLater(()=>{ const P=TB.els[id]; P.classList.remove('hopp'); void P.offsetWidth; P.classList.add('hopp'); lwlBoing(ctr(P)[0]); },i*250)); },'d1');
+       onPh('lachte',()=>{ const J=TB.els.janneke; mood('janneke','laugh'); sqs(J); famGiggle(ctr(J)[0],4); hearts(...relEl(J,[.5,.1]),3); },'d1');
+       onPh('Gugu',()=>{ const J=TB.els.janneke; bubble('gugu!',...relEl(J,[.6,0]),3.4,'#ffe0ea'); },'d1'); },
+     'Hallo, Janneke! sagten die Sockenpuppen. Da hörte Janneke auf zu weinen und lachte: Gugu!',
+     ()=>{ onPh('Socke kam',()=>{ lwlHin('socke',73,88,1500); },'d2');
+       onPh('ganz genau an',()=>{ mood('socke','oh'); sqs(TB.els.socke); },'d2');
+       onPh('Hallo, Socke',()=>{ const P=TB.els.pp1; P.classList.remove('hopp'); void P.offsetWidth; P.classList.add('hopp'); lwlBoing(ctr(P)[0]); },'d2');
+       onPh('auch Socken',()=>{ const P=TB.els.pp0; P.classList.remove('hopp'); void P.offsetWidth; P.classList.add('hopp'); mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],3); },'d2');
+       onPh('Miau',()=>{ const S=TB.els.socke; sqs(S); bubble('miau?',...relEl(S,[.5,0]),3.4,'#e0e0f0'); chime([784,659]); },'d2'); },
+     'Da kam Socke angelaufen und guckte die Sockenpuppen ganz genau an. Hallo, Socke! sagte eine Sockenpuppe. Wir sind auch Socken! Socke machte große Augen: Miau?', 800]},
+
+ /* 7 – evening: Papa comes home, drops onto the sofa and reaches for the remote. "Halt! Heute gibt es Ehfje-Fernsehen!" Everybody on
+    the sofa. Tap the knobs (tapall): the witch weather, the sock theatre, the unicorn dance. "Das beste Programm der Welt!" Mama:
+    "Ganz rund. Keine viereckigen Augen." – "Langeweile ist gar nicht langweilig. Da schlüpfen nämlich Ideen heraus!" */
+ {set:'lwlabend', dark:.16, u:[93,84,11], ef:[72,63,27,'st'], papa:[114,60,27], mama:[37,60,25], jn:[31,71,11], boris:[47,73,13,'lie'], sk:[12,72,7], karton:[72,58,50],
+  p:[['sofa','MALSOFA',30,74,60],['fb','LWLFB',51,79,4,'lwlfb']],
+  hinter:['papa','mama'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',mam:'smile',maa:'dn',jam:'happy',skm:'smile',bom:'smile',kt:1},
+  enter(){ lwlInsKarton(0); const [lx,ly]=rfmRoomPt(1080,150); light({x:lx,y:ly,r0:10,rT:16,k0:.6,kT:.6,warm:1});
+    onPh('kam Papa nach Hause',()=>{ const P=TB.els.papa; P.style.zIndex=''; lwlHin('papa',60,60,1800); chime([523,659]); mood('hexe','laugh'); });
+    onPh('aufs Sofa fallen',()=>{ lwlHin('papa',22,60,1100,()=>{ sqs(TB.els.sofa); lwlFlausch(ctr(TB.els.sofa)[0]); mood('papa','happy'); }); });
+    onPh('Fernbedienung',()=>{ const F=TB.els.fb; sqs(F); famArm('papa','up'); });
+    talk('hexe','Halt','rief Ehfje'); talk('hexe','Heute gibt','Alle setzten'); onPh('Halt',()=>{ mood('hexe','laugh'); mood('papa','oh'); famArm('papa','dn'); const q=lwlLochRect(); glitterBurst((q.l+q.r)/2,q.t,12,14); });
+    onPh('Heute gibt',()=>{ mood('papa','laugh'); mood('mama','laugh'); });
+    onPh('Alle setzten',()=>{ sqs(TB.els.janneke); sqs(TB.els.boris); sqs(TB.els.socke); famWag(1); }); },
+  ready(){ efReady(); lwlInsKarton(0); lwlDa('papa',22,60); mood('papa','smile'); famArm('papa','dn'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['k0','k1','k2'],w:'PAPA'},
+  h:'Tipp auf die Knöpfe am Fernseher!',
+  s:'Am Abend kam Papa nach Hause. Er ließ sich aufs Sofa fallen und griff nach der Fernbedienung. Halt! rief Ehfje. Heute gibt es Ehfje-Fernsehen! Alle setzten sich aufs Sofa. Tipp auf die Knöpfe, dann schaltest du um!',
+  item(id,b){ const k=+id.slice(1), [x,y]=ctr(b), u=vu(), z=b.querySelector('.lwlzeig'); lwlKnack(x);
+    if(z){ z.style.transition='transform .3s'; z.style.transformOrigin='20px 19px'; z.style.transform='rotate(120deg)'; }
+    lwlKanal(k+1); const q=lwlLochRect(); bubble(['Hexen-Wetter!','Sockentheater!','Einhorn-Tanz!'][k],(q.l+q.r)/2,q.t-u*3,3.4,['#d8f0ff','#ffe0ea','#f0e0ff'][k]);
+    if(k===0){ mood('papa','laugh'); } if(k===1){ mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],3); }
+    if(k===2){ const U=TB.els.uni; kiPath(U,[[84,80],[78,86],[86,90],[93,84]],2200); bLater(()=>uniHop(),400); bLater(()=>uniHop(),1300); trail(U,2000); mood('mama','laugh'); famWag(1); } },
+  done(){ mood('papa','laugh'); mood('mama','laugh'); },
+  d:[()=>{ talk('papa','Das ist','lachte Papa','d1'); onPh('Das ist',()=>{ mood('papa','laugh'); famArm('papa','wide'); lwlKanal(0); },'d1');
+       onPh('Mama schaute',()=>{ famArm('papa','dn'); mood('mama','happy'); mood('hexe','oh'); },'d1');
+       talk('mama','Ganz rund','Keine'); talk('mama','Keine',null,'d1'); onPh('Ganz rund',()=>{ const q=lwlLochRect(); glitterBurst((q.l+q.r)/2,(q.t+q.b)/2,16,10); chime([1318,1568]); mood('hexe','happy'); },'d1');
+       onPh('Keine viereckigen',()=>{ mood('hexe','laugh'); mood('mama','laugh'); },'d1'); },
+     'Das ist das beste Programm der Welt! lachte Papa. Mama schaute Ehfje tief in die Augen. Ganz rund, sagte sie. Keine viereckigen Augen.',
+     ()=>{ talk('hexe','Langeweile','sagte Ehfje','d2'); talk('hexe','Da schlüpfen',null,'d2');
+       onPh('Langeweile',()=>{ mood('hexe','happy'); },'d2'); onPh('Da schlüpfen',()=>{ mood('hexe','laugh'); const q=lwlLochRect(), x=(q.l+q.r)/2; lwlIdee(x); glitterBurst(x,q.t,20,24); bubble('💡',x,q.t-vu()*2,5.4,'#fff'); },'d2');
+       onPh('Ideen heraus',()=>{ uniHop(); hearts(...relEl(TB.els.mama,[.5,.15]),3); famWag(1); },'d2'); },
+     'Langeweile ist gar nicht langweilig, sagte Ehfje. Da schlüpfen nämlich Ideen heraus!',
+     ()=>{ onPh('abgeschaltet',()=>{ mood('hexe','happy'); lwlKanal(3); },'d3'); onPh('noch heute',()=>{ glitterBurst(innerWidth*.5,innerHeight*.45,24,40); chime([1047,1318,1568,2093]); },'d3'); },
+     'Und wenn sie nicht abgeschaltet haben, dann gucken sie noch heute Ehfje-Fernsehen.', 1800]}
+ ]};
+/* a box lands on the floor */
+function lwlFlausch(x){ lwlNoise(x,.07,900,400,260,"lowpass"); }
+function lwlBums(x){ lwlTone(x,140,55,360,.16,'sine'); lwlNoise(x,.09,500,150,260,'lowpass'); }
+/*<LANGEWEILE*/
 
 
 
@@ -18399,7 +18889,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -18518,6 +19008,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 zhshf" style="left:58%;top:67%;width:80%;--o:1"><div class="bb">${zhsHoeFrontSVG()}</div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:22%;top:60%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
     [[12,14,3],[50,8,2.6],[88,14,3],[34,26,2.2],[92,40,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<ZHSART*/
+  if(id==='langeweile') return `<div class="lwlartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#fff6ec 0,#f8d8b8 48%,#8a8ac8 96%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:28%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#d89a5e,#b87a42)"></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="dn" style="left:49%;top:63%;width:62%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 lwlkt tv" style="left:56%;top:62%;width:78%">${lwlKartonSVG()}</div>`+
+    `<div class="tp2 chr sck" data-mood="happy" style="left:14%;top:84%;width:15%"><div class="bb">${sockeSVG()}</div></div>`+
+    `<div class="tp2" style="left:88%;top:80%;width:15%">${lwlPuppeSVG(1)}</div>`+
+    [[12,14,3],[50,8,2.6],[88,14,3],[30,30,2.2],[92,40,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<LWLART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -18806,6 +19302,8 @@ regTale2(WKK2);
 regTale2(RFM2);
 /* Ehfjes Abenteuer zu Hause: after the tidying-up tale, so the older lines keep their order in voice/clips.tsv */
 regTale2(ZHS2);
+/* Ehfje hat Langeweile: after the tale at home, so the older lines keep their order in voice/clips.tsv */
+regTale2(LWL2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
