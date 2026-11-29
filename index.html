@@ -2278,6 +2278,31 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .snwartx .tp2{position:absolute} .snwartx .eef>.bb{animation:none}
 .u2.snwflip .ub{scale:-1 1}
 /*<ERSTSCHNEECSS*/
+/*HERZLICHTCSS>*/
+/* Ehfje und das Herzlicht (all classes start with "hrz") */
+.tp2.hrzbd,.tp2.hrzrs{filter:drop-shadow(0 .5vh .7vh rgba(0,0,0,.22))}
+.tp2.hrzlat{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.25))}
+.hrzlat .hrzfl,.hrzlat .hrzglow{opacity:0;transition:opacity .4s} .hrzlat .hrzhz{transition:fill .5s,filter .5s}
+.tp2.hrzlat.lit{filter:drop-shadow(0 0 1.4vh #ffe8a0) drop-shadow(0 0 3vh rgba(255,200,90,.7))}
+.hrzlat.lit .hrzfl,.hrzlat.lit .hrzglow{opacity:1} .hrzlat.lit .hrzfl{transform-box:fill-box;transform-origin:50% 100%;animation:hrzflick 1.1s ease-in-out infinite alternate}
+.hrzlat.lit .hrzhz{fill:#fff0a8} @keyframes hrzflick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.92,1.08) rotate(3deg)}}
+.hrzlat svg,.hrzbd svg,.hrzrs svg,.hrzgr svg,.hrzsn svg,.hrzst svg{display:block;width:100%;overflow:visible}
+.hrzrs svg{transform-origin:50% 90%} .hrzrs.hrzwack svg{animation:hrzwack .26s ease-in-out infinite} @keyframes hrzwack{25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+.tp2.hrzgr{filter:drop-shadow(0 .4vh .6vh rgba(40,40,60,.25));transition:scale 1.2s cubic-bezier(.4,0,.6,1),opacity 1.2s}
+.hrzgr svg{animation:hrzbob 2.2s ease-in-out infinite} @keyframes hrzbob{50%{transform:translateY(-8%) rotate(-3deg)}}
+.hrzgr .hrzgc{fill:#a8a8b8;stroke:#6a6a7e;transition:fill .8s,stroke .8s} .hrzgr .hrzgf{display:none}
+.hrzgr.rosa .hrzgc{fill:#ffc0d8;stroke:#e87aa8} .hrzgr.rosa .hrzgb{display:none} .hrzgr.rosa .hrzgf{display:inline}
+.hrzgr.klein{scale:.35}
+.tp2.hrzsn{filter:none} .hrzsnf{z-index:6}
+.tp2.hrzst{filter:drop-shadow(0 0 1.2vh #fff3a0) drop-shadow(0 0 3vh rgba(255,230,120,.7))} .hrzst svg{animation:hrztw 1.8s ease-in-out infinite alternate} @keyframes hrztw{to{transform:scale(1.15) rotate(8deg)}}
+.hrzfoto{display:flex;align-items:center;justify-content:center;width:84%!important;height:70%!important;margin:5% auto 0}
+.hrzfr{position:relative;width:100%;height:100%;background:linear-gradient(180deg,#d8ecff 0%,#ffe8f0 100%);border:.6vh solid #fff;box-shadow:0 .3vh .6vh rgba(90,60,30,.3);rotate:-2deg;overflow:hidden}
+.betpg:nth-child(odd) .hrzfr{rotate:2deg}
+.hrzfr .tp2{position:absolute} .hrzfr .famp>.bb,.hrzfr .eef>.bb{animation:none}
+.hrzcap{text-align:center;color:#c45a78;font-size:2vh;margin-top:3%}
+.hrzti span{font-size:2.3vh;text-align:center;line-height:1.15} .hrzti b{color:#c45a78}
+.hrzartx .tp2{position:absolute} .hrzartx .famp>.bb,.hrzartx .eef>.bb{animation:none}
+/*<HERZLICHTCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -13925,7 +13950,7 @@ function betCover(c,B){ B=B||(TB&&TB.els.bett); if(!B) return; if(TB&&B===TB.els
   const E=B.querySelector('.betin'); if(E){ const [t,r]=betLie(c); E.style.top=t.toFixed(2)+'%'; E.style.rotate=r.toFixed(1)+'deg'; } }
 
 /* the open storybook: its pages and a leaf that turns. Pages: right side pictures, left side text */
-function betPage(k,side){ const lines=n=>Array.from({length:n},(_,i)=>`<i style="width:${70+((k*7+i*13)%26)}%"></i>`).join('');
+function betPage(k,side){ if(TB&&TB.bookPage){ const r=TB.bookPage(k,side); if(r!=null) return r; } const lines=n=>Array.from({length:n},(_,i)=>`<i style="width:${70+((k*7+i*13)%26)}%"></i>`).join('');
   if(side==='l'){ if(k===0) return `<div class="betpg betti"><b>✦ ✧ ✦</b><span>Märchen</span><b>✧ ✦ ✧</b></div>`; return `<div class="betpg"><div class="betln">${lines(7)}</div><div class="betorn">❦</div></div>`; }
   if(k===0) return `<div class="betpg"><div class="betpic">${uniSVG(HERD[(trip&&trip.uni)|0],{cls:'betun'})}</div><div class="betln">${lines(2)}</div></div>`;
   if(k===1) return `<div class="betpg"><div class="betpic"><div class="tp2 chr kiki" data-mood="happy" style="left:50%;top:52%;width:92%"><div class="bb">${kikiSVG()}</div></div></div><div class="betln">${lines(2)}</div></div>`;
@@ -20041,6 +20066,399 @@ const SNW2={id:'erstschnee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der
      'Und wenn er nicht geschmolzen ist, dann steht Pummel noch heute im Garten.', 1800]}
  ]};
 /*<ERSTSCHNEE*/
+/*HERZLICHT>*/
+/* ================= Ehfje und das Herzlicht: Ehfje is the big sister now. Mama always has Janneke on her arm ("Gleich, mein
+   Schatz"), and a grumpy little cloud starts to rumble in Ehfje's tummy. Her spell makes her a baby again – but babies can't talk,
+   can't climb onto the bed, and suddenly Socke is bigger than she is. Papa: "Ein Grummel? Den kenne ich. Der darf da sein." A long hug
+   blows it away. Mama has time just for her: the photo book with baby Ehfje. In the evening she passes Mama's light on to everyone's
+   lantern – and her own does not get smaller: "Liebe wird nicht weniger, wenn man sie teilt. Es wird nur heller." She calms Janneke
+   with the rattle, Janneke holds her finger. At bedtime: "Du hast uns zu einer Mama und einem Papa gemacht."
+   All classes and helpers start with "hrz" (checked: no hrz… name existed before). Uses the rooms, cave and bed of the tale at home
+   (ZHS2.cast) and the sofa of the boring day. ================= */
+
+/* ---------- drawn props ---------- */
+/* Ehfje's drawing: the unicorn with glitter wings and a rainbow (crayon look) */
+function hrzBildSVG(){ return `<svg viewBox="0 0 100 76" style="overflow:visible"><ellipse cx="52" cy="74" rx="40" ry="3" fill="rgba(0,0,0,.14)"/>
+  <path d="M4 6 L96 2 L98 70 L6 72Z" fill="#fffdf6" stroke="#d8ccb0" stroke-width="2" stroke-linejoin="round"/>
+  ${['#ff6a7a','#ffb84a','#ffe45a','#6ad27a','#5aa8ff','#a87aff'].map((c,i)=>`<path d="M14 ${52-i*0} Q50 ${6+i*4} 86 ${52-i*0}" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round" transform="translate(0 ${i*3.2})" opacity=".9"/>`).join('')}
+  <circle cx="84" cy="14" r="6" fill="#ffd84a" stroke="#f0a020" stroke-width="1.6"/>
+  <path d="M30 58 Q30 46 42 46 L58 46 Q66 44 68 36 Q72 30 78 34 Q80 40 74 46 Q72 52 70 58" fill="#fff0f8" stroke="#e86aa8" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M76 32 L84 20 L80 34Z" fill="#ffd84a" stroke="#d89a20" stroke-width="1.4"/>
+  <path d="M46 46 Q40 30 52 24 Q56 36 54 46" fill="#d8f0ff" stroke="#7ab0e8" stroke-width="1.8"/>
+  <path d="M34 58 V66 M44 58 V66 M58 58 V66 M66 58 V66" stroke="#e86aa8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M30 50 Q22 50 22 58" stroke="#a87aff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <circle cx="74" cy="38" r="1.3" fill="#2a1a2e"/>
+  <g fill="#ffd84a"><path d="M20 18 l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.7 -2.4 3.6 -.4Z"/><path d="M60 12 l1.2 2.6 2.8 .3 -2 1.8 .6 2.8 -2.6 -1.5 -2.6 1.5 .6 -2.8 -2 -1.8 2.8 -.3Z"/></g></svg>`; }
+
+/* the little jar lanterns, one for everybody: k 0 Ehfje (violet), 1 Janneke (rose), 2 Papa (green), 3 Mama (teal). .lit = flame */
+const HRZLC=[['#a87aff','#5a3aa8'],['#f08aa6','#c45a78'],['#6ac87a','#2e7e4a'],['#3ac0b4','#17675f']];
+function hrzLaterneSVG(k){ const [c,d]=HRZLC[k], id='hl'+(++LANC);
+  return `<svg viewBox="0 0 60 84" style="overflow:visible"><defs><radialGradient id="${id}g"><stop offset="0" stop-color="#fff6c8"/><stop offset=".6" stop-color="#ffd86a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs>
+  <ellipse cx="30" cy="82" rx="22" ry="3" fill="rgba(0,0,0,.18)"/>
+  <path d="M14 16 Q30 -6 46 16" fill="none" stroke="#7a5a3a" stroke-width="2.6" stroke-linecap="round"/>
+  <circle class="hrzglow" cx="30" cy="50" r="30" fill="url(#${id}g)"/>
+  <rect x="10" y="20" width="40" height="58" rx="11" fill="${c}" fill-opacity=".38" stroke="${d}" stroke-width="3"/>
+  <path class="hrzhz" d="M30 62 C18 54 16 44 22 40 C26 37 30 40 30 44 C30 40 34 37 38 40 C44 44 42 54 30 62Z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="24" y="62" width="12" height="12" rx="2.4" fill="#fffaf0" stroke="#d8c08a" stroke-width="1.6"/><path d="M30 62 V58" stroke="#5a4030" stroke-width="1.6"/>
+  <path class="hrzfl" d="M30 44 C35 50 36 55 30 59 C24 55 25 50 30 44Z" fill="#ffcf4a" stroke="#ff9a2a" stroke-width="1.2"/>
+  <path class="hrzfl" d="M30 50 C32.6 53 33 56 30 58 C27 56 27.4 53 30 50Z" fill="#fffbe0"/>
+  <rect x="8" y="14" width="44" height="9" rx="4.5" fill="${d}" stroke="#3a2a1a" stroke-width="1.6"/>
+  <path d="M16 28 Q14 46 16 66" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".55"/></svg>`; }
+
+/* the baby rattle */
+function hrzRasselSVG(){ return `<svg viewBox="0 0 44 80" style="overflow:visible">
+  <path d="M22 40 V74" stroke="#c45a78" stroke-width="9" stroke-linecap="round"/><path d="M22 40 V74" stroke="#f8b0c8" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="22" cy="76" r="5" fill="#ffd84a" stroke="#c8962a" stroke-width="2"/>
+  <circle cx="22" cy="22" r="19" fill="#ffe45a" stroke="#d8a428" stroke-width="2.6"/>
+  <path d="M5 22 Q22 30 39 22" stroke="#5ac0e8" stroke-width="4" fill="none"/>
+  <g fill="#ff6a8a"><circle cx="14" cy="13" r="3"/><circle cx="30" cy="12" r="3"/><circle cx="22" cy="33" r="3"/></g>
+  <circle cx="15" cy="16" r="4" fill="#fff" opacity=".6"/></svg>`; }
+
+/* the grumpy little cloud in Ehfje's tummy ("Grummel") – grey, frowning; .rosa turns it pink and smiling */
+function hrzGrummelSVG(){ return `<svg viewBox="0 0 70 48" style="overflow:visible">
+  <path class="hrzgc" d="M14 40 Q2 40 4 30 Q6 20 16 22 Q16 8 30 8 Q42 6 46 16 Q58 12 62 24 Q70 28 64 38 Q60 42 52 40Z" stroke-width="2.6" stroke-linejoin="round"/>
+  <g class="hrzgb"><path d="M24 22 l8 3 M46 22 l-8 3" stroke="#3a3a4a" stroke-width="2.4" stroke-linecap="round"/>
+   <circle cx="28" cy="27" r="2.4" fill="#2a2a3a"/><circle cx="42" cy="27" r="2.4" fill="#2a2a3a"/>
+   <path d="M29 35 q6 -4 12 0" stroke="#2a2a3a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+  <g class="hrzgf"><path d="M25 26 q3 -3 6 0 M39 26 q3 -3 6 0" stroke="#7a2a4a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <ellipse cx="22" cy="32" rx="3.4" ry="2" fill="#ff7aa0" opacity=".7"/><ellipse cx="48" cy="32" rx="3.4" ry="2" fill="#ff7aa0" opacity=".7"/>
+   <path d="M29 33 q6 5 12 0" stroke="#7a2a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>`; }
+
+/* the dummy (Schnuller) */
+function hrzSchnullerSVG(){ return `<svg viewBox="0 0 40 34" style="overflow:visible">
+  <circle cx="20" cy="26" r="6" fill="none" stroke="#5ac0e8" stroke-width="3"/>
+  <path d="M4 14 Q4 4 20 4 Q36 4 36 14 Q36 22 20 22 Q4 22 4 14Z" fill="#ff9ac0" stroke="#c45a78" stroke-width="2.4"/>
+  <circle cx="20" cy="13" r="4" fill="#fff" stroke="#c45a78" stroke-width="1.6"/><circle cx="11" cy="11" r="2" fill="#fff" opacity=".6"/></svg>`; }
+
+/* baby Ehfje in the photo book: Janneke's drawing in a violet wrap with Ehfje's orange curl */
+function hrzBabyEfSVG(){ return jannekeSVG().split('#f08aa6').join('#a87aff').split('#c45a78').join('#5a3aa8').replace('stroke="#c8963a"','stroke="#e8692e"'); }
+
+/* the photo book pages (used by betPage through TB.bookPage): right side photos, left side the title */
+function hrzFoto(inner,cap){ return `<div class="betpg"><div class="betpic hrzfoto"><div class="hrzfr">${inner}</div></div><div class="hrzcap">${cap}</div></div>`; }
+function hrzPage(k,side){
+  if(side==='l') return k===0?`<div class="betpg betti hrzti"><b>♥ ✦ ♥</b><span>Unser Fotobuch</span><b>✦ ♥ ✦</b></div>`:null;
+  if(k===0) return hrzFoto(`<div class="tp2 chr famp famma" data-mood="happy" data-arm="hug" style="left:50%;top:80%;width:124%"><div class="bb">${mamaSVG()}<div class="tp2 kid famjn" data-mood="sleepy" style="left:50%;top:44%;width:38%">${hrzBabyEfSVG()}</div></div></div>`,'♥ ♥ ♥');
+  if(k===1) return hrzFoto(`<div class="tp2 chr famp fampa carry" data-mood="happy" data-arm="carry" style="left:50%;top:80%;width:124%"><div class="bb">${papaSVG()}<div class="tp2 kid famjn" data-mood="smile" style="left:50%;top:38.5%;width:30%">${hrzBabyEfSVG()}</div></div></div>`,'♥ ♥ ♥');
+  if(k===2) return hrzFoto(`<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:50%;top:64%;width:86%"><div class="bb">${eefjeSVG()}<div class="tp2 hutk kid" style="left:50%;top:-6%;width:58%">${hutSVG()}</div></div></div>`,'♥ ♥ ♥');
+  return null; }
+
+Object.assign(SVGP,{HRZBILD:[hrzBildSVG,1.3],HRZLAT0:[()=>hrzLaterneSVG(0),.72],HRZLAT1:[()=>hrzLaterneSVG(1),.72],HRZLAT2:[()=>hrzLaterneSVG(2),.72],HRZLAT3:[()=>hrzLaterneSVG(3),.72],HRZRASSEL:[hrzRasselSVG,.55]});
+
+/* Mama gets a "wide" pose too (arms open; the other tales asked for it, it just was not drawn yet) */
+const HRZMAMA0=mamaSVG;
+mamaSVG=function(){ const K='#f8d6bc', KS='#c99a7a', D='#2aa198', DD='#17675f';
+  const arm=(d,hx,hy)=>`<path d="${d}" stroke="${KS}" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${K}" stroke-width="7.5" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.4" fill="${K}" stroke="${KS}" stroke-width="2"/>`;
+  const sl=`<circle cx="62" cy="78" r="9.5" fill="${D}" stroke="${DD}" stroke-width="2.4"/><circle cx="98" cy="78" r="9.5" fill="${D}" stroke="${DD}" stroke-width="2.4"/>`;
+  const s=HRZMAMA0(); if(s.includes('arm-wide')) return s;
+  return s.replace('<rect x="74" y="56"',`<g class="arm arm-wide">${arm('M62 78 Q40 86 28 66',26,64)}${arm('M98 78 Q120 86 132 66',134,64)}${sl}</g><rect x="74" y="56"`); };
+
+/* ---------- the rooms and sets: the living room in the morning and in the evening, her room, her room at bedtime ---------- */
+Object.assign(ZHSROOM,{hrzwohn:()=>lwlWohnSVG('sonne'), hrzwohnab:()=>lwlWohnSVG('abend')});
+Object.assign(SETS2,{
+  hrzwohn:{clean:1, sky:'#e8f4e4', zroom:'hrzwohn'},
+  hrzwohnab:{clean:1, sky:'#e8f4e4', zroom:'hrzwohnab'},
+  hrzzimmer:{clean:1, sky:'#fde4ec', zroom:'zimmer'},
+  hrznacht:{clean:1, sky:'#fde4ec', zroom:'abend'}
+});
+Object.assign(TSYL,{MAMA:TSYL.MAMA||'MA-MA','HÖHLE':TSYL['HÖHLE']||'HÖH-LE',ARM:TSYL.ARM||'ARM',FOTO:TSYL.FOTO||'FO-TO',LICHT:TSYL.LICHT||'LICHT',HAND:TSYL.HAND||'HAND',HERZ:TSYL.HERZ||'HERZ'});
+
+/* ---------- sounds (stopped by hrzLate: only while this tale is on) ---------- */
+const hrzLate=()=>!tale||!tale.t||tale.t.id!=='herzlicht'||!taleOn();
+function hrzTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||hrzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function hrzNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||hrzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function hrzGrumm(x){ hrzTone(x,92,70,520,.13,'triangle'); hrzTone(x,80,62,520,.1,'triangle',.42); hrzNoise(x,.05,240,120,700,'lowpass'); }
+function hrzPuff(x){ hrzNoise(x,.09,1600,300,380); hrzTone(x,700,1500,260,.04,'sine',.05); }
+function hrzPlopp(x){ hrzTone(x,520,180,140,.09,'sine'); }
+function hrzRassel(x){ for(let i=0;i<4;i++) hrzNoise(x,.06,5200,3600,70,'bandpass',i*.06); }
+function hrzKling(x,k){ hrzTone(x,[1047,1175,1318,1568][k%4],[1047,1175,1318,1568][k%4]*.99,900,.05,'sine'); hrzTone(x,[2093,2349,2637,3136][k%4],[2093,2349,2637,3136][k%4],600,.02,'sine',.02); }
+function hrzSchrumpf(x,up){ hrzTone(x,up?300:1200,up?1200:300,700,.06,'sine'); }
+
+/* ---------- helpers ---------- */
+/* the grumpy cloud above Ehfje's head (a child of her figure, so it moves with her) */
+function hrzGrummel(on,quiet){ const E=TB&&TB.els.hexe; if(!E) return; let G=TB.els.grummel;
+  if(!on){ if(G){ G.remove(); TB.els.grummel=null; } return; }
+  if(!G){ G=el('div','tp2 kid hrzgr',hrzGrummelSVG()); G.style.cssText='left:80%;top:2%;width:44%'; E.querySelector(':scope>.bb').appendChild(G); TB.els.grummel=G; }
+  TST.grm=1; if(quiet) return; const [x,y]=ctr(G); hrzGrumm(x); try{ G.animate([{transform:'scale(.1)',opacity:0},{transform:'scale(1.2)',opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:700,easing:'ease-out'}); }catch(e){}
+  fxBurst(x,y,8,['rgba(150,150,170,.8)']); }
+/* the hug makes it small and pink, then it pops into hearts */
+function hrzGrummelWeg(){ const G=TB&&TB.els.grummel; TST.grm=0; if(!G) return; G.classList.add('rosa'); chimeAt([784,988],ctr(G)[0]);
+  bLater(()=>{ G.classList.add('klein'); hrzSchrumpf(ctr(G)[0],false); },900);
+  bLater(()=>{ const [x,y]=ctr(G); hrzPuff(x); hearts(x,y,5); glitterBurst(x,y,14,12); G.remove(); TB.els.grummel=null; },2300); }
+/* Ehfje becomes small (a baby) or big again; her feet stay on the floor */
+function hrzKlein(on){ const E=TB&&TB.els.hexe; if(!E) return; E.style.transformOrigin='50% 100%'; E.style.transition='scale .9s cubic-bezier(.3,1.5,.5,1)'; E.style.scale=on?'.48':'1';
+  const [x,y]=relEl(E,[.5,.5]); hrzSchrumpf(x,!on); hrzPuff(x); glitterBurst(x,y,24,22); fxBurst(x,y,16,['rgba(255,240,250,.9)','rgba(255,200,230,.9)']); }
+function hrzSchnuller(on){ const E=TB&&TB.els.hexe; if(!E) return; let S=TB.els.schnuller;
+  if(on){ if(!S){ S=el('div','tp2 kid hrzsn',hrzSchnullerSVG()); S.style.cssText='left:50%;top:43%;width:17%'; E.querySelector(':scope>.bb').appendChild(S); TB.els.schnuller=S; } sqs(S); return; }
+  if(S){ S.remove(); TB.els.schnuller=null; } }
+/* the dummy flies from Ehfje's mouth into Socke's */
+function hrzSchnullerFlug(){ const E=TB.els.hexe, K=TB.els.socke; if(!E||!K) return; const [x0,y0]=relEl(E.querySelector('.bb'),[.5,.43]); hrzSchnuller(false);
+  const S=el('div','tp2 hrzsn hrzsnf',hrzSchnullerSVG()); S.style.width=(vu()*4)+'px'; TB.act.appendChild(S); putAt(S,x0,y0);
+  const [x1,y1]=relEl(K.querySelector('.bb'),[.5,.5]), u=vu();
+  try{ S.animate([{transform:'none'},{transform:`translate(${(x1-x0)/2}px,${Math.min(0,y1-y0)-u*16}px) rotate(360deg)`},{transform:`translate(${x1-x0}px,${y1-y0}px) rotate(720deg)`}],{duration:1100,easing:'ease-in-out',fill:'forwards'}); }catch(e){}
+  bLater(()=>{ S.remove(); const N=el('div','tp2 kid hrzsn',hrzSchnullerSVG()); N.style.cssText='left:50%;top:50%;width:30%'; K.querySelector(':scope>.bb').appendChild(N); TB.els.sksn=N; sqs(K); hrzPlopp(x1); mood('socke','oh'); bubble('?',x1,y1-u*7,4,'#e0e0f0'); },1100); }
+/* the circle around Ehfje for the baby spell (trace path in world %) */
+function hrzKreis(){ const E=TB.els.hexe, r=E.querySelector('.bb').getBoundingClientRect(), [cx,cy]=wpos(r.left+r.width/2,r.top+r.height*.52), [ex,ey]=wpos(r.right,r.bottom);
+  const rx=Math.max(9,(ex-cx)*1.05), ry=Math.max(14,(ey-cy)*1.05);
+  return Array.from({length:11},(_,i)=>{ const a=-Math.PI/2+i/10*Math.PI*2; return [+(cx+Math.cos(a)*rx).toFixed(1),+(cy+Math.sin(a)*ry).toFixed(1)]; }); }
+/* the drawn rainbow line fades away */
+function hrzSpurWeg(ms){ (TB&&TB.act?TB.act.querySelectorAll('.rbw,.tdot'):[]).forEach(e=>{ e.style.transition=`opacity ${ms||900}ms`; e.style.opacity=0; }); }
+/* a little rocking of somebody (Janneke in arms) */
+function hrzWiege(id,n){ const E=TB&&TB.els[id]; if(!E) return; const b=E.querySelector(':scope>.bb')||E; try{ b.animate([{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(9deg)'},{transform:'none'}],{duration:1300,iterations:n||2,easing:'ease-in-out'}); }catch(e){} }
+/* two stars come out in the night sky over the bed (scene 7) */
+function hrzSterne(){ [[11,19,5.4],[23,27,3.8]].forEach(([x,y,z],i)=>bLater(()=>{ const S=el('div','tp2 hrzst',`<svg viewBox="0 0 40 40"><path d="M20 2 l5 12 13 1 -10 8 3 13 -11 -7 -11 7 3 -13 -10 -8 13 -1Z" fill="#fff3a0" stroke="#e8b830" stroke-width="2" stroke-linejoin="round"/></svg>`);
+  S.style.cssText=`left:${x}%;top:${y}%;width:${z}vh`; TB.act.appendChild(S); TB.els['st'+i]=S; const [px,py]=ctr(S); glitterBurst(px,py,16,14); chimeAt([1318+i*250,1760+i*250],px); light({el:S,r0:2,rT:9,k0:.4,kT:.8}); },i*1100)); }
+/* the lanterns: lit ones shine (for scenes after the lighting) */
+function hrzLaternenAn(ids,lr){ ids.forEach(id=>{ const L=TB.els[id]; if(!L) return; L.classList.add('lit'); light({el:L,oy:.62,r0:lr||12,rT:lr||12,k0:.85,kT:.85,warm:1,flick:1}); }); }
+function hrzHinter(ids,vor){ const A=TB.act, B=TB.els[vor]; if(!B) return; ids.forEach(id=>{ const E=TB.els[id]; if(E) A.insertBefore(E,B); }); }
+
+const HRZ2={id:'herzlicht', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das Herzlicht', vtitle:'Ehfje und das Herzlicht', icon:'💞',
+ cover:'linear-gradient(180deg,#7a5ac8 0%,#b890e4 36%,#f4b4cc 70%,#ffe6c0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.album) TB.bookPage=hrzPage;
+  ZHS2.cast.call(this,sc); const mk=TB.mk;
+  /* Janneke in Mama's arms */
+  if(sc.jm&&TB.els.mama){ const M=TB.els.mama, J=mk('janneke','famjn',jannekeSVG(),50,45,0,'mama'); J.style.width='36%'; J.dataset.mood=TST.jam||'smile'; M.dataset.arm='hug'; }
+  if(sc.hinter) hrzHinter(sc.hinter,sc.vor||'sofa');
+  if(sc.imbett&&TB.els.hexe&&TB.els.bett) A.insertBefore(TB.els.hexe,TB.els.bett);
+  if(TST.grm) hrzGrummel(true,true);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(/^l\d$/.test(id)){ sqs(b); hrzKling(x,+id.slice(1)); if(b.classList.contains('lit')) glitterBurst(...relEl(b,[.5,.6]),8,8); return true; }
+  if(id==='rassel'){ sqs(b); hrzRassel(x); return true; }
+  if(id==='bild'){ sqs(b); glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(id==='grummel'){ sqs(b); hrzGrumm(x); return true; }
+  if(id==='sofa'){ sqs(b); lwlFlausch(x); return true; }
+  if(/^st\d$/.test(id)){ sqs(b); glitterBurst(x,y,10,10); chimeAt([1568],x); return true; }
+  return ZHS2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the living room in the morning: Ehfje has painted the unicorn with glitter wings. She wants to show Mama – but Mama has the
+    crying Janneke on her arm. Tap Mama three times (pat): "Mama, guck mal!" – "Gleich, mein Schatz." Mama goes out with Janneke,
+    Ehfje stays alone with her picture: "Immer heißt es gleich." Grummel, grummel – the grey cloud appears. */
+ {set:'hrzwohn', dark:0, u:[8,84,12], ef:[30,66,27,'st'], mama:[66,58,25], jm:1, boris:[88,90,15,'lie'], sk:[47,90,7.5],
+  p:[['bild','HRZBILD',36,72,9,'hrzbd']],
+  front:['bild'],
+  st:{efm:'happy',efa:'fwd',mam:'smile',maa:'hug',jam:'cry',skm:'smile',bom:'smile',grm:0},
+  enter(){ onPh('Bild gemalt',()=>{ const B=TB.els.bild; sqs(B); glitterBurst(...ctr(B),12,12); chime([988,1318]); mood('hexe','laugh'); });
+    onPh('Glitzerflügeln',()=>{ uniHop(); });
+    onPh('sofort Mama',()=>{ efArm('up'); mood('hexe','happy'); });
+    onPh('auf dem Arm',()=>{ efArm('fwd'); hrzWiege('janneke',2); });
+    onPh('Janneke weinte',()=>{ mood('janneke','cry'); const J=TB.els.janneke; sqs(J); mood('hexe','oh'); bubble('uääh!',...relEl(J,[.5,0]),3.4,'#ffe0ea'); });
+    onPh('Tipp auf',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); mood('janneke','cry'); famArm('mama','hug'); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pat',id:'mama',at:[.5,.3],n:3,wait:700,w:'MAMA'},
+  x:[['w1','Mama, guck mal!'],['w2','Mama! Guck doch mal!'],['w3','Mama! Mama!']],
+  h:'Tipp dreimal auf Mama!',
+  s:'Ehfje hatte ein wunderschönes Bild gemalt: dein Einhorn, mit Glitzerflügeln und einem Regenbogen. Das wollte sie sofort Mama zeigen! Aber Mama hatte Janneke auf dem Arm, und Janneke weinte. Tipp auf Mama, dann ruft Ehfje sie!',
+  patStep(k,x,y){ const B=TB.els.bild, E=TB.els.hexe; efArm(k%2?'up':'fwd'); mood('hexe',k<3?'happy':'worry'); sqs(B); wiggle(B);
+    bubble(['Mama, guck mal!','Mama!','Mama! Mama!'][k-1],...relEl(E,[.6,.05]),3.2,'#f0e4ff'); hrzWiege('janneke',1); mood('mama',k<2?'smile':'oh');
+    if(k===2){ const J=TB.els.janneke; bubble('uääh!',...relEl(J,[.5,0]),3.4,'#ffe0ea'); } },
+  done(){ mood('hexe','worry'); efArm('dn'); },
+  d:[()=>{ talk('mama','Gleich, mein','sagte Mama','d1'); onPh('Gleich, mein',()=>{ mood('mama','smile'); hrzWiege('janneke',2); },'d1');
+       onPh('Hunger',()=>{ mood('janneke','cry'); sqs(TB.els.janneke); },'d1');
+       onPh('ging mit',()=>{ zhsHin('mama',118,58,2200); mood('hexe','oh'); },'d1'); },
+     'Gleich, mein Schatz, sagte Mama. Janneke hat Hunger. Und Mama ging mit Janneke hinaus.',
+     ()=>{ onPh('ganz allein',()=>{ const B=TB.els.bild; B.style.transition='rotate .8s, top .8s'; B.style.rotate='-14deg'; B.style.top='80%'; mood('hexe','worry'); efArm('dn'); },'d2');
+       talk('hexe','Immer heißt','murmelte','d2'); onPh('Immer heißt',()=>{ mood('hexe','cry'); },'d2');
+       onPh('Bauch',()=>{ mood('socke','oh'); sqs(TB.els.socke); },'d2');
+       onPh('Grummel, grummel',()=>{ hrzGrummel(true); mood('hexe','worry'); mood('boris','oh'); },'d2'); },
+     'Da stand Ehfje ganz allein mit ihrem Bild. Immer heißt es gleich, murmelte sie. Und in ihrem Bauch machte es: Grummel, grummel.', 900]},
+
+ /* 2 – her room, in front of her cave: "Janneke wird immer getragen. Ich will auch wieder ein Baby sein!" Draw a magic circle around
+    her (trace) – puff, she is tiny, with a dummy. "Ba, ba, ba!" The bed is much too high, Socke is bigger than she is. She takes the
+    dummy out, spells herself big again; the dummy lands in Socke's mouth. "Groß sein ist eigentlich ganz schön." The grumble stays. */
+ {set:'hrzzimmer', dark:0, u:[90,83,11], ef:[45,68,27,'st'], sk:[62,88,8], bett:1, hoe:[73,74,56],
+  st:{efm:'worry',efa:'dn',skm:'smile',dk:1,leer:1,grm:1},
+  enter(){ onPh('vor ihre Höhle',()=>{ sqs(TB.els.hf); }); onPh('Socke kam',()=>{ const S=TB.els.socke; sqs(S); mood('socke','smile'); });
+    talk('hexe','Janneke wird','sagte Ehfje'); talk('hexe','Und alle','Ich will'); talk('hexe','Ich will','Mal einen');
+    onPh('Janneke wird',()=>{ mood('hexe','worry'); efArm('fwd'); }); onPh('etwas vor',()=>{ efArm('dn'); });
+    onPh('Ich will',()=>{ mood('hexe','happy'); efArm('up'); efSpell(10); }); onPh('Mal einen',()=>{ efArm('up'); }); },
+  ready(){ efReady(); efArm('up'); mood('hexe','happy'); },
+  a:{t:'trace',rainbow:1,get path(){ return hrzKreis(); },w:'HÖHLE'},
+  h:'Mal mit dem Finger einen Kreis um Ehfje!',
+  s:'Ehfje lief in ihr Zimmer und setzte sich vor ihre Höhle. Socke kam hinterher. Janneke wird immer getragen, sagte Ehfje. Und alle singen ihr etwas vor. Ich will auch wieder ein Baby sein! Mal einen Zauberkreis um Ehfje!',
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Kribbel','Puff','d1'); onPh('Kribbel',()=>{ efSpell(20); mood('hexe','laugh'); },'d1');
+       onPh('Puff',()=>{ hrzKlein(true); efArm('dn'); hrzSpurWeg(); },'d1'); onPh('ganz klein',()=>{ mood('hexe','oh'); mood('socke','oh'); },'d1');
+       onPh('Schnuller',()=>{ hrzSchnuller(true); mood('hexe','smile'); },'d1'); },
+     'Kribbel, krabbel, klitzeklein – ich will wieder ein Baby sein! Puff! Da war Ehfje ganz klein. Und sie hatte einen Schnuller im Mund!',
+     ()=>{ onPh('Ba, ba',()=>{ const [x,y]=relEl(TB.els.hexe,[.5,.1]); bubble('ba, ba, ba!',x,y,3.2,'#ffe0ea'); mood('hexe','oh'); sqs(TB.els.hexe); },'d2');
+       onPh('Bett klettern',()=>{ const E=TB.els.hexe; kiPath(E,[[34,70]],1300,()=>{ efArm('up'); try{ E.querySelector('.bb').animate([{transform:'none'},{transform:'translateY(-12%)'},{transform:'none'},{transform:'translateY(-12%)'},{transform:'none'}],{duration:1400}); }catch(e){} }); },'d2');
+       onPh('viel zu hoch',()=>{ mood('hexe','worry'); efArm('dn'); sqs(TB.els.bett); },'d2');
+       onPh('größer als sie',()=>{ const S=TB.els.socke; kiPath(S,[[44,86]],900); bLater(()=>{ sqs(S); mood('socke','happy'); },900); mood('hexe','oh'); },'d2');
+       onPh('Miau',()=>{ const S=TB.els.socke; bubble('miau?',...relEl(S,[.5,0]),3.2,'#e0e0f0'); chimeAt([784,659],ctr(S)[0]); },'d2'); },
+     'Ehfje wollte etwas sagen. Aber es kam nur: Ba, ba, ba! Sie wollte auf ihr Bett klettern. Aber das Bett war viel zu hoch. Und Socke war auf einmal größer als sie! Miau?',
+     ()=>{ onPh('Schnell nahm',()=>{ efArm('fwd'); },'d3'); talk('hexe','Kribbel','Puff','d3');
+       onPh('Kribbel',()=>{ efArm('up'); efSpell(20); mood('hexe','happy'); },'d3');
+       onPh('Puff',()=>{ hrzKlein(false); hrzSchnullerFlug(); mood('hexe','laugh'); },'d3');
+       onPh('große Ehfje',()=>{ efArm('up'); uniHop(); },'d3');
+       onPh('Sockes Maul',()=>{ mood('hexe','laugh'); },'d3'); },
+     'Schnell nahm Ehfje den Schnuller aus dem Mund. Kribbel, krabbel, groß und fein – ich will doch lieber groß sein! Puff! Da war sie wieder die große Ehfje. Und der Schnuller? Der landete genau in Sockes Maul!',
+     ()=>{ onPh('lachen',()=>{ mood('hexe','laugh'); efArm('up'); const N=TB.els.sksn; if(N){ bLater(()=>{ N.style.transition='opacity .4s'; N.style.opacity=0; },600); } mood('socke','happy'); },'d4');
+       talk('hexe','Groß sein','sagte sie','d4'); onPh('ganz schön',()=>{ mood('hexe','happy'); efArm('dn'); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d4');
+       onPh('immer noch da',()=>{ mood('hexe','worry'); const G=TB.els.grummel; if(G){ sqs(G); wiggle(G); hrzGrumm(ctr(G)[0]); } },'d4'); },
+     'Da musste Ehfje lachen. Groß sein ist eigentlich ganz schön, sagte sie. Aber der Grummel in ihrem Bauch war immer noch da.', 900]},
+
+ /* 3 – Papa looks in: "Na, kleine Hexe? Was ist denn los?" – "In meinem Bauch grummelt es. Alle wollen immer nur Janneke." – "Ein
+    Grummel? Den kenne ich. Den kennt jedes große Geschwisterkind. Der darf da sein." Hold the finger on Papa (hold): a big hug, the
+    cloud turns pink and pops. "Jetzt passe ich auf Janneke auf. Und Mama hat Zeit, nur für dich." */
+ {set:'hrzzimmer', dark:0, u:[90,83,11], ef:[46,68,27,'st'], sk:[62,90,8], papa:[-18,57,27], bett:1, hoe:[73,74,56],
+  st:{efm:'worry',efa:'dn',skm:'smile',pam:'smile',paa:'dn',dk:1,leer:1,grm:1},
+  enter(){ onPh('schaute Papa',()=>{ zhsHin('papa',26,57,1800); chime([523,659]); });
+    talk('papa','Na, kleine','Ehfje zog'); onPh('Na, kleine',()=>{ mood('papa','happy'); famArm('papa','up'); });
+    onPh('Ehfje zog',()=>{ famArm('papa','dn'); mood('hexe','cry'); });
+    talk('hexe','In meinem','Papa setzte'); onPh('grummelt es',()=>{ const G=TB.els.grummel; if(G){ sqs(G); hrzGrumm(ctr(G)[0]); } });
+    onPh('nur Janneke',()=>{ mood('hexe','worry'); mood('papa','oh'); });
+    onPh('Papa setzte',()=>{ zhsHin('papa',33,60,900); mood('papa','smile'); });
+    talk('papa','Ein Grummel','Halt den'); onPh('Den kenne',()=>{ mood('papa','happy'); mood('hexe','oh'); });
+    onPh('darf da sein',()=>{ mood('hexe','smile'); const G=TB.els.grummel; if(G) sqs(G); });
+    onPh('fest drücken',()=>{ famArm('papa','wide'); mood('papa','laugh'); mood('hexe','happy'); }); },
+  ready(){ efReady(); zhsDa('papa',33,60); famArm('papa','wide'); mood('papa','happy'); mood('hexe','smile'); efArm('fwd'); },
+  a:{t:'hold',id:'papa',ms:2000,grow:.04,pc:'rgba(255,150,190,.85)',w:'ARM'},
+  h:'Halt den Finger lange auf Papa!',
+  s:'Da schaute Papa ins Zimmer. Na, kleine Hexe? Was ist denn los? Ehfje zog die Nase hoch. In meinem Bauch grummelt es. Alle wollen immer nur Janneke. Papa setzte sich zu ihr. Ein Grummel? Den kenne ich. Den kennt jedes große Geschwisterkind. Der darf da sein. Aber weißt du, was gegen Grummel hilft? Ganz fest drücken! Halt den Finger lange auf Papa!',
+  done(){ const E=TB.els.hexe; famHop(E,41,64,650,8,()=>{ efArm('hug'); famArm('papa','hug'); hearts(...relEl(E,[.5,.2]),4); chime([784,988,1175]); }); mood('papa','laugh'); mood('hexe','happy'); },
+  d:[()=>{ onPh('ganz fest',()=>{ mood('hexe','happy'); mood('papa','happy'); },'d1');
+       onPh('kleiner und kleiner',()=>{ hrzGrummelWeg(); },'d1');
+       onPh('Puff! Weg',()=>{ mood('hexe','laugh'); uniHop(); },'d1'); },
+     'Papa drückte Ehfje ganz fest. Und der Grummel wurde kleiner und kleiner, bis er nur noch ein winziges rosa Wölkchen war. Puff! Weg war er.',
+     ()=>{ talk('papa','Weißt du','Nur für mich','d2'); onPh('Weißt du',()=>{ efArm('dn'); famArm('papa','dn'); mood('papa','smile'); },'d2');
+       onPh('auf Janneke',()=>{ famArm('papa','up'); },'d2'); onPh('Mama hat Zeit',()=>{ famArm('papa','dn'); mood('hexe','oh'); },'d2');
+       talk('hexe','Nur für mich','Ehfje strahlte','d2'); onPh('Ehfje strahlte',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,.2]); glitterBurst(x,y,18,16); chime([988,1318,1568]); },'d2'); },
+     'Weißt du was? sagte Papa. Jetzt passe ich auf Janneke auf. Und Mama hat Zeit, nur für dich. Nur für mich? Ehfje strahlte.', 800]},
+
+ /* 4 – on the sofa, just the two of them: the photo book (blaettern). Baby Ehfje in Mama's arms, baby Ehfje in Papa's sling, little
+    Ehfje with her first witch's hat. "Dich haben wir genauso getragen und gewiegt." – "Du warst unser allererstes Baby." */
+ {set:'hrzwohn', dark:0, u:[9,84,11], ef:[57,65,26,'sitb'], mama:[38,64,25], sk:[84,88,7.5], buch:[47,79,36], album:1,
+  p:[['sofa','MALSOFA',46,74,62]],
+  hinter:['mama'], front:['buch'],
+  st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',skm:'smile',grm:0},
+  enter(){ onPh('aufs Sofa',()=>{ const S=TB.els.sofa; sqs(S); lwlFlausch(ctr(S)[0]); mood('hexe','laugh'); });
+    onPh('Nur sie zwei',()=>{ hearts(...relEl(TB.els.mama,[.6,.2]),3); mood('mama','happy'); });
+    onPh('dickes Buch',()=>{ const B=TB.els.buch; sqs(B); glitterBurst(...ctr(B),12,16); betRustle(ctr(B)[0]); famArm('mama','hold'); });
+    talk('mama','Das ist unser','Blätter'); onPh('Schau mal',()=>{ famArm('mama','dn'); mood('hexe','oh'); }); onPh('Blätter',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); famArm('mama','dn'); mood('hexe','happy'); },
+  a:{t:'blaettern',id:'buch',n:3,w:'FOTO'},
+  h:'Wisch über die Seite, dann blätterst du um!',
+  s:'Mama setzte sich mit Ehfje aufs Sofa. Nur sie zwei. Mama holte ein dickes Buch. Das ist unser Fotobuch, sagte Mama. Schau mal, wer da drin ist! Blätter die Seiten um!',
+  turned(k){ const B=TB.els.buch, [x,y]=relEl(B,[.75,0]), u=vu();
+    if(k===1){ bubble('Papa!',x,y-u*2,3.2,'#e0ffd8'); mood('hexe','laugh'); }
+    if(k===2){ bubble('Mein Hut!',x,y-u*2,3.2,'#f0e4ff'); mood('hexe','laugh'); uniHop(); }
+    if(k===3){ hearts(x,y,4); mood('hexe','happy'); mood('mama','happy'); } },
+  done(){ mood('hexe','happy'); },
+  d:[()=>{ talk('hexe','Wer ist','fragte Ehfje','d1'); onPh('Wer ist',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1');
+       talk('mama','Das bist du','Und dir','d1'); onPh('Das bist du',()=>{ mood('mama','laugh'); mood('hexe','laugh'); efArm('dn'); hearts(...relEl(TB.els.buch,[.5,.2]),3); },'d1');
+       onPh('getragen und gewiegt',()=>{ mood('mama','happy'); famArm('mama','hug'); try{ TB.els.mama.querySelector('.bb').animate([{transform:'none'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:1600,easing:'ease-in-out'}); }catch(e){} },'d1');
+       talk('mama','Und dir',null,'d1'); onPh('vorgesungen',()=>{ famArm('mama','dn'); chime([523,659,784]); mood('hexe','happy'); },'d1'); },
+     'Wer ist denn das Baby? fragte Ehfje. Das bist du! sagte Mama. Dich haben wir genauso getragen und gewiegt. Und dir haben wir jeden Abend etwas vorgesungen.',
+     ()=>{ talk('mama','Und weißt du','Ehfje kuschelte','d2'); onPh('allererstes Baby',()=>{ mood('mama','happy'); const [x,y]=relEl(TB.els.hexe,[.5,.2]); glitterBurst(x,y,16,16); chime([988,1318]); mood('hexe','laugh'); },'d2');
+       onPh('Ehfje kuschelte',()=>{ const E=TB.els.hexe; kiPath(E,[[51,65]],900); efArm('hug'); famArm('mama','hug'); mood('hexe','happy'); },'d2');
+       onPh('Das war schön',()=>{ hearts(...relEl(TB.els.hexe,[.4,.2]),5); uniHop(); },'d2'); },
+     'Und weißt du was? Du warst unser allererstes Baby. Ehfje kuschelte sich ganz fest an Mama. Nur sie zwei. Das war schön.', 900]},
+
+ /* 5 – evening, four little lanterns on the table, one for everybody. Mama lights Ehfje's: "Das ist meine Liebe für dich." Ehfje
+    passes the light on (light): Janneke, Papa, Mama. "Ist mein Licht jetzt kleiner geworden?" – "Nein. Liebe ist wie ein Licht:
+    wenn man sie teilt, wird sie nicht weniger. Es wird nur heller." */
+ {set:'hrzwohnab', dark:.42, u:[9,84,11], ef:[22,64,26,'st'], mama:[42,58,24], papa:[86,57,26], jn:'papa', boris:[26,91,12,'lie'],
+  p:[['tisch','EIKTISCH',57,90,70],['l0','HRZLAT0',42,77,12,'hrzlat'],['l1','HRZLAT1',52.5,77,12,'hrzlat'],['l2','HRZLAT2',63,77,12,'hrzlat'],['l3','HRZLAT3',73.5,77,12,'hrzlat']],
+  front:['tisch','l0','l1','l2','l3'],
+  lights:[{id:'hexe',r0:12,rT:12,k0:.35,kT:.35,oy:.4}],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'carry',jam:'smile',bom:'smile',grm:0},
+  enter(){ onPh('vier kleine',()=>{ ['l0','l1','l2','l3'].forEach((k,i)=>bLater(()=>{ const L=TB.els[k]; sqs(L); hrzKling(ctr(L)[0],i); },i*240)); mood('hexe','oh'); });
+    onPh('für jeden',()=>{ mood('hexe','happy'); mood('papa','happy'); });
+    onPh('die erste an',()=>{ famArm('mama','hold'); const L=TB.els.l0; bLater(()=>{ hrzLaternenAn(['l0'],14); sqs(L); const [x,y]=relEl(L,[.5,.6]); fxBurst(x,y,20,FIRECOL); glitterBurst(x,y,12,12); hrzKling(x,0); FX.darkT=.36; },500); });
+    talk('mama','Das ist meine','sagte sie'); onPh('Das ist meine',()=>{ famArm('mama','dn'); mood('mama','happy'); hearts(...relEl(TB.els.l0,[.5,.3]),3); mood('hexe','happy'); });
+    talk('mama','Und jetzt','Bring das'); onPh('weitergeben',()=>{ mood('hexe','laugh'); efArm('fwd'); }); },
+  ready(){ efReady(); if(!TB.els.l0.classList.contains('lit')) hrzLaternenAn(['l0'],14); FX.darkT=.36; efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'light',ids:['l1','l2','l3'],at:[.5,.6],from:'l0',fat:[.5,.6],r:8,lr:14,w:'LICHT'},
+  h:'Fahr mit dem Licht zu den Laternen!',
+  s:'Am Abend stellte Mama vier kleine Laternen auf den Tisch, eine für jeden in der Familie. Mama zündete die erste an, Ehfjes Laterne. Das ist meine Liebe für dich, sagte sie. Und jetzt darfst du das Licht weitergeben. Bring das Licht zu den anderen Laternen!',
+  item(id,K){ const k=+id.slice(1); K.classList.add('lit'); hrzKling(ctr(K)[0],k); FX.darkT=Math.max(.12,FX.darkT-.07);
+    if(k===1){ mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],3); } if(k===2){ mood('papa','laugh'); } if(k===3){ mood('mama','laugh'); } mood('hexe',k%2?'laugh':'happy'); },
+  done(){ mood('hexe','happy'); efArm('dn'); },
+  d:[()=>{ onPh('alle vier',()=>{ ['l0','l1','l2','l3'].forEach((k,i)=>bLater(()=>{ const L=TB.els[k]; sqs(L); glitterBurst(...relEl(L,[.5,.55]),6,6); hrzKling(ctr(L)[0],i); },i*200)); },'d1');
+       onPh('schaute auf',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1');
+       talk('hexe','Ist mein','fragte sie','d1'); onPh('kleiner geworden',()=>{ mood('hexe','worry'); },'d1'); },
+     'Jetzt leuchteten alle vier Laternen: für Ehfje, für Janneke, für Papa und für Mama. Ehfje schaute auf ihre Laterne. Ist mein Licht jetzt kleiner geworden? fragte sie.',
+     ()=>{ talk('mama','Nein','Liebe ist','d2'); onPh('Nein',()=>{ mood('mama','smile'); famArm('mama','hold'); },'d2');
+       onPh('genauso hell',()=>{ const L=TB.els.l0; sqs(L); const [x,y]=relEl(L,[.5,.55]); glitterBurst(x,y,14,10); light({el:L,oy:.62,r0:4,rT:16,k0:.9,kT:.9,warm:1}); mood('hexe','oh'); famArm('mama','dn'); },'d2');
+       talk('papa','Liebe ist','Und wirklich','d2'); onPh('Liebe ist',()=>{ mood('papa','happy'); mood('hexe','smile'); },'d2');
+       onPh('nur heller',()=>{ FX.darkT=.04; ['l0','l1','l2','l3'].forEach(k=>{ const L=TB.els[k]; light({el:L,oy:.62,r0:8,rT:22,k0:.9,kT:.9,warm:1,flick:1}); }); chime([784,988,1175,1568]); },'d2');
+       onPh('ganze Zimmer',()=>{ mood('hexe','laugh'); efArm('up'); mood('mama','laugh'); mood('janneke','laugh'); uniHop(); glitterBurst(innerWidth*.5,innerHeight*.5,24,36); },'d2'); },
+     'Nein, sagte Mama. Schau mal, es leuchtet genauso hell wie vorher. Liebe ist wie ein Licht, sagte Papa. Wenn man sie teilt, wird sie nicht weniger. Es wird nur heller. Und wirklich: Das ganze Zimmer leuchtete.', 900]},
+
+ /* 6 – Janneke cries. Papa rocks her, Mama sings – nothing helps. "Darf ich mal?" Shake the rattle (shake): Janneke stops, stares,
+    laughs – and holds Ehfje's finger. "Sie hat dich lieb. Du bist ihre große Schwester." – "Manchmal ist sie ganz schön laut. Und
+    manchmal ganz schön süß." – "Genau wie du!" */
+ {set:'hrzwohnab', dark:.08, u:[9,84,11], ef:[56,64,27,'st'], mama:[24,58,24], papa:[74,57,26], jn:'papa', boris:[90,92,13,'lie'],
+  p:[['tisch','EIKTISCH',30,93,46],['l0','HRZLAT0',18,83,7,'hrzlat'],['l1','HRZLAT1',26,83,7,'hrzlat'],['l2','HRZLAT2',34,83,7,'hrzlat'],['l3','HRZLAT3',42,83,7,'hrzlat'],['rassel','HRZRASSEL',60.6,62,9,'hrzrs']],
+  front:['tisch','l0','l1','l2','l3','rassel'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'oh',paa:'carry',jam:'cry',bom:'smile',grm:0},
+  enter(){ hrzLaternenAn(['l0','l1','l2','l3'],9);
+    onPh('zu weinen',()=>{ mood('janneke','cry'); const J=TB.els.janneke; sqs(J); bubble('uääh!',...relEl(J,[.5,0]),3.6,'#ffe0ea'); mood('hexe','oh'); });
+    onPh('wiegte sie',()=>{ const P=TB.els.papa; try{ P.querySelector('.bb').animate([{transform:'none'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'none'}],{duration:1400,iterations:2,easing:'ease-in-out'}); }catch(e){} });
+    onPh('sang ihr',()=>{ mood('mama','happy'); famArm('mama','up'); chime([523,587,659,523]); });
+    onPh('weinte und weinte',()=>{ famArm('mama','dn'); mood('mama','oh'); mood('papa','oh'); bubble('uääh!',...relEl(TB.els.janneke,[.5,0]),3.6,'#ffe0ea'); });
+    talk('hexe','Darf ich','fragte Ehfje'); onPh('Darf ich',()=>{ mood('hexe','happy'); efArm('up'); });
+    onPh('Jannekes Rassel',()=>{ const R=TB.els.rassel; sqs(R); hrzRassel(ctr(R)[0]); efArm('fwd'); }); },
+  ready(){ efReady(); mood('janneke','cry'); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'shake',id:'rassel',n:12,up:14,pcs:['#ffe45a','#ff9ac0','#5ac0e8'],w:'HAND'},
+  h:'Wackel mit dem Finger schnell über der Rassel hin und her!',
+  s:'Da fing Janneke an zu weinen. Papa wiegte sie hin und her, und Mama sang ihr ein Lied. Aber Janneke weinte und weinte. Darf ich mal? fragte Ehfje. Sie holte Jannekes Rassel. Schüttel die Rassel, hin und her!',
+  shaking(p){ const R=TB.els.rassel; R.classList.add('hrzwack'); clearTimeout(TB.rsT); TB.rsT=setTimeout(()=>R.classList.remove('hrzwack'),260); hrzRassel(ctr(R)[0]);
+    const q=Math.floor(p*3); if(q>(TB.rq||0)){ TB.rq=q; if(q===1){ mood('janneke','oh'); mood('hexe','laugh'); } if(q===2){ mood('janneke','smile'); mood('papa','happy'); } } },
+  done(){ mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],4); mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ onPh('hörte auf',()=>{ mood('janneke','oh'); },'d1'); onPh('große Augen',()=>{ sqs(TB.els.janneke); },'d1');
+       onPh('lachte sie',()=>{ mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],4); mood('papa','laugh'); mood('mama','laugh'); },'d1');
+       onPh('kleinen Hand',()=>{ const E=TB.els.hexe; kiPath(E,[[64,62]],1000,()=>{ efArm('fwd'); const [x,y]=relEl(TB.els.janneke,[.5,.5]); hearts(x,y,3); chimeAt([988,1318],x); }); const R=TB.els.rassel; R.style.transition='opacity .4s'; R.style.opacity=0; },'d1');
+       onPh('ganz fest',()=>{ mood('janneke','happy'); mood('hexe','happy'); },'d1'); },
+     'Janneke hörte auf zu weinen. Sie machte große Augen. Und dann lachte sie! Mit ihrer kleinen Hand griff sie nach Ehfjes Finger und hielt ihn ganz fest.',
+     ()=>{ talk('hexe','Sie hält','flüsterte','d2'); onPh('Sie hält',()=>{ mood('hexe','oh'); },'d2'); onPh('flüsterte',()=>{ mood('hexe','happy'); },'d2');
+       talk('mama','Sie hat dich','sagte Mama','d2'); talk('mama','Du bist',null,'d2'); onPh('Sie hat dich',()=>{ mood('mama','happy'); famArm('mama','up'); },'d2');
+       onPh('große Schwester',()=>{ famArm('mama','dn'); const [x,y]=relEl(TB.els.hexe,[.5,.2]); glitterBurst(x,y,18,16); chime([988,1318,1568]); mood('hexe','laugh'); },'d2'); },
+     'Sie hält meinen Finger! flüsterte Ehfje. Sie hat dich lieb, sagte Mama. Du bist ihre große Schwester.',
+     ()=>{ talk('hexe','Manchmal ist','sagte Ehfje','d3'); talk('hexe','Und manchmal','Da lachte','d3');
+       onPh('ganz schön laut',()=>{ mood('hexe','grin'); },'d3'); onPh('ganz schön süß',()=>{ mood('hexe','happy'); hearts(...relEl(TB.els.janneke,[.5,.3]),2); },'d3');
+       onPh('Da lachte',()=>{ mood('papa','laugh'); sqs(TB.els.papa); },'d3'); talk('papa','Genau wie',null,'d3');
+       onPh('Genau wie',()=>{ mood('hexe','laugh'); mood('mama','laugh'); efArm('up'); uniHop(); famWag(1); },'d3'); },
+     'Manchmal ist sie ganz schön laut, sagte Ehfje. Und manchmal ist sie ganz schön süß. Da lachte Papa. Genau wie du!', 900]},
+
+ /* 7 – bedtime: Ehfje in her bed, Mama and Papa with her (Janneke asleep in the sling), the four lanterns by the bed. "Du hast uns zu
+    einer Mama und einem Papa gemacht. Das kann nur das allererste Kind." Draw a big heart (trace) – two stars come out, a big one and
+    a small one. "Ich hab euch lieb. Alle drei." – "Und wenn ihre Laternen nicht ausgegangen sind, dann leuchten sie noch heute." */
+ {set:'hrznacht', dark:.34, u:[93,84,10], ef:[26,67,25,'st'], mama:[45,58,24], papa:[64,57,26], jn:'papa', boris:[80,92,12,'lie'], sk:[38,80,6.5], bett:1, imbett:1,
+  p:[['l0','HRZLAT0',8,42.5,6.4,'hrzlat'],['l1','HRZLAT1',14,42.5,6.4,'hrzlat'],['l2','HRZLAT2',20,42.5,6.4,'hrzlat'],['l3','HRZLAT3',26,42.5,6.4,'hrzlat']],
+  st:{efm:'sleepy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'carry',jam:'sleepy',skm:'sleepy',bom:'sleepy',leer:0,grm:0},
+  enter(){ hrzLaternenAn(['l0','l1','l2','l3'],10);
+    onPh('Zeit zum Schlafen',()=>{ mood('hexe','sleepy'); betYawn(innerWidth*.3); });
+    onPh('kamen zu ihr',()=>{ mood('mama','happy'); mood('papa','happy'); });
+    talk('mama','Weißt du','sagte Mama'); talk('mama','Du hast uns','Mal ein'); onPh('Weißt du',()=>{ mood('hexe','smile'); });
+    onPh('einem Papa gemacht',()=>{ mood('hexe','oh'); hearts(...relEl(TB.els.mama,[.5,.15]),3); });
+    onPh('allererste Kind',()=>{ mood('hexe','happy'); mood('papa','happy'); }); onPh('Mal ein',()=>{ mood('hexe','laugh'); efArm('up'); }); },
+  ready(){ efReady(); efArm('up'); mood('hexe','happy'); },
+  a:{t:'trace',rainbow:1,path:[[51,58],[42,50],[35,40],[34,27],[41,19],[48,22],[51,29],[54,22],[61,19],[68,27],[67,40],[60,50],[51,58]],w:'HERZ'},
+  h:'Mal mit dem Finger ein Herz!',
+  s:'Dann war es Zeit zum Schlafen. Ehfje lag in ihrem Bett, und Mama und Papa kamen zu ihr. Weißt du was? sagte Mama. Du hast uns zu einer Mama und einem Papa gemacht. Das kann nur das allererste Kind. Mal ein großes Herz für deine Familie!',
+  done(){ mood('hexe','laugh'); efArm('dn'); hearts(innerWidth*.5,innerHeight*.35,6); },
+  d:[()=>{ onPh('glitzerte',()=>{ glitterBurst(innerWidth*.5,innerHeight*.32,22,30); },'d1');
+       onPh('zwei Sterne',()=>{ hrzSterne(); mood('hexe','oh'); },'d1');
+       talk('papa','Der große','sagte Papa','d1'); talk('papa','Und der kleine',null,'d1');
+       onPh('Der große',()=>{ mood('papa','happy'); famArm('papa','up'); const S=TB.els.st0; if(S) sqs(S); mood('hexe','laugh'); },'d1');
+       onPh('für Janneke',()=>{ famArm('papa','carry'); const S=TB.els.st1; if(S) sqs(S); hearts(...relEl(TB.els.janneke,[.5,.3]),2); },'d1'); },
+     'Das Herz glitzerte über der ganzen Familie. Und draußen vor dem Fenster gingen zwei Sterne auf, ein großer und ein kleiner. Der große ist für dich, sagte Papa. Und der kleine ist für Janneke.',
+     ()=>{ talk('hexe','Ich hab','flüsterte','d2'); talk('hexe','Alle drei','Und dann','d2'); onPh('Ich hab',()=>{ mood('hexe','happy'); efArm('hug'); },'d2');
+       onPh('Alle drei',()=>{ hearts(...relEl(TB.els.hexe,[.5,.2]),5); famArm('mama','hug'); mood('mama','happy'); },'d2');
+       onPh('schlief sie ein',()=>{ hrzSpurWeg(2200); efArm('dn'); betGaehn('hexe','asleep',1500); bLater(()=>{ zzz('hexe',.5); FX.darkT=.46; },1500); famArm('mama','dn'); },'d2');
+       onPh('warmen Licht',()=>{ ['l0','l1','l2','l3'].forEach(k=>{ const L=TB.els[k]; if(L){ sqs(L); glitterBurst(...relEl(L,[.5,.55]),5,5); } }); },'d2'); },
+     'Ich hab euch lieb, flüsterte Ehfje. Alle drei. Und dann schlief sie ein, mit einem warmen Licht im Herzen.',
+     ()=>{ onPh('ausgegangen',()=>{ mood('mama','smile'); mood('papa','smile'); },'d3');
+       onPh('noch heute',()=>{ ['l0','l1','l2','l3'].forEach((k,i)=>bLater(()=>{ const L=TB.els[k]; if(!L) return; const [x,y]=relEl(L,[.5,.55]); glitterBurst(x,y,12,14); hrzKling(x,i); },i*260)); chime([1047,1318,1568,2093]); },'d3'); },
+     'Und wenn ihre Laternen nicht ausgegangen sind, dann leuchten sie noch heute.', 1800]}
+ ]};
+/*<HERZLICHT*/
 
 
 
@@ -20067,7 +20485,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -20204,6 +20622,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 snwpm nase topf besen" style="left:67%;top:55%;width:36%">${snwPummelSVG()}</div>`+
     `<div class="tp2 chr eef tw-m tw-s tw-b" data-mood="laugh" data-arm="up" style="left:29%;top:62%;width:42%"><div class="bb">${eefjeSVG()}<div class="tuiwear">${tuiWearSVG()}</div></div></div>`+
     [[12,14,3.4],[48,8,2.6],[88,12,3],[30,30,2.2],[80,34,2.4],[60,22,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">❄</span>`).join('')+`</div>`+tw;/*<SNWART*/
+  if(id==='herzlicht') return `<div class="hrzartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#fff4e0 0,#f8c8dc 48%,#9a72d0 98%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:24%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#b07ad8,#7a4ab0)"></div>`+
+    `<div class="tp2 chr famp famma" data-mood="happy" data-arm="hug" style="left:22%;top:56%;width:30%"><div class="bb">${mamaSVG()}<div class="tp2 kid famjn" data-mood="laugh" style="left:50%;top:45%;width:36%">${jannekeSVG()}</div></div></div>`+
+    `<div class="tp2 chr famp fampa" data-mood="laugh" data-arm="up" style="left:79%;top:55%;width:31%"><div class="bb">${papaSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:50%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    [0,1,2,3].map(k=>`<div class="tp2 hrzlat lit" style="left:${26+k*16}%;top:88%;width:11%">${hrzLaterneSVG(k)}</div>`).join('')+
+    [[12,14,3],[50,8,2.6],[88,14,3],[30,28,2.2],[70,26,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">♥</span>`).join('')+`</div>`+tw;/*<HRZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -20498,6 +20922,8 @@ regTale2(LWL2);
 regTale2(OMA2);
 /* Ehfje und der erste Schnee: after the visit to Oma and Opa, so the older lines keep their order in voice/clips.tsv */
 regTale2(SNW2);
+/* Ehfje und das Herzlicht: after the first snow, so the older lines keep their order in voice/clips.tsv */
+regTale2(HRZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
