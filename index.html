@@ -2252,6 +2252,32 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .omaubr{rotate:-18deg} .omaubr svg{animation:omawack 2.4s ease-in-out infinite} @keyframes omawack{50%{transform:rotate(6deg)}}
 .omaartx .tp2{position:absolute} .omaartx .famp>.bb,.omaartx .eef>.bb{animation:none}
 /*<OMAOPACSS*/
+/*ERSTSCHNEECSS>*/
+/* Ehfje und der erste Schnee (all classes start with "snw") */
+.tp2.snwvw{filter:drop-shadow(0 .8vh 1vh rgba(0,0,0,.18))} .snwvh{position:absolute;top:2.4%;height:97.6%;width:50.6%;transition:transform 1s cubic-bezier(.3,1.15,.5,1)}
+.snwvh svg{width:100%;height:100%;display:block;overflow:visible} .snwvh.l{left:0;transform-origin:0 0} .snwvh.r{right:0;transform-origin:100% 0}
+.snwvw.auf .snwvh{transform:scaleX(.3)} .snwvw.snwhi .snwvh{filter:drop-shadow(0 0 1.4vh rgba(255,240,170,.95))}
+.snwst{position:absolute;left:-3%;right:-3%;top:0;height:3.8%} .snwst svg{width:100%;height:100%;display:block}
+.tp2.snwpm{filter:drop-shadow(0 .8vh 1vh rgba(60,90,140,.22))}
+.snwpm .snwnase,.snwpm .snwtopf,.snwpm .snwbs,.snwpm .snwnk,.snwpm .snwzwi{display:none}
+.snwpm.nase .snwnase,.snwpm.topf .snwtopf,.snwpm.besen .snwbs,.snwpm.knabber .snwnk,.snwpm.snwzw .snwzwi{display:inline} .snwpm.knabber .snwnl{display:none}
+.snwpm.ohneg .snwgs,.snwpm.ohnea .snwarm{display:none} .snwpm.snwzw .snwaug circle:nth-child(1),.snwpm.snwzw .snwaug circle:nth-child(3){display:none}
+.tp2.snwfpm{filter:brightness(.8) saturate(.85);transition:filter 1.2s} .tp2.snwfpm.glow{filter:brightness(1.04) drop-shadow(0 0 1vh rgba(225,238,255,.95))}
+.snwtn .snwsl{transition:opacity .35s} .snwtn.leer .snwsl{opacity:0} .tp2.snwtn{filter:drop-shadow(0 .8vh 1vh rgba(40,70,110,.2))}
+.famdog.snwtief>.bb{translate:0 38%;transition:translate .45s ease-in} .snwk.famdog>.bb{transition:translate .35s ease-out}
+.famp.snwduck>.bb{translate:0 8%;transition:translate .3s} .snwk.famp>.bb{transition:translate .3s,rotate .5s}
+.famp.snwfall>.bb{rotate:20deg;translate:6% 24%;transition:rotate .45s cubic-bezier(.5,0,.8,.6),translate .45s cubic-bezier(.5,0,.8,.6)}
+.eef.snwweiss>.bb,.famdog.snwweiss>.bb{filter:saturate(.55) brightness(1.18) drop-shadow(0 0 .8vh rgba(255,255,255,.95))}
+.tp2.snwfb{filter:drop-shadow(0 .3vh .4vh rgba(60,90,140,.3))} .tp2.snwfs{filter:none;opacity:.9} .tp2.snwkp{filter:none} .tp2.snwwe,.tp2.snwhf,.tp2.snwhg{filter:none} .snwhg svg{display:block;width:100%;height:100%}
+.tp2.snwlp{transition:opacity .6s,scale .7s cubic-bezier(.3,1.5,.5,1);scale:.4;filter:drop-shadow(0 0 2vh rgba(180,220,255,.9))} .snwlp svg{display:block;width:100%;animation:snwdreh 16s linear infinite} @keyframes snwdreh{to{transform:rotate(360deg)}}
+.snwlp .k0,.snwlp .k1,.snwlp .k2{display:none} .snwlp.k0 .k0,.snwlp.k1 .k1,.snwlp.k2 .k2{display:inline} .snwlp .snwtip{opacity:0;transition:opacity .3s} .snwlp .snwtip.on{opacity:.85}
+.tp2.snwpf{opacity:0;scale:.3;transition:opacity 1s,scale 1s;filter:none} .tp2.snwpf.on{opacity:1;scale:1} .tp2.snwsbf{filter:drop-shadow(0 .2vh .3vh rgba(0,0,0,.25))}
+.tp2.snwbc,.tp2.snwdg,.tp2.snwsl,.tp2.snwfly{filter:drop-shadow(0 .5vh .6vh rgba(40,60,100,.25))} .snwbc svg,.snwdg svg,.snwsl svg,.snwfly svg,.snwpm svg,.snwfb svg,.snwfs svg,.snwkp svg,.snwpf svg,.snwsbf svg{display:block;width:100%;overflow:visible}
+.snwbsp svg{transform-origin:50% 100%;animation:snwwack 3s ease-in-out infinite} @keyframes snwwack{50%{transform:rotate(3deg)}}
+.tp2.snwhs{filter:drop-shadow(0 1vh 1.4vh rgba(40,60,100,.2))}
+.snwartx .tp2{position:absolute} .snwartx .eef>.bb{animation:none}
+.u2.snwflip .ub{scale:-1 1}
+/*<ERSTSCHNEECSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -19544,6 +19570,477 @@ const OMA2={id:'omaopa', v2:true, eef:1, fam:1, dur:{}, title:'Eefje bei Oma und
      'Und wenn sie nicht ausgetrunken haben, dann trinken sie noch heute Hai-Tee.', 1800]}
  ]};
 /*<OMAOPA*/
+/*ERSTSCHNEE>*/
+/* ================= Ehfje und der erste Schnee: drawn props, sets, sounds, helpers and two small gestures (all classes and helpers start
+   with "snw"; checked: no snw… name existed before) ================= */
+
+/* ---------- the witch's house under fresh snow: the house of the picnic tale with a thick white blanket on the purple roof, a cap on
+   the chimney, snow on the window sills and drifts round the walls (the pumpkin and the flowers are buried). viewBox 0 0 220 240 ---------- */
+function snwHausSVG(){ const id='snh'+(++LANC), roof='M22 130 Q64 80 96 30 Q110 6 132 12 Q118 20 118 36 Q156 84 204 118 Q118 104 22 130Z', top='M22 130 Q64 80 96 30 Q110 6 132 12 Q118 20 118 36 Q156 84 204 118';
+  const ice=[[40,126],[62,121],[84,117],[108,115],[132,114],[156,114],[180,116]].map(([x,y],i)=>`<path d="M${x-3} ${y} L${x} ${y+7+(i%3)*3} L${x+3} ${y}Z" fill="#dff0ff" stroke="#a8cce8" stroke-width=".8"/>`).join('');
+  const snow=`<clipPath id="${id}"><path d="${roof}"/></clipPath>
+   <g clip-path="url(#${id})"><path d="${top}" fill="none" stroke="#c4d8ee" stroke-width="30" stroke-linejoin="round"/><path d="${top}" fill="none" stroke="#f8fbff" stroke-width="25" stroke-linejoin="round"/></g>
+   <path d="${top}" fill="none" stroke="#f8fbff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+   <path d="M30 124 q8 -12 18 -10 M150 64 q10 2 14 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+   <g fill="#f8fbff" stroke="#c4d8ee" stroke-width="1.4"><ellipse cx="24" cy="131" rx="9" ry="6"/><ellipse cx="203" cy="120" rx="9" ry="6"/></g>${ice}
+   <path d="M130 18 Q150 6 170 20 Q168 26 150 24 Q134 26 130 18Z" fill="#f8fbff" stroke="#c4d8ee" stroke-width="1.6"/>
+   <path d="M100 150 Q118 134 136 150 Q118 144 100 150Z" fill="#f8fbff" stroke="#c4d8ee" stroke-width="1.2"/>
+   <path d="M147 152 Q160 142 175 150 L175 154 Q160 150 147 156Z" fill="#f8fbff" stroke="#c4d8ee" stroke-width="1.2"/>
+   <path d="M14 240 Q20 226 40 224 Q58 216 76 230 Q100 224 120 232 Q150 222 168 226 Q178 204 198 204 Q218 206 216 230 L218 240Z" fill="#f6faff" stroke="#c4d8ee" stroke-width="1.6"/>
+   <path d="M34 232 Q46 226 58 230 M150 230 Q164 226 176 230" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`;
+  return hexhausSVG().replace(/<\/svg>\s*$/,snow+'</svg>'); }
+
+/* ---------- a fir heavy with snow. The snow on its branches (.snwsl) can fall off (.leer on the prop) and comes back by itself the
+   next time. viewBox 0 0 100 160 like the snowy pines of the winter tales ---------- */
+function snwTanneSVG(){ return `<svg viewBox="0 0 100 160" style="overflow:visible"><rect x="44" y="128" width="12" height="32" rx="3" fill="#4a3428"/>
+  <path d="M50 2 L86 58 L14 58Z M50 30 L94 98 L6 98Z M50 62 L100 138 L0 138Z" fill="#2a6a5a" stroke="#18443a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M50 10 L70 44 M50 40 L80 86 M50 72 L88 126" stroke="#3a8a6e" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <g class="snwsl" fill="#f6faff" stroke="#c4d8ee" stroke-width="2" stroke-linejoin="round"><path d="M50 2 L68 30 Q58 36 50 31 Q42 36 32 30Z"/>
+   <path d="M20 58 Q36 46 50 51 Q64 46 80 58 Q64 67 50 61 Q36 67 20 58Z"/><path d="M8 98 Q30 84 50 90 Q70 84 92 98 Q70 107 50 100 Q30 107 8 98Z"/><path d="M0 138 Q26 124 50 130 Q74 124 100 138 Q74 148 50 140 Q26 148 0 138Z"/></g>
+  <g fill="#f6faff" stroke="#c4d8ee" stroke-width="1.4"><path d="M14 58 Q20 54 26 58Z M74 58 Q80 54 86 58Z M6 98 Q12 94 18 98Z M82 98 Q88 94 94 98Z"/></g></svg>`; }
+
+/* ---------- Pummel, the snowman: two balls of snow like the snowballs she rolls, twig arms, coal eyes, a coal smile and buttons; the
+   carrot nose (.snwnase, .knabber = nibbled), Papa's old cooking pot as a hat (.snwtopf) and Ehfje's sleepy broom (.snwbs) show with
+   the classes nase / topf / besen. .ohneg = no face yet, .ohnea = no arms yet, .snwzw = he winks. viewBox 0 0 200 300, ground at y 292 ---------- */
+function snwPummelSVG(){ const id='snp'+(++LANC);
+  const bes=besenSVG().replace('<svg ','<svg class="snwbs" x="150" y="124" width="62" height="170" ');
+  return `<svg viewBox="0 0 200 300" style="overflow:visible"><defs><radialGradient id="${id}" cx="38%" cy="32%" r="72%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef4ff"/><stop offset="1" stop-color="#b8cae6"/></radialGradient></defs>
+  <ellipse cx="100" cy="292" rx="78" ry="9" fill="rgba(80,110,160,.2)"/>
+  <g class="snwarm" stroke="#6a4024" stroke-width="5.4" stroke-linecap="round" fill="none"><path d="M50 168 L10 128 M26 144 L12 146 M22 140 L20 124"/><path d="M150 168 L186 132 M172 146 L188 148 M176 140 L178 124"/></g>
+  ${bes}
+  <circle cx="100" cy="214" r="80" fill="url(#${id})" stroke="#a8bcdc" stroke-width="2.4"/>
+  <path d="M42 196 Q52 160 86 144" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <circle cx="100" cy="96" r="55" fill="url(#${id})" stroke="#a8bcdc" stroke-width="2.4"/>
+  <path d="M60 84 Q66 60 90 50" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <path d="M58 140 Q100 156 142 140" fill="none" stroke="#c8d8ee" stroke-width="3" opacity=".7"/>
+  <g class="snwgs"><g class="snwkn" fill="#2a2a34"><circle cx="100" cy="176" r="6.4"/><circle cx="100" cy="204" r="6.4"/><circle cx="100" cy="232" r="6.4"/></g>
+   <g class="snwaug" fill="#2a2a34"><circle cx="81" cy="84" r="7"/><circle cx="119" cy="84" r="7"/><circle cx="79" cy="81.5" r="2.2" fill="#fff"/><circle cx="117" cy="81.5" r="2.2" fill="#fff"/></g>
+   <path class="snwzwi" d="M73 86 q8 -8 16 0" fill="none" stroke="#2a2a34" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#2a2a34">${[[76,112],[86,119],[100,122],[114,119],[124,112]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.8"/>`).join('')}</g>
+   <ellipse cx="68" cy="102" rx="8" ry="4.6" fill="#ff9ab0" opacity=".55"/><ellipse cx="132" cy="102" rx="8" ry="4.6" fill="#ff9ab0" opacity=".55"/></g>
+  <g class="snwnase"><g class="snwnl"><path d="M99 92 L150 101 L99 106Z" fill="#ff8a2a" stroke="#c0581a" stroke-width="2.4" stroke-linejoin="round"/><path d="M110 96 l5 1.4 M122 98 l5 1.2 M134 100 l4 .9" stroke="#c0581a" stroke-width="1.8" stroke-linecap="round"/></g>
+   <g class="snwnk"><path d="M99 93 L114 96 Q117 99 114 103 L99 105Z" fill="#ff8a2a" stroke="#c0581a" stroke-width="2.4" stroke-linejoin="round"/><path d="M112 97 l-2 2 l2 2 l-2 2" fill="none" stroke="#c0581a" stroke-width="1.6"/></g></g>
+  <g class="snwtopf" transform="rotate(-9 100 40)"><path d="M66 46 L72 10 Q100 2 128 10 L134 46Z" fill="#9aa4b8" stroke="#4a5266" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M60 46 Q100 56 140 46 L140 52 Q100 62 60 52Z" fill="#7a8498" stroke="#4a5266" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M78 14 Q84 30 80 42" stroke="#c8d0e0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+   <path d="M68 24 Q56 22 58 32 Q60 38 69 36 M132 24 Q144 22 142 32 Q140 38 131 36" fill="none" stroke="#4a5266" stroke-width="3.4" stroke-linecap="round"/>
+   <path d="M76 9 Q100 0 124 9 Q100 14 76 9Z" fill="#f8fbff" stroke="#c4d8ee" stroke-width="1.4"/></g></svg>`; }
+
+/* the props Ehfje drags to the snowman, and the old wooden sledge. Carrot: viewBox 0 0 90 34; pot (upright): viewBox 0 0 80 60 */
+function snwMoehreSVG(){ return `<svg viewBox="0 0 90 34" style="overflow:visible"><g fill="#4aa84a" stroke="#2e7a2e" stroke-width="1.6" stroke-linejoin="round"><path d="M14 17 Q2 4 0 8 Q4 16 14 17Z"/><path d="M14 17 Q4 30 0 26 Q6 18 14 17Z"/><path d="M14 17 Q0 17 -2 17 Q4 12 14 17Z"/></g>
+  <path d="M12 10 Q88 14 88 17 Q88 20 12 24 Q8 17 12 10Z" fill="#ff8a2a" stroke="#c0581a" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 13 l2 4 M44 14 l2 3.4 M60 15 l1.6 3" stroke="#c0581a" stroke-width="1.8" stroke-linecap="round"/></svg>`; }
+function snwTopfSVG(){ return `<svg viewBox="0 0 80 60" style="overflow:visible"><path d="M12 14 L16 52 Q40 60 64 52 L68 14Z" fill="#9aa4b8" stroke="#4a5266" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 12 Q40 22 72 12 L72 18 Q40 28 8 18Z" fill="#7a8498" stroke="#4a5266" stroke-width="2.6" stroke-linejoin="round"/><path d="M22 22 Q26 36 22 48" stroke="#c8d0e0" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M12 24 Q0 24 2 34 Q4 40 14 38 M68 24 Q80 24 78 34 Q76 40 66 38" fill="none" stroke="#4a5266" stroke-width="3.4" stroke-linecap="round"/></svg>`; }
+/* the wooden sledge: runners that curl up at the front (right), four slats, a red rope. Ehfje sits on it at x≈70, Boris lies at the
+   front. viewBox 0 0 200 90 */
+function snwSchlittenSVG(){ return `<svg viewBox="0 0 200 90" style="overflow:visible"><ellipse cx="96" cy="86" rx="86" ry="5" fill="rgba(80,110,160,.22)"/>
+  <path d="M8 80 L160 80 Q190 80 192 56 Q193 40 180 40 Q170 42 174 52" fill="none" stroke="#7a4a24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8 80 L160 80 Q190 80 192 56 Q193 40 180 40 Q170 42 174 52" fill="none" stroke="#c88a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#7a4a24" stroke-width="6" stroke-linecap="round"><path d="M30 80 L34 56 M72 80 L72 56 M114 80 L112 56 M152 78 L150 56"/></g>
+  <rect x="14" y="48" width="160" height="12" rx="5" fill="#d89a5a" stroke="#7a4a24" stroke-width="3"/><path d="M40 50 V58 M70 50 V58 M100 50 V58 M130 50 V58 M158 50 V58" stroke="#a86a32" stroke-width="2"/>
+  <path d="M174 54 Q196 44 186 30 Q178 22 166 34" fill="none" stroke="#e8344a" stroke-width="3" stroke-linecap="round"/></svg>`; }
+
+/* the big snowflake under the magnifying look: six arms with side branches; three shapes (.k0 .k1 .k2), only the shown one is visible.
+   The six tips (.snwtip) light up one after the other when they are counted. viewBox -60 -60 120 120 */
+function snwKristallSVG(){ const arm=(k,a)=>{ const br=[[[18,8],[32,10]],[[14,12],[26,6],[38,9]],[[24,14]]][k], cap=['<circle cx="0" cy="-50" r="4"/>','<path d="M0 -54 L4 -48 L0 -44 L-4 -48Z"/>','<path d="M-6 -46 L0 -54 L6 -46"/>'][k];
+    return `<g transform="rotate(${a})"><path d="M0 0 V-48" />${br.map(([y,l])=>`<path d="M0 -${y} L${(l*.5).toFixed(1)} -${y+l*.8} M0 -${y} L-${(l*.5).toFixed(1)} -${y+l*.8}"/>`).join('')}${cap}</g>`; };
+  const shape=k=>`<g class="k${k}" fill="#e8f6ff" stroke="#e8f6ff" stroke-width="${k===1?3.4:4.4}" stroke-linecap="round" stroke-linejoin="round">${[0,60,120,180,240,300].map(a=>arm(k,a)).join('')}
+    ${k===2?'<path d="M0 -14 L12 -7 L12 7 L0 14 L-12 7 L-12 -7Z" fill="#cfeaff"/>':'<circle r="8" fill="#cfeaff"/>'}</g>`;
+  return `<svg viewBox="-60 -60 120 120" style="overflow:visible"><circle r="58" fill="rgba(200,230,255,.18)" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+  <g style="filter:drop-shadow(0 0 3px #7ac0ff)">${shape(0)}${shape(1)}${shape(2)}</g>
+  ${[0,60,120,180,240,300].map((a,i)=>{ const r=(a-90)*Math.PI/180; return `<circle class="snwtip" data-i="${i}" cx="${(Math.cos(r)*50).toFixed(1)}" cy="${(Math.sin(r)*50).toFixed(1)}" r="9" fill="#fff6a0"/>`; }).join('')}</svg>`; }
+
+/* the steaming mug of cocoa with marshmallows. viewBox 0 0 70 60 */
+function snwBecherSVG(){ return `<svg viewBox="0 0 70 60" style="overflow:visible"><path d="M50 22 Q66 20 66 32 Q66 44 50 42" fill="none" stroke="#a8323e" stroke-width="5"/>
+  <path d="M8 12 L12 52 Q30 60 48 52 L52 12Z" fill="#e8445a" stroke="#a8323e" stroke-width="3" stroke-linejoin="round"/><g fill="#fff" opacity=".9"><circle cx="20" cy="30" r="2.6"/><circle cx="34" cy="40" r="2.6"/><circle cx="40" cy="24" r="2.2"/><circle cx="24" cy="46" r="2"/></g>
+  <ellipse cx="30" cy="12" rx="22" ry="5" fill="#7a4a2a" stroke="#a8323e" stroke-width="3"/><g fill="#fff8f0" stroke="#e8d0c0" stroke-width="1"><rect x="20" y="7" width="8" height="6" rx="2" transform="rotate(-12 24 10)"/><rect x="31" y="8" width="8" height="6" rx="2" transform="rotate(14 35 11)"/></g></svg>`; }
+
+/* the closed curtains in her room: two halves (.snwvh.l / .snwvh.r) on a rod, light blue with little stars, soft folds and a scalloped
+   hem. The gesture squeezes them to the sides (scaleX); .auf keeps them open. One half: viewBox 0 0 100 300 */
+function snwVorhangHalfSVG(side){ const id='snv'+(++LANC), r=side==='r';
+  const folds=[16,34,52,70,88].map(x=>`<path d="M${x} 8 Q${x+4} 150 ${x-2} 290" fill="none" stroke="#7aa8d8" stroke-width="2.6" opacity=".55"/>`).join('');
+  const stars=[[22,40],[60,70],[30,120],[74,150],[44,200],[16,250],[70,240],[52,30],[84,100]].map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${i%2?.8:1.1})" d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z" fill="${i%3?'#fff6c0':'#ffffff'}"/>`).join('');
+  return `<svg viewBox="0 0 100 300" preserveAspectRatio="none" style="overflow:visible"><defs><linearGradient id="${id}" x1="${r?1:0}" y1="0" x2="${r?0:1}" y2="0"><stop offset="0" stop-color="#a8cff4"/><stop offset=".7" stop-color="#c4e0fa"/><stop offset="1" stop-color="#d8ecff"/></linearGradient></defs>
+  <path d="M0 6 H100 V286 Q90 298 80 286 Q70 298 60 286 Q50 298 40 286 Q30 298 20 286 Q10 298 0 286Z" fill="url(#${id})" stroke="#5a88c0" stroke-width="2.4"/>
+  ${folds}${stars}<path d="M${r?2:98} 8 V286" stroke="#fff" stroke-width="3" opacity=".6"/></svg>`; }
+function snwVorhangHTML(){ return `<div class="snwvh l">${snwVorhangHalfSVG('l')}</div><div class="snwvh r">${snwVorhangHalfSVG('r')}</div>
+  <div class="snwst"><svg viewBox="0 0 400 20" preserveAspectRatio="none"><rect x="4" y="6" width="392" height="8" rx="4" fill="#c8965a" stroke="#7a5a3a" stroke-width="2"/><circle cx="8" cy="10" r="8" fill="#e8b84a" stroke="#8a6a1a" stroke-width="2"/><circle cx="392" cy="10" r="8" fill="#e8b84a" stroke="#8a6a1a" stroke-width="2"/></svg></div>`; }
+
+/* the long white slope for the sledge ride: a high plateau on the left, the hill runs down to the right. viewBox 0 0 1600 600 */
+const SNWHANG=[[0,190],[380,186],[560,214],[760,292],[980,386],[1200,452],[1400,488],[1600,500]];
+function snwHangSVG(){ const id='snhg'+(++LANC); let d='M-40 600 L-40 170'; SNWHANG.forEach(([x,y],i)=>{ if(i){ const [x0,y0]=SNWHANG[i-1]; d+=` Q${x0+(x-x0)*.5} ${y0+(y-y0)*.35} ${x} ${y}`; } else d+=` L${x} ${y}`; }); d+=' L1640 500 L1640 600Z';
+  return `<svg viewBox="0 0 1600 600" preserveAspectRatio="none" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e8f1fc"/><stop offset="1" stop-color="#c4d8f0"/></linearGradient></defs>
+  <path d="${d}" fill="url(#${id})" stroke="#b8cce6" stroke-width="4"/>
+  <path d="M60 222 Q380 214 600 262 Q820 340 1100 436" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+  <g fill="#dbe8f8">${[[200,240,60],[520,330,80],[900,440,90],[1300,520,110],[340,300,40]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.16}"/>`).join('')}</g></svg>`; }
+
+/* a few footprints in the snow (one pair). viewBox 0 0 40 20 */
+function snwFussSVG(){ return `<svg viewBox="0 0 40 20"><ellipse cx="10" cy="12" rx="7" ry="4.4" fill="#b8cce6" opacity=".8"/><ellipse cx="29" cy="8" rx="7" ry="4.4" fill="#b8cce6" opacity=".8"/></svg>`; }
+/* a lump of snow on somebody's head (Papa, Ehfje). viewBox 0 0 60 30 */
+function snwKappeSVG(){ return `<svg viewBox="0 0 60 30" style="overflow:visible"><path d="M2 26 Q0 10 16 8 Q22 0 34 4 Q48 0 54 12 Q62 18 58 26 Q46 22 40 28 Q30 22 22 28 Q12 22 2 26Z" fill="#f8fbff" stroke="#b8cce6" stroke-width="2" stroke-linejoin="round"/><path d="M14 14 Q22 8 30 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>`; }
+
+Object.assign(SVGP,{SNWHAUS:[snwHausSVG,.92],SNWTANNE:[snwTanneSVG,.625],SNWPUMMEL:[snwPummelSVG,1],SNWMOEHRE:[snwMoehreSVG,1],SNWTOPF:[snwTopfSVG,1],SNWBESEN:[besenSVG,.353],
+  SNWSCHLITTEN:[snwSchlittenSVG,1],SNWKRISTALL:[snwKristallSVG,1],SNWBECHER:[snwBecherSVG,1],SNWHANG:[snwHangSVG,2.667],SNWFUSS:[snwFussSVG,1]});
+
+/* ---------- the sets: the garden in fresh snow (morning, snowing a little) and the sledging hill ---------- */
+Object.assign(SETS2,{
+  snwgarten:{clean:1, sky:'linear-gradient(180deg,#9ab8e0 0%,#c4d6f0 44%,#eef2fa 100%)', farp:[['CLDG',26,18,8],['CLD',64,12,7],['CLDG',88,22,6]],
+    far:sil(hills(6201,236,70,'#dfe8f6')+pines(6203,24,80,'#6a8aa0',96)+hills(6207,292,40,'#eef3fb'),58), gnd:'linear-gradient(180deg,#ffffff 0%,#eef4fc 45%,#d2e2f4 100%)',
+    act:[['haus','SNWHAUS',90,47,44,'snwhs']], mid:[['SPINE',6,52,22],['SPINE',14,56,14]], fore:[['SMOUND',3,98,12],['SMOUND',97,99,11]]},
+  snwhuegel:{clean:1, sky:'linear-gradient(180deg,#8ab0e2 0%,#bcd2f0 46%,#f2f4fa 100%)', sun:[84,12], farp:[['CLD',30,14,7],['CLD',66,20,6]],
+    far:sil(hills(6211,230,60,'#d6e2f4')+hills(6213,276,44,'#e8eff9'),56), gnd:'linear-gradient(180deg,#f4f8fd 0%,#e2ecf8 50%,#c8daf0 100%)',
+    act:[['hang','SNWHANG',50,66,68,'snwhg']], mid:[], fore:[]}
+});
+Object.assign(TSYL,{SCHNEE:TSYL.SCHNEE||'SCHNEE',FLOCKE:TSYL.FLOCKE||'FLO-CKE',KUGEL:TSYL.KUGEL||'KU-GEL',NASE:TSYL.NASE||'NA-SE',TOPF:TSYL.TOPF||'TOPF',
+  BESEN:TSYL.BESEN||'BE-SEN',BALL:TSYL.BALL||'BALL',SCHLITTEN:TSYL.SCHLITTEN||'SCHLIT-TEN',KAKAO:TSYL.KAKAO||'KA-KA-O'});
+
+/* ---------- sounds: crunching snow, a soft "plumps", a snowball hitting, a throw, the curtains, the sledge, a sip of cocoa ---------- */
+const snwLate=()=>!tale||!tale.t||tale.t.id!=='erstschnee'||!taleOn();
+function snwTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||snwLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function snwNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||snwLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.03,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function snwKnirsch(x){ for(let i=0;i<3;i++) snwNoise(x,.07,3200+Math.random()*1200,1800,70,'highpass',i*.05); }
+function snwPlumps(x){ snwNoise(x,.16,900,180,520,'lowpass'); snwTone(x,170,70,260,.12,'triangle'); }
+function snwPuff(x){ snwNoise(x,.13,1600,500,260,'bandpass'); }
+function snwWurf(x){ snwNoise(x,.06,600,2400,300,'bandpass'); }
+function snwRasch(x){ snwNoise(x,.05,1400,2600,240,'bandpass'); }
+function snwGleit(x){ snwNoise(x,.05,2400,1400,700,'bandpass'); }
+function snwKnabber(x){ for(let i=0;i<4;i++) snwNoise(x,.07,2600,1400,60,'bandpass',i*.12); }
+function snwSchluerf(x){ snwNoise(x,.06,500,900,520,'lowpass'); }
+function snwZwinker(x){ snwTone(x,1568,2349,160,.06,'sine'); snwTone(x,2349,3136,200,.04,'sine',.12); }
+
+/* ---------- helpers ---------- */
+/* Ehfje's clothes: pyjamas (TST.pj) or her dress with the winter things (TST.tw 'm s b', the overlay of the garden-centre tale) */
+function snwDress(){ const E=TB&&TB.els.hexe; if(!E) return; E.classList.toggle('betpj',!!TST.pj); tuiDress(E); E.classList.toggle('snwweiss',!!TST.weiss); }
+/* a lump of snow lands on somebody's head (id 'papa' or 'hexe'); off again with snwKappeWeg */
+function snwKappe(id){ const P=TB&&TB.els[id]; if(!P) return; const b=P.querySelector(':scope>.bb'); if(!b||b.querySelector('.snwkp')) return;
+  const K=el('div','tp2 kid snwkp',snwKappeSVG()); K.style.cssText=id==='papa'?'left:51%;top:6%;width:34%':'left:50%;top:15%;width:40%'; b.appendChild(K);
+  try{ K.animate([{transform:'translateY(-120%) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.3,1.5,.5,1)'}); }catch(e){} }
+function snwKappeWeg(id){ const P=TB&&TB.els[id], K=P&&P.querySelector('.snwkp'); if(!K) return; const [x,y]=ctr(K), u=vu(); K.remove(); snwFlocken(x,y,14); fxBurst(x,y,8,['rgba(255,255,255,.95)']); }
+/* covered in snow from top to toe: lumps of snow on Ehfje (or Boris) */
+function snwBedeckt(E,dog){ const b=E&&E.querySelector(':scope>.bb'); if(!b) return; const S=dog?[[.46,.42,26],[.84,.3,18],[.22,.22,12],[.62,.5,18]]:[[.5,.17,34],[.38,.46,16],[.63,.46,16],[.44,.68,18],[.6,.76,16],[.5,.92,22]];
+  S.forEach(([x,y,w],i)=>{ const K=el('div','tp2 kid snwkp snwbd',snwKappeSVG()); K.style.cssText=`left:${x*100}%;top:${y*100}%;width:${w}%;rotate:${(i%2?1:-1)*(6+i*5)}deg`; b.appendChild(K); }); }
+/* white flakes and lumps of snow puff out from a spot */
+function snwFlocken(x,y,n){ const u=vu(); for(let i=0;i<(n||14);i++) fxAdd({k:'fall',x:x+(Math.random()-.5)*u*6,y,vx:(Math.random()-.5)*36*u,vy:-(6+Math.random()*18)*u,g:70*u,yEnd:y+u*(6+Math.random()*10),life:1.2,s:.7+Math.random()*.7,ph:Math.random()*6,c:'rgba(255,255,255,.95)'}); }
+/* the snow falls off the fir onto whoever stands under it */
+function snwBaumPlumps(onto){ const T=TB&&TB.els.baum; if(!T) return; T.classList.add('leer'); wiggle(T); const r=T.getBoundingClientRect(), u=vu();
+  for(let i=0;i<34;i++) fxAdd({k:'fall',x:r.left+r.width*(.15+Math.random()*.7),y:r.top+r.height*(.1+Math.random()*.7),vx:(Math.random()-.5)*14*u,vy:(2+Math.random()*10)*u,g:90*u,yEnd:innerHeight*(.82+Math.random()*.1),life:1.6,s:.9+Math.random()*.9,ph:Math.random()*6,c:'rgba(255,255,255,.97)'});
+  snwPlumps(r.left+r.width/2); bLater(()=>{ if(onto){ snwKappe(onto); const P=TB.els[onto]; if(P){ sqs(P); P.classList.add('shiver'); bLater(()=>P.classList.remove('shiver'),1300); } } },420); }
+/* the Pummel prop and its parts (classes on the prop) */
+function snwPm(on){ const P=TB&&TB.els.pummel; if(!P) return; Object.entries(on).forEach(([k,v])=>P.classList.toggle(k,!!v)); }
+/* a point on Pummel (fractions of his viewBox 200×300) in px */
+const snwAt=(fx,fy)=>relEl(TB.els.pummel,[fx,fy]);
+/* a snowball flies from x0,y0 (px) to x1,y1 in an arc, then puffs */
+function snwWirf(x0,y0,x1,y1,ms,cb){ const B=el('div','tp2 snwfb',sballSVG()); B.style.width='4.4vh'; TB.act.appendChild(B); putAt(B,x0,y0); const u=vu(); snwWurf(x0);
+  kiPath(B,[[(wpos(x0,y0)[0]+wpos(x1,y1)[0])/2,Math.min(wpos(x0,y0)[1],wpos(x1,y1)[1])-16],wpos(x1,y1)],ms||650,()=>{ B.remove(); snwPuff(x1); snwFlocken(x1,y1,16); fxBurst(x1,y1,10,['rgba(255,255,255,.95)','rgba(220,235,255,.95)']); if(cb) cb(); }); }
+/* footprints appear one after the other between two stage points (%) */
+function snwSpuren(x0,y0,x1,y1,n,ms){ for(let i=0;i<n;i++) bLater(()=>{ const f=(i+.5)/n, F=prop('SNWFUSS',x0+(x1-x0)*f,y0+(y1-y0)*f+(i%2?.6:-.6),4.4,'tp2 snwfs'); TB.act.insertBefore(F,TB.act.querySelector('.chr')||null); snwKnirsch(wpx(x0+(x1-x0)*f,0)[0]); },i*(ms||260)); }
+/* Boris dives into the snow drift (only his tail sticks out) or jumps out again */
+function snwBorisTief(on){ const B=TB&&TB.els.boris; if(!B) return; B.classList.toggle('snwtief',!!on); }
+/* the big snowflake shows (k: which shape), and its six tips light up one after the other */
+function snwLupe(on){ let K=TB.els.lupe; if(on&&!K){ K=prop('SNWKRISTALL',50,30,26,'tp2 snwlp k0'); TB.act.appendChild(K); TB.els.lupe=K; K.style.opacity=0; requestAnimationFrame(()=>{ K.style.opacity=1; K.style.scale=1; }); }
+  if(!on&&K){ K.style.opacity=0; K.style.scale=.4; bLater(()=>{ K.remove(); },700); TB.els.lupe=null; } }
+function snwZacken(){ const K=TB.els.lupe; if(!K) return; K.querySelectorAll('.snwtip').forEach((t,i)=>bLater(()=>{ t.classList.add('on'); const [x,y]=ctr(t); chimeAt([784+i*131],x); glitterBurst(x,y,5,5); },i*330)); }
+function snwForm(k){ const K=TB.els.lupe; if(!K) return; K.classList.remove('k0','k1','k2'); K.classList.add('k'+k); K.querySelectorAll('.snwtip').forEach(t=>t.classList.remove('on')); sqs(K); glitterBurst(...ctr(K),12,14); chime([1175+k*200,1568+k*200]); }
+/* the cocoa warms her hands: steam, a warm light */
+function snwDampf(T){ if(T) steamFx(T,1.2,.1); }
+
+/* ---------- new gesture: vorhang (open the curtains). A sideways stroke anywhere over the window squeezes both halves to the sides
+   (they follow the finger); let go after half of it and they open, otherwise they fall back (= a try). A quick flick counts too.
+   A tap is a try. a:{id (the curtain element with two .snwvh)}; hook opening(p) ---------- */
+G2.snwvorhang={ setup(){ TB.vh={dn:false,x0:0,y0:0,p:0,mv:0,t0:0,auto:false,fin:false,tap:0}; },
+  halves(){ const V=TB.els[TB.a.id]; return V?[...V.querySelectorAll('.snwvh')]:[]; },
+  set(p,ease){ this.halves().forEach(h=>{ h.style.transition=ease?'transform .5s cubic-bezier(.3,1.6,.5,1)':'none'; h.style.transform=p>0?`scaleX(${(1-p*.66).toFixed(3)})`:'none'; }); if(TB.sc.opening) TB.sc.opening(p); },
+  zone(x,y){ return y<innerHeight*.9&&x>innerWidth*.04&&x<innerWidth*.96; },
+  down(x,y){ const s=TB.vh; if(s.fin||s.auto) return; s.dn=this.zone(x,y); s.x0=x; s.y0=y; s.p=0; s.mv=0; s.t0=now(); if(s.dn) poke2(); },
+  move(x,y){ const s=TB.vh; if(!s.dn||s.fin||s.auto) return; const dx=Math.abs(x-s.x0), u=vu(); s.mv=Math.max(s.mv,Math.hypot(x-s.x0,y-s.y0));
+    const p=Math.min(1,dx/(u*26)); if(p>s.p+.15) snwRasch(x); s.p=Math.max(s.p*.6,p); this.set(s.p); if(dx>u*4) poke2(); },
+  up(x){ const s=TB.vh; if(!s.dn||s.fin||s.auto) return; s.dn=false; const u=vu(), fast=s.mv>u*7&&now()-s.t0<300;
+    if(s.p>.5||fast) return this.open();
+    this.set(0,true); if(s.mv<u*2){ if(++s.tap>=2){ s.tap=0; hint2(false); } } else miss2(); },
+  open(){ const s=TB.vh, V=TB.els[TB.a.id]; if(!V||s.fin) return; s.fin=true; this.halves().forEach(h=>{ h.style.transition=''; h.style.transform=''; }); V.classList.add('auf');
+    const [x,y]=ctr(V); snwRasch(x); bLater(()=>snwRasch(x),180); glitterBurst(x,y,16,30); chimeAt([784,988,1318],x); poke2(); bLater(()=>done2(),800); },
+  frames(){ const V=TB.els[TB.a.id], [x,y]=V?ctr(V):[innerWidth/2,innerHeight*.45], u=vu(); return [[x-u*4,y+u*8,1,0],[x-u*2,y,.85,1],[x+u*28,y-u*2,.85,1],[x+u*32,y-u*2,1,0]]; },
+  hint(){ const s=TB.vh; if(s.auto||s.fin||s.dn) return; const V=TB.els[TB.a.id]; if(!V) return; ghost(this.frames(),1900); V.classList.add('snwhi');
+    bLater(()=>{ if(!s.dn&&!s.fin) this.set(.22); },700); bLater(()=>{ if(!s.dn&&!s.fin) this.set(0,true); V.classList.remove('snwhi'); },1300); },
+  auto(){ const s=TB.vh; if(s.auto||s.fin) return; s.auto=true; s.dn=false; ghost(this.frames(),1000); bLater(()=>this.set(.45),350); bLater(()=>this.open(),800); } };
+
+/* ---------- new gesture: schmuck (dress the snowman). Like drag, but every thing has its own place on Pummel: the carrot goes onto his
+   face, the pot onto his head, the broom into his hand. a:{ids, to:'pummel', at:{id:[fx,fy]}} ---------- */
+G2.snwschmuck=Object.assign(Object.create(G2.drag),{ slot(id){ const f=TB.a.at[id]||[.5,.5]; return snwAt(f[0],f[1]); } });
+/* the sledge track along the slope: the same curve as the drawn hill (quadratic pieces), in % of the stage, lifted by the sledge's
+   own height so the runners sit on the snow; from x0 to x1 (viewBox units of the hill) */
+function snwHangPath(x0,x1){ const H=TB.els.hang, S=TB.els.schlitten; if(!H) return [[20,40],[90,80]]; const out=[], W=TB.W, lift=S?S.offsetHeight/W.offsetHeight*100*.39:3;
+  for(let i=1;i<SNWHANG.length;i++){ const [ax,ay]=SNWHANG[i-1], [bx,by]=SNWHANG[i], cx=ax+(bx-ax)*.5, cy=ay+(by-ay)*.35;
+    for(let k=0;k<6;k++){ const t=k/6, x=(1-t)*(1-t)*ax+2*(1-t)*t*cx+t*t*bx, y=(1-t)*(1-t)*ay+2*(1-t)*t*cy+t*t*by; if(x<x0||x>x1) continue; const [px,py]=eikAt(H,x/1600,y/600); out.push([+px.toFixed(2),+(py-lift).toFixed(2)]); } }
+  return out; }
+/* scene 5: Papa comes out from behind Pummel and runs under the fir (once) */
+function snwPapaBaum(ms){ const P=TB&&TB.els.papa; if(!P||TB.pbaum) return; TB.pbaum=1; P.classList.remove('snwduck'); mood('papa','laugh'); famHop(P,80,59,ms||700,12,()=>{ famArm('papa','up'); bubble('hier bin ich!',...relEl(P,[.5,0]),3.2,'#e0ffd8'); }); }
+/* after the crash: Ehfje and Boris climb out of the snow heap, white all over (new standing figures next to the heap) */
+function snwRaus(){ const S=TB.els.schlitten, Hf=TB.els.haufen, mk=TB.mk; if(!Hf) return; const [hx,hy]=wpos(...ctr(Hf)); if(S){ S.style.transition='opacity .3s'; S.style.opacity=0; }
+  const E=mk('hexe','eef',eefjeSVG(),hx-12,hy-9,24); E.dataset.mood='laugh'; E.dataset.arm='up'; TST.weiss=1; snwDress();
+  const B=mk('boris','famdog snwweiss',borisSVG(),hx+1,hy-1,16); B.dataset.mood='happy';
+  snwBedeckt(E); snwBedeckt(B,1);
+  [E,B].forEach((e,i)=>{ try{ e.animate([{transform:'translateY(30%) scale(.7)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:i*250,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}); }catch(err){} });
+  if(TB.els.haufen) TB.act.appendChild(TB.els.haufen); TB.act.appendChild(E); TB.act.appendChild(B); }
+
+/* ================= Ehfje und der erste Schnee ================= */
+/* heart: the first snow of the winter. Ehfje plays in it all day – flakes with six points (no two alike), a snowman called Pummel, a
+   snowball fight with Papa, a sledge ride – and she wants to keep the snow for ever. She puts a little snowball in her pocket for her
+   baby sister Janneke; in the warm room it has become a puddle. Mama: snow is frozen water, it melts when it gets warm. "Schnee kann
+   man nicht festhalten. Aber man kann mit ihm spielen, solange er da ist." Pummel stays outside in the cold – and winks at her.
+   Running gag, rule of three: the snow lands on Papa's head (the fir, 2), again (the snowball hits the fir, 5) – and the third time it
+   is Ehfje who comes out of the snow heap white all over: "Jetzt bin ich ein Schneemann!" (6) */
+const SNW2={id:'erstschnee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der erste Schnee', vtitle:'Ehfje und der erste Schnee', icon:'⛄',
+ cover:'linear-gradient(180deg,#5a8ad0 0%,#9cc0ec 40%,#e0ecfa 72%,#ffffff 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.fe) WRT2.cast.call(this,sc); else FAM2.cast.call(this,sc);
+  const mk=TB.mk, F=TB.els.fenster, Hg=TB.els.hang; if(Hg){ Hg.style.width='112%'; Hg.style.height='68vh'; }
+  if(sc.vh){ const [x,y,w,h]=sc.vh, V=el('div','tp2 snwvw'+(TST.vauf?' auf':''),snwVorhangHTML()); V.style.cssText=`left:${x}%;top:${y}%;width:${w}vh;height:${h}vh`; (F||A.firstChild).after(V); TB.els.vorhang=V; }
+  if(sc.fpm&&F){ const P=el('div','tp2 kid snwpm snwfpm nase topf besen',snwPummelSVG()); P.style.cssText='left:74%;top:72%;width:15%'; F.appendChild(P); TB.els.fpummel=P;
+    const B=el('div','tp2 kid snwsbf',sballSVG()); B.style.cssText='left:27%;top:88%;width:10.5%'; F.appendChild(B); TB.els.sbf=B;
+    const W=el('div','tp2 kid snwpf','<svg viewBox="0 0 60 16"><ellipse cx="30" cy="9" rx="28" ry="6" fill="#9ad0f4" stroke="#5a9ad0" stroke-width="2"/><ellipse cx="22" cy="7" rx="8" ry="2" fill="#e8f6ff"/></svg>'); W.style.cssText='left:27%;top:91.4%;width:17%'; F.appendChild(W); TB.els.pfuetze=W; }
+  if(sc.bsl){ const [x,y,z]=sc.bsl, B=mk('boris','famdog lie',borisSVG(),x,y,z,'schlitten'); B.style.width=z+'%'; B.dataset.mood=TST.bom||'happy'; }
+  snwDress(); ['boris','papa'].forEach(k=>{ if(TB.els[k]) TB.els[k].classList.add('snwk'); });
+  if(sc.becher){ const [x,y,z]=sc.becher, T=el('div','tp2 snwbc',snwBecherSVG()); T.style.cssText=`left:${x}%;top:${y}%;width:${z}vh`; A.appendChild(T); TB.els.tasse=T; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='pummel'||id==='fpummel'){ sqs(b); bubble(rnd(['hallo!','brrr!','hihi!']),x,y-u*12,3.6,'#eef6ff'); chime([784,988]); return true; }
+  if(id==='baum'){ wiggle(b); snwFlocken(x,y-u*6,10); snwPuff(x); return true; }
+  if(id==='haus'){ fxBurst(x,y,10,['rgba(255,255,255,.95)']); chime([880,1175]); return true; }
+  if(id==='vorhang'||id==='fenster'){ chime([988,1318]); glitterBurst(x,y,8,8); return true; }
+  if(id==='schlitten'||id==='hang'||id==='haufen'||id==='wehe'||/^k\d$/.test(id)||id==='sb'){ snwKnirsch(x); fxBurst(x,y,8,['rgba(255,255,255,.95)']); return true; }
+  if(id==='tasse'){ sqs(b); snwSchluerf(x); return true; }
+  if(id==='moehre'||id==='topf'||id==='besen'||id==='lupe'||id==='wolke'){ if(b.classList.contains('tp2')) sqs(b); chime([1175,1568]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – morning in her room, everything is so quiet and the light through the curtains is white. Open the curtains (snwvorhang): it has
+    snowed! Her spell "Kribbel, krabbel, Winterkleid – Ehfje ist zum Schnee bereit!" brings hat and scarf – and the boots land on Socke */
+ {set:'wrttag', dark:.32, u:[9,81,14], fe:[40,42,50], vh:[40,40.5,60,53], ef:[22,74,30,'st'], papa:[82,64,30], sk:[60,87,10],
+  st:{efm:'smile',efa:'dn',pam:'smile',paa:'dn',skm:'smile',pj:1,tw:'',weiss:0,fc:0,fl:0,ps:0,fm:0,viel:0,vauf:0},
+  enter(){ const V=TB.els.vorhang; TB.vL=light({el:V,oy:.5,r0:2,rT:2,k0:.1,kT:.1});
+    onPh('weißes Licht',()=>{ if(TB.vL){ TB.vL.rT=24; TB.vL.kT=.45; } glitterBurst(...ctr(TB.els.vorhang),8,22); chime([1568,1318]); });
+    onPh('rieb sich',()=>{ mood('hexe','happy'); sqs(TB.els.hexe); });
+    talk('papa','Guten Morgen','sagte Papa'); onPh('Guten Morgen',()=>{ famArm('papa','up'); mood('papa','happy'); });
+    onPh('Schau doch',()=>{ famArm('papa','dn'); efArm('fwd'); mood('hexe','oh'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','oh'); famArm('papa','dn'); if(TB.vL){ TB.vL.rT=24; TB.vL.kT=.45; } },
+  a:{t:'snwvorhang',id:'vorhang',w:'SCHNEE'},
+  h:'Wisch mit dem Finger zur Seite, dann gehen die Vorhänge auf!',
+  s:'An diesem Morgen war es ganz still. So still wie noch nie. Und durch die Vorhänge schien ein helles, weißes Licht. Die kleine Hexe Ehfje rieb sich die Augen. Guten Morgen, kleine Hexe! sagte Papa. Schau doch mal aus dem Fenster! Zieh die Vorhänge auf!',
+  opening(p){ if(p>.3&&!TB.wp){ TB.wp=1; mood('hexe','happy'); } },
+  done(){ TST.vauf=1; FX.darkT=0; mood('hexe','oh'); efArm('dn'); const F=TB.els.fenster; glitterBurst(...relEl(F,[.5,.5]),22,34); if(TB.vL){ TB.vL.rT=40; TB.vL.kT=.7; } },
+  d:[()=>{ onPh('alles weiß',()=>{ mood('hexe','laugh'); efArm('up'); const F=TB.els.fenster; for(let i=0;i<5;i++) bLater(()=>glitterBurst(...relEl(F,[.2+Math.random()*.6,.3+Math.random()*.5]),6,10),i*200); },'d1');
+       onPh('ganze Garten',()=>{ sqs(TB.els.fenster); mood('papa','laugh'); },'d1');
+       talk('hexe','Es hat','rief Ehfje','d1'); talk('hexe','Juhu',null,'d1');
+       onPh('Es hat',()=>{ const E=TB.els.hexe; famHop(E,24,74,600,6); mood('hexe','laugh'); },'d1'); onPh('Juhu',()=>{ uniHop(); const E=TB.els.hexe; famHop(E,22,74,600,8); efArm('up'); },'d1'); },
+     'Draußen war alles weiß! Die Dächer, die Bäume und der ganze Garten. Es hat geschneit! rief Ehfje. Juhu, Schnee!',
+     ()=>{ talk('hexe','Schnell','Ehfje hob','d2'); onPh('Schnell',()=>{ mood('hexe','laugh'); efArm('dn'); },'d2');
+       onPh('Zauberfinger',()=>{ efArm('up'); efSpell(10); },'d2');
+       talk('hexe','Kribbel','Schwupp','d2'); onPh('Kribbel',()=>{ efSpell(18); mood('hexe','happy'); },'d2');
+       onPh('Schnee bereit',()=>{ const E=TB.els.hexe; TST.pj=0; snwDress(); sqs(E); glitterBurst(...relEl(E,[.5,.6]),22,16); chime([784,988,1175,1568]); },'d2');
+       onPh('Schwupp',()=>{ const E=TB.els.hexe, b=E.querySelector(':scope>.bb'); [['TUIMUETZE','m',.12,7],['TUISCHAL','s',.48,9]].forEach(([e,k,fy,z],i)=>bLater(()=>{
+           const P=prop(e,104,30+i*12,z,'tp2 snwfly'); TB.act.appendChild(P); const [tx,ty]=wpos(...relEl(b,[.5,fy]));
+           kiPath(P,[[70,10+i*8],[tx,ty]],900,()=>{ P.remove(); tuiWear(k); sqs(E); glitterBurst(...relEl(b,[.5,fy]),10,8); chime([1175+i*200]); }); },i*450)); },'d2');
+       onPh('Stiefel landeten',()=>{ const S=TB.els.socke, P=prop('TUISTIEFEL',104,56,7,'tp2 snwfly snwbo'); TB.act.appendChild(P); TB.els.stiefel=P; const [tx,ty]=wpos(...relEl(S,[.5,.12]));
+         kiPath(P,[[80,30],[tx,ty]],900,()=>{ sqs(S); mood('socke','oh'); snwPuff(ctr(S)[0]); }); },'d2');
+       onPh('Miau',()=>{ const S=TB.els.socke; bubble('miau?',...relEl(S,[.5,-.3]),3.4,'#e0e0f0'); sqs(S); mood('hexe','laugh'); },'d2');
+       onPh('Papa lachen',()=>{ mood('papa','laugh'); famArm('papa','hold'); bLater(()=>{ const P=TB.els.stiefel, E=TB.els.hexe; if(!P) return; const [tx,ty]=wpos(...relEl(E.querySelector(':scope>.bb'),[.5,.9]));
+           kiPath(P,[[(parseFloat(P.style.left)+tx)/2,50],[tx,ty]],900,()=>{ P.remove(); tuiWear('b'); sqs(E); mood('socke','happy'); famArm('papa','dn'); chime([988,1318]); }); },900); },'d2'); },
+     'Schnell, ich muss raus! Ehfje hob ihren Zauberfinger: Kribbel, krabbel, Winterkleid – Ehfje ist zum Schnee bereit! Schwupp, flogen Mütze und Schal herbei. Aber die Stiefel landeten auf Socke! Miau? Da musste Papa lachen.', 900]},
+
+ /* 2 – the garden under fresh snow: her first footprints ("Knirsch, knirsch!"), Boris dives into a drift – only his tail sticks out.
+    Catch three snowflakes (flocken). One under the magnifying look: six points, like a little star – and no two are the same. Boris
+    jumps out against the fir – plumps! all its snow on Papa's head (the gag, 1) */
+ {set:'snwgarten', dark:0, u:[8,76,16], ef:[31,68,26,'st'], papa:[67,59,24], boris:[84,80,19], fx:{snow:.7},
+  p:[['baum','SNWTANNE',71,45,50,'snwtn'],['wolke','CLD',13,13,11,'snwwk'],['wehe','SMOUND',46,88.5,15,'snwwe']], front:['wehe'],
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',bom:'happy',pj:0,tw:'m s b',weiss:0},
+  enter(){ const E=TB.els.hexe, H=TB.els.haus, [dx,dy]=relEl(H,[.35,.86]), [ex,ey]=relEl(E,[.5,.94]), [fx]=wpos(dx,0);
+    try{ E.animate([{transform:`translate(${dx-ex}px,${dy-ey}px) scale(.85)`},{transform:'none'}],{duration:2600,easing:'ease-out'}); }catch(e){} snwSpuren(fx-3,89,33,87,7,330);
+    onPh('Knirsch',()=>{ const [x,y]=relEl(E,[.5,.95]); snwKnirsch(x); bubble('knirsch!',x,y-vu()*4,3.2,'#eef6ff'); mood('hexe','laugh'); });
+    onPh('großen Satz',()=>{ const B=TB.els.boris; famWag(1); famHop(B,42,81,800,16,()=>{ snwBorisTief(true); const [x,y]=relEl(TB.els.wehe,[.5,.2]); snwFlocken(x,y,18); snwPlumps(x); }); });
+    onPh('Schwanz',()=>{ famWag(1); mood('hexe','laugh'); efArm('up'); const B=TB.els.boris; bubble('wedel!',...relEl(B,[.2,.05]),3,'#fff0d8'); });
+    onPh('tanzten',()=>{ const W=TB.els.wolke; glitterBurst(...ctr(W),10,14); chime([1568,1760,2093]); });
+    onPh('Fang drei',()=>{ efArm('up'); mood('hexe','happy'); }); },
+  ready(){ efReady(); const B=TB.els.boris; if(!B.classList.contains('snwtief')){ B.getAnimations().forEach(q=>q.cancel()); B.style.left='42%'; B.style.top='81%'; } snwBorisTief(true); famWag(1); efArm('up'); mood('hexe','happy'); },
+  a:{t:'flocken',src:'wolke',at:[.62,.72],n:3,max:3,every:1300,w:'FLOCKE'},
+  h:'Tipp auf eine Schneeflocke, dann fängt Ehfje sie!',
+  s:'Draußen knirschte der Schnee unter Ehfjes Stiefeln. Knirsch, knirsch! Boris sprang mit einem großen Satz in den Schnee und war verschwunden. Nur sein Schwanz guckte noch heraus! Und vom Himmel tanzten immer neue Flocken herunter. Fang drei Schneeflocken!',
+  caught(k){ mood('hexe',k%2?'laugh':'happy'); const E=TB.els.hexe; bubble(['eins!','zwei!','drei!'][k-1]||'',...relEl(E,[.5,0]),3.6,'#eef6ff'); },
+  done(){ mood('hexe','oh'); efArm('fwd'); },
+  d:[()=>{ onPh('ganz genau',()=>{ snwLupe(true); mood('hexe','oh'); },'d1'); onPh('sechs Zacken',()=>snwZacken(),'d1');
+       onPh('kleiner Stern',()=>{ mood('hexe','laugh'); const K=TB.els.lupe; if(K) glitterBurst(...ctr(K),14,16); },'d1');
+       talk('papa','Und weißt','sagte Papa','d1'); talk('papa','Keine Schneeflocke',null,'d1');
+       onPh('Und weißt',()=>{ famArm('papa','up'); mood('papa','happy'); },'d1'); onPh('wie die andere',()=>{ snwForm(1); famArm('papa','dn'); },'d1');
+       onPh('kleines Wunder',()=>{ snwForm(2); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,.2]),3); },'d1'); },
+     'Ehfje schaute sich eine Schneeflocke ganz genau an. Sie hatte sechs Zacken, wie ein kleiner Stern. Und weißt du was? sagte Papa. Keine Schneeflocke ist genau wie die andere. Jede ist ein kleines Wunder.',
+     ()=>{ onPh('sprang Boris',()=>{ snwLupe(false); efArm('dn'); const B=TB.els.boris; snwBorisTief(false); famWoof(ctr(B)[0]); famHop(B,62,80,700,14,()=>{ wiggle(TB.els.baum); }); },'d2');
+       onPh('Plumps',()=>{ snwBaumPlumps('papa'); mood('papa','oh'); famArm('papa','up'); },'d2');
+       talk('papa','Brrr','rief Papa','d2'); onPh('Brrr',()=>{ famArm('papa','hug'); mood('hexe','laugh'); },'d2');
+       onPh('lachte und lachte',()=>{ mood('papa','laugh'); famArm('papa','dn'); efArm('up'); const B=TB.els.boris; famWag(1); bubble('wuff!',...famNose(),3.4,'#fff0d8'); famWoof(ctr(B)[0]); },'d2'); },
+     'Da sprang Boris aus dem Schnee, mitten gegen den Baum. Plumps! Der ganze Schnee fiel Papa auf den Kopf. Brrr, ist das kalt! rief Papa. Und Ehfje lachte und lachte.', 700]},
+
+ /* 3 – "Jetzt bauen wir einen Schneemann! Einen ganz großen!" Roll two snowballs (ball); Papa lifts the little one on top and puts two
+    twigs in as arms */
+ {set:'snwgarten', dark:0, u:[7,76,15], ef:[20,68,26,'st'], papa:[86,59,24], boris:[94,82,16,'lie'], fx:{snow:.35},
+  p:[['baum','SNWTANNE',78,45,50,'snwtn'],['pummel','SNWPUMMEL',56,60,30,'snwpm ohneg ohnea'],['k1','SBALL',36,87,6,'sball'],['k2','SBALL',30,88,6,'sball']],
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',bom:'smile',tw:'m s b'},
+  enter(){ const P=TB.els.pummel; P.style.opacity=0; TB.sc.a.to=[wpos(...snwAt(.5,214/300)),wpos(...snwAt(.5,96/300))];
+    talk('hexe','Jetzt bauen','rief Ehfje'); talk('hexe','Einen ganz','Dafür'); onPh('Jetzt bauen',()=>{ mood('hexe','laugh'); efArm('up'); });
+    onPh('ganz großen',()=>{ const E=TB.els.hexe; famHop(E,20,68,500,10); glitterBurst(...relEl(E,[.5,.1]),10,10); });
+    onPh('zwei dicke',()=>{ efArm('dn'); mood('papa','smile'); sqs(TB.els.k1); }); onPh('Roll die',()=>{ efArm('fwd'); wiggle(TB.els.k1); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'ball',ids:['k1','k2'],len:[120,80],z0:6,z1:[24,16.5],zone:[14,88,74,92],to:[[56,78],[56,58]],w:'KUGEL'},
+  h:'Leg den Finger auf die Kugel und roll sie durch den Schnee!',
+  s:'Jetzt bauen wir einen Schneemann! rief Ehfje. Einen ganz großen! Dafür braucht man zwei dicke Kugeln aus Schnee. Roll die Schneekugel durch den Schnee, dann wird sie immer größer!',
+  balling(k,p){ if(p>.5&&!TB['wb'+k]){ TB['wb'+k]=1; mood('hexe','laugh'); if(!k){ const B=TB.els.boris; mood('boris','happy'); famWag(1); bubble('wuff!',...famNose(),3,'#fff0d8'); } } },
+  placed(k){ const E=TB.els.hexe; if(!k){ bubble('puh!',...relEl(E,[.5,0]),3.6,'#eef6ff'); famArm('papa','up'); mood('papa','happy'); } else { famArm('papa','hold'); bLater(()=>famArm('papa','dn'),900); } },
+  done(){ const P=TB.els.pummel; ['k1','k2'].forEach(k=>{ const B=TB.els[k]; B.style.transition='opacity .5s'; B.style.opacity=0; }); P.style.transition='opacity .5s'; P.style.opacity=1; mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Papa half',()=>{ const P=TB.els.papa; famHop(P,72,59,700,10,()=>{ famArm('papa','up'); }); efArm('dn'); },'d1');
+       onPh('oben drauf',()=>{ const P=TB.els.pummel; sqs(P); glitterBurst(...snwAt(.5,.3),12,12); chime([988,1175]); },'d1');
+       onPh('zwei Äste',()=>{ snwPm({ohnea:0}); const P=TB.els.pummel; sqs(P); glitterBurst(...snwAt(.1,.45),8,8); glitterBurst(...snwAt(.9,.45),8,8); snwKnirsch(ctr(P)[0]); famArm('papa','dn'); },'d1');
+       talk('papa','Jetzt fehlt','sagte Papa','d1'); onPh('Jetzt fehlt',()=>{ famArm('papa','up'); mood('hexe','happy'); },'d1'); onPh('Gesicht',()=>{ famArm('papa','dn'); mood('hexe','laugh'); uniHop(); },'d1'); },
+     'Kugel auf Kugel! Papa half, die kleine Kugel ganz oben drauf zu setzen. Dann steckte er zwei Äste als Arme hinein. Jetzt fehlt nur noch ein Gesicht! sagte Papa.', 700]},
+
+ /* 4 – the face: coal eyes and a coal smile; drag the carrot (his nose), Papa's old pot (his hat) and Ehfje's broom to him (snwschmuck).
+    "Du heißt Pummel! Und du bleibst für immer bei uns, ja?" Then: knabber, knabber – the unicorn nibbles his nose */
+ {set:'snwgarten', dark:0, u:[8,76,15], ef:[20,68,26,'st'], papa:[85,59,24], boris:[95,82,15,'lie'], fx:{snow:.3},
+  p:[['baum','SNWTANNE',80,45,50,'snwtn'],['pummel','SNWPUMMEL',50,60,30,'snwpm ohneg'],['moehre','SNWMOEHRE',31,90,13,'snwdg'],['topf','SNWTOPF',66,90,10,'snwdg'],['besen','SNWBESEN',73,79,20,'snwdg snwbsp']],
+  front:['moehre','topf','besen'],
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',bom:'smile',tw:'m s b'},
+  enter(){ onPh('Kohlen als Augen',()=>{ snwPm({ohneg:0}); const P=TB.els.pummel; sqs(P); glitterBurst(...snwAt(.5,.3),12,10); chime([988,1318]); efArm('fwd'); });
+    onPh('lachenden Mund',()=>{ glitterBurst(...snwAt(.5,.39),8,8); mood('hexe','laugh'); efArm('dn'); });
+    onPh('eine Möhre',()=>{ wiggle(TB.els.moehre); famArm('papa','up'); }); onPh('Kochtopf',()=>{ wiggle(TB.els.topf); famArm('papa','dn'); mood('papa','laugh'); });
+    onPh('ihren Besen',()=>{ const B=TB.els.besen; wiggle(B); bubble('schnarch…',...relEl(B,[.5,.1]),3,'#ffe8b0'); }); onPh('Zieh alles',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); snwPm({ohneg:0}); efArm('fwd'); },
+  a:{t:'snwschmuck',ids:['moehre','topf','besen'],to:'pummel',at:{moehre:[.62,.33],topf:[.5,.1],besen:[.9,.72]},w:{moehre:'NASE',topf:'TOPF',besen:'BESEN'}},
+  h:'Zieh die Möhre, den Topf und den Besen zum Schneemann!',
+  s:'Ehfje drückte zwei Kohlen als Augen in den Schnee und dazu einen lachenden Mund. Papa brachte eine Möhre und einen alten Kochtopf, und Ehfje holte ihren Besen. Zieh alles zum Schneemann!',
+  item(id,b){ const P=TB.els.pummel; bLater(()=>{ b.style.transition='opacity .3s'; b.style.opacity=0; snwPm({[id==='moehre'?'nase':id]:1}); sqs(P);
+      const f=TB.a.at[id]; glitterBurst(...snwAt(f[0],f[1]),12,10); if(id==='besen') bubble('brrr!',...snwAt(.95,.5),3.2,'#ffe8b0'); if(id==='topf') mood('papa','laugh'); },380);
+    mood('hexe',TB.left.length%2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('klatschte',()=>{ efArm('up'); chime([784,988]); },'d1');
+       talk('hexe','Du heißt','rief sie','d1'); talk('hexe','Und du',null,'d1');
+       onPh('Pummel!',()=>{ const P=TB.els.pummel; sqs(P); glitterBurst(...snwAt(.5,.3),18,16); chime([784,988,1175,1568]); mood('papa','happy'); },'d1');
+       onPh('für immer',()=>{ efArm('hug'); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,.2]),3); },'d1'); },
+     'Fertig! Ehfje klatschte in die Hände. Du heißt Pummel! rief sie. Und du bleibst für immer bei uns, ja?',
+     ()=>{ onPh('Aber was',()=>{ const U=TB.els.uni, r=U.getBoundingClientRect(), [tx,ty]=snwAt(.76,.345), [nx,ny]=wpos(tx+r.width*.4,ty+r.height*.08); uniFly(true); trail(U,1400); kiPath(U,[[nx-10,ny-22],[nx+4,ny-12],[nx,ny]],1600,()=>U.classList.add('snwflip')); bLater(()=>U.classList.add('snwflip'),1000); efArm('dn'); mood('hexe','oh'); },'d2');
+       onPh('Knabber',()=>{ snwKnabber(ctr(TB.els.pummel)[0]); snwPm({knabber:1}); bubble('knabber!',...snwAt(.78,.22),3.2,'#ffe0c0'); uniHop(); },'d2');
+       talk('hexe','He, das','rief Ehfje','d2'); onPh('He, das',()=>{ mood('hexe','laugh'); efArm('fwd'); },'d2');
+       onPh('zwei neue',()=>{ famArm('papa','up'); mood('papa','laugh'); efArm('dn'); },'d2');
+       onPh('eine für Pummel',()=>{ snwPm({knabber:0}); glitterBurst(...snwAt(.66,.33),12,10); chime([1175,1568]); famArm('papa','dn'); },'d2');
+       onPh('eine für dein',()=>{ const U=TB.els.uni; glitterBurst(...ctr(U),10,10); bubble('mampf!',...ctr(U),3.2,'#ffe0c0'); bLater(()=>{ U.classList.remove('snwflip'); kiPath(U,[[20,60],[8,76]],1600,()=>uniFly(false)); },900); },'d2'); },
+     'Aber was war das? Knabber, knabber! Dein Einhorn knabberte an Pummels Nase! He, das ist doch seine Nase! rief Ehfje. Da holte Papa schnell zwei neue Möhren: eine für Pummel und eine für dein Einhorn.', 700]},
+
+ /* 5 – a snowball fight: Papa's snowball lands on her hat. Throw three (flick): Papa ducks behind Pummel – the second one hits the fir
+    and its snow lands on Papa again (the gag, 2) – the third one hits. "Du bist die Schneeball-Königin!" She keeps a little snowball
+    in her pocket for Janneke */
+ {set:'snwgarten', dark:0, u:[6,76,14], ef:[18,68,26,'st'], papa:[73,59,24], boris:[38,82,17], fx:{snow:.3},
+  p:[['baum','SNWTANNE',85,45,50,'snwtn'],['pummel','SNWPUMMEL',58,60,30,'snwpm nase topf besen'],['sb','SBALL',22.5,71,4.4,'snwsb']], front:['pummel','sb'],
+  st:{efm:'happy',efa:'fwd',pam:'happy',paa:'dn',bom:'happy',tw:'m s b'},
+  x:[['w2','Daneben! Papa hat sich hinter Pummel versteckt. Jetzt flitzt er zum Baum. Noch einmal!'],['w3','Der Schneeball traf den Baum. Plumps! Und der Schnee fiel Papa schon wieder auf den Kopf. Noch einmal!']],
+  enter(){ const S=TB.els.sb, E=TB.els.hexe; S.style.opacity=0;
+    onPh('Schneeball durch',()=>{ const P=TB.els.papa, [x0,y0]=relEl(P.querySelector(':scope>.bb'),[.8,.3]), [x1,y1]=relEl(E.querySelector(':scope>.bb'),[.5,.1]); famArm('papa','up'); snwWirf(x0,y0,x1,y1,800,()=>{ snwKappe('hexe'); mood('hexe','oh'); }); });
+    onPh('Mütze',()=>{ mood('papa','laugh'); famArm('papa','dn'); });
+    talk('papa','Schneeballschlacht','rief Papa'); onPh('Schneeballschlacht',()=>{ famArm('papa','up'); mood('hexe','laugh'); snwKappeWeg('hexe'); });
+    onPh('Jetzt bist',()=>{ famArm('papa','dn'); efArm('fwd'); S.style.transition='opacity .4s'; S.style.opacity=1; sqs(S); });
+    onPh('Jetzt flitzt',()=>snwPapaBaum(700),'w2'); onPh('Noch einmal',()=>{ snwKappeWeg('papa'); const P=TB.els.papa; famArm('papa','up'); mood('papa','laugh'); bubble('hihi!',...relEl(P,[.5,0]),3.2,'#e0ffd8'); },'w3'); },
+  ready(){ efReady(); const S=TB.els.sb; S.style.opacity=1; efArm('fwd'); famArm('papa','dn'); mood('papa','happy'); snwKappeWeg('hexe'); },
+  a:{t:'flick',id:'sb',at:[.5,.5],n:3,wait:900,w:'BALL'},
+  h:'Leg den Finger auf den Schneeball und wisch schnell nach oben!',
+  s:'Auf einmal flog ein Schneeball durch die Luft. Puff! Er landete genau auf Ehfjes Mütze. Schneeballschlacht! rief Papa und lachte. Jetzt bist du dran, Ehfje! Wisch vom Schneeball nach oben, dann wirft Ehfje!',
+  flicked(k,mx,my){ const S=TB.els.sb, P=TB.els.papa; S.style.opacity=0; bLater(()=>{ if(k<3){ S.style.transition='opacity .3s'; S.style.opacity=1; } },700); efArm('up'); mood('hexe','laugh'); bLater(()=>efArm('fwd'),600);
+    if(k===1){ P.classList.add('snwduck'); famHop(P,60,60,420,4); mood('papa','oh'); const [x1,y1]=snwAt(.42,.72); snwWirf(mx,my,x1,y1,700,()=>{ sqs(TB.els.pummel); bubble('puff!',x1,y1-vu()*4,3.2,'#eef6ff'); }); }
+    else if(k===2){ if(!TB.pbaum) snwPapaBaum(300); const T=TB.els.baum, [x1,y1]=relEl(T,[.42,.4]); snwWirf(mx,my,x1,y1,750,()=>{ snwBaumPlumps('papa'); mood('papa','oh'); famArm('papa','hug'); }); }
+    else { snwKappeWeg('papa'); const [x1,y1]=relEl(P.querySelector(':scope>.bb'),[.5,.45]); snwWirf(mx,my,x1,y1,700,()=>{ P.classList.add('snwfall'); snwPlumps(x1); mood('papa','laugh'); famArm('papa','up'); bLater(()=>snwFlocken(...relEl(P,[.5,.9]),20),500); }); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Treffer',()=>{ mood('hexe','laugh'); efArm('up'); const E=TB.els.hexe; famHop(E,18,68,500,10); },'d1');
+       talk('papa','Ich gebe','rief er','d1'); talk('papa','Du bist',null,'d1');
+       onPh('Königin',()=>{ const E=TB.els.hexe, [x,y]=relEl(E,[.5,0]); bubble('👑',x,y-vu()*2,5,'#fff3b0'); glitterBurst(x,y,20,14); hearts(x,y,3); chime([784,988,1175,1568]); uniHop(); },'d1'); },
+     'Treffer! Papa ließ sich rückwärts in den Schnee plumpsen. Ich gebe auf! rief er. Du bist die Schneeball-Königin!',
+     ()=>{ onPh('formte',()=>{ const P=TB.els.papa; P.classList.remove('snwfall'); famArm('papa','dn'); mood('papa','happy'); efArm('fwd'); const S=TB.els.sb; S.style.width='2.8vh'; S.style.transition='opacity .4s'; S.style.opacity=1; sqs(S); snwKnirsch(ctr(S)[0]); },'d2');
+       onPh('Tasche',()=>{ const S=TB.els.sb, E=TB.els.hexe; flyStick(S,E.querySelector(':scope>.bb'),.62,.66,700,6,()=>{ S.style.transition='opacity .4s'; S.style.opacity=0; glitterBurst(...relEl(E,[.6,.66]),8,6); }); efArm('dn'); },'d2');
+       talk('hexe','Der ist','sagte sie','d2'); talk('hexe','Die ist',null,'d2'); onPh('Janneke',()=>{ mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d2'); },
+     'Ehfje formte noch einen ganz kleinen Schneeball und steckte ihn in ihre Tasche. Der ist für Janneke, sagte sie. Die ist noch zu klein für den Schnee.', 700]},
+
+ /* 6 – the old wooden sledge on the hill: Ehfje and Boris sit on it, Papa pushes. Ride it down the hill (sleigh) – into a big snow heap.
+    She climbs out white from top to toe: "Jetzt bin ich ein Schneemann!" (the gag turned round, 3) */
+ {set:'snwhuegel', dark:0, u:[22,27,13], papa:[6,37,22], ef:[30,-10,92,'sitb','schlitten'], bsl:[72,16,50], fx:{snow:.3},
+  p:[['schlitten','SNWSCHLITTEN',16,46,24,'snwsl'],['haufen','SMOUND',90,87,12,'snwhf'],['sp1','SPINE',1.5,46,15]], front:['haufen'],
+  st:{efm:'happy',efa:'fwd',pam:'happy',paa:'dn',bom:'happy',tw:'m s b',weiss:0},
+  enter(){ const path=snwHangPath(300,1300); TB.sc.a.path=path; const S=TB.els.schlitten; putAt(S,...wpx(...path[0])); uniFly(true);
+    const Hf=TB.els.haufen, [hx,hy]=eikAt(TB.els.hang,1385/1600,490/600); Hf.style.left=hx+'%'; Hf.style.top=(hy-2.5)+'%';
+    onPh('Holzschlitten',()=>{ sqs(S); glitterBurst(...ctr(S),10,10); chime([784,988]); });
+    onPh('Boris setzten',()=>{ const B=TB.els.boris; sqs(B); famWag(1); bubble('wuff!',...famNose(),3,'#fff0d8'); mood('hexe','laugh'); });
+    talk('papa','Festhalten','rief Papa'); onPh('Festhalten',()=>{ famArm('papa','up'); mood('papa','laugh'); });
+    onPh('Fahr den',()=>{ famArm('papa','hold'); efArm('fwd'); }); },
+  ready(){ efReady(); famArm('papa','hold'); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'sleigh',id:'schlitten',path:[[20,40],[90,80]],w:'SCHLITTEN'},
+  h:'Leg den Finger auf den Schlitten und fahr den Hügel hinunter!',
+  s:'Dann holte Papa den alten Holzschlitten. Ehfje und Boris setzten sich drauf, ganz oben auf den Hügel. Festhalten! rief Papa. Fahr den Schlitten mit dem Finger den Hügel hinunter!',
+  sledding(p,x,y){ if(Math.random()<.08) snwGleit(x); const u=vu(); if(Math.random()<.5) fxAdd({k:'fall',x:x-u*10,y:y+u*3,vx:-(10+Math.random()*30)*u,vy:-(4+Math.random()*10)*u,g:70*u,yEnd:y+u*5,life:.9,s:.7+Math.random()*.5,ph:Math.random()*6,c:'rgba(255,255,255,.95)'});
+    if(p>.25&&!TB.w1){ TB.w1=1; mood('hexe','laugh'); bubble('hui!',x,y-u*16,3.6,'#eef6ff'); mood('papa','laugh'); famArm('papa','up'); }
+    if(p>.6&&!TB.w2){ TB.w2=1; efArm('up'); bubble('juhu!',x,y-u*16,3.6,'#eef6ff'); famWag(1); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Immer schneller',()=>{ const U=TB.els.uni; trail(U,1600); kiPath(U,[[50,26],[74,34]],1800); },'d1');
+       onPh('plumps',()=>{ const S=TB.els.schlitten, Hf=TB.els.haufen, [x,y]=ctr(Hf); try{ S.animate([{transform:'none'},{transform:'translateX(3%) rotate(14deg)'}],{duration:300,fill:'forwards'}); }catch(e){}
+         snwPlumps(x); snwFlocken(x,y-vu()*4,40); fxBurst(x,y,30,['rgba(255,255,255,.95)','rgba(220,235,255,.95)']); sqs(Hf); bLater(()=>{ S.style.transition='opacity .25s'; S.style.opacity=0; },250); mood('papa','oh'); },'d1');
+       onPh('Schneehaufen',()=>{ wiggle(TB.els.haufen); },'d1'); },
+     'Hui! Immer schneller ging es den Hügel hinunter. Und unten, plumps! Mitten in einen dicken Schneehaufen.',
+     ()=>{ onPh('krabbelte',()=>{ snwRaus(); },'d2'); onPh('ganz weiß',()=>{ const E=TB.els.hexe; sqs(E); snwFlocken(...relEl(E,[.5,.3]),14); mood('hexe','happy'); },'d2');
+       talk('hexe','Schau mal','rief sie','d2'); talk('hexe','Jetzt bin',null,'d2'); onPh('Schau mal',()=>{ efArm('up'); mood('hexe','laugh'); },'d2');
+       onPh('Schneemann',()=>{ const E=TB.els.hexe; famHop(E,parseFloat(E.style.left),parseFloat(E.style.top),500,8); snwFlocken(...relEl(E,[.5,.4]),16); },'d2');
+       onPh('alle lachen',()=>{ mood('papa','laugh'); famArm('papa','up'); uniHop(); },'d2');
+       onPh('Wuff',()=>{ const B=TB.els.boris; sqs(B); famWoof(ctr(B)[0]); bubble('wuff, wuff!',...relEl(B,[.8,.1]),3.4,'#fff0d8'); famWag(1); },'d2'); },
+     'Ehfje krabbelte heraus. Sie war von oben bis unten ganz weiß! Schau mal, Papa! rief sie. Jetzt bin ich ein Schneemann! Da mussten alle lachen, und Boris bellte: Wuff, wuff!', 700]},
+
+ /* 7 – evening in her room, red cheeks and cold fingers. Mama brings hot cocoa: hold the mug (hold) to warm her hands. The little
+    snowball for Janneke on the window sill has become a puddle: snow is frozen water, it melts when it gets warm. Pummel stays in the
+    cold outside. "Schnee kann man nicht festhalten. Aber man kann mit ihm spielen, solange er da ist." Pummel winks */
+ {set:'wrtnacht', dark:.34, u:[8,82,13], fe:[40,42,50], vh:[40,40.5,60,53], fpm:1, ef:[24,74,30,'st'], mama:[54,65,27], papa:[86,64,30], jn:'papa', boris:[67,90,18,'lie'], sk:[38,88,10],
+  becher:[58,67,7],
+  st:{efm:'happy',efa:'hug',mam:'happy',maa:'hold',pam:'smile',paa:'carry',jam:'smile',bom:'sleepy',skm:'smile',pj:1,tw:'',weiss:0,vauf:1,fc:0,fl:0,ps:0,fm:0,viel:0},
+  lights:[{id:'fenster',oy:.3,r0:22,rT:22,k0:.5,kT:.5},{id:'hexe',r0:14,rT:14,k0:.35,kT:.35},{id:'mama',r0:12,rT:12,k0:.3,kT:.3}],
+  enter(){ const T=TB.els.tasse; snwDampf(T); TB.tL=light({el:T,r0:6,rT:6,k0:.3,kT:.3,warm:1});
+    const B=TB.els.sbf; try{ B.animate([{scale:'1'},{scale:'.55'}],{duration:30000,fill:'forwards'}); }catch(e){}
+    onPh('rote Wangen',()=>{ mood('hexe','happy'); sqs(TB.els.hexe); });
+    onPh('kalte Finger',()=>{ const E=TB.els.hexe; E.classList.add('shiver'); bLater(()=>E.classList.remove('shiver'),900); });
+    onPh('brachte ihr',()=>{ const T=TB.els.tasse, E=TB.els.hexe; flyStick(T,E.querySelector(':scope>.bb'),.62,.64,1000,8,()=>{ famArm('mama','dn'); mood('hexe','laugh'); snwSchluerf(ctr(T)[0]); }); });
+    onPh('Fensterbrett',()=>{ const S=TB.els.sbf; sqs(S); glitterBurst(...ctr(S),8,6); });
+    onPh('Halt den',()=>{ efArm('hug'); }); },
+  ready(){ efReady(); const T=TB.els.tasse, E=TB.els.hexe; if(!T.classList.contains('kid')) stickTo(T,E.querySelector(':scope>.bb'),.62,.64); famArm('mama','dn'); efArm('hug'); },
+  a:{t:'hold',id:'tasse',ms:1800,grow:.06,pc:'rgba(255,190,130,.85)',w:'KAKAO'},
+  h:'Halt den Finger lange auf die Tasse!',
+  s:'Am Abend hatte Ehfje rote Wangen und ganz kalte Finger. Mama brachte ihr einen heißen Kakao. Den kleinen Schneeball für Janneke hatte Ehfje aufs Fensterbrett gelegt. Halt den Finger lange auf die Tasse, dann werden Ehfjes Hände wieder warm!',
+  done(){ const E=TB.els.hexe, T=TB.els.tasse; mood('hexe','happy'); snwSchluerf(ctr(T)[0]); hearts(...relEl(E,[.5,.25]),3); if(TB.tL){ TB.tL.rT=18; TB.tL.kT=.6; } },
+  d:[()=>{ talk('hexe','Mmh','Aber auf','d1'); onPh('Komm, Janneke',()=>{ efArm('up'); mood('hexe','laugh'); mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],2); },'d1');
+       onPh('nur noch',()=>{ const S=TB.els.sbf, W=TB.els.pfuetze; S.getAnimations().forEach(a=>a.cancel()); S.style.transition='opacity 1s, scale 1s'; S.style.opacity=0; S.style.scale=.2; W.classList.add('on'); mood('hexe','oh'); efArm('dn'); },'d1');
+       onPh('Pfütze',()=>{ const W=TB.els.pfuetze; glitterBurst(...ctr(W),8,6); chimeAt([660,523],ctr(W)[0]); },'d1');
+       talk('hexe','Mein Schneeball','rief Ehfje','d1'); onPh('Mein Schneeball',()=>{ mood('hexe','worry'); efArm('hug'); },'d1'); },
+     'Mmh, schön warm! Komm, Janneke, ich zeig dir deinen Schneeball! Aber auf dem Fensterbrett lag nur noch eine kleine Pfütze. Mein Schneeball ist weg! rief Ehfje.',
+     ()=>{ talk('mama','Schnee ist','sagte Mama','d2'); talk('mama','Wenn es','Und Pummel','d2'); onPh('Schnee ist',()=>{ famArm('mama','up'); mood('mama','smile'); },'d2');
+       onPh('gefrorenes Wasser',()=>{ const W=TB.els.pfuetze; dingRing(...ctr(W),vu()*8,'#bfe6ff'); },'d2');
+       onPh('schmilzt er',()=>{ famArm('mama','dn'); },'d2');
+       talk('hexe','Und Pummel','fragte Ehfje','d2'); talk('hexe','Schmilzt der','Draußen','d2'); onPh('Und Pummel',()=>{ mood('hexe','oh'); efArm('fwd'); },'d2');
+       talk('papa','Draußen','sagte Papa','d2'); talk('papa','Da bleibt',null,'d2'); onPh('Draußen',()=>{ mood('papa','happy'); const P=TB.els.fpummel; if(P){ sqs(P); glitterBurst(...ctr(P),10,8); } },'d2');
+       onPh('Da bleibt',()=>{ mood('hexe','happy'); efArm('hug'); },'d2'); },
+     'Schnee ist gefrorenes Wasser, sagte Mama. Wenn es warm ist, schmilzt er und wird wieder zu Wasser. Und Pummel? fragte Ehfje. Schmilzt der auch? Draußen ist es kalt, sagte Papa. Da bleibt Pummel stehen.',
+     ()=>{ talk('mama','Schnee kann','sagte Mama','d3'); talk('mama','Aber man','Ehfje lächelte','d3'); onPh('Schnee kann',()=>{ mood('mama','happy'); famArm('mama','hug'); },'d3');
+       onPh('Ehfje lächelte',()=>{ mood('hexe','happy'); famArm('mama','dn'); },'d3'); onPh('schaute hinaus',()=>{ efArm('up'); },'d3');
+       onPh('im Mondschein',()=>{ const P=TB.els.fpummel; if(P){ P.classList.add('glow'); glitterBurst(...ctr(P),14,10); chimeAt([1318,1568],ctr(P)[0]); } },'d3');
+       talk('hexe','Gute Nacht','Und Pummel','d3');
+       onPh('zwinkerte',()=>{ const P=TB.els.fpummel; if(P){ P.classList.add('snwzw'); snwZwinker(ctr(P)[0]); glitterBurst(...ctr(P),20,14); bLater(()=>P.classList.remove('snwzw'),900); }
+         mood('hexe','laugh'); mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],4); mood('papa','oh'); mood('mama','oh'); },'d3'); },
+     'Schnee kann man nicht festhalten, sagte Mama. Aber man kann mit ihm spielen, solange er da ist. Ehfje lächelte und schaute hinaus. Da stand Pummel im Mondschein. Gute Nacht, Pummel! Und Pummel zwinkerte ihr zu.',
+     ()=>{ onPh('geschmolzen',()=>{ mood('papa','happy'); mood('mama','happy'); },'d4');
+       onPh('noch heute',()=>{ const P=TB.els.fpummel; if(P){ glitterBurst(...ctr(P),20,20); P.classList.add('snwzw'); bLater(()=>P.classList.remove('snwzw'),700); } chime([1318,1568,2093]); },'d4'); },
+     'Und wenn er nicht geschmolzen ist, dann steht Pummel noch heute im Garten.', 1800]}
+ ]};
+/*<ERSTSCHNEE*/
 
 
 
@@ -19570,7 +20067,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -19703,6 +20200,10 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 omakn" style="left:86%;top:85%;width:20%">${omaKanneSVG()}</div>`+
     `<div class="tp2 omats" style="left:14%;top:88%;width:14%;--lv:1">${omaTasseSVG(0)}</div>`+
     [[12,14,3],[50,8,2.6],[88,14,3],[30,28,2.2],[70,26,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<OMAART*/
+  if(id==='erstschnee') return `<div class="snwartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 32%,#ffffff 0,#dce9f8 46%,#7fa4d8 98%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:30%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#ffffff,#d0def2)"></div>`+
+    `<div class="tp2 snwpm nase topf besen" style="left:67%;top:55%;width:36%">${snwPummelSVG()}</div>`+
+    `<div class="tp2 chr eef tw-m tw-s tw-b" data-mood="laugh" data-arm="up" style="left:29%;top:62%;width:42%"><div class="bb">${eefjeSVG()}<div class="tuiwear">${tuiWearSVG()}</div></div></div>`+
+    [[12,14,3.4],[48,8,2.6],[88,12,3],[30,30,2.2],[80,34,2.4],[60,22,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">❄</span>`).join('')+`</div>`+tw;/*<SNWART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -19995,6 +20496,8 @@ regTale2(ZHS2);
 regTale2(LWL2);
 /* Ehfje bei Oma und Opa: after the boring day, so the older lines keep their order in voice/clips.tsv */
 regTale2(OMA2);
+/* Ehfje und der erste Schnee: after the visit to Oma and Opa, so the older lines keep their order in voice/clips.tsv */
+regTale2(SNW2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
