@@ -5098,6 +5098,21 @@
      "say": "Karton"
     }
    ]
+  },
+  {
+   "id": "w_x074_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Zucker. Kanne.",
+   "items": [
+    {
+     "key": "wort_zucker",
+     "say": "Zucker"
+    },
+    {
+     "key": "wort_kanne",
+     "say": "Kanne"
+    }
+   ]
   }
  ]
 }
