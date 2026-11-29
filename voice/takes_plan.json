@@ -5087,6 +5087,17 @@
      "say": "Höhle"
     }
    ]
+  },
+  {
+   "id": "w_x073_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Karton.",
+   "items": [
+    {
+     "key": "wort_karton",
+     "say": "Karton"
+    }
+   ]
   }
  ]
 }
