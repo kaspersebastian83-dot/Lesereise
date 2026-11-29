@@ -19942,13 +19942,13 @@ const SNW2={id:'erstschnee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der
  {set:'snwgarten', dark:0, u:[6,76,14], ef:[18,68,26,'st'], papa:[73,59,24], boris:[38,82,17], fx:{snow:.3},
   p:[['baum','SNWTANNE',85,45,50,'snwtn'],['pummel','SNWPUMMEL',58,60,30,'snwpm nase topf besen'],['sb','SBALL',22.5,71,4.4,'snwsb']], front:['pummel','sb'],
   st:{efm:'happy',efa:'fwd',pam:'happy',paa:'dn',bom:'happy',tw:'m s b'},
-  x:[['w2','Daneben! Papa hat sich hinter Pummel versteckt. Jetzt flitzt er zum Baum. Noch einmal!'],['w3','Der Schneeball traf den Baum. Plumps! Und der Schnee fiel Papa schon wieder auf den Kopf. Noch einmal!']],
+  x:[['w2','Daneben! Papa versteckt sich hinter Pummel. Noch einmal!'],['w3','Plumps! Der Schnee fiel Papa schon wieder auf den Kopf! Noch einmal!']],
   enter(){ const S=TB.els.sb, E=TB.els.hexe; S.style.opacity=0;
     onPh('Schneeball durch',()=>{ const P=TB.els.papa, [x0,y0]=relEl(P.querySelector(':scope>.bb'),[.8,.3]), [x1,y1]=relEl(E.querySelector(':scope>.bb'),[.5,.1]); famArm('papa','up'); snwWirf(x0,y0,x1,y1,800,()=>{ snwKappe('hexe'); mood('hexe','oh'); }); });
     onPh('Mütze',()=>{ mood('papa','laugh'); famArm('papa','dn'); });
     talk('papa','Schneeballschlacht','rief Papa'); onPh('Schneeballschlacht',()=>{ famArm('papa','up'); mood('hexe','laugh'); snwKappeWeg('hexe'); });
     onPh('Jetzt bist',()=>{ famArm('papa','dn'); efArm('fwd'); S.style.transition='opacity .4s'; S.style.opacity=1; sqs(S); });
-    onPh('Jetzt flitzt',()=>snwPapaBaum(700),'w2'); onPh('Noch einmal',()=>{ snwKappeWeg('papa'); const P=TB.els.papa; famArm('papa','up'); mood('papa','laugh'); bubble('hihi!',...relEl(P,[.5,0]),3.2,'#e0ffd8'); },'w3'); },
+    onPh('Noch einmal',()=>{ snwPapaBaum(700); if(TB.live&&!TB.autoing) arm2(); },'w2'); onPh('Noch einmal',()=>{ if(TB.live&&!TB.autoing) arm2(); snwKappeWeg('papa'); const P=TB.els.papa; famArm('papa','up'); mood('papa','laugh'); bubble('hihi!',...relEl(P,[.5,0]),3.2,'#e0ffd8'); },'w3'); },
   ready(){ efReady(); const S=TB.els.sb; S.style.opacity=1; efArm('fwd'); famArm('papa','dn'); mood('papa','happy'); snwKappeWeg('hexe'); },
   a:{t:'flick',id:'sb',at:[.5,.5],n:3,wait:900,w:'BALL'},
   h:'Leg den Finger auf den Schneeball und wisch schnell nach oben!',
