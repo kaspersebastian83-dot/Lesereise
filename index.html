@@ -2229,6 +2229,29 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.lwlpf{filter:none} .tp2.lwlbg{opacity:0;transition:opacity 2.4s;filter:none} .tp2.lwlbg.on{opacity:.85}
 .lwlclip{transition:background-color .4s} .lwlkt.lwlpuppen .lwlclip{background:linear-gradient(180deg,#5a3c22,#7a5432)}
 /*<LANGEWEILECSS*/
+/*OMAOPACSS>*/
+/* Ehfje bei Oma und Opa (all classes start with "oma") */
+.famp[data-arm=mund] .arm-mund,.famp[data-arm=stirn] .arm-stirn{display:inline}
+.omaf .omaschz{display:none} .omaf.schuerze .omaschz{display:inline}
+.omapa .omabrs{display:none} .omapa.brstirn .omabrs{display:inline} .omapa.brstirn .omabra,.omapa.brweg .omabra,.omapa.brweg .omabrs{display:none}
+.omapa .omanebel{opacity:0;transition:opacity .7s} .omapa.brnebel .omanebel{opacity:.92}
+.omapa .omateig,.omapa .omaerd{display:none} .omapa.teigbart .omateig,.omapa.erdbeer .omaerd{display:inline}
+.tp2.omahs{filter:drop-shadow(0 1vh 1.4vh rgba(0,0,0,.2))} .omahs.omaabd .omawin{fill:#ffd87a} .omahs.omaabd svg{filter:brightness(.88) saturate(1.1)}
+.omatuer{filter:none!important} .omatuer .omadb{transform-box:view-box;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.3,1.15,.5,1)}
+.omatuer.auf .omadb{transform:scaleX(.16) skewY(-10deg)}
+.omatuer .omaklopfer{transform-box:fill-box;transform-origin:50% 0} .omatuer .omaklopfer.omakl{animation:omakl .35s ease-out} @keyframes omakl{30%{transform:rotate(-24deg) translateY(1px)}}
+.tp2.omatt,.tp2.omakc,.tp2.omaeg,.tp2.omakn,.tp2.omasch,.tp2.omarz,.tp2.omafm,.tp2.omatb{filter:drop-shadow(0 .5vh .7vh rgba(0,0,0,.2))}
+.tp2.omats,.tp2.omaut,.tp2.omast,.tp2.omapk,.tp2.omaubr{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.2))}
+.omats .omatee{opacity:var(--lv,0);transition:opacity .2s}
+.omakc .omabk{opacity:var(--bk,0);transition:opacity 1s} .omakc .omasahne{opacity:0;transition:opacity .8s} .omakc.sahne .omasahne{opacity:1}
+.omakc .oe{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-10px) scale(.4);transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.omakc.e0 .oe0,.omakc.e1 .oe1,.omakc.e2 .oe2,.omakc.e3 .oe3,.omakc.e4 .oe4{opacity:1;transform:none} .omakc .omapud{display:none}
+.tp2.omapt{opacity:0;transition:opacity .4s;filter:drop-shadow(0 0 1vh rgba(255,120,150,.8))} .tp2.omapt.on{opacity:1} .omapt.on svg{animation:omapuls 1.3s ease-in-out infinite} @keyframes omapuls{50%{transform:scale(1.18)}}
+.tp2.omafb{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.25))}
+.omaroom .omapend,.omaroom .omapend2{transform-box:fill-box;transform-origin:50% 0;animation:omapend 1.5s ease-in-out infinite alternate} @keyframes omapend{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.omaubr{rotate:-18deg} .omaubr svg{animation:omawack 2.4s ease-in-out infinite} @keyframes omawack{50%{transform:rotate(6deg)}}
+.omaartx .tp2{position:absolute} .omaartx .famp>.bb,.omaartx .eef>.bb{animation:none}
+/*<OMAOPACSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -18863,6 +18886,664 @@ const LWL2={id:'langeweile', v2:true, eef:1, fam:1, dur:{}, title:'Eefje hat Lan
 function lwlFlausch(x){ lwlNoise(x,.07,900,400,260,"lowpass"); }
 function lwlBums(x){ lwlTone(x,140,55,360,.16,'sine'); lwlNoise(x,.09,500,150,260,'lowpass'); }
 /*<LANGEWEILE*/
+/*OMAOPA>*/
+/* ================= Ehfje bei Oma und Opa: drawn cast, rooms, props, sets, sounds and helpers (all classes and helpers start with "oma";
+   checked: no oma… name existed before) ================= */
+
+/* ---------- Oma Barbara: grey curls with a little bun on top, round purple glasses, a blue flowered dress with a pink cardigan and a
+   string of pearls; the white apron (.omaschz) shows with .schuerze on the figure. Same drawing style and size as mamaSVG
+   (viewBox 0 0 160 260, feet at y≈252, head centre 80,42). data-arm dn | up | hold | hug | wide. Moods smile, happy, oh, laugh ---------- */
+function omaSVG(){ const id='om'+(++LANC), K='#f8d8c2', KS='#c99a7a', H='#d2d2dc', HD='#8e8e9e', D='#6a8ad0', DD='#3a5498', C='#f08aac', CD='#b84a72', E='#2a1a2e';
+  const arm=(d,hx,hy)=>`<path d="${d}" stroke="${CD}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${C}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="5.6" fill="${K}" stroke="${KS}" stroke-width="2"/>`;
+  const fl=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g fill="#fff"><circle cx="0" cy="-3.4" r="2.6"/><circle cx="3.2" cy="-1" r="2.6"/><circle cx="2" cy="2.8" r="2.6"/><circle cx="-2" cy="2.8" r="2.6"/><circle cx="-3.2" cy="-1" r="2.6"/></g><circle r="1.7" fill="#ffd84a"/></g>`;
+  return `<svg viewBox="0 0 160 260" style="overflow:visible"><defs><clipPath id="${id}k"><path d="M56 112 Q50 152 38 198 Q80 210 122 198 Q110 152 104 112Z"/></clipPath></defs>
+  <ellipse class="famsh" cx="80" cy="253" rx="34" ry="5" fill="rgba(0,0,0,.16)"/>
+  <g><path d="M71 196 V244" stroke="${KS}" stroke-width="10" stroke-linecap="round"/><path d="M71 196 V244" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
+   <path d="M89 196 V244" stroke="${KS}" stroke-width="10" stroke-linecap="round"/><path d="M89 196 V244" stroke="${K}" stroke-width="7" stroke-linecap="round"/>
+   <path d="M60 244 Q60 253 71 253 L81 252 Q83 247 79 243Z" fill="#8a4a8a" stroke="#4a1e4a" stroke-width="2"/><path d="M100 244 Q100 253 89 253 L79 252 Q77 247 81 243Z" fill="#8a4a8a" stroke="#4a1e4a" stroke-width="2"/></g>
+  <path d="M63 70 Q80 64 97 70 L103 112 Q110 152 122 198 Q80 210 38 198 Q50 152 57 112Z" fill="${D}" stroke="${DD}" stroke-width="3" stroke-linejoin="round"/>
+  <g clip-path="url(#${id}k)">${[[62,128,.9],[86,122,.8],[100,142,.9],[70,150,1],[94,166,.9],[58,174,1],[80,184,.9],[110,186,.8],[48,192,.8]].map(([x,y,s])=>fl(x,y,s)).join('')}</g>
+  <path d="M40 196 Q80 208 120 196" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round" opacity=".8"/>
+  <g class="omaschz"><path d="M62 104 Q80 100 98 104 L106 186 Q80 196 54 186Z" fill="#fffdf8" stroke="#d8c8c0" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M54 186 Q80 196 106 186" fill="none" stroke="#f08aac" stroke-width="3.4" stroke-dasharray="4 3"/><path d="M57 112 Q80 118 103 112" stroke="#f08aac" stroke-width="3" fill="none"/>
+   <path d="M80 148 C72 142 66 136 70 130 C73 126 78 128 80 132 C82 128 87 126 90 130 C94 136 88 142 80 148Z" fill="#ff8ab0" stroke="#c84a72" stroke-width="1.6"/></g>
+  <path d="M63 70 Q58 92 57 112 L62 196 Q52 196 44 194 Q52 150 56 112 Q57 88 63 70Z" fill="${C}" stroke="${CD}" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M97 70 Q102 92 103 112 L98 196 Q108 196 116 194 Q108 150 104 112 Q103 88 97 70Z" fill="${C}" stroke="${CD}" stroke-width="2.6" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="${CD}" stroke-width="1"><circle cx="63" cy="120" r="2.2"/><circle cx="62" cy="140" r="2.2"/><circle cx="61" cy="160" r="2.2"/></g>
+  <path d="M70 69 Q80 80 90 69" fill="none" stroke="${DD}" stroke-width="2"/>
+  <g class="arm arm-dn">${arm('M62 78 Q50 112 54 142',54,144)}${arm('M98 78 Q110 112 106 142',106,144)}</g>
+  <g class="arm arm-up">${arm('M62 78 Q50 112 54 142',54,144)}${arm('M98 78 Q120 66 124 38',124,35)}</g>
+  <g class="arm arm-hold">${arm('M62 78 Q56 116 74 146',74,148)}${arm('M98 78 Q108 116 90 148',90,150)}</g>
+  <g class="arm arm-hug">${arm('M62 78 Q58 112 82 120',82,120)}${arm('M98 78 Q104 112 88 124',88,124)}</g>
+  <g class="arm arm-wide">${arm('M62 78 Q40 86 28 66',26,64)}${arm('M98 78 Q120 86 132 66',134,64)}</g>
+  <rect x="74" y="56" width="12" height="14" rx="4" fill="${K}" stroke="${KS}" stroke-width="2"/>
+  <g fill="#fffaf0" stroke="#c8b8c8" stroke-width=".8">${[0,1,2,3,4,5,6,7,8].map(i=>{ const a=Math.PI*(.12+i*.095); return `<circle cx="${(80-Math.cos(a)*15).toFixed(1)}" cy="${(64+Math.sin(a)*7).toFixed(1)}" r="2.3"/>`; }).join('')}</g>
+  <g class="hd">
+   <circle cx="80" cy="15" r="9.5" fill="${H}" stroke="${HD}" stroke-width="2.2"/><path d="M73 13 Q80 9 87 13" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+   <circle cx="80" cy="42" r="22" fill="${K}" stroke="${KS}" stroke-width="2.6"/>
+   <path d="M57 48 Q50 42 54 34 Q52 26 60 22 Q62 14 72 16 Q78 10 86 15 Q96 12 99 21 Q108 24 106 33 Q110 41 103 48 Q101 36 92 31 Q82 27 72 30 Q61 34 57 48Z" fill="${H}" stroke="${HD}" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M62 30 q3 -4 7 -2 M76 22 q4 -3 8 0 M92 25 q4 -1 6 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
+   <circle cx="58" cy="51" r="2.4" fill="#fffaf0" stroke="#c8b8c8" stroke-width=".8"/><circle cx="102" cy="51" r="2.4" fill="#fffaf0" stroke="#c8b8c8" stroke-width=".8"/>
+   <g class="blush"><ellipse cx="66" cy="52" rx="4.6" ry="2.8" fill="#ff8aa0" opacity=".55"/><ellipse cx="94" cy="52" rx="4.6" ry="2.8" fill="#ff8aa0" opacity=".55"/></g>
+   <g class="ey ey-o"><ellipse cx="72" cy="43" rx="3" ry="3.9" fill="${E}"/><ellipse cx="88" cy="43" rx="3" ry="3.9" fill="${E}"/><circle cx="73.1" cy="41.6" r="1.2" fill="#fff"/><circle cx="89.1" cy="41.6" r="1.2" fill="#fff"/></g>
+   <g class="ey ey-j" fill="none" stroke="${E}" stroke-width="2.4" stroke-linecap="round"><path d="M68 44 q4 -5 8 0"/><path d="M84 44 q4 -5 8 0"/></g>
+   <g class="ey ey-w"><circle cx="72" cy="43" r="4.2" fill="#fff" stroke="${KS}" stroke-width="1.2"/><circle cx="88" cy="43" r="4.2" fill="#fff" stroke="${KS}" stroke-width="1.2"/><circle cx="72" cy="44" r="2.4" fill="${E}"/><circle cx="88" cy="44" r="2.4" fill="${E}"/></g>
+   <path d="M62 45 l-2.6 1.4 M62 48 l-2.6 .4 M98 45 l2.6 1.4 M98 48 l2.6 .4" stroke="${KS}" stroke-width="1.1" stroke-linecap="round"/>
+   <g class="omabr" fill="rgba(255,255,255,.2)" stroke="#8a3a9a" stroke-width="2.2"><circle cx="72" cy="43" r="7.6"/><circle cx="88" cy="43" r="7.6"/><path d="M79.6 42 Q80 39.6 80.4 42" fill="none"/><path d="M64.4 42 L58 40 M95.6 42 L102 40" fill="none"/></g>
+   <path d="M66 34 Q72 32 76 34 M84 34 Q88 32 94 34" fill="none" stroke="${HD}" stroke-width="1.8" stroke-linecap="round"/>
+   <ellipse cx="80" cy="49" rx="2.1" ry="1.6" fill="#e0a088"/>
+   <path class="m m-smile" d="M74 55 q6 5 12 0" fill="none" stroke="#b03a52" stroke-width="2.4" stroke-linecap="round"/>
+   <ellipse class="m m-oh" cx="80" cy="57" rx="3" ry="3.6" fill="#8a2a3a"/>
+   <path class="m m-laugh" d="M73 54 Q80 64 87 54Z" fill="#8a2a3a" stroke="#b03a52" stroke-width="1.8" stroke-linejoin="round"/>
+   <ellipse class="mo" cx="80" cy="56" rx="3.8" ry="3.4" fill="#8a2a3a"/></g></svg>`; }
+
+/* ---------- Opa Herbert: light brown hair with a side parting, a big moustache, square brown glasses, a light blue shirt with a
+   rust-coloured knitted vest, grey trousers. viewBox 0 0 160 260 like papaSVG. data-arm dn | up | hold | hug | wide | mund (hand at
+   his mouth) | stirn (hand up at his forehead). His glasses: on his nose by default, .brstirn = pushed up onto his forehead,
+   .brweg = gone (the unicorn has them), .brnebel = fogged up by the hot tea. .teigbart = batter in his moustache, .erdbeer = a
+   strawberry in his hand ---------- */
+function opaBrilleG(y){ return `<g fill="rgba(255,255,255,.22)" stroke="#6a4222" stroke-width="2.6" stroke-linejoin="round"><rect x="63.5" y="${y-6}" width="15" height="12" rx="3.6"/><rect x="81.5" y="${y-6}" width="15" height="12" rx="3.6"/>
+  <path d="M78.5 ${y-1.5} Q80 ${y-4} 81.5 ${y-1.5}" fill="none"/><path d="M63.5 ${y-2} L57 ${y-4} M96.5 ${y-2} L103 ${y-4}" fill="none"/></g>
+  <g class="omanebel" fill="#f4f8fc" opacity=".92"><rect x="64.8" y="${y-4.7}" width="12.4" height="9.4" rx="2.8"/><rect x="82.8" y="${y-4.7}" width="12.4" height="9.4" rx="2.8"/></g>
+  <path d="M66 ${y-3} l4 -1.6 M84 ${y-3} l4 -1.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`; }
+function opaSVG(){ const id='op'+(++LANC), K='#f2c8a8', KS='#c08a6a', H='#c89c66', HD='#7a5630', S='#d2e4f6', SD='#7a98be', V='#c0663a', VD='#7a3a1c', T='#6e7280', TD='#3e424e', E='#2a1a2e';
+  const arm=(d,hx,hy)=>`<path d="${d}" stroke="${SD}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${S}" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="${hx}" cy="${hy}" r="6" fill="${K}" stroke="${KS}" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 160 260" style="overflow:visible"><defs><pattern id="${id}v" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="${V}"/><path d="M0 7 L7 0 L14 7 L7 14Z" fill="none" stroke="#e08a5a" stroke-width="1.6"/><circle cx="7" cy="7" r="1.6" fill="#f0b48a"/></pattern></defs>
+  <ellipse class="famsh" cx="80" cy="253" rx="38" ry="5" fill="rgba(0,0,0,.16)"/>
+  <path d="M58 148 L55 238 L77 238 L80 170 L83 238 L105 238 L102 148Z" fill="${T}" stroke="${TD}" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M68 172 V234 M92 172 V234" stroke="${TD}" stroke-width="1.4" opacity=".45"/>
+  <path d="M52 236 Q50 252 62 252 L80 252 Q82 244 76 236Z" fill="#5a3418" stroke="#2e1a08" stroke-width="2.2"/><path d="M108 236 Q110 252 98 252 L80 252 Q78 244 84 236Z" fill="#5a3418" stroke="#2e1a08" stroke-width="2.2"/>
+  <path d="M55 70 Q80 61 105 70 L109 150 Q80 158 51 150Z" fill="${S}" stroke="${SD}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M60 74 Q70 92 80 98 Q90 92 100 74 L106 150 Q80 158 54 150Z" fill="url(#${id}v)" stroke="${VD}" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M54 146 Q80 154 106 146" fill="none" stroke="${VD}" stroke-width="4" stroke-dasharray="2 2.6"/>
+  <g fill="#f4e0c8" stroke="${VD}" stroke-width="1"><circle cx="80" cy="108" r="2.2"/><circle cx="80" cy="122" r="2.2"/><circle cx="80" cy="136" r="2.2"/></g>
+  <path d="M72 66 L80 80 L88 66" fill="${S}" stroke="${SD}" stroke-width="2.4" stroke-linejoin="round"/><path d="M80 80 L76 92 L80 98 L84 92Z" fill="#3a5aa8" stroke="#22386e" stroke-width="1.6"/>
+  <g class="arm arm-dn">${arm('M57 76 Q44 112 48 142',48,145)}${arm('M103 76 Q116 112 112 142',112,145)}</g>
+  <g class="arm arm-up">${arm('M57 76 Q44 112 48 142',48,145)}${arm('M103 76 Q124 62 128 34',128,31)}</g>
+  <g class="arm arm-hold">${arm('M57 76 Q50 116 72 146',72,148)}${arm('M103 76 Q110 116 88 148',88,150)}</g>
+  <g class="arm arm-hug">${arm('M57 76 Q50 114 74 124',74,124)}${arm('M103 76 Q112 114 88 128',88,128)}</g>
+  <g class="arm arm-wide">${arm('M57 76 Q36 84 24 64',22,62)}${arm('M103 76 Q124 84 136 64',138,62)}</g>
+  <g class="arm arm-mund">${arm('M57 76 Q44 112 48 142',48,145)}${arm('M103 76 Q116 104 96 72 Q92 64 90 60',89,58)}</g>
+  <g class="arm arm-stirn">${arm('M57 76 Q44 112 48 142',48,145)}${arm('M103 76 Q120 70 108 40 Q104 30 96 26',94,25)}</g>
+  <g class="omaerd"><g transform="translate(89 52)"><path d="M0 -6 C6 -6 8 0 6 5 C4 10 -4 10 -6 5 C-8 0 -6 -6 0 -6Z" fill="#ff4a5a" stroke="#b81e30" stroke-width="1.4"/><path d="M-4 -6 L0 -10 L4 -6 L0 -4Z" fill="#4aa84a"/></g></g>
+  <rect x="73" y="54" width="14" height="14" rx="4" fill="${K}" stroke="${KS}" stroke-width="2"/>
+  <g class="hd"><circle cx="80" cy="40" r="23" fill="${K}" stroke="${KS}" stroke-width="2.6"/>
+   <path d="M57 38 Q55 13 80 13 Q106 13 103 38 Q101 30 96 26 Q90 22 84 25 Q76 19 68 22 Q60 26 57 38Z" fill="${H}" stroke="${HD}" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M66 18 Q60 24 60 32" fill="none" stroke="#e8c494" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M84 25 Q80 18 74 16" fill="none" stroke="${HD}" stroke-width="1.6" stroke-linecap="round"/>
+   <path d="M57 38 Q56 46 59 50 L61 40Z M103 38 Q104 46 101 50 L99 40Z" fill="${H}" stroke="${HD}" stroke-width="1.6" stroke-linejoin="round"/>
+   <ellipse cx="57" cy="44" rx="3.4" ry="5" fill="${K}" stroke="${KS}" stroke-width="1.8"/><ellipse cx="103" cy="44" rx="3.4" ry="5" fill="${K}" stroke="${KS}" stroke-width="1.8"/>
+   <g class="blush"><ellipse cx="66" cy="48" rx="4.4" ry="2.6" fill="#ff8aa0" opacity=".45"/><ellipse cx="94" cy="48" rx="4.4" ry="2.6" fill="#ff8aa0" opacity=".45"/></g>
+   <g class="ey ey-o"><ellipse cx="71" cy="40" rx="3" ry="3.8" fill="${E}"/><ellipse cx="89" cy="40" rx="3" ry="3.8" fill="${E}"/><circle cx="72.2" cy="38.6" r="1.2" fill="#fff"/><circle cx="90.2" cy="38.6" r="1.2" fill="#fff"/></g>
+   <g class="ey ey-j" fill="none" stroke="${E}" stroke-width="2.4" stroke-linecap="round"><path d="M67 41 q4 -5 8 0"/><path d="M85 41 q4 -5 8 0"/></g>
+   <g class="ey ey-w"><circle cx="71" cy="40" r="4.2" fill="#fff" stroke="${KS}" stroke-width="1.2"/><circle cx="89" cy="40" r="4.2" fill="#fff" stroke="${KS}" stroke-width="1.2"/><circle cx="71" cy="41" r="2.4" fill="${E}"/><circle cx="89" cy="41" r="2.4" fill="${E}"/></g>
+   <path d="M61 41 l-2.6 1.2 M61 44 l-2.6 .4 M99 41 l2.6 1.2 M99 44 l2.6 .4" stroke="${KS}" stroke-width="1.1" stroke-linecap="round"/>
+   <path d="M65 32 Q71 29 76 32 M84 32 Q89 29 95 32" fill="none" stroke="${HD}" stroke-width="2.8" stroke-linecap="round"/>
+   <g class="omabra">${opaBrilleG(40)}</g><g class="omabrs">${opaBrilleG(23)}</g>
+   <ellipse cx="80" cy="47" rx="3.4" ry="2.6" fill="#e0a084" stroke="${KS}" stroke-width="1"/>
+   <path class="m m-smile" d="M75 57.5 q5 3.6 10 0" fill="none" stroke="${E}" stroke-width="2.2" stroke-linecap="round"/>
+   <ellipse class="m m-oh" cx="80" cy="58.5" rx="3" ry="3.4" fill="#7a2a2a"/>
+   <path class="m m-laugh" d="M73.5 56 Q80 65 86.5 56Z" fill="#7a2a2a" stroke="${E}" stroke-width="1.8" stroke-linejoin="round"/>
+   <ellipse class="mo" cx="80" cy="58" rx="3.6" ry="3.2" fill="#7a2a2a"/>
+   <path d="M64 53 Q66 48 72 49 Q77 48 80 51 Q83 48 88 49 Q94 48 96 53 Q97 57 92 56 Q88 54 84 55.5 Q80 54 76 55.5 Q72 54 68 56 Q63 57 64 53Z" fill="${H}" stroke="${HD}" stroke-width="1.8" stroke-linejoin="round"/>
+   <path d="M69 52 q3 -1.4 6 0 M85 52 q3 -1.4 6 0" fill="none" stroke="#e8c494" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+   <g class="omateig" fill="#f6d68a" stroke="#d0a650" stroke-width="1"><ellipse cx="70" cy="55" rx="4" ry="2.4"/><ellipse cx="79" cy="56" rx="3.4" ry="2"/><ellipse cx="89" cy="55" rx="4.2" ry="2.4"/><circle cx="74" cy="58" r="1.4"/></g></g></svg>`; }
+/* his glasses on their own (on the unicorn's horn in scene 4). viewBox 50 10 60 20 */
+function opaBrilleSVG(){ return `<svg viewBox="54 30 52 20" style="overflow:visible">${opaBrilleG(40)}</svg>`; }
+
+/* ---------- Oma's house: a cosy cottage with a red tile roof, a chimney, green shutters with flower boxes, a climbing rose and a
+   bench. The doorway (dark warm hall behind the door) is at x 128..172, y 200..284; the door itself is a separate prop on top of it.
+   With .abend the windows glow. viewBox 0 0 300 300 ---------- */
+const OMADOOR=[150/300,243/300,46/300];
+function omaHausSVG(){ const id='oh'+(++LANC), r=seeded(5101);
+  let tiles=''; for(let row=0;row<7;row++){ const y=46+row*15, w=94+row*25; for(let i=0;i<=Math.ceil(w*2/22);i++){ const x=150-w+i*22+(row%2)*11; if(x<150-w-4||x>150+w+4) continue; tiles+=`<path d="M${x} ${y} q11 12 22 0" />`; } }
+  const win=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-24" y="-26" width="48" height="52" rx="4" fill="#fff4dc" stroke="#e8dcc4" stroke-width="2"/>
+    <rect class="omawin" x="-19" y="-21" width="38" height="42" rx="3" fill="url(#${id}g)"/><path d="M0 -21 V21 M-19 0 H19" stroke="#fff" stroke-width="3.4"/>
+    <path d="M-19 -21 Q-6 -4 -19 21Z M19 -21 Q6 -4 19 21Z" fill="#fff" opacity=".85"/><path d="M-19 -21 Q-6 -4 -19 21 M19 -21 Q6 -4 19 21" fill="none" stroke="#e8dce8" stroke-width="1.4"/>
+    <rect x="-40" y="-27" width="15" height="54" rx="3" fill="#4a9a6a" stroke="#2a6a44" stroke-width="2"/><rect x="25" y="-27" width="15" height="54" rx="3" fill="#4a9a6a" stroke="#2a6a44" stroke-width="2"/>
+    <path d="M-36 -18 h7 M-36 -6 h7 M-36 6 h7 M-36 18 h7 M29 -18 h7 M29 -6 h7 M29 6 h7 M29 18 h7" stroke="#2a6a44" stroke-width="1.6"/>
+    <path d="M-33 -4 C-35 -8 -30 -10 -32 -6 M33 -4 C35 -8 30 -10 32 -6" fill="none"/><path d="M-36 0 Q-32.5 -6 -29 0 Q-32.5 4 -36 0Z M29 0 Q32.5 -6 36 0 Q32.5 4 29 0Z" fill="#ffd84a" opacity=".85"/>
+    <rect x="-30" y="27" width="60" height="12" rx="3" fill="#b8764a" stroke="#7a4a2a" stroke-width="2"/>
+    ${[-22,-11,0,11,22].map((fx,i)=>`<circle cx="${fx}" cy="24" r="5.4" fill="${['#ff4a5a','#ff7aa8','#ff4a5a','#ff9a3a','#ff4a5a'][i]}" stroke="rgba(0,0,0,.2)" stroke-width="1"/><circle cx="${fx}" cy="24" r="1.8" fill="#ffe27a"/>`).join('')}
+    <g fill="#4aa84a"><ellipse cx="-27" cy="27" rx="5" ry="2.6"/><ellipse cx="-5" cy="28" rx="5" ry="2.6"/><ellipse cx="16" cy="28" rx="5" ry="2.6"/><ellipse cx="28" cy="27" rx="4" ry="2.4"/></g></g>`;
+  let roses=''; for(let i=0;i<14;i++){ const t=i/13, x=58-Math.sin(t*3)*8+r()*6, y=286-t*150+r()*6; roses+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(5+r()*2).toFixed(1)}" fill="${['#ff5a7a','#ff8aa8','#ff4a6a'][i%3]}" stroke="#c82a4a" stroke-width="1.2"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2" fill="#ffd0d8"/>`; }
+  let leaves=''; for(let i=0;i<26;i++){ const t=i/25, x=58-Math.sin(t*3)*8+(r()-.5)*18, y=290-t*160+(r()-.5)*10; leaves+=`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="5.4" ry="3" transform="rotate(${(r()*180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }
+  return `<svg viewBox="0 0 300 300" style="overflow:visible"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ad0f4"/><stop offset="1" stop-color="#d8eefc"/></linearGradient>
+    <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd890"/><stop offset="1" stop-color="#e8a050"/></linearGradient>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6e6"/><stop offset="1" stop-color="#f2e2c6"/></linearGradient></defs>
+   <ellipse cx="150" cy="292" rx="150" ry="9" fill="rgba(0,0,0,.18)"/>
+   <rect x="196" y="22" width="26" height="52" fill="#c8664a" stroke="#7a3422" stroke-width="3"/><rect x="192" y="16" width="34" height="10" rx="2" fill="#a84a34" stroke="#7a3422" stroke-width="3"/>
+   <path d="M206 30 h8 M200 42 h10 M210 54 h8" stroke="#a84a34" stroke-width="2"/>
+   <rect x="34" y="138" width="232" height="152" fill="url(#${id}w)" stroke="#b8a07a" stroke-width="4"/>
+   <path d="M34 280 H266" stroke="#d8c8a8" stroke-width="3"/><g stroke="#e2d2b2" stroke-width="2" opacity=".8"><path d="M50 160 h22 M228 170 h20 M60 262 h18 M236 250 h16 M110 150 h14"/></g>
+   <path d="M150 28 L20 146 Q150 132 280 146Z" fill="#e05a3a" stroke="#8a2a1a" stroke-width="5" stroke-linejoin="round"/>
+   <clipPath id="${id}r"><path d="M150 28 L20 146 Q150 132 280 146Z"/></clipPath><g fill="none" stroke="#b83a24" stroke-width="2.4" opacity=".8" clip-path="url(#${id}r)">${tiles}</g>
+   <path d="M150 28 L20 146 Q150 132 280 146Z" fill="none" stroke="#8a2a1a" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M12 150 Q150 128 288 150" stroke="#8a2a1a" stroke-width="8" fill="none" stroke-linecap="round"/>
+   <g transform="translate(150 86)"><circle r="18" fill="#fff4dc" stroke="#e8dcc4" stroke-width="2"/><circle class="omawin" r="14" fill="url(#${id}g)"/><path d="M0 -14 V14 M-14 0 H14" stroke="#fff" stroke-width="3"/></g>
+   ${win(88,196)}${win(222,196)}
+   <path d="M120 284 V214 Q120 194 150 192 Q180 194 180 214 V284Z" fill="#e8dcc4" stroke="#b8a07a" stroke-width="3"/>
+   <path d="M128 284 V216 Q128 202 150 200 Q172 202 172 216 V284Z" fill="url(#${id}h)"/>
+   <g opacity=".55"><path d="M136 284 L146 220 H154 L164 284Z" fill="#fff2c8"/><rect x="138" y="232" width="24" height="16" rx="3" fill="#c8764a"/><circle cx="150" cy="222" r="5" fill="#fff6d8"/></g>
+   <path d="M114 290 H186 L182 284 H118Z" fill="#a8a0a0" stroke="#6a6464" stroke-width="2"/>
+   <rect x="126" y="286" width="48" height="6" rx="2" fill="#c8a06a" stroke="#8a643a" stroke-width="1.6"/>
+   <path d="M150 182 V176" stroke="#5a4a3a" stroke-width="2"/><g transform="translate(150 186)"><path d="M-9 -4 Q0 -12 9 -4 L7 6 H-7Z" fill="#ffe8a0" stroke="#8a6a3a" stroke-width="2"/></g>
+   <g fill="#3e8a3e">${leaves}</g><path d="M60 290 Q50 220 64 140" stroke="#5a7a2a" stroke-width="4" fill="none"/>${roses}
+   <g transform="translate(240 274)"><rect x="-30" y="-14" width="60" height="8" rx="3" fill="#c8a06a" stroke="#7a5a3a" stroke-width="2"/><rect x="-30" y="-28" width="60" height="7" rx="3" fill="#c8a06a" stroke="#7a5a3a" stroke-width="2"/>
+    <path d="M-24 -6 V14 M24 -6 V14 M-24 -21 V-14 M24 -21 V-14" stroke="#7a5a3a" stroke-width="4" stroke-linecap="round"/></g></svg>`; }
+/* the front door (round top, green, a brass knocker and a little window). When .auf it swings open on its left hinge. viewBox 0 0 46 84 */
+function omaTuerSVG(){ return `<svg viewBox="0 0 46 84" style="overflow:visible"><g class="omadb">
+   <path d="M1 84 V22 Q1 1 23 0 Q45 1 45 22 V84Z" fill="#3e8a5e" stroke="#1e5a3a" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M7 80 V48 H39 V80Z M7 42 V24 Q7 10 23 9 Q39 10 39 24 V42Z" fill="none" stroke="#2a6e48" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M12 26 Q12 15 23 14 Q34 15 34 26 V34 H12Z" fill="#ffe8a0" stroke="#2a6e48" stroke-width="1.8"/><path d="M23 14 V34 M12 26 H34" stroke="#2a6e48" stroke-width="1.4"/>
+   <circle cx="23" cy="50" r="3" fill="#e8b84a" stroke="#8a6a1a" stroke-width="1.4"/><circle class="omaklopfer" cx="23" cy="56" r="6" fill="none" stroke="#e8b84a" stroke-width="2.6"/>
+   <circle cx="38" cy="62" r="2.8" fill="#e8b84a" stroke="#8a6a1a" stroke-width="1.4"/><path d="M9 70 Q9 62 14 60" stroke="#6ab88a" stroke-width="1.6" fill="none" opacity=".7"/></g></svg>`; }
+
+/* ---------- Oma's kitchen: warm walls with a little flower wallpaper, a plate rack, a cuckoo clock, the window onto her garden with
+   red checked curtains and geraniums, blue-and-white tiles and a wooden floor. viewBox 0 0 1600 1000 (like eikRoomSVG) ---------- */
+function omaKuecheSVG(){ const id='ok'+(++LANC);
+  let pl=''; for(let i=0;i<14;i++) pl+=`<path d="M${i*120-40} 640 L${i*150-300} 1000"/>`;
+  let tl=''; for(let x=40;x<540;x+=40) for(let y=400;y<620;y+=40) tl+=`<rect x="${x}" y="${y}" width="40" height="40"/>${(x/40+y/40)%2?`<circle cx="${x+20}" cy="${y+20}" r="9" fill="none" stroke="#5a8ad8" stroke-width="3"/><path d="M${x+20} ${y+8} V${y+32} M${x+8} ${y+20} H${x+32}" stroke="#8ab0ea" stroke-width="2"/>`:''}`;
+  const plate=(x,c)=>`<circle cx="${x}" cy="210" r="40" fill="#fff" stroke="#8a9ab8" stroke-width="4"/><circle cx="${x}" cy="210" r="28" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="6 5"/><circle cx="${x}" cy="210" r="10" fill="${c}" opacity=".7"/>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs>
+   <pattern id="${id}p" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#fdf2dc"/>
+    <g transform="translate(20 20)"><circle r="5" fill="#a8c4f0"/><circle r="2" fill="#fff6c0"/></g><g transform="translate(60 60)"><circle r="5" fill="#f4a8c0"/><circle r="2" fill="#fff6c0"/></g>
+    <path d="M20 26 q4 8 0 14 M60 66 q-4 8 0 14" stroke="#9ac898" stroke-width="2" fill="none"/></pattern>
+   <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d89a5e"/><stop offset="1" stop-color="#b87a42"/></linearGradient>
+   <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ac0f4"/><stop offset="1" stop-color="#d4eefc"/></linearGradient>
+   <pattern id="${id}c" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#fff"/><rect width="18" height="18" fill="#e8445a"/><rect x="18" y="18" width="18" height="18" fill="#e8445a"/><rect x="18" width="18" height="18" fill="#f8b0b8"/><rect y="18" width="18" height="18" fill="#f8b0b8"/></pattern></defs>
+   <rect width="1600" height="1000" fill="url(#${id}p)"/>
+   <rect x="20" y="300" width="560" height="22" rx="6" fill="#b8784a" stroke="#7a4a2a" stroke-width="4"/>${plate(110,'#3a6ad8')}${plate(210,'#e8445a')}${plate(310,'#3a6ad8')}
+   <g transform="translate(420 250)"><rect x="-26" y="-40" width="52" height="88" rx="10" fill="#fff" stroke="#8a9ab8" stroke-width="4"/><rect x="-30" y="-50" width="60" height="16" rx="5" fill="#c8a06a" stroke="#7a5a3a" stroke-width="3"/><g transform="translate(0 6)"><circle r="12" fill="#a8c4f0"/><circle r="5" fill="#fff6c0"/></g></g>
+   <g transform="translate(500 262)"><rect x="-22" y="-28" width="44" height="66" rx="9" fill="#fff" stroke="#8a9ab8" stroke-width="4"/><rect x="-26" y="-36" width="52" height="13" rx="5" fill="#c8a06a" stroke="#7a5a3a" stroke-width="3"/><circle cx="0" cy="8" r="10" fill="#e8445a" opacity=".8"/></g>
+   <g stroke="#cfe0f6" stroke-width="2" fill="#fff">${tl}</g>
+   <g transform="translate(760 150)"><path d="M0 -70 L74 -14 L60 -14 L60 70 L-60 70 L-60 -14 L-74 -14Z" fill="#a86a3a" stroke="#5a3418" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-74 -14 L0 -70 L74 -14" fill="none" stroke="#4a8a4a" stroke-width="10" stroke-linecap="round"/><g fill="#5aa85a"><ellipse cx="-50" cy="-26" rx="12" ry="6" transform="rotate(30 -50 -26)"/><ellipse cx="50" cy="-26" rx="12" ry="6" transform="rotate(-30 50 -26)"/></g>
+    <rect x="-16" y="-42" width="32" height="24" rx="3" fill="#3a2414"/><circle cx="0" cy="22" r="38" fill="#fff8ea" stroke="#5a3418" stroke-width="4"/>
+    <g stroke="#5a3418" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{ const a=i*Math.PI/6; return `<path d="M${(Math.cos(a)*30).toFixed(1)} ${(22+Math.sin(a)*30).toFixed(1)} L${(Math.cos(a)*34).toFixed(1)} ${(22+Math.sin(a)*34).toFixed(1)}"/>`; }).join('')}</g>
+    <path d="M0 22 V0 M0 22 L18 30" stroke="#2a1a0a" stroke-width="5" stroke-linecap="round"/>
+    <g class="omapend"><path d="M0 70 V170" stroke="#c8962a" stroke-width="3"/><circle cx="0" cy="176" r="12" fill="#e8b84a" stroke="#8a6a1a" stroke-width="3"/></g>
+    <g stroke="#3a2414" stroke-width="2"><path d="M-24 70 V130 M24 70 V120"/></g><ellipse cx="-24" cy="140" rx="7" ry="14" fill="#6a4222"/><ellipse cx="24" cy="130" rx="7" ry="14" fill="#6a4222"/></g>
+   <rect x="960" y="150" width="440" height="330" rx="16" fill="url(#${id}s)" stroke="#a8784a" stroke-width="14"/>
+   <g><circle cx="1320" cy="220" r="34" fill="#fff2a0"/><circle cx="1320" cy="220" r="52" fill="#fff6c0" opacity=".4"/>
+    <path d="M1000 250 Q1030 230 1060 240 Q1080 222 1110 236 Q1130 234 1128 250Z" fill="#fff"/>
+    <path d="M966 400 Q1060 360 1180 384 Q1290 360 1394 392 V476 H966Z" fill="#5aa85a"/><path d="M966 430 Q1100 410 1394 436 V476 H966Z" fill="#4a944a"/>
+    ${[1000,1040,1090,1130,1250,1290,1340,1370].map((x,i)=>`<path d="M${x} 440 V${414-i%3*8}" stroke="#2e6e2e" stroke-width="3"/><circle cx="${x}" cy="${410-i%3*8}" r="9" fill="${['#ff6a8a','#ffd24a','#ff8a3a','#c87aff'][i%4]}"/>`).join('')}
+    <path d="M1200 476 V340 Q1200 300 1240 300 Q1280 300 1280 340 V476" fill="#a86a3a" opacity=".0"/></g>
+   <path d="M1180 150 V480 M960 315 H1400" stroke="#a8784a" stroke-width="10"/>
+   <path d="M944 142 Q1000 260 960 480 L930 480 L920 140Z M1416 142 Q1360 260 1400 480 L1430 480 L1440 140Z" fill="url(#${id}c)" stroke="#a82a3a" stroke-width="3"/>
+   <path d="M920 130 H1440" stroke="#8a5a2a" stroke-width="10" stroke-linecap="round"/>
+   <rect x="950" y="482" width="460" height="34" rx="8" fill="#b8764a" stroke="#7a4a2a" stroke-width="4"/>
+   ${[990,1050,1110,1170,1230,1290,1350].map((x,i)=>`<g transform="translate(${x} 470)"><circle r="17" fill="${['#ff4a5a','#ff7aa8','#ff4a5a'][i%3]}" stroke="rgba(0,0,0,.2)" stroke-width="2"/><circle r="6" fill="#ffe27a"/><ellipse cx="-16" cy="12" rx="12" ry="6" fill="#4aa84a"/><ellipse cx="16" cy="12" rx="12" ry="6" fill="#4aa84a"/></g>`).join('')}
+   <path d="M1160 0 V64" stroke="#8a6a4a" stroke-width="4"/><path d="M1104 110 Q1160 40 1216 110Z" fill="#f8b0b8" stroke="#c8506a" stroke-width="4"/><path d="M1104 110 Q1132 122 1160 110 Q1188 122 1216 110" fill="none" stroke="#fff" stroke-width="4"/>
+   <ellipse class="omalampe" cx="1160" cy="130" rx="160" ry="60" fill="#fff2b0" opacity=".25"/>
+   <rect x="0" y="626" width="1600" height="22" fill="#e8c8a0"/><rect y="640" width="1600" height="360" fill="url(#${id}f)"/>
+   <g stroke="#a86a32" stroke-width="3" opacity=".55">${pl}</g></svg>`; }
+
+/* ---------- Oma's parlour ("die gute Stube"): rose striped wallpaper, wood panelling, a tall old grandfather clock, Ehfje's unicorn
+   drawing in a golden frame, a window with lace curtains, a fringed floor lamp and a round red rug. viewBox 0 0 1600 1000 ---------- */
+function omaStubeSVG(){ const id='os'+(++LANC);
+  let pl=''; for(let i=0;i<14;i++) pl+=`<path d="M${i*120-40} 690 L${i*150-300} 1000"/>`;
+  let lace=''; for(let i=0;i<9;i++) lace+=`<circle cx="${1010+i*42}" cy="200" r="21"/>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs>
+   <pattern id="${id}p" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="#f7dde2"/><rect width="40" height="120" fill="#fbe8ec"/>
+    <g transform="translate(20 30)"><circle r="7" fill="#e88aa4"/><circle r="3" fill="#fff0f4"/><ellipse cx="-8" cy="8" rx="6" ry="3" fill="#9ac898" transform="rotate(30 -8 8)"/></g>
+    <g transform="translate(80 90)"><circle r="6" fill="#c8a0d8"/><circle r="2.6" fill="#fff0f4"/></g></pattern>
+   <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b87a48"/><stop offset="1" stop-color="#8a5430"/></linearGradient>
+   <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ac0f4"/><stop offset="1" stop-color="#e0f2fc"/></linearGradient>
+   <radialGradient id="${id}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e86a6a"/><stop offset=".7" stop-color="#c84a52"/><stop offset="1" stop-color="#a8323e"/></radialGradient>
+   <linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#e8a62a"/><stop offset="1" stop-color="#b8780e"/></linearGradient></defs>
+   <rect width="1600" height="1000" fill="url(#${id}p)"/>
+   <rect y="560" width="1600" height="130" fill="#c89a70"/><path d="M0 560 H1600" stroke="#8a5a34" stroke-width="10"/>
+   <g fill="none" stroke="#a87848" stroke-width="5">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${30+i*200}" y="584" width="160" height="84" rx="8"/>`).join('')}</g>
+   <g transform="translate(150 0)"><rect x="-70" y="150" width="140" height="520" rx="14" fill="#7a4628" stroke="#3e2210" stroke-width="6"/><path d="M-80 160 Q0 90 80 160Z" fill="#8a5430" stroke="#3e2210" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="0" cy="230" r="52" fill="#fff8ea" stroke="url(#${id}g)" stroke-width="10"/>
+    <g stroke="#3e2210" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{ const a=i*Math.PI/6; return `<path d="M${(Math.cos(a)*40).toFixed(1)} ${(230+Math.sin(a)*40).toFixed(1)} L${(Math.cos(a)*46).toFixed(1)} ${(230+Math.sin(a)*46).toFixed(1)}"/>`; }).join('')}</g>
+    <path d="M0 230 V196 M0 230 L22 242" stroke="#2a1a0a" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-44" y="310" width="88" height="300" rx="12" fill="#3a2414" stroke="url(#${id}g)" stroke-width="6"/>
+    <g class="omapend2"><path d="M0 318 V520" stroke="url(#${id}g)" stroke-width="5"/><circle cx="0" cy="540" r="26" fill="url(#${id}g)" stroke="#8a5a10" stroke-width="4"/><circle cx="-8" cy="532" r="7" fill="#fff6c0" opacity=".7"/></g>
+    <rect x="-80" y="660" width="160" height="22" rx="6" fill="#5a3418"/></g>
+   <g transform="translate(520 300)"><rect x="-118" y="-96" width="236" height="192" rx="10" fill="url(#${id}g)" stroke="#8a5a10" stroke-width="5"/><rect x="-100" y="-78" width="200" height="156" fill="#fffaf0"/>
+    <path d="M-100 78 Q-40 40 0 60 Q50 30 100 60 V78Z" fill="#9ad874"/><circle cx="66" cy="-46" r="16" fill="#ffd84a"/>
+    ${['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff'].map((c,i)=>`<path d="M${-80+i*8} 30 A${78-i*8} ${66-i*8} 0 0 1 ${76-i*8} 30" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join('')}
+    <g transform="translate(-4 -6)"><path d="M-40 30 Q-44 0 -20 -6 Q6 -12 20 0 Q40 -4 44 -20 L50 -2 Q44 10 34 12 L32 30 M-30 30 V44 M-14 30 V46 M14 30 V46 M30 30 V44" fill="#fff" stroke="#c8508a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+     <path d="M44 -20 L60 -46 L52 -16Z" fill="#ffd84a" stroke="#c8961a" stroke-width="2.4"/><circle cx="32" cy="-6" r="3" fill="#2a1a2e"/><path d="M-34 -2 Q-56 4 -60 28" stroke="#ff7ab8" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+    <path d="M-60 -60 l6 12 M-40 -66 l2 12" stroke="#6a8ae8" stroke-width="3" stroke-linecap="round"/></g>
+   <g transform="translate(760 250)"><ellipse rx="56" ry="68" fill="url(#${id}g)" stroke="#8a5a10" stroke-width="4"/><ellipse rx="44" ry="56" fill="#e8f0fa"/>
+    <path d="M-30 30 Q-30 -6 0 -10 Q30 -6 30 30 Q0 52 -30 30Z" fill="#c8664a"/><path d="M-34 -6 L0 -40 L34 -6Z" fill="#e05a3a"/><rect x="-8" y="8" width="16" height="22" fill="#3e8a5e"/></g>
+   <rect x="980" y="170" width="440" height="330" rx="16" fill="url(#${id}s)" stroke="#fff" stroke-width="14"/>
+   <g><circle cx="1340" cy="250" r="30" fill="#fff2a0"/><path d="M1010 270 Q1040 248 1070 258 Q1090 240 1120 254 Q1140 252 1138 268Z" fill="#fff"/>
+    <path d="M986 420 Q1100 380 1210 404 Q1310 384 1414 410 V494 H986Z" fill="#6ab86a"/><circle cx="1060" cy="400" r="46" fill="#4a9a4a"/><circle cx="1100" cy="384" r="34" fill="#5aaa5a"/><path d="M1076 430 V470" stroke="#6a4a2a" stroke-width="10"/></g>
+   <path d="M1200 170 V500 M980 330 H1420" stroke="#fff" stroke-width="10"/>
+   <g fill="#fff" stroke="#e8d0dc" stroke-width="3">${lace}</g><path d="M985 175 H1415 V200 H985Z" fill="#fff"/>
+   <path d="M970 160 Q1030 300 990 510 L950 510 L944 156Z M1430 160 Q1370 300 1410 510 L1450 510 L1456 156Z" fill="#fff" stroke="#e8d0dc" stroke-width="3" opacity=".95"/>
+   <g fill="none" stroke="#f0dce6" stroke-width="2.4"><path d="M960 220 Q975 300 966 420 M1440 220 Q1425 300 1434 420"/></g>
+   <path d="M930 150 H1470" stroke="#c8a06a" stroke-width="10" stroke-linecap="round"/>
+   <rect x="970" y="500" width="460" height="28" rx="8" fill="#fff" stroke="#d8c8c8" stroke-width="4"/>
+   <g transform="translate(1340 470)"><path d="M-30 30 L-24 -6 H24 L30 30Z" fill="#e8764a" stroke="#a8462a" stroke-width="3"/><g fill="#4aa84a"><ellipse cx="-14" cy="-18" rx="18" ry="8" transform="rotate(-40 -14 -18)"/><ellipse cx="14" cy="-20" rx="18" ry="8" transform="rotate(40 14 -20)"/><ellipse cx="0" cy="-30" rx="8" ry="20"/></g>
+    <circle cx="-8" cy="-34" r="7" fill="#ff7aa8"/><circle cx="10" cy="-30" r="7" fill="#ff5a7a"/></g>
+   <g transform="translate(1520 0)"><path d="M0 680 V300" stroke="#5a3418" stroke-width="8"/><ellipse cx="0" cy="684" rx="40" ry="10" fill="#5a3418"/>
+    <path d="M-60 300 L-40 220 H40 L60 300Z" fill="#ffe8b0" stroke="#c8965a" stroke-width="4" stroke-linejoin="round"/>
+    <g stroke="#e8a86a" stroke-width="4" stroke-linecap="round">${[-56,-44,-32,-20,-8,4,16,28,40,52].map(x=>`<path d="M${x} 302 V318"/>`).join('')}</g>
+    <ellipse class="omalampe" cx="0" cy="320" rx="150" ry="110" fill="#fff2b0" opacity=".22"/></g>
+   <rect x="0" y="686" width="1600" height="12" fill="#8a5a34"/><rect y="690" width="1600" height="310" fill="url(#${id}f)"/>
+   <g stroke="#6a4224" stroke-width="3" opacity=".5">${pl}</g>
+   <ellipse cx="800" cy="900" rx="640" ry="130" fill="url(#${id}r)" opacity=".92"/><ellipse cx="800" cy="900" rx="590" ry="112" fill="none" stroke="#ffd0a0" stroke-width="6" stroke-dasharray="14 10"/>
+   <ellipse cx="800" cy="900" rx="420" ry="74" fill="none" stroke="#ffd0a0" stroke-width="4" opacity=".7"/></svg>`; }
+const OMAROOM={kueche:()=>omaKuecheSVG(), stube:()=>omaStubeSVG()};
+
+/* ---------- the round tea table with a white lace cloth and little pink roses. The top edge is at y≈30. viewBox 0 0 400 200 ---------- */
+function omaTischSVG(){ const id='ot'+(++LANC);
+  let sc=''; for(let i=0;i<21;i++){ const x=14+i*18.6; sc+=`<path d="M${x.toFixed(1)} 96 q9.3 16 18.6 0" />`; }
+  return `<svg viewBox="0 0 400 200" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffefa"/><stop offset="1" stop-color="#f2e8e0"/></linearGradient></defs>
+   <ellipse cx="200" cy="194" rx="170" ry="8" fill="rgba(0,0,0,.18)"/>
+   <path d="M120 100 L104 194 H124 L140 104Z M280 100 L296 194 H276 L260 104Z" fill="#8a5430" stroke="#4a2a14" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M190 100 V190 H210 V100Z" fill="#7a4628" stroke="#4a2a14" stroke-width="3"/>
+   <path d="M10 34 Q8 70 14 96 L386 96 Q392 70 390 34Z" fill="url(#${id})" stroke="#d8c8c0" stroke-width="3"/>
+   <g fill="#fffefa" stroke="#d8c8c0" stroke-width="2.4">${sc}</g>
+   <g fill="none" stroke="#e8d8d8" stroke-width="2">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${30+i*38}" cy="80" r="6"/>`).join('')}</g>
+   ${[60,140,260,340].map(x=>`<g transform="translate(${x} 60)"><circle r="7" fill="#ff8ab0"/><circle r="3" fill="#ffd0e0"/><ellipse cx="-9" cy="5" rx="6" ry="3" fill="#8ac88a"/><ellipse cx="9" cy="5" rx="6" ry="3" fill="#8ac88a"/></g>`).join('')}
+   <ellipse cx="200" cy="34" rx="190" ry="24" fill="#fffefa" stroke="#d8c8c0" stroke-width="3"/>
+   <ellipse cx="200" cy="34" rx="150" ry="16" fill="none" stroke="#f0e4e4" stroke-width="2" stroke-dasharray="3 5"/></svg>`; }
+
+/* ---------- the fine tea cups with roses (k 0 pink, 1 blue, 2 yellow): the tea inside shows with --lv (0..1). viewBox 0 0 60 46 ---------- */
+const OMATC=[['#ff8ab0','#c84a72'],['#6aa8f0','#2a68b8'],['#ffd24a','#b8860b']];
+function omaTasseSVG(k){ const [c,d]=OMATC[k]; return `<svg viewBox="0 0 60 46" style="overflow:visible">
+   <path d="M48 14 Q60 14 58 24 Q56 32 44 31" fill="none" stroke="${d}" stroke-width="4" stroke-linecap="round"/>
+   <path d="M6 10 Q6 40 28 42 Q50 40 50 10Z" fill="#fffefa" stroke="${d}" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M7 18 Q28 26 49 18 L48 24 Q28 32 8 24Z" fill="${c}" opacity=".9"/>
+   <g transform="translate(28 31)"><circle r="4" fill="${c}" stroke="${d}" stroke-width="1"/><circle r="1.6" fill="#fff"/></g>
+   <ellipse cx="28" cy="10" rx="22" ry="5.6" fill="#fffefa" stroke="${d}" stroke-width="2.4"/>
+   <ellipse class="omatee" cx="28" cy="10.6" rx="18.6" ry="4" fill="#b8642a"/><ellipse class="omatee" cx="24" cy="9.6" rx="7" ry="1.4" fill="#e8a86a" opacity=".8"/>
+   <path d="M10 14 Q12 30 22 38" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/></svg>`; }
+/* the saucer the cup belongs to (same colour). viewBox 0 0 80 24 */
+function omaUnterSVG(k){ const [c,d]=OMATC[k]; return `<svg viewBox="0 0 80 24" style="overflow:visible"><ellipse cx="40" cy="14" rx="38" ry="9" fill="#fffefa" stroke="${d}" stroke-width="2.6"/>
+   <ellipse cx="40" cy="12.6" rx="26" ry="5.4" fill="none" stroke="${c}" stroke-width="3.4"/><ellipse cx="40" cy="12" rx="13" ry="2.8" fill="#f4ece8"/></svg>`; }
+/* the silver tray the cups wait on. viewBox 0 0 200 40 */
+function omaTablettSVG(){ return `<svg viewBox="0 0 200 40" style="overflow:visible"><ellipse cx="100" cy="24" rx="96" ry="14" fill="#c8ccd8" stroke="#7a8098" stroke-width="3"/><ellipse cx="100" cy="21" rx="84" ry="10" fill="#e8ecf4"/>
+   <path d="M30 18 Q100 8 170 18" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/></svg>`; }
+
+/* ---------- Oma's rose teapot (white, gold rim, pink roses). The spout is on the left (tip at x 4, y 30). viewBox 0 0 120 100 ---------- */
+function omaKanneSVG(){ const id='okn'+(++LANC); return `<svg viewBox="0 0 120 100" style="overflow:visible"><defs><radialGradient id="${id}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece4e8"/></radialGradient></defs>
+   <path d="M92 40 Q118 36 114 60 Q110 78 88 76" fill="none" stroke="#c8508a" stroke-width="7" stroke-linecap="round"/>
+   <path d="M30 52 Q14 44 4 28 L10 26 Q22 38 34 40Z" fill="url(#${id})" stroke="#c8508a" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M24 36 Q20 90 60 94 Q100 90 96 36 Q60 26 24 36Z" fill="url(#${id})" stroke="#c8508a" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M26 44 Q60 54 94 44" fill="none" stroke="#e8b84a" stroke-width="3"/><path d="M28 84 Q60 94 92 84" fill="none" stroke="#e8b84a" stroke-width="3"/>
+   ${[[44,66,1],[64,72,1.2],[82,62,.9]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="7" fill="#ff8ab0" stroke="#c8508a" stroke-width="1.4"/><path d="M-3 -1 q3 -4 6 0 q-3 4 -6 0" fill="#ff5a8a"/><ellipse cx="-9" cy="5" rx="5.6" ry="2.6" fill="#8ac88a"/><ellipse cx="9" cy="5" rx="5.6" ry="2.6" fill="#8ac88a"/></g>`).join('')}
+   <ellipse cx="60" cy="34" rx="34" ry="8" fill="#fffefa" stroke="#c8508a" stroke-width="2.6"/><path d="M44 32 Q60 18 76 32" fill="#fffefa" stroke="#c8508a" stroke-width="2.6"/>
+   <circle cx="60" cy="20" r="5.4" fill="#e8b84a" stroke="#a8781a" stroke-width="1.8"/>
+   <path d="M34 46 Q32 70 42 84" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95"/></svg>`; }
+
+/* ---------- the three-tier cake stand (Etagere): little sandwiches at the bottom, scones with cream and jam in the middle, tiny pink
+   cakes on top, a golden handle. viewBox 0 0 120 160 ---------- */
+function omaEtagereSVG(){ const pl=(y,rx)=>`<ellipse cx="60" cy="${y}" rx="${rx}" ry="${rx*.22}" fill="#fffefa" stroke="#c8a0b8" stroke-width="2.4"/><ellipse cx="60" cy="${y-1}" rx="${rx*.76}" ry="${rx*.14}" fill="none" stroke="#f0c0d8" stroke-width="2"/>`;
+  const sw=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-9 4 L0 -10 L9 4Z" fill="#fff6e0" stroke="#c8a070" stroke-width="1.4" stroke-linejoin="round"/><path d="M-7 1 L7 1" stroke="#8ac86a" stroke-width="2.4"/><path d="M-6 -1 L6 -1" stroke="#ffb0b0" stroke-width="1.6"/></g>`;
+  const scn=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-9 4 Q-10 -6 0 -7 Q10 -6 9 4Z" fill="#e8b46a" stroke="#a87230" stroke-width="1.4"/><ellipse cx="0" cy="-6" rx="7" ry="3" fill="#fffaf0"/><circle cx="0" cy="-8" r="2.6" fill="#e8344a"/></g>`;
+  const pt=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-6" y="-6" width="12" height="10" rx="2" fill="${c}" stroke="rgba(0,0,0,.2)" stroke-width="1"/><path d="M-6 -2 H6" stroke="#fff" stroke-width="1.4"/><circle cx="0" cy="-7" r="2" fill="#ff5a8a"/></g>`;
+  return `<svg viewBox="0 0 120 160" style="overflow:visible"><ellipse cx="60" cy="156" rx="46" ry="5" fill="rgba(0,0,0,.16)"/>
+   <path d="M60 4 V150" stroke="#c8962a" stroke-width="4"/><circle cx="60" cy="6" r="6" fill="none" stroke="#e8b84a" stroke-width="3"/>
+   ${pl(150,56)}${sw(32,140)}${sw(50,138)}${sw(70,138)}${sw(88,140)}
+   ${pl(100,44)}${scn(40,92)}${scn(60,90)}${scn(80,92)}
+   ${pl(54,32)}${pt(44,48,'#ffb0d0')}${pt(60,46,'#c8e8a8')}${pt(76,48,'#ffe08a')}</svg>`; }
+
+/* ---------- the cake: a round sponge on a cake stand. --bk (0..1) bakes it golden, .sahne puts cream on top, strawberries .oe0 … .oe4
+   show one by one (class e0 … e4 on the prop), .omapud = powdered sugar. The top is at y≈52 (rx 74, ry 16). viewBox 0 0 200 150 ---------- */
+const OMAERD=[[52,52],[80,46],[100,57],[122,46],[148,52]];
+function omaKuchenSVG(){ const id='okc'+(++LANC);
+  const sb=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -10 C10 -10 13 0 10 8 C7 15 -7 15 -10 8 C-13 0 -10 -10 0 -10Z" fill="#ff3a4a" stroke="#b81e30" stroke-width="1.8"/><g fill="#ffe8a0"><circle cx="-4" cy="0" r="1"/><circle cx="3" cy="-2" r="1"/><circle cx="0" cy="5" r="1"/><circle cx="5" cy="5" r="1"/><circle cx="-5" cy="7" r="1"/></g>
+    <path d="M-7 -10 L-2 -15 L0 -10 L2 -15 L7 -10 L0 -7Z" fill="#4aa84a" stroke="#2a7a2a" stroke-width="1"/><path d="M-5 -4 Q-3 -8 1 -8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
+  return `<svg viewBox="0 0 200 150" style="overflow:visible"><defs>
+    <linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#f6d47a"/></linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8a24a"/><stop offset="1" stop-color="#c87a2a"/></linearGradient></defs>
+   <ellipse cx="100" cy="146" rx="70" ry="5" fill="rgba(0,0,0,.18)"/>
+   <path d="M86 112 L80 142 H120 L114 112Z" fill="#fffefa" stroke="#c8a0b8" stroke-width="2.6" stroke-linejoin="round"/><ellipse cx="100" cy="142" rx="34" ry="6" fill="#fffefa" stroke="#c8a0b8" stroke-width="2.6"/>
+   <ellipse cx="100" cy="106" rx="92" ry="16" fill="#fffefa" stroke="#c8a0b8" stroke-width="3"/><ellipse cx="100" cy="104" rx="80" ry="11" fill="none" stroke="#f0c0d8" stroke-width="2.4" stroke-dasharray="4 4"/>
+   <path d="M26 52 V96 Q100 116 174 96 V52Z" fill="url(#${id}a)" stroke="#c8963a" stroke-width="2.6"/>
+   <path class="omabk" d="M26 52 V96 Q100 116 174 96 V52Z" fill="url(#${id}b)" stroke="#a8641e" stroke-width="2.6"/>
+   <path d="M30 72 Q100 88 170 72" fill="none" stroke="#fff6d8" stroke-width="4" opacity=".55"/><path d="M28 76 Q100 92 172 76" fill="none" stroke="#ff7a8a" stroke-width="2.6" opacity=".0" class="omajam"/>
+   <ellipse cx="100" cy="52" rx="74" ry="16" fill="#f8dc8a" stroke="#c8963a" stroke-width="2.6"/><ellipse class="omabk" cx="100" cy="52" rx="74" ry="16" fill="#e2a050" stroke="#a8641e" stroke-width="2.6"/>
+   <g class="omasahne"><path d="M26 52 Q26 36 100 36 Q174 36 174 52 Q174 60 164 62 Q158 70 148 64 Q138 72 126 66 Q114 74 100 67 Q86 74 74 66 Q62 72 52 64 Q42 70 36 62 Q26 60 26 52Z" fill="#fffdf6" stroke="#e0d4c4" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M44 46 Q70 40 96 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+   ${OMAERD.map(([x,y],i)=>`<g class="oe oe${i}">${sb(x,y)}</g>`).join('')}
+   <g class="omapud" fill="#fff">${[[40,48],[60,40],[90,40],[118,40],[140,42],[160,50],[70,58],[110,60],[132,58]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" opacity=".95"/>`).join('')}</g></svg>`; }
+/* the cake tin with batter (scene 3). viewBox 0 0 120 60 */
+function omaFormSVG(){ return `<svg viewBox="0 0 120 60" style="overflow:visible"><path d="M6 18 V48 Q60 62 114 48 V18Z" fill="#c8ccd8" stroke="#6a7084" stroke-width="3"/>
+   <ellipse cx="60" cy="18" rx="54" ry="11" fill="#d8dce6" stroke="#6a7084" stroke-width="3"/><ellipse cx="60" cy="20" rx="48" ry="8" fill="#f6d68a"/><path d="M40 18 q20 -6 40 0" stroke="#fff0b8" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <rect x="104" y="26" width="14" height="6" rx="2" fill="#8a90a4"/></svg>`; }
+/* a slice of cake on a little plate (scene 6). viewBox 0 0 60 40 */
+function omaStueckSVG(){ return `<svg viewBox="0 0 60 40" style="overflow:visible"><ellipse cx="30" cy="32" rx="28" ry="7" fill="#fffefa" stroke="#c8a0b8" stroke-width="2"/>
+   <path d="M12 30 L30 10 L48 26 Z" fill="#f6d47a" stroke="#c8963a" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 30 L30 10 L48 26" fill="none" stroke="#fffdf6" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M30 6 C35 6 36 11 34 14 C32 17 28 17 26 14 C24 11 25 6 30 6Z" fill="#ff3a4a" stroke="#b81e30" stroke-width="1.2"/></svg>`; }
+/* the cake parcel for Mama and Papa (white box with a pink bow). viewBox 0 0 70 60 */
+function omaPaketSVG(){ return `<svg viewBox="0 0 70 60" style="overflow:visible"><rect x="6" y="20" width="58" height="38" rx="4" fill="#fffefa" stroke="#c8a0b8" stroke-width="2.6"/><rect x="4" y="14" width="62" height="10" rx="3" fill="#fff4f8" stroke="#c8a0b8" stroke-width="2.6"/>
+   <path d="M35 14 V58" stroke="#ff7ab0" stroke-width="6"/><path d="M35 14 C22 2 14 8 20 14 C24 18 30 16 35 14 C40 16 46 18 50 14 C56 8 48 2 35 14Z" fill="#ff8ab8" stroke="#c84a7a" stroke-width="2"/>
+   <circle cx="35" cy="14" r="3.4" fill="#ff5a9a"/></svg>`; }
+/* a glowing spot on the cake where a strawberry wants to go. viewBox 0 0 40 40 */
+function omaPunktSVG(){ return `<svg viewBox="0 0 40 40" style="overflow:visible"><circle cx="20" cy="20" r="15" fill="rgba(255,90,110,.22)" stroke="#ff5a7a" stroke-width="2.6" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="5" fill="#ff8a9a"/></svg>`; }
+/* the bowl of strawberries on the kitchen table. viewBox 0 0 100 50 */
+function omaErdschaleSVG(){ return `<svg viewBox="0 0 100 50" style="overflow:visible">${[[30,16],[48,10],[66,14],[40,22],[58,22]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.9)"><path d="M0 -8 C8 -8 10 0 8 6 C6 12 -6 12 -8 6 C-10 0 -8 -8 0 -8Z" fill="#ff3a4a" stroke="#b81e30" stroke-width="1.6"/><path d="M-5 -8 L0 -12 L5 -8 L0 -6Z" fill="#4aa84a"/></g>`).join('')}
+   <path d="M6 22 Q8 48 50 48 Q92 48 94 22Z" fill="#6aa8f0" stroke="#2a68b8" stroke-width="2.6"/><path d="M6 22 Q50 30 94 22" fill="none" stroke="#2a68b8" stroke-width="2.6"/>
+   <g fill="#fff" opacity=".85"><circle cx="24" cy="34" r="3"/><circle cx="44" cy="40" r="3"/><circle cx="64" cy="38" r="3"/><circle cx="80" cy="30" r="3"/></g></svg>`; }
+/* Opa's recipe book (scene 2), open. viewBox 0 0 80 50 */
+function omaRezeptSVG(){ return `<svg viewBox="0 0 80 50" style="overflow:visible"><path d="M40 8 Q24 2 4 6 V46 Q24 42 40 48 Q56 42 76 46 V6 Q56 2 40 8Z" fill="#fffaf0" stroke="#8a6a3a" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M40 8 V48" stroke="#c8a070" stroke-width="2"/><g stroke="#b8a080" stroke-width="2" stroke-linecap="round"><path d="M10 14 H32 M10 20 H30 M10 26 H32 M48 14 H70 M48 20 H66"/></g>
+   <g transform="translate(58 34)"><ellipse cx="0" cy="2" rx="12" ry="5" fill="#f6d47a" stroke="#c8963a" stroke-width="1.4"/><circle cx="0" cy="-3" r="3" fill="#ff3a4a"/></g></svg>`; }
+
+Object.assign(SVGP,{OMAHAUS:[omaHausSVG,1],OMATISCH:[omaTischSVG,2],OMATASSE0:[()=>omaTasseSVG(0),1.3],OMATASSE1:[()=>omaTasseSVG(1),1.3],OMATASSE2:[()=>omaTasseSVG(2),1.3],
+  OMAUNTER0:[()=>omaUnterSVG(0),3.33],OMAUNTER1:[()=>omaUnterSVG(1),3.33],OMAUNTER2:[()=>omaUnterSVG(2),3.33],OMATABLETT:[omaTablettSVG,5],OMAKANNE:[omaKanneSVG,1.2],OMAETAGERE:[omaEtagereSVG,.75],
+  OMAKUCHEN:[omaKuchenSVG,1.33],OMAFORM:[omaFormSVG,2],OMASTUECK:[omaStueckSVG,1.5],OMAPAKET:[omaPaketSVG,1.17],OMAPUNKT:[omaPunktSVG,1],OMAERDSCHALE:[omaErdschaleSVG,2],OMAREZEPT:[omaRezeptSVG,1.6]});
+
+/* ---------- the sets: in front of Oma's house (afternoon / sunset), her kitchen, her parlour ---------- */
+Object.assign(SETS2,{
+  omagarten:{clean:1, sky:'linear-gradient(180deg,#5aaef0 0%,#9ad2f6 46%,#fff2cc 100%)', sun:[13,13], farp:[['CLD',32,20,7],['CLD',60,12,6]],
+    far:sil(hills(5201,236,70,'#a8d690')+pines(5203,20,80,'#6aa86a',96)+hills(5207,292,40,'#8cc676'),58), gnd:'linear-gradient(180deg,#9ad874 0%,#72ba5c 48%,#4e9646 100%)',
+    act:[['haus','OMAHAUS',70,47,62,'omahs']], mid:[['🌳',8,50,17]], fore:[['🌷',3,97,8],['🌼',22,101,7],['🌸',96,99,8]]},
+  omaabend:{clean:1, sky:'linear-gradient(180deg,#5a5ab8 0%,#c87ab8 34%,#ffa070 66%,#ffd890 100%)', sun:[14,46], dark:0, farp:[['CLD',30,22,7],['CLD',62,14,6]],
+    far:sil(hills(5201,236,70,'#9a7ab0')+pines(5203,20,80,'#6a5a8a',96)+hills(5207,292,40,'#8a6a9a'),58), gnd:'linear-gradient(180deg,#7aae64 0%,#5a8e50 48%,#3e6e3e 100%)',
+    act:[['haus','OMAHAUS',70,47,62,'omahs omaabd']], mid:[['🌳',8,50,17]], fore:[['🌷',3,97,8],['🌼',22,101,7],['🌸',96,99,8]]},
+  omakueche:{clean:1, sky:'#fdf2dc', oroom:'kueche'},
+  omastube:{clean:1, sky:'#f7dde2', oroom:'stube'}
+});
+Object.assign(TSYL,{OMA:TSYL.OMA||'O-MA',OPA:TSYL.OPA||'O-PA',EI:TSYL.EI||'EI',MEHL:TSYL.MEHL||'MEHL',ZUCKER:TSYL.ZUCKER||'ZU-CKER',BUTTER:TSYL.BUTTER||'BUT-TER',
+  TEIG:TSYL.TEIG||'TEIG',TASSE:TSYL.TASSE||'TAS-SE',KUCHEN:TSYL.KUCHEN||'KU-CHEN',KANNE:TSYL.KANNE||'KAN-NE'});
+
+/* ---------- sounds: knocking, the door, plopp, porcelain, the oven bell, pouring tea, munching ---------- */
+const omaLate=()=>!tale||!tale.t||tale.t.id!=='omaopa'||!taleOn();
+function omaTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||omaLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function omaNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||omaLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.04,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function omaKlopf(x,k){ omaTone(x,180+(k||0)*14,90,120,.16,'triangle'); omaNoise(x,.12,900,300,90,'lowpass'); }
+function omaKnarr(x){ for(let i=0;i<4;i++) omaTone(x,240+i*30,300+i*40,180,.025,'sawtooth',i*.16); }
+function omaPlopp(x){ omaTone(x,560,190,140,.11,'sine'); }
+function omaKling(x){ omaTone(x,2349,2349,320,.05,'sine'); omaTone(x,3520,3520,260,.03,'sine',.02); }
+function omaDing(x){ [0,1].forEach(i=>{ omaTone(x,1568,1568,900,.07,'sine',i*.5); omaTone(x,3136,3136,600,.025,'sine',i*.5); }); }
+function omaGluck(x){ for(let i=0;i<5;i++) omaTone(x,420+Math.random()*200,260,90,.05,'sine',i*.14); }
+function omaMampf(x){ for(let i=0;i<3;i++) omaNoise(x,.06,1400,700,90,'bandpass',i*.16); }
+function omaWusch(x){ omaNoise(x,.07,500,2200,420,'bandpass'); }
+function omaPuff(x){ omaNoise(x,.12,1200,260,600,'lowpass'); }
+
+/* ---------- helpers ---------- */
+/* Opa's glasses: 'auge' (on his nose), 'stirn' (pushed up), 'weg' (the unicorn has them), 'nebel' (fogged up) */
+function omaBrille(s){ TST.br=s; const P=TB&&TB.els.opa; if(!P) return; P.classList.toggle('brstirn',s==='stirn'); P.classList.toggle('brweg',s==='weg'); P.classList.toggle('brnebel',s==='nebel');
+  const U=TB.els.uni, ub=U&&U.querySelector('.ub'); let G=TB.els.ubr;
+  if(s==='weg'&&ub&&!G){ G=el('div','tp2 kid omaubr',opaBrilleSVG()); G.style.cssText='left:80%;top:4%;width:58%'; ub.appendChild(G); TB.els.ubr=G; }
+  if(s!=='weg'&&G){ G.remove(); TB.els.ubr=null; } }
+/* the front door opens (the warm hall shows behind it) */
+function omaTuer(on){ const D=TB&&TB.els.tuer; TST.tuer=on?1:0; if(!D) return; D.classList.toggle('auf',!!on); if(on){ omaKnarr(ctr(D)[0]); const [x,y]=ctr(D); glitterBurst(x,y,12,12); } }
+/* Oma and Opa come out of the door (they wait small and hidden in the doorway) */
+function omaRaus(id,x,y,ms,cb){ const E=TB.els[id]; if(!E) return; E.style.transition=`opacity .5s, scale ${(ms||1300)/1000}s ease-out`; E.style.opacity=1; E.style.scale=1; kiPath(E,[[x,y]],ms||1300,()=>{ sqs(E); if(cb) cb(); }); }
+/* the bowl as far as the story has got (the kitchen bowl of the cookie tale: --lv flour heap, .teig dough, .loeffel spoon) */
+function omaBowl(){ const B=TB&&TB.els.schuessel; if(!B) return; B.style.setProperty('--lv',TST.lv||0); B.classList.toggle('teig',TST.bt==='teig'); B.classList.toggle('loeffel',!!TST.loe); if(TST.loe) wkkSpoon(0); }
+/* the cake: baked, cream, strawberries 0..n */
+function omaKuchen(){ const K=TB&&TB.els.kuchen; if(!K) return; K.style.setProperty('--bk',1); K.classList.toggle('sahne',!!TST.sahne); (TST.erd||[]).forEach(i=>K.classList.add('e'+i)); }
+/* pink "love" sparkles from Oma's hand into the bowl */
+function omaLiebe(){ const O=TB.els.oma, B=TB.els.schuessel; if(!O||!B) return; const [x0,y0]=relEl(O.querySelector('.bb'),[.75,.15]), [x1,y1]=relEl(B,[.5,.3]), u=vu();
+  for(let i=0;i<22;i++) bLater(()=>{ const f=Math.random(); fxAdd({k:'spark',x:x0+(x1-x0)*f*.2,y:y0,vx:(x1-x0)*(.8+Math.random()*.4),vy:(y1-y0)*.9-u*8,life:1,s:.9+Math.random()*.6,c:rnd(['rgba(255,120,170,.95)','rgba(255,190,215,.95)','rgba(255,226,122,.95)'])}); },i*45);
+  bLater(()=>{ hearts(x1,y1-u*6,3); glitterBurst(x1,y1,16,12); chime([1318,1568,2093]); },900); }
+/* a strawberry flies from the bowl to its place on the cake */
+function omaBeere(i,cb){ const S=TB.els.schale, K=TB.els.kuchen; if(!S||!K) return cb&&cb(); const [x0,y0]=wpos(...relEl(S,[.5,.3])), [tx,ty]=eikAt(K,OMAERD[i][0]/200,OMAERD[i][1]/150);
+  const B=el('div','tp2 omafb','🍓'); B.style.cssText=`left:${x0}%;top:${y0}%;font-size:3.4vh`; TB.act.appendChild(B);
+  kiPath(B,[[(x0+tx)/2,Math.min(y0,ty)-14],[tx,ty]],620,()=>{ B.remove(); K.classList.add('e'+i); TST.erd=(TST.erd||[]).concat([i]); omaPlopp(ctr(K)[0]); sqs(K); if(cb) cb(); }); }
+/* the tea in a cup fills up (k 0..2) */
+function omaTee(k,ms){ const T=TB.els['t'+k]; if(!T) return; const t0=now(), run=tale.run, sc=TB.sc; const iv=setInterval(()=>{ if(!okRun(run,sc)){ clearInterval(iv); return; } const f=Math.min(1,(now()-t0)/(ms||1200)); T.style.setProperty('--lv',f.toFixed(2)); if(f>=1){ clearInterval(iv); steamFx(T,3,.1); } },40); taleT.push(iv); }
+function omaHin(id,x,y,ms,cb){ const E=TB.els[id]; if(!E) return; kiPath(E,[[x,y]],ms||1500,cb); }
+
+/* pouring tea into a small cup: like pour, but the zone over the cup is wider (a cup is much smaller than a bowl) */
+G2.omagiessen=Object.assign(Object.create(G2.pour),{ zone(){ const r=TB.els[TB.a.to].getBoundingClientRect(); return {x:r.left+r.width/2, w:Math.max(r.width*1.7,vu()*13), sy:r.top+r.height*.42}; } });
+
+/* ================= Ehfje bei Oma und Opa ================= */
+/* heart: Ehfje visits Oma Barbara and Opa Herbert on her own. They bake a strawberry cake and have High Tea ("Hai-Tee? Mit einem Hai?").
+   Ehfje wants magic to make it quicker – Oma: "In meinen Kuchen kommt ein anderer Zauber: eine Prise Liebe. Und ein bisschen Geduld."
+   Running gag, rule of three plus payoff: "Wo ist denn meine Brille?" – on his forehead (2), on the unicorn's horn (4), fogged up by the
+   hot tea (6), and at the very end on his nose (7). At the end Ehfje finds that the waiting was the best part, because she was with them. */
+const OMA2={id:'omaopa', v2:true, eef:1, fam:1, dur:{}, title:'Eefje bei Oma und Opa', vtitle:'Ehfje bei Oma und Opa', icon:'🫖',
+ cover:'linear-gradient(180deg,#e86a8a 0%,#f8a8b8 40%,#ffe0c0 75%,#fff4d8 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  const or=SETS2[sc.set].oroom; if(or){ const R=el('div','eikroom omaroom',OMAROOM[or]()); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  const H=TB.els.haus; if(H){ const D=el('div','tp2 kid omatuer'+(TST.tuer?' auf':''),omaTuerSVG()); D.style.cssText=`left:${OMADOOR[0]*100}%;top:${OMADOOR[1]*100}%;width:${OMADOOR[2]*100}%`; H.appendChild(D); TB.els.tuer=D; }
+  FAM2.cast.call(this,sc); const mk=TB.mk;
+  if(sc.oma){ const [x,y,z]=sc.oma, O=mk('oma','famp omaf',omaSVG(),x,y,z); O.dataset.mood=TST.om||'smile'; O.dataset.arm=TST.oa||'dn'; if(TST.sz) O.classList.add('schuerze'); }
+  if(sc.opa){ const [x,y,z]=sc.opa, P=mk('opa','famp omapa',opaSVG(),x,y,z); P.dataset.mood=TST.pm||'smile'; P.dataset.arm=TST.pa||'dn'; }
+  omaBrille(TST.br||'auge');
+  const E=TB.els.hexe; if(E&&!sc.vor) ['opa','oma'].forEach(id=>{ const G=TB.els[id]; if(G) A.insertBefore(G,E); });
+  if(sc.paket&&TB.els.oma){ const P=el('div','tp2 kid omapk',omaPaketSVG()); P.style.cssText='left:50%;top:57%;width:30%'; TB.els.oma.querySelector(':scope>.bb').appendChild(P); TB.els.paket=P; }
+  omaBowl(); omaKuchen();
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='oma'){ sqs(b); bubble(rnd(['Hallo, mein Schatz!','huhu!','na, du?']),x,y-u*14,3.4,'#ffe0ec'); chime([659,880]); return true; }
+  if(id==='opa'){ sqs(b); bubble(rnd(['hoho!','na, kleine Hexe?','hallo!']),x,y-u*14,3.4,'#e4f0ff'); chime([392,523]); return true; }
+  if(id==='tuer'){ sqs(b); omaKlopf(x,0); return true; }
+  if(id==='haus'){ fxBurst(x,y,10); chime([880,1175]); return true; }
+  if(/^t\d$/.test(id)||/^u\d$/.test(id)){ sqs(b); omaKling(x); return true; }
+  if(id==='kanne'){ sqs(b); omaGluck(x); return true; }
+  if(id==='kuchen'||id==='etagere'||id==='schale'||id==='rezept'||id==='paket'||/^s\d$/.test(id)){ sqs(b); chime([784,988]); return true; }
+  if(id==='schuessel'){ sqs(b); omaPlopp(x); return true; }
+  if(id==='ofen'){ sqs(b); omaTone(x,880,880,120,.04); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – Ehfje flies with the unicorn to the little house with the red roof; knock three times (pat) – the door opens, Oma and Opa.
+    "Heute backen wir einen Kuchen – und danach machen wir High Tea." – "Hai-Tee? Mit einem Hai?" */
+ {set:'omagarten', dark:0, u:[11,74,19], ef:[31,68,26,'st'], oma:[70,63,24], opa:[70,62,25],
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'dn',pm:'happy',pa:'dn',br:'auge',tuer:0,sz:0,lv:0,bt:'',loe:0,erd:[],sahne:0},
+  enter(){ const E=TB.els.hexe; ['oma','opa'].forEach(id=>{ const G=TB.els[id]; G.style.opacity=0; G.style.scale=.55; });
+    try{ E.animate([{transform:'translate(-70vw,-24vh)'},{transform:'translate(-70vw,-24vh)',offset:.2},{transform:'none'}],{duration:2400,easing:'cubic-bezier(.25,.8,.3,1)'}); }catch(e){} bLater(()=>trail(E,1800),300);
+    onPh('roten Dach',()=>{ const [x,y]=relEl(TB.els.haus,[.5,.2]); glitterBurst(x,y,16,18); chime([988,1318]); });
+    onPh('Oma Barbara',()=>{ mood('hexe','laugh'); efArm('up'); }); onPh('Opa Herbert',()=>{ efArm('dn'); mood('hexe','happy'); });
+    onPh('landete',()=>{ const E=TB.els.hexe; sqs(E); const [x,y]=relEl(E,[.5,.95]); fxBurst(x,y,10,['rgba(255,255,255,.8)']); });
+    onPh('Klopf an',()=>{ efArm('fwd'); sqs(TB.els.tuer); }); },
+  ready(){ efReady(); ['oma','opa'].forEach(id=>{ const G=TB.els[id]; G.style.opacity=0; }); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pat',id:'tuer',n:3,wait:400,w:'OMA'},
+  x:[['w1','Klopf!'],['w2','Klopf, klopf!']],
+  h:'Tipp dreimal auf die Tür!',
+  s:'Heute durfte die kleine Hexe Ehfje ganz allein ihre Oma und ihren Opa besuchen. Sie flog mit deinem Einhorn über die Wiesen, bis sie das kleine Haus mit dem roten Dach sah. Hier wohnen Oma Barbara und Opa Herbert! Ehfje landete vor der grünen Tür. Klopf an die Tür, dreimal!',
+  patStep(k,x,y){ omaKlopf(x,k); bubble(k<3?'klopf!':'klopf, klopf!',x,y-vu()*9,3.4,'#fff6d8'); const K=TB.els.tuer.querySelector('.omaklopfer'); if(K){ K.classList.remove('omakl'); void K.getBoundingClientRect(); K.classList.add('omakl'); } },
+  done(){ mood('hexe','happy'); efArm('dn'); },
+  d:[()=>{ onPh('ging die Tür',()=>omaTuer(true),'d1');
+       onPh('standen Oma',()=>{ omaRaus('oma',55,61,1300); bLater(()=>omaRaus('opa',85,60,1300),350); mood('hexe','laugh'); },'d1');
+       talk('oma','mein Schatz','rief Oma','d1'); onPh('mein Schatz',()=>{ famArm('oma','wide'); mood('oma','laugh'); },'d1');
+       talk('opa','Komm her',null,'d1'); onPh('breitete',()=>{ famArm('opa','wide'); mood('opa','laugh'); },'d1');
+       onPh('Komm her',()=>{ const E=TB.els.hexe; famHop(E,68,68,700,10,()=>{ famArm('oma','hug'); famArm('opa','hug'); efArm('hug'); const [x,y]=relEl(E,[.5,.2]); hearts(x,y,4); chime([784,988,1175]); }); },'d1'); },
+     'Da ging die Tür auf. Und da standen Oma und Opa! Ehfje, mein Schatz! rief Oma. Und Opa breitete die Arme aus: Komm her, kleine Hexe!',
+     ()=>{ talk('oma','Heute backen','Ein Hai','d2'); onPh('Heute backen',()=>{ famArm('oma','up'); famArm('opa','dn'); mood('oma','happy'); efArm('dn'); mood('hexe','happy'); },'d2');
+       talk('hexe','Ein Hai','Da musste','d2'); onPh('Ein Hai',()=>{ famArm('oma','dn'); mood('hexe','oh'); efArm('fwd'); },'d2');
+       onPh('Mit einem Hai',()=>{ const E=TB.els.hexe, [x,y]=relEl(E,[.5,0]); bubble('🦈?',x,y,4.2,'#d8f0ff'); },'d2');
+       onPh('Da musste',()=>{ mood('opa','laugh'); mood('oma','laugh'); sqs(TB.els.opa); },'d2'); talk('opa','Nein, ohne',null,'d2');
+       onPh('feine Teeparty',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); },'d2'); },
+     'Heute backen wir zusammen einen Kuchen, sagte Oma. Und danach machen wir High Tea, wie in England. Ein Hai-Tee? fragte Ehfje. Mit einem Hai? Da musste Opa lachen. Nein, ohne Hai! High Tea ist eine feine Teeparty mit Kuchen.', 700]},
+
+ /* 2 – Oma's kitchen: Oma ties on her apron, Opa fetches the old recipe book (his glasses are pushed up on his forehead). Drag eggs,
+    flour, sugar and butter into the bowl (drag, one word each). "Wo ist denn meine Brille?" – "Auf deinem Kopf, Opa!" */
+ {set:'omakueche', dark:0, u:[95,86,11], ef:[12,59,38,'st'], oma:[86,52,35], opa:[33,51,33],
+  p:[['tisch','EIKTISCH',50,93,150],['schuessel','WKKSCHUESSEL',52,67,30,'wkkbowl'],['rezept','OMAREZEPT',31,75,10,'omarz'],
+     ['mehl','WKKTUETE',67,69,16,'omazt'],['zucker','WKKZUCKER',75,73,10,'omazt'],['ei','EGG',82,75,6.4,'omazt'],['butter','WKKBUTTER',90,79,5.4,'omazt']],
+  front:['tisch','rezept','schuessel','mehl','zucker','ei','butter'],
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'dn',pm:'smile',pa:'dn',br:'stirn',sz:0,lv:0,bt:'',loe:0},
+  enter(){ onPh('Vanille',()=>{ const [x,y]=relEl(TB.els.schuessel,[.5,.2]); smellFx(()=>[x,y-vu()*10],()=>efHead(),2000); mood('hexe','happy'); });
+    onPh('Schürze',()=>{ const O=TB.els.oma; O.classList.add('schuerze'); TST.sz=1; sqs(O); const [x,y]=relEl(O,[.5,.55]); glitterBurst(x,y,12,12); chime([988,1175]); });
+    onPh('Rezeptbuch',()=>{ const R=TB.els.rezept; sqs(R); glitterBurst(...ctr(R),10,10); famArm('opa','hold'); mood('opa','happy'); });
+    onPh('Eier',()=>wiggle(TB.els.ei)); onPh('Mehl,',()=>wiggle(TB.els.mehl)); onPh('Zucker',()=>wiggle(TB.els.zucker)); onPh('Butter',()=>wiggle(TB.els.butter));
+    talk('oma','Für den Kuchen','sagte Oma'); onPh('Für den Kuchen',()=>{ famArm('oma','up'); famArm('opa','dn'); }); onPh('Schieb alles',()=>{ famArm('oma','dn'); efArm('fwd'); }); },
+  ready(){ efReady(); TST.sz=1; TB.els.oma.classList.add('schuerze'); famArm('oma','dn'); famArm('opa','dn'); efArm('fwd'); },
+  a:{t:'drag',ids:['ei','mehl','zucker','butter'],to:'schuessel',w:{ei:'EI',mehl:'MEHL',zucker:'ZUCKER',butter:'BUTTER'}},
+  h:'Zieh die Sachen in die Schüssel!',
+  s:'In Omas Küche roch es nach Vanille. Oma band sich ihre Schürze um, und Opa holte das alte Rezeptbuch. Für den Kuchen brauchen wir Eier, Mehl, Zucker und Butter, sagte Oma. Schieb alles in die Schüssel!',
+  item(id,b){ const S=TB.els.schuessel; bLater(()=>{ b.style.transition='opacity .35s, scale .35s'; b.style.opacity=0; b.style.scale=.4; TST.lv=Math.min(1,(TST.lv||0)+.25); omaBowl(); sqs(S); omaPlopp(ctr(S)[0]);
+      if(id==='mehl'){ const [x,y]=relEl(S,[.5,.2]); omaPuff(x); for(let i=0;i<18;i++) fxAdd({k:'dust',x:x+(Math.random()-.5)*vu()*14,y,vx:(Math.random()-.5)*30*vu(),vy:-(4+Math.random()*14)*vu(),s:1+Math.random(),life:1.4,c:'rgba(255,255,255,.85)'}); mood('opa','laugh'); }
+      if(id==='ei') bubble('plopp!',...relEl(S,[.5,.1]),3.2,'#fff6c0'); },420); mood('hexe',id==='mehl'?'laugh':'happy'); },
+  done(){ mood('hexe','happy'); efArm('dn'); mood('oma','happy'); },
+  d:[()=>{ talk('oma','Und was','fragte Oma','d1'); onPh('Und was',()=>{ famArm('oma','up'); mood('oma','smile'); },'d1');
+       onPh('Opa schaute',()=>{ famArm('oma','dn'); famArm('opa','hold'); const R=TB.els.rezept; sqs(R); },'d1');
+       onPh('Hm.',()=>{ mood('opa','oh'); },'d1'); talk('opa','Wo ist','brummte','d1'); onPh('Wo ist',()=>{ famArm('opa','wide'); mood('hexe','oh'); },'d1'); },
+     'Und was kommt jetzt? fragte Oma. Opa schaute ins Rezeptbuch. Hm. Wo ist denn meine Brille? brummte Opa.',
+     ()=>{ onPh('kichern',()=>{ mood('hexe','laugh'); },'d2'); talk('hexe','Opa! Die','Opa tastete','d2'); onPh('auf deinem Kopf',()=>{ efArm('up'); const P=TB.els.opa, [x,y]=relEl(P.querySelector('.bb'),[.5,.08]); glitterBurst(x,y,14,10); },'d2');
+       onPh('Opa tastete',()=>{ famArm('opa','stirn'); efArm('dn'); mood('opa','oh'); },'d2');
+       talk('opa','Ach, da',null,'d2'); onPh('Ach, da',()=>{ omaBrille('auge'); famArm('opa','dn'); mood('opa','laugh'); mood('oma','laugh'); sqs(TB.els.opa); },'d2');
+       onPh('gerührt',()=>{ mood('hexe','happy'); uniHop(); },'d2'); },
+     'Da musste Ehfje kichern. Opa! Die Brille ist doch auf deinem Kopf! Opa tastete nach oben. Ach, da ist sie ja! Jetzt wird gerührt!', 700]},
+
+ /* 3 – the batter: "Mit Zauber geht es schneller!" – Oma: "In meinen Kuchen kommt ein anderer Zauber: eine Prise Liebe. Und ein
+    bisschen Geduld." Stir (stir). Opa licks the spoon – a batter moustache. Into the tin, into the oven: "Eine ganze Stunde?" */
+ {set:'omakueche', dark:0, u:[5,86,10], ef:[13,59,38,'st'], oma:[76,52,34], opa:[33,51,33],
+  p:[['ofen','WKKOFEN',93,60,40,'wkkofen'],['tisch','EIKTISCH',46,93,150],['schuessel','WKKSCHUESSEL',50,67,32,'wkkbowl'],['form','OMAFORM',70,79,9,'omafm']],
+  front:['tisch','schuessel','form'],
+  st:{efm:'happy',efa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn',br:'auge',sz:1,lv:1,bt:'',loe:0},
+  enter(){ const O=TB.els.ofen; O.style.setProperty('--gl',0); O.style.setProperty('--bk',0); TB.els.form.style.opacity=0;
+    onPh('Holzlöffel',()=>{ TST.loe=1; omaBowl(); const S=TB.els.schuessel; glitterBurst(...relEl(S,[.5,.1]),10,10); chime([988,1175]); });
+    talk('hexe','Mit Zauber','Aber Oma'); onPh('Mit Zauber',()=>{ efArm('up'); mood('hexe','laugh'); efSpell(8); });
+    onPh('Aber Oma',()=>{ efArm('dn'); mood('hexe','oh'); mood('oma','happy'); });
+    talk('oma','In meinen','Oma streute'); onPh('In meinen',()=>{ famArm('oma','up'); }); onPh('Prise Liebe',()=>{ mood('hexe','smile'); mood('opa','happy'); });
+    onPh('Oma streute',()=>{ famArm('oma','hold'); omaLiebe(); }); onPh('Rühr den',()=>{ famArm('oma','dn'); efArm('fwd'); TST.bt='teig'; omaBowl(); }); },
+  ready(){ efReady(); TST.bt='teig'; TST.loe=1; omaBowl(); efArm('fwd'); famArm('oma','dn'); },
+  a:{t:'stir',id:'schuessel',turns:2,pc:'rgba(255,230,160,.95)',w:'TEIG'},
+  h:'Rühr mit dem Finger in der Schüssel, immer im Kreis!',
+  s:'Ehfje nahm den großen Holzlöffel. Mit Zauber geht es schneller! rief sie. Aber Oma lächelte. In meinen Kuchen kommt ein anderer Zauber: eine Prise Liebe. Und ein bisschen Geduld. Oma streute die Liebe in die Schüssel, und es glitzerte. Rühr den Teig, immer rundherum!',
+  stirring(p){ wkkSpoon(); if(p>.5&&!TB.wp){ TB.wp=1; mood('hexe','laugh'); mood('oma','happy'); } },
+  done(){ mood('hexe','happy'); efArm('dn'); wkkSpoon(); if(TB.ring){ TB.ring.style.transition='opacity .6s'; TB.ring.style.opacity=0; } },
+  d:[()=>{ onPh('ganz glatt',()=>{ const S=TB.els.schuessel; glitterBurst(...relEl(S,[.5,.3]),14,14); },'d1');
+       onPh('Opa nahm',()=>{ const S=TB.els.schuessel; S.classList.remove('loeffel'); TST.loe=0; famArm('opa','mund'); mood('opa','happy'); },'d1');
+       onPh('Mmh',()=>{ const P=TB.els.opa; P.classList.add('teigbart'); omaMampf(ctr(P)[0]); sqs(P); bubble('mmh!',...relEl(P,[.5,0]),3.4,'#fff6c0'); },'d1');
+       onPh('Teig-Schnurrbart',()=>{ famArm('opa','dn'); mood('hexe','laugh'); efArm('up'); },'d1'); onPh('lachten alle',()=>{ mood('oma','laugh'); mood('opa','laugh'); uniHop(); },'d1'); },
+     'Der Teig wurde ganz glatt und gelb. Opa nahm den Löffel und schleckte ihn ab. Mmh! Jetzt hatte Opa einen Teig-Schnurrbart! Da lachten alle.',
+     ()=>{ onPh('Backform',()=>{ const F=TB.els.form; F.style.transition='opacity .4s'; F.style.opacity=1; sqs(F); famArm('oma','hold'); efArm('dn'); mood('hexe','happy'); TB.els.opa.classList.remove('teigbart'); },'d2');
+       onPh('in den Ofen',()=>{ const F=TB.els.form, O=TB.els.ofen; flyInto(F,O,()=>{ O.classList.add('an'); O.style.setProperty('--gl',.4); omaTone(ctr(O)[0],220,140,240,.08,'triangle'); light({el:O,oy:.6,r0:2,rT:12,k0:.2,kT:.5,warm:1}); },900); famArm('oma','dn'); },'d2');
+       talk('oma','Jetzt muss','Eine ganze','d2'); onPh('Jetzt muss',()=>{ mood('oma','smile'); },'d2');
+       talk('hexe','Eine ganze','Geduld','d2'); onPh('Eine ganze',()=>{ mood('hexe','oh'); efArm('up'); },'d2'); onPh('sooo lang',()=>{ mood('hexe','worry'); efArm('dn'); },'d2');
+       talk('oma','Geduld',null,'d2'); onPh('Geduld',()=>{ mood('oma','happy'); famArm('oma','hug'); mood('hexe','smile'); hearts(...relEl(TB.els.oma,[.5,.15]),2); },'d2'); },
+     'Oma füllte den Teig in die Backform und schob sie in den Ofen. Jetzt muss der Kuchen eine Stunde backen, sagte Oma. Eine ganze Stunde? rief Ehfje. Das ist ja sooo lang! Geduld, mein Schatz, sagte Oma.', 700]},
+
+ /* 4 – the parlour: while the cake bakes they lay the table for High Tea. Sort the cups onto the saucers of the same colour (sort).
+    "Ist der Kuchen jetzt fertig?" – "Noch nicht." "Wo ist schon wieder meine Brille?" – on the unicorn's horn! Then: Ding! */
+ {set:'omastube', dark:0, u:[10,81,17], ef:[50,55,32,'st'], oma:[25,52,31], opa:[75,51,32],
+  p:[['tisch','OMATISCH',50,91,62,'omatt'],['u0','OMAUNTER0',24,70,3.4,'omaut'],['u2','OMAUNTER2',50,70.5,3.4,'omaut'],['u1','OMAUNTER1',72,70,3.4,'omaut'],
+     ['tablett','OMATABLETT',50,77.5,4.4,'omatb'],['t0','OMATASSE1',43,75,5.6,'omats'],['t1','OMATASSE0',50,75.5,5.6,'omats'],['t2','OMATASSE2',57,75,5.6,'omats']],
+  front:['tisch','u0','u1','u2','tablett','t0','t1','t2'],
+  st:{efm:'happy',efa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn',br:'weg',sz:0},
+  enter(){ onPh('gute Stube',()=>{ mood('hexe','happy'); chime([784,988]); });
+    onPh('High Tea',()=>{ mood('oma','happy'); famArm('oma','up'); });
+    onPh('feine Tassen',()=>{ famArm('oma','dn'); ['t0','t1','t2'].forEach((k,i)=>bLater(()=>{ const T=TB.els[k]; sqs(T); omaKling(ctr(T)[0]); },i*200)); });
+    onPh('gleichen Farbe',()=>{ ['u0','u2','u1'].forEach((k,i)=>bLater(()=>{ const U=TB.els[k]; sqs(U); glitterBurst(...ctr(U),6,6); },i*220)); });
+    onPh('Stell jede',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); famArm('oma','dn'); },
+  a:{t:'sort',ids:['t0','t1','t2'],to:{t0:'u1',t1:'u0',t2:'u2'},slot:[.5,-.4],w:'TASSE'},
+  h:'Stell jede Tasse auf den Teller mit der gleichen Farbe!',
+  s:'Während der Kuchen backte, gingen sie in die gute Stube. Hier wollten sie gleich High Tea machen. Oma hatte ganz feine Tassen mit Blumen. Jede Tasse hat einen Teller in der gleichen Farbe. Stell jede Tasse auf ihren Teller!',
+  item(id,b,pid){ omaKling(ctr(b)[0]); mood('hexe',TB.left.length%2?'laugh':'happy'); if(pid==='u0'){ mood('oma','happy'); sqs(TB.els.oma); } if(pid==='u1'){ mood('opa','happy'); sqs(TB.els.opa); } },
+  wrong(id,pid){ mood('hexe','oh'); },
+  done(){ mood('hexe','happy'); efArm('dn'); const T=TB.els.tablett; if(T){ T.style.transition='opacity .8s'; T.style.opacity=0; } },
+  d:[()=>{ talk('hexe','Ist der','fragte Ehfje','d1'); onPh('Ist der',()=>{ mood('hexe','smile'); efArm('fwd'); },'d1');
+       talk('oma','Noch nicht','Und wo','d1'); onPh('Noch nicht',()=>{ mood('oma','happy'); efArm('dn'); mood('hexe','worry'); },'d1');
+       talk('opa','Und wo',null,'d1'); onPh('Und wo',()=>{ mood('opa','oh'); famArm('opa','stirn'); },'d1'); },
+     'Ist der Kuchen jetzt fertig? fragte Ehfje. Noch nicht, sagte Oma. Und wo ist schon wieder meine Brille? fragte Opa.',
+     ()=>{ onPh('Alle suchten',()=>{ famArm('opa','wide'); famArm('oma','wide'); mood('oma','oh'); mood('hexe','oh'); },'d2');
+       onPh('kicherte',()=>{ mood('hexe','laugh'); efArm('up'); },'d2');
+       onPh('Dein Einhorn',()=>{ uniHop(); const G=TB.els.ubr; if(G){ sqs(G); glitterBurst(...ctr(G),16,14); chime([1318,1568]); } },'d2');
+       onPh('mussten alle',()=>{ mood('oma','laugh'); mood('opa','laugh'); famArm('oma','dn'); famArm('opa','dn'); },'d2');
+       onPh('zurück',()=>{ const G=TB.els.ubr, P=TB.els.opa; if(G){ const [x,y]=wpos(...relEl(P.querySelector('.bb'),[.5,.16])); unstick(G); kiPath(G,[[(parseFloat(G.style.left)+x)/2,Math.min(parseFloat(G.style.top),y)-12],[x,y]],900,()=>{ omaBrille('auge'); sqs(P); chime([988,1318]); }); } else omaBrille('auge'); efArm('dn'); },'d2'); },
+     'Alle suchten. Da kicherte Ehfje. Dein Einhorn hatte die Brille auf dem Horn! Da mussten alle lachen, und Opa bekam seine Brille zurück.',
+     ()=>{ onPh('Ding',()=>{ omaDing(innerWidth*.1); bubble('Ding!',innerWidth*.1,innerHeight*.3,5,'#fff3b0'); mood('hexe','oh'); mood('oma','oh'); mood('opa','oh'); },'d3');
+       onPh('fertig',()=>{ mood('hexe','laugh'); efArm('up'); mood('oma','happy'); mood('opa','happy'); uniHop(); },'d3'); },
+     'Da machte es in der Küche: Ding! Der Kuchen ist fertig!', 700]},
+
+ /* 5 – the cake comes out of the oven, golden; cream on top; tap the five spots, a strawberry goes on each (tapall). Then there are
+    only four: Opa munches happily. "Ich wollte nur probieren, ob sie süß ist." – "Und?" – "Zuckersüß!" */
+ {set:'omakueche', dark:0, u:[95,88,11], ef:[30,60,33,'st'], oma:[88,52,35], opa:[13,51,33],
+  p:[['tisch','EIKTISCH',50,93,150],['kuchen','OMAKUCHEN',60,66,40,'omakc'],['schale','OMAERDSCHALE',85,78,12,'omasch']],
+  front:['tisch','kuchen','schale'],
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'hold',pm:'smile',pa:'dn',br:'auge',sz:1,erd:[],sahne:0},
+  enter(){ const K=TB.els.kuchen; K.style.setProperty('--bk',1); TB.spt=[];
+    OMAERD.forEach(([x,y],i)=>{ const [px,py]=eikAt(K,x/200,y/150), P=prop('OMAPUNKT',px,py,5,'tp2 omapt'); TB.act.appendChild(P); TB.els['p'+i]=P; });
+    onPh('goldbraun',()=>{ const K=TB.els.kuchen; sqs(K); glitterBurst(...relEl(K,[.5,.4]),16,16); smellFx(()=>relEl(K,[.5,.3]),()=>efHead(),2400); mood('hexe','laugh'); });
+    onPh('strich Oma',()=>{ famArm('oma','dn'); const K=TB.els.kuchen; K.classList.add('sahne'); TST.sahne=1; sqs(K); omaWusch(ctr(K)[0]); glitterBurst(...relEl(K,[.5,.3]),12,12); });
+    onPh('Erdbeeren',()=>{ const S=TB.els.schale; sqs(S); wiggle(S); mood('opa','happy'); });
+    onPh('Tipp auf',()=>{ efArm('fwd'); for(let i=0;i<5;i++) TB.els['p'+i].classList.add('on'); }); },
+  ready(){ efReady(); famArm('oma','dn'); const K=TB.els.kuchen; K.classList.add('sahne'); TST.sahne=1; for(let i=0;i<5;i++) TB.els['p'+i].classList.add('on'); efArm('fwd'); },
+  a:{t:'tapall',ids:['p0','p1','p2','p3','p4'],w:'KUCHEN'},
+  h:'Tipp auf die Punkte auf dem Kuchen!',
+  s:'Oma holte den Kuchen aus dem Ofen. Er war hoch und goldbraun und duftete herrlich. Als er abgekühlt war, strich Oma Sahne obendrauf. Jetzt kommen die Erdbeeren! Tipp auf die Punkte, dann legt Ehfje eine Erdbeere darauf!',
+  item(id,b){ const i=+id.slice(1); b.style.transition='opacity .3s'; b.style.opacity=0; omaBeere(i); mood('hexe',i%2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('dn'); mood('oma','happy'); },
+  d:[()=>{ onPh('Fünf Erdbeeren',()=>{ const K=TB.els.kuchen; for(let i=0;i<5;i++) bLater(()=>{ K.classList.add('e'+i); chimeAt([988+i*130],ctr(K)[0]); },i*160); },'d1');
+       onPh('nur noch vier',()=>{ const K=TB.els.kuchen, P=TB.els.opa; K.classList.remove('e2'); TST.erd=(TST.erd||[]).filter(i=>i!==2); P.classList.add('erdbeer'); famArm('opa','mund'); mood('opa','happy'); mood('hexe','oh'); },'d1');
+       onPh('kaute',()=>{ const P=TB.els.opa; P.classList.remove('erdbeer'); famArm('opa','dn'); omaMampf(ctr(P)[0]); bubble('mampf!',...relEl(P,[.5,0]),3.4,'#ffe0e0'); sqs(P); },'d1'); },
+     'Fünf Erdbeeren lagen auf dem Kuchen. Doch auf einmal waren es nur noch vier! Opa kaute ganz vergnügt.',
+     ()=>{ talk('hexe','Opa! rief','Ich wollte','d2'); onPh('Opa! rief',()=>{ mood('hexe','laugh'); efArm('up'); },'d2');
+       talk('opa','Ich wollte','Und?','d2'); onPh('Ich wollte',()=>{ mood('opa','smile'); famArm('opa','up'); efArm('dn'); mood('hexe','smile'); },'d2');
+       talk('hexe','Und?','Zuckersüß','d2'); talk('opa','Zuckersüß','Da legte','d2'); onPh('Zuckersüß',()=>{ mood('opa','laugh'); famArm('opa','dn'); hearts(...relEl(TB.els.opa,[.5,.12]),2); mood('hexe','laugh'); mood('oma','laugh'); },'d2');
+       onPh('neue Erdbeere',()=>{ famArm('oma','hold'); bLater(()=>{ omaBeere(2,()=>{ famArm('oma','dn'); glitterBurst(...relEl(TB.els.kuchen,[.5,.35]),14,12); chime([1318,1568]); }); },300); },'d2'); },
+     'Opa! rief Ehfje. Die war doch für den Kuchen! Ich wollte nur probieren, ob sie süß ist, sagte Opa. Und? Zuckersüß! Da legte Oma schnell eine neue Erdbeere auf den Kuchen.',
+     ()=>{ talk('oma','Jetzt ist','sagte Oma','d3'); onPh('Jetzt ist',()=>{ famArm('oma','wide'); mood('oma','happy'); mood('hexe','happy'); },'d3'); onPh('sagte Oma',()=>{ famArm('oma','dn'); uniHop(); },'d3'); },
+     'Jetzt ist es Zeit für unseren High Tea! sagte Oma.', 700]},
+
+ /* 6 – High Tea in the parlour: the cake, little sandwiches, the teapot. Ehfje pours, first for Opa (pour). Little fingers up, very
+    posh – Opa's glasses fog up: "Jetzt sehe ich gar nichts mehr!" The best cake in the world – "Wegen der Prise Liebe. Und weil wir
+    gewartet haben." */
+ {set:'omastube', dark:0, u:[10,81,17], ef:[50,55,32,'st'], oma:[25,52,31], opa:[75,51,32],
+  p:[['tisch','OMATISCH',50,91,62,'omatt'],['etagere','OMAETAGERE',62,63,19,'omaeg'],['kuchen','OMAKUCHEN',37,71,22,'omakc sahne e0 e1 e2 e3 e4'],
+     ['u0','OMAUNTER0',22,74,3.4,'omaut'],['u2','OMAUNTER2',50,75,3.4,'omaut'],['u1','OMAUNTER1',73,74,3.4,'omaut'],
+     ['t1','OMATASSE0',22,72.2,5.6,'omats'],['t2','OMATASSE2',50,73.2,5.6,'omats'],['t0','OMATASSE1',73,72.2,5.6,'omats'],['kanne','OMAKANNE',85,73,11,'omakn']],
+  front:['tisch','etagere','kuchen','u0','u1','u2','t0','t1','t2','kanne'],
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'dn',pm:'smile',pa:'dn',br:'auge',sz:0,sahne:1,erd:[0,1,2,3,4]},
+  enter(){ const K=TB.els.kanne; steamFx(K,3,.05);
+    onPh('der Kuchen',()=>{ const K=TB.els.kuchen; sqs(K); glitterBurst(...ctr(K),10,10); }); onPh('kleine Brote',()=>{ const E=TB.els.etagere; sqs(E); glitterBurst(...ctr(E),10,10); });
+    onPh('Kanne mit',()=>{ const K=TB.els.kanne; sqs(K); omaKling(ctr(K)[0]); });
+    talk('oma','Ganz vornehm','sagte Oma'); onPh('Ganz vornehm',()=>{ mood('oma','happy'); famArm('oma','up'); });
+    onPh('einschenken',()=>{ famArm('oma','dn'); mood('hexe','laugh'); }); onPh('Zuerst für Opa',()=>{ famArm('opa','up'); mood('opa','happy'); }); onPh('Halt die',()=>{ famArm('opa','dn'); efArm('fwd'); }); },
+  ready(){ efReady(); famArm('oma','dn'); famArm('opa','dn'); efArm('fwd'); },
+  a:{t:'omagiessen',id:'kanne',to:'t0',lv:[0,1],lip:[-.46,-.2],tilt:-78,ms:2600,col:'rgba(184,100,42,.92)',pc:'rgba(232,168,106,.9)',w:'KANNE'},
+  h:'Zieh die Kanne über die blaue Tasse und halt sie still!',
+  s:'In der Stube war alles fertig: der Kuchen, kleine Brote, Kekse und eine Kanne mit heißem Tee. Ganz vornehm, wie in England, sagte Oma. Ehfje durfte den Tee einschenken. Zuerst für Opa! Halt die Kanne über Opas blaue Tasse!',
+  pouring(p){ if(p>.2&&!TB.wp){ TB.wp=1; omaGluck(ctr(TB.els.t0)[0]); mood('hexe','laugh'); } if(p>.6&&!TB.wq){ TB.wq=1; mood('opa','laugh'); omaGluck(ctr(TB.els.t0)[0]); } },
+  done(){ mood('hexe','happy'); efArm('dn'); steamFx(TB.els.t0,3,.1); bLater(()=>{ omaTee(1,1100); omaTee(2,1100); omaGluck(ctr(TB.els.t1)[0]); },500); },
+  d:[()=>{ onPh('kleinen Finger',()=>{ ['oma','opa'].forEach(id=>famArm(id,'mund')); efArm('up'); mood('hexe','happy'); ['t0','t1','t2'].forEach(k=>sqs(TB.els[k])); },'d1');
+       onPh('Ganz vornehm',()=>{ omaKling(innerWidth*.5); mood('oma','happy'); },'d1');
+       onPh('beschlagen',()=>{ omaBrille('nebel'); mood('opa','oh'); const P=TB.els.opa, [x,y]=relEl(P.querySelector('.bb'),[.5,.15]); for(let i=0;i<10;i++) fxAdd({k:'dust',x:x+(Math.random()-.5)*vu()*6,y:y+vu()*4,vx:(Math.random()-.5)*6*vu(),vy:-(4+Math.random()*5)*vu(),s:1.2,life:1.4,c:'rgba(255,255,255,.75)'}); },'d1');
+       talk('opa','Jetzt sehe','rief Opa','d1'); onPh('Jetzt sehe',()=>{ famArm('opa','wide'); famArm('oma','dn'); efArm('dn'); },'d1');
+       onPh('lachten alle',()=>{ mood('oma','laugh'); mood('hexe','laugh'); mood('opa','laugh'); bLater(()=>{ omaBrille('auge'); famArm('opa','dn'); },900); uniHop(); },'d1'); },
+     'Dann tranken alle ihren Tee, mit dem kleinen Finger nach oben. Ganz vornehm! Aber Opas Brille war ganz beschlagen vom heißen Tee. Jetzt sehe ich gar nichts mehr! rief Opa. Da lachten alle.',
+     ()=>{ onPh('aßen sie',()=>{ [['s0',22,67],['s1',50,68],['s2',73,67]].forEach(([k,x,y],i)=>bLater(()=>{ const S=prop('OMASTUECK',x+4,y+9,4.6,'tp2 omast'); TB.act.appendChild(S); TB.els[k]=S; sqs(S); omaKling(ctr(S)[0]); },i*260)); },'d2');
+       onPh('Mmh',()=>{ mood('hexe','happy'); omaMampf(ctr(TB.els.hexe)[0]); },'d2');
+       talk('hexe','Das ist','sagte Ehfje','d2'); onPh('beste Kuchen',()=>{ mood('hexe','laugh'); efArm('up'); },'d2');
+       talk('oma','Weißt du',null,'d2'); onPh('Weißt du',()=>{ efArm('dn'); mood('hexe','smile'); mood('oma','smile'); famArm('oma','up'); },'d2');
+       onPh('Prise Liebe',()=>{ famArm('oma','dn'); mood('oma','happy'); hearts(...relEl(TB.els.oma,[.5,.15]),3); },'d2');
+       onPh('gewartet',()=>{ mood('opa','happy'); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,.15]),2); },'d2'); },
+     'Dann aßen sie den Erdbeerkuchen. Mmh! Das ist der beste Kuchen der Welt! sagte Ehfje. Weißt du, warum? fragte Oma. Wegen der Prise Liebe. Und weil wir gewartet haben.', 700]},
+
+ /* 7 – sunset in front of the house: a parcel of cake for Mama and Papa; hug Opa goodbye (hold) – and Oma too. "Das Warten war das
+    Schönste. Weil ich bei euch war." Off she flies – "Nanu, wo ist denn meine Brille?" – "Auf deiner Nase, Opa!" */
+ {set:'omaabend', dark:0, u:[12,74,19], ef:[34,68,26,'st'], oma:[54,61,24], opa:[71,60,25],
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'hold',pm:'smile',pa:'dn',br:'auge',tuer:1,sz:0},
+  paket:1,
+  enter(){
+    onPh('Sonne unter',()=>{ const [x,y]=wpx(14,46); glitterBurst(x,y,14,18); mood('hexe','smile'); });
+    onPh('nach Hause',()=>{ mood('hexe','worry'); });
+    onPh('Stück Kuchen',()=>{ const P=TB.els.paket, E=TB.els.hexe; sqs(P); flyStick(P,E.querySelector('.bb'),.66,.62,1000,8,()=>{ P.style.width='22%'; sqs(E); mood('hexe','happy'); famArm('oma','dn'); chime([988,1318]); }); });
+    onPh('Drück',()=>{ efArm('fwd'); mood('opa','happy'); famArm('opa','wide'); }); },
+  ready(){ efReady(); famArm('oma','dn'); famArm('opa','wide'); efArm('fwd'); },
+  a:{t:'hold',id:'opa',ms:1800,grow:.04,pc:'rgba(255,140,180,.85)',w:'OPA'},
+  h:'Halt den Finger lange auf Opa!',
+  s:'Draußen ging schon die Sonne unter. Jetzt musste Ehfje wieder nach Hause. Oma gab ihr noch ein Stück Kuchen für Mama und Papa mit. Drück Opa zum Abschied ganz fest! Halt den Finger lange auf Opa!',
+  done(){ const E=TB.els.hexe; famHop(E,62,68,650,8,()=>{ efArm('hug'); famArm('opa','hug'); famArm('oma','hug'); hearts(...relEl(E,[.5,.2]),4); chime([784,988,1175]); }); mood('opa','laugh'); },
+  d:[()=>{ onPh('Und Oma',()=>{ mood('oma','laugh'); sqs(TB.els.oma); hearts(...relEl(TB.els.oma,[.5,.2]),3); },'d1');
+       talk('hexe','Ich hab',null,'d1'); onPh('Ich hab',()=>{ mood('hexe','happy'); },'d1'); },
+     'Opa drückte Ehfje ganz fest. Und Oma auch. Ich hab euch lieb! sagte Ehfje.',
+     ()=>{ talk('hexe','Weißt du','Siehst du','d2'); onPh('Weißt du',()=>{ efArm('dn'); famArm('opa','dn'); famArm('oma','dn'); mood('hexe','smile'); },'d2');
+       onPh('Weil ich',()=>{ mood('hexe','happy'); mood('oma','happy'); mood('opa','happy'); },'d2');
+       talk('oma','Siehst du',null,'d2'); onPh('Geduld',()=>{ hearts(...relEl(TB.els.oma,[.5,.15]),3); famArm('oma','up'); },'d2'); },
+     'Weißt du was, Oma? Das Warten war das Schönste. Weil ich bei euch war. Siehst du, mein Schatz, sagte Oma. Das ist der Zauber von der Geduld.',
+     ()=>{ onPh('stieg auf',()=>{ famArm('oma','dn'); const E=TB.els.hexe; famHop(E,22,66,800,12,()=>{ uniFly(true); }); },'d3');
+       onPh('winkte',()=>{ efArm('up'); famArm('oma','up'); famArm('opa','up'); mood('oma','happy'); mood('opa','happy'); },'d3');
+       talk('hexe','Tschüss, Oma','Tschüss, Ehfje','d3'); talk('opa','Tschüss, Ehfje','Auf deiner','d3');
+       onPh('Nanu',()=>{ famArm('opa','stirn'); mood('opa','oh'); },'d3');
+       talk('hexe','Auf deiner','Da lachten','d3'); onPh('Auf deiner',()=>{ mood('hexe','laugh'); const P=TB.els.opa, [x,y]=relEl(P.querySelector('.bb'),[.5,.16]); glitterBurst(x,y,14,10); },'d3');
+       onPh('Da lachten',()=>{ famArm('opa','up'); mood('opa','laugh'); mood('oma','laugh'); mood('hexe','laugh'); const E=TB.els.hexe, U=TB.els.uni; kiPath(U,[[40,40],[115,6]],3200); kiPath(E,[[48,34],[123,0]],3200); bLater(()=>trail(U,2600),200); chime([784,988,1175,1568]); },'d3'); },
+     'Ehfje stieg auf dein Einhorn und winkte. Tschüss, Oma! Tschüss, Opa! Tschüss, Ehfje! rief Opa. Nanu, wo ist denn meine Brille? Auf deiner Nase, Opa! rief Ehfje. Da lachten alle.',
+     ()=>{ onPh('ausgetrunken',()=>{ famArm('oma','dn'); famArm('opa','dn'); mood('oma','happy'); mood('opa','happy'); },'d4');
+       onPh('noch heute',()=>{ const [x,y]=relEl(TB.els.haus,[.5,.35]); glitterBurst(x,y,20,24); chime([1318,1568,2093]); },'d4'); },
+     'Und wenn sie nicht ausgetrunken haben, dann trinken sie noch heute Hai-Tee.', 1800]}
+ ]};
+/*<OMAOPA*/
 
 
 
@@ -18889,7 +19570,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -19014,6 +19695,14 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr sck" data-mood="happy" style="left:14%;top:84%;width:15%"><div class="bb">${sockeSVG()}</div></div>`+
     `<div class="tp2" style="left:88%;top:80%;width:15%">${lwlPuppeSVG(1)}</div>`+
     [[12,14,3],[50,8,2.6],[88,14,3],[30,30,2.2],[92,40,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<LWLART*/
+  if(id==='omaopa') return `<div class="omaartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 34%,#fff8ee 0,#f8d8dc 50%,#d88aa8 98%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:26%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#c84a52,#a8323e)"></div>`+
+    `<div class="tp2 chr famp omaf" data-mood="laugh" data-arm="hug" style="left:22%;top:56%;width:30%"><div class="bb">${omaSVG()}</div></div>`+
+    `<div class="tp2 chr famp omapa" data-mood="laugh" data-arm="up" style="left:79%;top:55%;width:31%"><div class="bb">${opaSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:50%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 omakc sahne e0 e1 e2 e3 e4" style="left:50%;top:86%;width:44%;--bk:1">${omaKuchenSVG()}</div>`+
+    `<div class="tp2 omakn" style="left:86%;top:85%;width:20%">${omaKanneSVG()}</div>`+
+    `<div class="tp2 omats" style="left:14%;top:88%;width:14%;--lv:1">${omaTasseSVG(0)}</div>`+
+    [[12,14,3],[50,8,2.6],[88,14,3],[30,28,2.2],[70,26,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<OMAART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -19304,6 +19993,8 @@ regTale2(RFM2);
 regTale2(ZHS2);
 /* Ehfje hat Langeweile: after the tale at home, so the older lines keep their order in voice/clips.tsv */
 regTale2(LWL2);
+/* Ehfje bei Oma und Opa: after the boring day, so the older lines keep their order in voice/clips.tsv */
+regTale2(OMA2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
