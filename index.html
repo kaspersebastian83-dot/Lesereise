@@ -2405,6 +2405,36 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .mutartx .tp2{position:absolute} .mutartx .eef>.bb,.mutartx .famp>.bb{animation:none}
 .tp2.mutmae{filter:none;opacity:0;scale:.3;transition:opacity .35s,scale .5s cubic-bezier(.3,1.6,.5,1)} .mutmae svg{display:block;width:100%;animation:mutfdreh 14s linear infinite} .tp2.mutmae.da{opacity:1;scale:1} .tp2.mutmae.weg{opacity:0;scale:.5}
 /*<MUTIGCSS*/
+/*ZAHNPUTZCSS>*/
+/* Ehfje und der Zahnputz-Zauber (all classes start with "zpz") */
+.zpztube svg,.zpzkeks svg,.zpzkl svg{display:block;width:100%;overflow:visible}
+.tp2.zpztube>svg{scale:-1 1} .tp2.zpztube{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.22));z-index:7} .zpztube .zpztb{transform-box:fill-box;transform-origin:100% 50%;transform:scaleY(calc(1 - var(--sq,0)))}
+.tp2.zpzkeks{filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.2));transition:opacity .4s}
+.zpzkeks.b1{clip-path:polygon(0 0,62% 0,72% 14%,86% 8%,100% 30%,100% 100%,0 100%)} .zpzkeks.b2{clip-path:polygon(0 0,40% 0,52% 22%,68% 18%,72% 40%,100% 52%,100% 100%,0 100%)} .zpzkeks.b3{clip-path:polygon(0 30%,20% 40%,34% 60%,30% 100%,0 100%)}
+/* the magnifier */
+.tp2.zpzlupe{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.25));z-index:8}
+.zpzlupe .zpzblick{position:absolute;left:50%;top:40%;width:84%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(190,230,255,.45) 60%,rgba(150,200,240,.4))}
+.zpzlupe .zpzinnen{position:absolute;inset:0;opacity:0;transition:opacity .9s} .zpzlupe.an .zpzinnen{opacity:1}
+.zpzlupe .zpzspieg{position:absolute;left:50%;top:40%;width:84%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 30% 22%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 32%)}
+.zpzlupe .zpzschaum{opacity:var(--sf,0);transition:opacity .4s} .zpzlupe .zpzglanz{opacity:0;transition:opacity .6s} .zpzlupe.glanz .zpzglanz{opacity:1;animation:zpztw 1.2s ease-in-out infinite alternate} @keyframes zpztw{to{opacity:.3}}
+/* the Klebis: they wobble; the hidden ones at the back peek only a little; brushed off they slide away */
+.tp2.zpzkl{filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.25))} .zpzkl>svg{animation:zpzwob 1.4s ease-in-out infinite;animation-delay:var(--d,0s);transform-origin:50% 90%} @keyframes zpzwob{50%{transform:rotate(-8deg) scaleY(.92)}}
+.zpzkl.vers{scale:.8;opacity:.85} .zpzkl.guck{scale:1;opacity:1} .zpzkl.guck>svg{animation:zpzguck .8s ease-in-out infinite} @keyframes zpzguck{50%{transform:translateY(-12%) rotate(6deg)}}
+.zpzkl.wink>svg{animation:zpzhop .5s ease-out 2} @keyframes zpzhop{50%{transform:translateY(-25%)}}
+.zpzkl.weg{animation:zpzweg 1.2s ease-in forwards} @keyframes zpzweg{0%{transform:none} 30%{transform:translate(calc(var(--dx)*.3),-20%) rotate(-10deg)} 100%{transform:translate(var(--dx),260%) rotate(80deg);opacity:0}}
+.tp2.zpzst{z-index:7;animation:zpzstrudel 3s ease-in forwards} @keyframes zpzstrudel{0%{transform:rotate(var(--a)) translateX(5vh) rotate(calc(var(--a)*-1));opacity:0} 15%{opacity:1} 100%{transform:rotate(calc(var(--a) + 720deg)) translateX(0) rotate(calc(var(--a)*-1 - 720deg)) scale(.15);opacity:0}}
+.zpzzone{pointer-events:none;border-radius:50%} .zpzzone.glow{box-shadow:0 0 2vh 1vh rgba(255,230,140,.75);animation:zpzzg 1.2s ease-in-out infinite alternate} @keyframes zpzzg{to{box-shadow:0 0 3.2vh 1.6vh rgba(160,230,255,.9)}}
+/* the toothbrush: the toothpaste grows (--ps), and once enchanted it sparkles */
+.betbr.zpzgrow .betpaste{transform-box:fill-box;transform-origin:50% 100%;transform:scale(var(--ps,0))}
+.tp2.betbr.zpzfunk{filter:drop-shadow(0 0 .8vh rgba(255,236,150,.95)) drop-shadow(0 .3vh .4vh rgba(0,0,0,.25))}
+/* the mirror with her reflection; the steam fades with --g while she wipes */
+.tp2.zpzsp{aspect-ratio:200/240;filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.18))}
+.zpzsp .zpzspin{position:absolute;left:4%;top:3.4%;width:92%;height:93.2%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#f2fbff,#cfe8f6 60%,#b0d4ec)}
+.zpzsp .zpzref{filter:none} .zpzsp .zpzref>.bb{animation:none}
+.zpzsp .zpzspgl2{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.35) 0,rgba(255,255,255,0) 40%,rgba(255,255,255,.18) 60%,rgba(255,255,255,0) 70%);pointer-events:none}
+.zpzsp>.dust{z-index:3}
+.zpzartx .tp2{position:absolute} .zpzartx .eef>.bb,.zpzartx .famp>.bb{animation:none}
+/*<ZAHNPUTZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -22259,6 +22289,310 @@ const MUT2={id:'mutig', v2:true, eef:1, fam:1, dur:{}, title:'Eefje ist mutig', 
      'Und der kleine goldene Mutfunke in ihrem Bauch leuchtete so hell wie ein Stern. Und wenn sie nicht müde geworden ist, dann untersucht sie ihren Teddy noch heute.', 1800]}
  ]};
 /*<MUTIG*/
+/*ZAHNPUTZ>*/
+/* ================= Ehfje und der Zahnputz-Zauber: after supper a last sweet biscuit (pat: three bites). "Zeit zum Zähneputzen!" –
+   "Nein! Ich will nicht Zähne putzen!" Mama does not argue; she shows her a spell. In the bathroom the magic magnifier (drag it to her
+   mouth) shows her teeth big – and on them tiny sticky Klebis, sugar sprites: "Hihi! Lecker Zucker! Hier bleiben wir!" – "Ihr wohnt nicht
+   in meinem Mund!" – "Dann schick sie nach Hause." Toothpaste only as big as a pea (hold the tube – "Stopp!"), her spell ("Schrubbel,
+   schrubbel, Schaum so fein, alle Zähnchen werden rein!"), Mama turns the sand timer: brush back and forth (putzen) – the Klebis slide
+   away on the foam one after the other. Spit it out, don't swallow (pat: "Ptüh!") – the Klebis ride the foam down the drain: "Tschüss!"
+   Three are still hiding at the very back: Mama brushes after her (tap them in the magnifier) – "Kinder putzen, und Mama oder Papa
+   putzen nach." Wipe the steamy mirror (rub): her teeth sparkle like little stars. "Kommen die Klebis wieder?" – "Jeden Tag ein bisschen.
+   Darum putzen wir morgens und abends."
+   Pedagogy: why we brush (sugar sticks, gently: the Klebis are sent home, nobody is hurt or scared); a pea of toothpaste; two minutes (sand
+   timer); everywhere (oben, unten, vorne, hinten); spit, don't swallow; grown-ups brush after; morning and evening. Her "Nein" is met with
+   play, not pressure.
+   All classes and helpers start with "zpz" (checked: unused before). Uses the bathroom, sink and toothbrush of the bedtime tale. ================= */
+
+/* ---------- sounds (stopped by zpzLate: only while this tale is on) ---------- */
+const zpzLate=()=>!tale||!tale.t||tale.t.id!=='zahnputz'||!taleOn();
+function zpzTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||zpzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function zpzNoise(x,v,f0,f1,ms,type,dl,att){ const ac=feeAC(); if(!ac||zpzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(att!=null?att*d:Math.min(.05,d*.25))); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function zpzBiss(x){ zpzNoise(x,.12,2600,1400,140,'bandpass',0,.08); zpzNoise(x,.06,900,500,120,'bandpass',.07,.1); }
+function zpzKicher(x,n){ for(let i=0;i<(n||4);i++){ const f=1300+Math.random()*400; zpzTone(x+(Math.random()-.5)*40,f,f*1.3,90,.035,'sine',i*.11); } }
+function zpzHui(x){ zpzTone(x,1400,500,520,.05,'sine'); zpzNoise(x,.03,3000,1200,420,'bandpass',0,.2); }
+function zpzDrueck(x,ms){ zpzNoise(x,.05,600,300,ms||900,'lowpass',0,.3); }
+function zpzSpuck(x){ zpzNoise(x,.1,1800,700,200,'bandpass',0,.08); zpzTone(x,500,220,160,.05,'sine',.05); }
+function zpzGurgel(x,ms){ for(let i=0;i<8;i++){ const f=260+Math.random()*240; zpzTone(x,f,f*1.8,90,.05,'sine',i*(ms||900)/8000); } }
+function zpzScrub(x){ zpzNoise(x,.06,3200,2400,160,'bandpass',0,.2); }
+function zpzBling(x){ [2093,2637,3136].forEach((f,i)=>zpzTone(x,f,f*.99,500,.04,'sine',i*.07)); }
+function zpzZauber(x){ [784,988,1175,1568,1976].forEach((f,i)=>zpzTone(x,f,f*1.01,600,.04,'sine',i*.09)); zpzNoise(x,.03,6000,3000,800,'bandpass',0,.2); }
+
+/* ---------- drawn things ---------- */
+/* a Klebi: a tiny sticky sugar sprite, a soft drop with a drip, little arms and a cheeky face (colours: pink, yellow, mint, lilac) */
+const ZPZKC=[['#ffb0d0','#d0608a'],['#ffe27a','#c8a02a'],['#a8eccc','#3aa07a'],['#d8c0ff','#8a5ad8']];
+function zpzKlebiSVG(k){ const [c,d]=ZPZKC[k%4]; return `<svg viewBox="0 0 40 44" style="overflow:visible"><path d="M20 4 Q34 6 34 22 Q34 36 20 36 Q6 36 6 22 Q6 6 20 4Z" fill="${c}" stroke="${d}" stroke-width="2"/>
+  <path d="M12 34 Q12 41 15 41 Q18 41 17 35" fill="${c}" stroke="${d}" stroke-width="1.6"/><path d="M6 20 Q1 18 2 13 M34 20 Q39 18 38 13" fill="none" stroke="${d}" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="14" cy="13" rx="4" ry="2.4" fill="#fff" opacity=".7" transform="rotate(-30 14 13)"/>
+  <circle cx="15" cy="21" r="2.6" fill="#2a1a2e"/><circle cx="25" cy="21" r="2.6" fill="#2a1a2e"/><circle cx="15.8" cy="20.2" r=".9" fill="#fff"/><circle cx="25.8" cy="20.2" r=".9" fill="#fff"/>
+  <path d="M15 27 Q20 32 25 27" fill="#a8323e" stroke="${d}" stroke-width="1.2"/><ellipse cx="11" cy="25" rx="2.4" ry="1.4" fill="#ff7aa0" opacity=".5"/><ellipse cx="29" cy="25" rx="2.4" ry="1.4" fill="#ff7aa0" opacity=".5"/></svg>`; }
+/* her teeth, big, as the magnifier shows them: lips, gums, two rows of teeth, the tongue (viewBox 200×200) */
+function zpzZaehneSVG(){ const id='zpz'+(++LANC); const zahn=(x,y,w,h,r)=>`<rect class="zpzz" x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="url(#${id}z)" stroke="#c8d0d8" stroke-width="2"/>`;
+  let ob='', un=''; const n=7; for(let i=0;i<n;i++){ const t=(i-(n-1)/2)/((n-1)/2), x=100+t*80, y=56+Math.abs(t)*Math.abs(t)*14, w=i===0||i===n-1?28:i===1||i===n-2?25:22; ob+=zahn(x,y,w,30-Math.abs(t)*6,8); }
+  for(let i=0;i<n;i++){ const t=(i-(n-1)/2)/((n-1)/2), x=100+t*78, y=118-Math.abs(t)*Math.abs(t)*14, w=i===0||i===n-1?27:i===1||i===n-2?23:20, h=28-Math.abs(t)*5; un+=zahn(x,y,w,h,7); }
+  return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%"><defs><linearGradient id="${id}z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef2f6"/></linearGradient>
+   <radialGradient id="${id}m" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#5a1424"/><stop offset="1" stop-color="#8a2a3a"/></radialGradient></defs>
+   <rect width="200" height="200" fill="#ffd8c4"/><path d="M-10 46 Q100 26 210 46 L210 160 Q100 186 -10 160Z" fill="url(#${id}m)"/>
+   <ellipse cx="100" cy="132" rx="70" ry="22" fill="#e86a7a"/><path d="M100 118 V138" stroke="#c84a5a" stroke-width="2.4" opacity=".7"/>
+   <path d="M-10 46 Q100 26 210 46 L210 70 Q100 50 -10 70Z" fill="#ff9aac"/>${ob}
+   <path d="M-10 160 Q100 186 210 160 L210 136 Q100 160 -10 136Z" fill="#ff9aac"/>${un}
+   <path d="M-10 0 H210 V46 Q100 26 -10 46Z" fill="#ff8a9a"/><path d="M-10 46 Q100 26 210 46" fill="none" stroke="#e05a72" stroke-width="5"/>
+   <path d="M-10 200 H210 V160 Q100 186 -10 160Z" fill="#ff8a9a"/><path d="M-10 160 Q100 186 210 160" fill="none" stroke="#e05a72" stroke-width="5"/>
+   <g class="zpzschaum" fill="#fff" stroke="#d8eaf6" stroke-width="1.4">${[[40,74,9],[64,66,8],[96,70,10],[130,66,8],[160,74,9],[50,116,8],[84,124,9],[118,122,8],[150,114,9],[30,96,7],[172,96,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+   <g class="zpzglanz" fill="#fff">${[[70,62],[112,64],[150,70],[60,126],[100,128],[140,124]].map(([x,y])=>`<path d="M${x} ${y-5} l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4Z"/>`).join('')}</g></svg>`; }
+/* the magic magnifier: a golden ring with a handle; inside a window (.zpzblick) that shows the teeth and the Klebis once it is "on" */
+function zpzLupeHTML(){ return `<svg viewBox="0 0 240 300" style="overflow:visible;display:block;width:100%"><path d="M178 196 L226 286" stroke="#7a4a1e" stroke-width="26" stroke-linecap="round"/><path d="M178 196 L226 286" stroke="#c8864a" stroke-width="18" stroke-linecap="round"/>
+   <path d="M196 230 L214 264" stroke="#e8b47a" stroke-width="5" stroke-linecap="round" opacity=".8"/><circle cx="120" cy="120" r="108" fill="none" stroke="#b8862e" stroke-width="22"/><circle cx="120" cy="120" r="108" fill="none" stroke="#ffd84a" stroke-width="14"/>
+   ${[0,1,2,3,4,5,6,7].map(i=>{ const a=i*Math.PI/4; return `<circle cx="${(120+Math.cos(a)*108).toFixed(1)}" cy="${(120+Math.sin(a)*108).toFixed(1)}" r="4" fill="#fff6c0"/>`; }).join('')}</svg>
+  <div class="zpzblick"><div class="zpzglas"></div><div class="zpzinnen">${zpzZaehneSVG()}</div></div><div class="zpzspieg"></div>`; }
+/* the toothpaste tube: white with a mint stripe and a star, the cap at the left */
+function zpzTubeSVG(){ return `<svg viewBox="0 0 120 50" style="overflow:visible"><ellipse cx="62" cy="47" rx="54" ry="3" fill="rgba(0,0,0,.14)"/>
+  <path class="zpztb" d="M24 12 Q24 8 28 8 L104 4 L112 4 L112 42 L104 42 L28 38 Q24 38 24 34Z" fill="#fbfdff" stroke="#8ab0c8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M40 10 L104 6 V40 L40 36Z" fill="#8ae0d0" opacity=".55"/><path d="M106 4 V42" stroke="#8ab0c8" stroke-width="2" stroke-dasharray="3 2"/>
+  <path d="M70 16 l2 4.4 4.6 .6 -3.4 3.2 .9 4.6 -4.1 -2.2 -4.1 2.2 .9 -4.6 -3.4 -3.2 4.6 -.6Z" fill="#ffd84a" stroke="#c8962a" stroke-width="1"/>
+  <rect x="6" y="14" width="18" height="18" rx="4" fill="#5ab4ff" stroke="#2a64b0" stroke-width="2.4"/><path d="M10 14 V32 M15 14 V32 M20 14 V32" stroke="#2a64b0" stroke-width="1.2" opacity=".6"/></svg>`; }
+/* the steamy bathroom mirror: a pink oval frame, the glass, and in it Ehfje's reflection (her head and shoulders, smiling with her teeth) */
+function zpzSpiegelHTML(){ return `<div class="zpzspin"><div class="zpzspgl"></div><div class="tp2 chr eef betpj zpzref" data-mood="grin" data-arm="dn" style="left:50%;top:70%;width:120%"><div class="bb">${eefjeSVG()}</div></div><div class="zpzspgl2"></div></div>
+  <svg viewBox="0 0 200 240" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"><ellipse cx="100" cy="120" rx="92" ry="112" fill="none" stroke="#c87a9a" stroke-width="14"/><ellipse cx="100" cy="120" rx="92" ry="112" fill="none" stroke="#f6c8d8" stroke-width="8"/>
+   ${[0,1,2,3,4,5,6,7,8,9].map(i=>{ const a=i*Math.PI/5; return `<circle cx="${(100+Math.cos(a)*92).toFixed(1)}" cy="${(120+Math.sin(a)*112).toFixed(1)}" r="5" fill="#fff" stroke="#c87a9a" stroke-width="1.6"/>`; }).join('')}</svg>`; }
+/* her toothbrush cup (for the end) */
+Object.assign(SVGP,{ZPZTUBE:[zpzTubeSVG,120/50]});
+Object.assign(TSYL,{KEKS:TSYL.KEKS||'KEKS',LUPE:TSYL.LUPE||'LU-PE',ERBSE:TSYL.ERBSE||'ERB-SE',ZAHN:TSYL.ZAHN||'ZAHN',SCHAUM:TSYL.SCHAUM||'SCHAUM',MAMA:TSYL.MAMA||'MA-MA',LACHEN:TSYL.LACHEN||'LA-CHEN'});
+Object.assign(ZHSROOM,{zpzbad:()=>betBadSVG()});
+Object.assign(SETS2,{
+  zpzkueche:{clean:1, sky:'#fff4dc', zroom:'kueche'},
+  zpzbad:{clean:1, sky:'#d4f0f0', zroom:'zpzbad'}
+});
+
+/* ---------- helpers ---------- */
+/* the Klebis: four in front (brushed away in scene 4), three hiding at the back (Mama finds them in scene 6); [x%, y%] in the window */
+const ZPZKL={k1:[32,40,0],k2:[63,37,1],k3:[40,64,2],k4:[69,63,3],k5:[13,47,1,1],k6:[88,45,0,1],k7:[85,66,2,1]};
+function zpzKlebis(){ const L=TB.els.lupe; if(!L) return; const I=L.querySelector('.zpzinnen'); const weg=TST.zweg||[];
+  Object.entries(ZPZKL).forEach(([id,[x,y,k,vers]])=>{ if(weg.includes(id)) return; const K=el('div','tp2 kid zpzkl'+(vers?' vers':''),zpzKlebiSVG(k)); K.style.cssText=`left:${x}%;top:${y}%;width:17%;--d:${(-Math.random()*2).toFixed(2)}s`; I.appendChild(K); TB.els[id]=K; }); }
+/* the magnifier: at (x,y) stage %, w vh; on: shows the teeth */
+function zpzLupe(x,y,w,on){ const L=el('div','tp2 zpzlupe'+(on?' an':''),zpzLupeHTML()); L.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; TB.act.appendChild(L); TB.els.lupe=L; zpzKlebis(); zpzSchaum(TST.sf||0); return L; }
+function zpzSchaum(f){ TST.sf=f; const L=TB.els.lupe; if(L) L.style.setProperty('--sf',f.toFixed(2)); }
+/* a Klebi lets go and slides away on the foam ("Huiii!") */
+function zpzWeg(id,dir){ const K=TB.els[id]; if(!K||K.classList.contains('weg')) return; (TST.zweg=TST.zweg||[]).push(id); const [x,y]=ctr(K); zpzHui(x); bubble('huiii!',x,y-vu()*3,2.8,'#ffffff');
+  K.classList.add('weg'); K.style.setProperty('--dx',(dir||(Math.random()<.5?-1:1))*40+'%'); bLater(()=>{ K.remove(); },1300); }
+/* the window shines: the teeth glitter */
+function zpzGlanz(on){ const L=TB.els.lupe; if(L) L.classList.toggle('glanz',!!on); }
+/* a kid zone on Ehfje (mouth etc.) */
+function zpzZone(id,fx,fy,w,h){ const Z=el('div','tp2 kid zpzzone'); Z.style.cssText=`left:${fx*100}%;top:${fy*100}%;width:${w}%;height:${h}%`; TB.els.hexe.querySelector(':scope>.bb').appendChild(Z); TB.els[id]=Z; return Z; }
+/* the toothbrush lies flat on the edge of the sink, its bristles up (for the toothpaste) */
+function zpzBuersteFlach(){ const B=TB.els.buerste, W=TB.els.wb; if(!B||!W) return; const [x,y]=eikAt(W,.36,.02); B.style.transition='none'; B.style.left=x+'%'; B.style.top=y+'%'; B.style.rotate='0deg'; }
+/* put the tube so its cap is just above the bristles */
+function zpzTubeAuf(){ const B=TB.els.buerste, T=TB.els.tube, Wd=TB.W; if(!B||!T) return; const bw=B.offsetWidth/Wd.offsetWidth*100, bh=B.offsetHeight/Wd.offsetHeight*100, tw=T.offsetWidth/Wd.offsetWidth*100, th=T.offsetHeight/Wd.offsetHeight*100;
+  const bx=parseFloat(B.style.left)+(31/200-.5)*bw, by=parseFloat(B.style.top)+(-6/40-.5)*bh; T.style.left=(bx-(114/120-.5)*tw-tw*.04).toFixed(2)+'%'; T.style.top=(by-(23/50-.5)*th-th*.3).toFixed(2)+'%'; }
+function zpzPaste(f){ const B=TB.els.buerste; if(!B) return; B.classList.add('zpzgrow'); B.classList.remove('betnop'); B.style.setProperty('--ps',f.toFixed(3)); TST.ps=f; }
+/* the drain of the sink (stage %) */
+function zpzAbfluss(){ return eikAt(TB.els.wb,.5,.16); }
+/* a blob of foam from her mouth into the sink */
+function zpzSpuckFlug(){ const E=TB.els.hexe, [mx,my]=relEl(E.querySelector(':scope>.bb'),[.5,.42]), [ax,ay]=wpx(...zpzAbfluss()), u=vu();
+  for(let i=0;i<8;i++) fxAdd({k:'bub',x:mx+(Math.random()-.5)*u*3,y:my,vx:(ax-mx)*(.8+Math.random()*.4),vy:(ay-my)*1.1-u*8,ph:Math.random()*6,s:.6+Math.random()*.6,life:.9}); zpzSpuck(mx); }
+/* the Klebis that were brushed off ride the foam round and round – and down the drain */
+function zpzStrudel(){ const [ax,ay]=zpzAbfluss(), W=TB.els.wb; const n=(TST.zweg||[]).filter(k=>+k.slice(1)<=4).length||4;
+  for(let i=0;i<n;i++){ const K=el('div','tp2 zpzkl zpzst',zpzKlebiSVG(i)); K.style.cssText=`left:${ax}%;top:${ay}%;width:3.4vh;--a:${i*90}deg;animation-delay:${i*.35}s`; TB.act.appendChild(K); TB.els['s'+i]=K; bLater(()=>K.remove(),3600+i*350); }
+  zpzGurgel(wpx(ax,ay)[0],2400); }
+
+const ZPZ2={id:'zahnputz', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Zahnputz-Zauber', vtitle:'Ehfje und der Zahnputz-Zauber', icon:'🪥',
+ cover:'linear-gradient(180deg,#5ad0d8 0%,#a8ecf0 38%,#fff6fb 70%,#ffc8e0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  HRZ2.cast.call(this,sc);
+  if(TB.els.hexe&&sc.pj) TB.els.hexe.classList.add('betpj');
+  if(TB.els.hexe&&TST.fm) TB.els.hexe.style.setProperty('--fm',TST.fm);
+  if(sc.lupe) zpzLupe(...sc.lupe,!!TST.lupe);
+  if(TB.els.wb&&TB.els.buerste){ if(sc.br==='flach') zpzBuersteFlach(); else betBrushHome(0); if(TST.ps>0) zpzPaste(TST.ps); }
+  if(sc.spiegel){ const [x,y,w]=sc.spiegel, S=el('div','tp2 zpzsp',zpzSpiegelHTML()); S.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; A.appendChild(S); TB.els.spiegel=S; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(/^k\d$/.test(id)){ sqs(b); bubble(rnd(['hihi!','lecker!','zucker!']),x,y-u*3,2.8,'#fff0f8'); zpzKicher(x,3); return true; }
+  if(id==='lupe'){ sqs(b); glitterBurst(x,y,10,10); chimeAt([988,1318],x); return true; }
+  if(id==='tube'){ sqs(b); zpzDrueck(x,300); return true; }
+  if(id==='buerste'||id==='wb'){ sqs(b); chimeAt([784,988],x); return true; }
+  if(id==='spiegel'){ sqs(b); zpzBling(x); glitterBurst(x,y,10,10); return true; }
+  if(id==='keks'){ sqs(b); chimeAt([659,784],x); return true; }
+  return HRZ2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the kitchen after supper: one last biscuit with sugar icing; three bites (pat). "Zeit zum Zähneputzen!" – "Nein! Ich will nicht
+    Zähne putzen!" Mama smiles mysteriously: "Heute zeige ich dir einen Zauber. Den Zahnputz-Zauber!" */
+ {set:'zpzkueche', dark:.06, u:[90,84,11], ef:[34,66,27,'st'], mama:[66,58,25], sk:[52,90,7], pj:1,
+  st:{efm:'happy',efa:'fwd',mam:'smile',maa:'dn',skm:'smile',zweg:[],lupe:0,sf:0,ps:0,fm:0},
+  enter(){ const K=el('div','tp2 kid zpzkeks',keksSVG(0)); K.style.cssText='left:72%;top:60%;width:24%'; TB.els.hexe.querySelector(':scope>.bb').appendChild(K); TB.els.keks=K;
+    onPh('noch einen Keks',()=>{ const K=TB.els.keks; sqs(K); glitterBurst(...ctr(K),10,10); chime([784,988]); mood('hexe','laugh'); });
+    onPh('Zuckerguss',()=>{ const [x,y]=ctr(TB.els.keks); glitterBurst(x,y,8,6); mood('mama','happy'); });
+    onPh('Tipp auf den Keks',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pat',id:'keks',at:[.5,.5],n:3,wait:700,w:'KEKS'},
+  x:[['w1','Mmh!'],['w2','Mjam, mjam!']],
+  h:'Tipp dreimal auf den Keks!',
+  s:'Nach dem Abendessen durfte Ehfje noch einen Keks essen. Einen ganz süßen, mit Zuckerguss. Tipp auf den Keks, dann beißt Ehfje ab!',
+  patStep(k,x,y){ const K=TB.els.keks; zpzBiss(x); K.classList.add('b'+k); mood('hexe',k%2?'laugh':'happy'); const u=vu();
+    for(let i=0;i<6;i++) fxAdd({k:'dust',x:x+(Math.random()-.5)*u*3,y,vx:(Math.random()-.5)*12*u,vy:(4+Math.random()*8)*u,s:.6,life:.8,c:'rgba(232,176,96,.95)'});
+    if(k>=3) bLater(()=>{ K.style.opacity=0; efArm('dn'); },300); },
+  done(){ mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ onPh('Weg war der Keks',()=>{ mood('hexe','happy'); },'d1');
+       talk('mama','Zeit zum','sagte Mama','d1'); onPh('Zähneputzen',()=>{ famArm('mama','up'); mood('mama','happy'); },'d1');
+       onPh('verschränkte die Arme',()=>{ famArm('mama','dn'); efArm('hug'); mood('hexe','wut'); },'d1');
+       talk('hexe','Nein!',null,'d1'); onPh('Ich will nicht',()=>{ mood('hexe','wut'); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:900}); }catch(e){} },'d1'); },
+     'Weg war der Keks. Zeit zum Zähneputzen! sagte Mama. Ehfje verschränkte die Arme. Nein! Ich will nicht Zähne putzen!',
+     ()=>{ onPh('lächelte geheimnisvoll',()=>{ mood('mama','happy'); mood('hexe','oh'); efArm('dn'); },'d2');
+       talk('mama','Weißt du was',null,'d2'); onPh('einen Zauber',()=>{ famArm('mama','up'); glitterBurst(...relEl(TB.els.mama,[.8,.1]),12,12); zpzZauber(innerWidth*.66); },'d2');
+       onPh('Den Zahnputz-Zauber',()=>{ mood('hexe','laugh'); famArm('mama','dn'); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d2'); },
+     'Mama lächelte geheimnisvoll. Weißt du was? Heute zeige ich dir einen Zauber. Den Zahnputz-Zauber!', 700]},
+
+ /* 2 – the bathroom: Mama's magic magnifier; drag it in front of Ehfje's mouth (drag). Her teeth, big – and on them tiny sticky Klebis:
+    "Hihi! Lecker Zucker! Hier bleiben wir!" – "Iiih! Ihr wohnt nicht in meinem Mund!" – "Dann schick sie nach Hause." */
+ {set:'zpzbad', dark:0, u:[9,80,14], ef:[40,52,44,'st'], mama:[82,55,31], boris:[88,90,20,'lie'], pj:1,
+  p:[['wb','BETWB',40,71,44,'betwb'],['buerste','BETBUERSTE',30,57,14,'betbr']], lupe:[72,52,11],
+  front:['wb','buerste','lupe'],
+  st:{efm:'smile',efa:'dn',mam:'happy',maa:'hold',bom:'smile'},
+  enter(){ zpzZone('mund',.5,.41,26,16);
+    onPh('Zauberlupe',()=>{ const L=TB.els.lupe; sqs(L); glitterBurst(...ctr(L),14,12); zpzZauber(ctr(L)[0]); mood('hexe','oh'); });
+    onPh('ganz winzige Sachen',()=>{ mood('mama','smile'); }); onPh('Halt die Lupe',()=>{ mood('hexe','happy'); wiggle(TB.els.lupe); }); },
+  ready(){ efReady(); const Z=TB.els.mund; if(Z) Z.classList.add('glow'); mood('hexe','happy'); },
+  a:{t:'drag',ids:['lupe'],to:'mund',w:'LUPE'},
+  h:'Zieh die Lupe vor Ehfjes Mund!',
+  s:'Im Bad holte Mama eine Zauberlupe aus dem Schrank. Damit kann man ganz winzige Sachen sehen. Halt die Lupe vor Ehfjes Mund!',
+  item(id,b){ const Z=TB.els.mund; if(Z) Z.classList.remove('glow'); famArm('mama','dn'); mood('hexe','oh'); },
+  done(){ const L=TB.els.lupe; TST.lupe=1; L.classList.add('an'); L.style.transition='width .9s ease-in-out'; L.style.width='28vh'; mutFlug(L,68,30,900,6,0); zpzZauber(ctr(L)[0]); bLater(()=>glitterBurst(...ctr(L),20,18),900); },
+  d:[()=>{ onPh('machte den Mund auf',()=>{ mood('hexe','grin'); },'d1'); onPh('ganz groß',()=>{ const L=TB.els.lupe; sqs(L); },'d1');
+       onPh('saßen winzige',()=>{ ['k1','k2','k3','k4','k5','k6','k7'].forEach((id,i)=>bLater(()=>{ const K=TB.els[id]; if(K) K.classList.add('wink'); },i*120)); mood('hexe','oh'); },'d1');
+       onPh('Hihi',()=>{ zpzKicher(ctr(TB.els.lupe)[0],6); const [x,y]=relEl(TB.els.lupe,[.5,.3]); bubble('hihi!',x,y-vu()*8,3.2,'#fff0f8'); },'d1');
+       onPh('Lecker Zucker',()=>{ ['k1','k2','k3','k4'].forEach(id=>{ const K=TB.els[id]; if(K) sqs(K); }); },'d1'); onPh('Hier bleiben wir',()=>{ zpzKicher(ctr(TB.els.lupe)[0],4); },'d1'); },
+     'Ehfje machte den Mund auf. Und in der Lupe sah sie ihre Zähne, ganz groß. Und auf den Zähnen saßen winzige, klebrige Klebis! Hihi! kicherten sie. Lecker Zucker! Hier bleiben wir!',
+     ()=>{ talk('hexe','Iiih!','Dann schick','d2'); onPh('Iiih!',()=>{ mood('hexe','wut'); efArm('up'); },'d2'); onPh('nicht in meinem Mund',()=>{ efArm('dn'); },'d2');
+       talk('mama','Dann schick',null,'d2'); onPh('nach Hause',()=>{ mood('mama','happy'); famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); mood('hexe','oh'); },'d2');
+       onPh('Mit dem Zahnputz-Zauber',()=>{ mood('hexe','laugh'); zpzZauber(innerWidth*.5); },'d2'); },
+     'Iiih! rief Ehfje. Ihr wohnt nicht in meinem Mund! Dann schick sie nach Hause, sagte Mama. Mit dem Zahnputz-Zauber.', 600]},
+
+ /* 3 – a pea of toothpaste: hold the finger on the tube (hold), the toothpaste grows on the brush – "Stopp! So groß wie eine Erbse." Then
+    her spell: "Schrubbel, schrubbel, Schaum so fein, alle Zähnchen werden rein!" – the brush sparkles. */
+ {set:'zpzbad', dark:0, u:[9,80,14], ef:[40,52,44,'st'], mama:[82,55,31], boris:[88,90,20,'lie'], pj:1, br:'flach',
+  p:[['wb','BETWB',40,71,44,'betwb'],['buerste','BETBUERSTE',30,57,14,'betbr'],['tube','ZPZTUBE',30,50,9,'zpztube']], lupe:[68,30,28],
+  front:['wb','buerste','tube'],
+  st:{efm:'smile',efa:'dn',mam:'smile',maa:'dn',bom:'smile',ps:0,lupe:1,zweg:[]},
+  enter(){ zpzPaste(0); requestAnimationFrame(()=>zpzTubeAuf());
+    onPh('Zahnpasta auf die Bürste',()=>{ const T=TB.els.tube; sqs(T); glitterBurst(...ctr(T),8,8); chimeAt([784,988],ctr(T)[0]); });
+    onPh('nicht zu viel',()=>{ famArm('mama','up'); mood('mama','oh'); bLater(()=>{ famArm('mama','dn'); mood('mama','smile'); },900); }); },
+  ready(){ efReady(); zpzTubeAuf(); zpzPaste(0);
+    g2loop(()=>{ const p=TB.hp||0; zpzPaste(Math.min(.62,p*.62)); const T=TB.els.tube; T.style.setProperty('--sq',(p*.22).toFixed(3)); if((TB.holding||TB.autoHold)&&Math.random()<.08) zpzDrueck(ctr(T)[0],200); }); },
+  a:{t:'hold',id:'tube',ms:2000,grow:.001,pc:'rgba(200,240,255,.85)',w:'ERBSE'},
+  h:'Halt den Finger lange auf die Tube!',
+  s:'Zuerst kommt Zahnpasta auf die Bürste. Aber nicht zu viel! Halt den Finger auf die Tube, dann drückt Ehfje.',
+  done(){ zpzPaste(.62); const B=TB.els.buerste; const [x,y]=relEl(B,[31/200,0]); glitterBurst(x,y,10,8); },
+  d:[()=>{ talk('mama','Stopp!','rief Mama','d1'); talk('mama','So groß',null,'d1'); onPh('Stopp!',()=>{ famArm('mama','up'); mood('mama','oh'); bubble('Stopp!',...relEl(TB.els.mama,[.8,.08]),3.6,'#ffe0e0'); },'d1');
+       onPh('wie eine Erbse',()=>{ famArm('mama','dn'); mood('mama','happy'); const B=TB.els.buerste, [x,y]=relEl(B,[31/200,0]); bubble('🟢',x,y-vu()*5,3,'#e8ffe0'); dingRing(x,y,vu()*6,'#c8ffc0'); },'d1');
+       onPh('Mehr braucht man nicht',()=>{ mood('hexe','happy'); },'d1'); },
+     'Stopp! rief Mama. So groß wie eine Erbse. Mehr braucht man nicht.',
+     ()=>{ onPh('den Zauberspruch',()=>{ const B=TB.els.buerste; efArm('up'); mood('hexe','happy'); mutFlug(B,...mutAuf('hexe',[.73,.29]),700,6,-60); },'d2');
+       talk('hexe','Schrubbel','Und die','d2'); onPh('Schaum so fein',()=>{ const [x,y]=ctr(TB.els.buerste); glitterBurst(x,y,12,10); zpzZauber(x); },'d2');
+       onPh('werden rein',()=>{ const [x,y]=ctr(TB.els.buerste); glitterBurst(x,y,18,14); },'d2');
+       onPh('fing an zu funkeln',()=>{ const B=TB.els.buerste; B.classList.add('zpzfunk'); TST.funk=1; mood('hexe','laugh'); uniHop(); chime([1047,1318,1568]); },'d2'); },
+     'Dann sagte Ehfje den Zauberspruch: Schrubbel, schrubbel, Schaum so fein, alle Zähnchen werden rein! Und die Zahnbürste fing an zu funkeln.', 600]},
+
+ /* 4 – brushing: Mama turns the sand timer – brush until the sand has run through; oben und unten, vorne und hinten (putzen). The four
+    Klebis in front slide away on the foam one after the other ("Huiii!"); a foam beard. */
+ {set:'zpzbad', dark:0, u:[9,80,14], ef:[40,52,44,'st'], mama:[82,55,31], boris:[88,90,20,'lie'], pj:1,
+  p:[['wb','BETWB',40,71,44,'betwb'],['buerste','BETBUERSTE',30,57,14,'betbr zpzfunk'],['uhr','ZNKUHR',58,63,5,'znkuhr']], lupe:[68,30,28],
+  front:['wb','buerste','uhr'],
+  st:{efm:'grin',efa:'dn',mam:'smile',maa:'dn',bom:'smile',lupe:1,zweg:[]},
+  enter(){ onPh('drehte die Sanduhr um',()=>{ famArm('mama','up'); znkUhrDreh(9000); bLater(()=>famArm('mama','dn'),800); });
+    onPh('wird geputzt',()=>{ efArm('putz'); mood('hexe','grin'); betBrushMouth(800); });
+    onPh('Oben und unten',()=>{ const L=TB.els.lupe; sqs(L); }); onPh('vorne und hinten',()=>{ mood('mama','happy'); }); },
+  ready(){ efReady(); efArm('putz'); mood('hexe','grin'); },
+  a:{t:'putzen',id:'hexe',br:'buerste',n:10,w:'ZAHN'},
+  h:'Putz die Zähne, hin und her!',
+  s:'Mama drehte die Sanduhr um. Bis der Sand durchgelaufen ist, wird geputzt. Oben und unten, vorne und hinten. Putz Ehfje die Zähne, hin und her!',
+  brushing(p){ const B=TB.els.buerste; if(p>.06) B.classList.add('betnop'); zpzSchaum(Math.min(1,p*1.3)); TST.fm=Math.min(1,p*1.6).toFixed(2);
+    ['k1','k2','k3','k4'].forEach((id,i)=>{ if(p>.18+i*.2) zpzWeg(id,i%2?1:-1); }); if(p>.5&&!TB.zm){ TB.zm=1; mood('mama','laugh'); } },
+  done(){ ['k1','k2','k3','k4'].forEach(id=>zpzWeg(id)); TST.ps=0; TB.els.buerste.classList.add('betnop'); mood('hexe','grin'); efArm('dn'); betBrushHome(800); mood('mama','happy'); TST.fm=1; },
+  d:[()=>{ onPh('Schrubb',()=>{ const [x,y]=relEl(TB.els.hexe.querySelector('.bb'),[.5,.41]); for(let i=0;i<10;i++) fxAdd({k:'bub',x:x+(Math.random()-.5)*vu()*8,y,vy:-(6+Math.random()*8)*vu(),ph:Math.random()*6,s:.5+Math.random()*.6,life:1.6}); },'d1');
+       onPh('Huiii',()=>{ const L=TB.els.lupe; const [x,y]=relEl(L,[.5,.4]); zpzHui(x); for(let i=0;i<8;i++) fxAdd({k:'bub',x:x+(Math.random()-.5)*vu()*14,y,vy:(4+Math.random()*8)*vu(),ph:Math.random()*6,s:.6+Math.random()*.6,life:1.2}); },'d1');
+       onPh('einer nach dem anderen',()=>{ mood('hexe','laugh'); },'d1'); },
+     'Schrubb, schrubb, schrubb! Huiii! riefen die Klebis, und rutschten auf dem Schaum davon. Einer nach dem anderen.',
+     ()=>{ onPh('Sand durchgelaufen',()=>{ const U=TB.els.uhr; if(U){ sqs(U); glitterBurst(...ctr(U),10,8); chimeAt([988,1318],ctr(U)[0]); } },'d2');
+       onPh('dicken Schaumbart',()=>{ mood('hexe','laugh'); TB.els.hexe.style.setProperty('--fm',1); sqs(TB.els.hexe); },'d2');
+       talk('hexe','Ich hab','Mama lachte','d2'); onPh('Mama lachte',()=>{ mood('mama','laugh'); const [x,y]=relEl(TB.els.mama,[.5,.12]); hearts(x,y,3); famGiggle(x,3); },'d2'); },
+     'Und als der Sand durchgelaufen war, hatte Ehfje einen dicken Schaumbart. Ich hab einen Bart! Mama lachte.', 600]},
+
+ /* 5 – spit it out, don't swallow (pat on Ehfje: "Ptüh!"); the brushed-off Klebis ride the foam round and round – and down the drain:
+    "Tschüss! Bis bald!" Then Mama looks through the magnifier once more: "Nicht ganz." */
+ {set:'zpzbad', dark:0, u:[9,80,14], ef:[40,52,44,'st'], mama:[82,55,31], boris:[88,90,20,'lie'], pj:1,
+  p:[['wb','BETWB',40,71,44,'betwb'],['buerste','BETBUERSTE',30,57,14,'betbr zpzfunk betnop']], lupe:[68,30,28],
+  front:['wb','buerste'],
+  st:{efm:'grin',efa:'dn',mam:'smile',maa:'dn',bom:'smile',fm:1,lupe:1,zweg:['k1','k2','k3','k4'],sf:1},
+  enter(){ TB.els.hexe.style.setProperty('--fm',1);
+    onPh('ausspucken',()=>{ mood('hexe','oh'); }); talk('mama','Nicht runterschlucken','Tipp auf'); onPh('Nicht runterschlucken',()=>{ famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); }); },
+  ready(){ efReady(); TB.els.hexe.style.setProperty('--fm',1); mood('hexe','grin'); },
+  a:{t:'pat',id:'hexe',at:[.5,.42],n:3,wait:900,w:'SCHAUM'},
+  x:[['w1','Ptüh!'],['w2','Ptüh, ptüh!']],
+  h:'Tipp dreimal auf Ehfje!',
+  s:'Jetzt den Schaum ausspucken. Nicht runterschlucken! Tipp auf Ehfje, dann spuckt sie ins Waschbecken!',
+  patStep(k){ zpzSpuckFlug(); const E=TB.els.hexe, f=Math.max(0,1-k/3); E.style.setProperty('--fm',f.toFixed(2)); TST.fm=f; mood('hexe',k<3?'puste':'happy');
+    const b=E.querySelector(':scope>.bb'); try{ b.animate([{translate:'0 0'},{translate:'0 3%'},{translate:'0 0'}],{duration:360}); }catch(e){} if(k===3) bLater(()=>mood('hexe','laugh'),400); },
+  done(){ mood('hexe','laugh'); TST.fm=0; TB.els.hexe.style.setProperty('--fm',0); },
+  d:[()=>{ onPh('rutschten mit dem Schaum',()=>{ zpzStrudel(); },'d1'); onPh('Tschüss',()=>{ bubble('Tschüss!',...wpx(...zpzAbfluss()),3,'#fff0f8'); mood('hexe','laugh'); },'d1');
+       onPh('Bis bald',()=>{ efArm('up'); bLater(()=>efArm('dn'),900); },'d1'); },
+     'Und die Klebis rutschten mit dem Schaum ins Waschbecken, und gurgelnd den Abfluss hinunter. Tschüss! Tschüss! Bis bald!',
+     ()=>{ talk('hexe','Hurra','rief Ehfje','d2'); talk('hexe','Alle weg','Aber Mama','d2'); onPh('Hurra',()=>{ mood('hexe','laugh'); efArm('up'); mutHops('hexe',6); },'d2');
+       onPh('guckte noch einmal',()=>{ efArm('dn'); mood('mama','oh'); mutHin('mama',62,56,1200); const L=TB.els.lupe; sqs(L); },'d2');
+       talk('mama','Nicht ganz',null,'d2'); onPh('Nicht ganz',()=>{ ['k5','k6','k7'].forEach(id=>{ const K=TB.els[id]; if(K){ K.classList.add('guck'); sqs(K); } }); zpzKicher(ctr(TB.els.lupe)[0],5); mood('hexe','oh'); },'d2'); },
+     'Hurra, rief Ehfje. Alle weg! Aber Mama guckte noch einmal durch die Lupe. Nicht ganz.', 600]},
+
+ /* 6 – Mama brushes after her: three Klebis are hiding at the very back by the big teeth; tap them in the magnifier (tapall) – Mama's
+    brush finds each. "Kinder putzen, und Mama oder Papa putzen nach. Damit auch ganz hinten alles sauber wird." */
+ {set:'zpzbad', dark:0, u:[9,80,14], ef:[40,52,44,'st'], mama:[60,56,31], boris:[88,90,20,'lie'], pj:1,
+  p:[['wb','BETWB',40,71,44,'betwb'],['buerste','BETBUERSTE',30,57,14,'betbr zpzfunk betnop']], lupe:[68,30,28],
+  front:['wb','buerste','lupe'],
+  st:{efm:'oh',efa:'dn',mam:'smile',maa:'dn',bom:'smile',lupe:1,zweg:['k1','k2','k3','k4'],sf:1},
+  enter(){ ['k5','k6','k7'].forEach(id=>{ const K=TB.els[id]; if(K) K.classList.add('guck'); });
+    onPh('ganz hinten',()=>{ const L=TB.els.lupe; sqs(L); zpzKicher(ctr(L)[0],4); });
+    onPh('findet nur Mama',()=>{ mood('mama','happy'); famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); });
+    onPh('ganz weit auf',()=>{ mood('hexe','grin'); }); onPh('Mama putzte nach',()=>{ famArm('mama','hold'); betBrushMouth(800); }); },
+  ready(){ efReady(); mood('hexe','grin'); famArm('mama','hold'); betBrushMouth(0); },
+  a:{t:'tapall',ids:['k5','k6','k7'],w:'MAMA'},
+  h:'Tipp auf die Klebis in der Lupe!',
+  s:'Ganz hinten, bei den großen Backenzähnen, hatten sich noch drei Klebis versteckt. Die findet nur Mama. Ehfje machte den Mund ganz weit auf, und Mama putzte nach. Tipp auf die versteckten Klebis!',
+  item(id,b){ zpzWeg(id,id==='k5'?-1:1); const B=TB.els.buerste; try{ B.animate([{translate:'0 0'},{translate:(id==='k5'?'-':'')+'2vh 0'},{translate:'0 0'}],{duration:420}); }catch(e){} zpzScrub(ctr(B)[0]); mood('mama','laugh'); },
+  done(){ mood('hexe','laugh'); betBrushHome(800); famArm('mama','dn'); zpzSchaum(0); zpzGlanz(1); const L=TB.els.lupe; glitterBurst(...ctr(L),24,18); zpzBling(ctr(L)[0]); },
+  d:[()=>{ onPh('wirklich alle weg',()=>{ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },'d1');
+       talk('mama','Ehfje, sagte Mama',null,'d1'); onPh('Kinder putzen',()=>{ famArm('mama','up'); mood('mama','happy'); },'d1');
+       onPh('putzen nach',()=>{ famArm('mama','dn'); },'d1'); onPh('ganz hinten alles sauber',()=>{ const L=TB.els.lupe; glitterBurst(...ctr(L),14,12); },'d1'); },
+     'Huiii! Jetzt waren wirklich alle weg. Ehfje, sagte Mama, Kinder putzen, und Mama oder Papa putzen nach. Damit auch ganz hinten alles sauber wird.',
+     ()=>{ onPh('spülten sie die Zahnbürste aus',()=>{ const B=TB.els.buerste; zpzGurgel(ctr(B)[0],900); sqs(B); },'d2');
+       onPh('in den Becher',()=>{ betBrushHome(600); chime([659,784]); const L=TB.els.lupe; L.style.transition='opacity .8s'; L.style.opacity=0; },'d2'); },
+     'Dann spülten sie die Zahnbürste aus, und stellten sie in den Becher.', 600]},
+
+ /* 7 – the steamy mirror: wipe it (rub) – her teeth sparkle like little stars. "Kommen die Klebis wieder?" – "Jeden Tag ein bisschen.
+    Darum putzen wir morgens und abends. Mit dem Zahnputz-Zauber!" */
+ {set:'zpzbad', dark:0, u:[8,80,12], ef:[63,60,34,'st'], mama:[85,56,30], boris:[22,91,18,'lie'], pj:1, spiegel:[38.5,28,34],
+  p:[['wb','BETWB',40,71,44,'betwb'],['buerste','BETBUERSTE',30,57,14,'betbr zpzfunk betnop']],
+  front:['wb','buerste','hexe'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',bom:'smile',lupe:0},
+  enter(){ onPh('ganz beschlagen',()=>{ mood('hexe','oh'); }); onPh('Wisch den Spiegel',()=>{ mood('hexe','happy'); efArm('up'); bLater(()=>efArm('dn'),900); }); },
+  ready(){ efReady(); },
+  a:{t:'rub',id:'spiegel',snow:1,w:'LACHEN'},
+  h:'Wisch mit dem Finger über den Spiegel!',
+  s:'Der Spiegel war ganz beschlagen. Wisch den Spiegel frei, dann sieht Ehfje ihr Lachen!',
+  rubbing(x,y){ if(Math.random()<.5) fxAdd({k:'dust',x,y,vx:(Math.random()-.5)*16*vu(),vy:-(4+Math.random()*8)*vu(),s:.9,life:1,c:'rgba(255,255,255,.8)'}); },
+  done(){ const S=TB.els.spiegel; S.classList.add('blank'); const R=S.querySelector('.zpzref'); const [x,y]=relEl(R.querySelector('.bb'),[.5,.41]); glitterBurst(x,y,24,14); zpzBling(x); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Bling',()=>{ const R=TB.els.spiegel.querySelector('.zpzref'), [x,y]=relEl(R.querySelector('.bb'),[.5,.41]); bubble('bling!',x+vu()*6,y-vu()*4,3.4,'#ffffff'); zpzBling(x); glitterBurst(x,y,16,10); },'d1');
+       onPh('wie kleine Sterne',()=>{ const R=TB.els.spiegel.querySelector('.zpzref'), [x,y]=relEl(R.querySelector('.bb'),[.5,.41]); for(let i=0;i<6;i++) bLater(()=>glitterBurst(x+(Math.random()-.5)*vu()*6,y,6,4),i*150); },'d1');
+       talk('mama','So ein schönes',null,'d1'); onPh('schönes Lachen',()=>{ mood('mama','laugh'); hearts(...relEl(TB.els.mama,[.5,.12]),3); },'d1'); },
+     'Bling! Ehfjes Zähne glitzerten wie kleine Sterne. So ein schönes Lachen! sagte Mama.',
+     ()=>{ talk('hexe','Kommen die Klebis','fragte Ehfje','d2'); onPh('Kommen die Klebis wieder',()=>{ mood('hexe','oh'); },'d2');
+       talk('mama','Jeden Tag',null,'d2'); onPh('morgens und abends',()=>{ famArm('mama','up'); mood('mama','happy'); },'d2');
+       onPh('Mit dem Zahnputz-Zauber',()=>{ famArm('mama','dn'); mood('hexe','laugh'); efArm('up'); const B=TB.els.buerste; glitterBurst(...ctr(B),14,12); zpzZauber(ctr(B)[0]); bLater(()=>efArm('dn'),1200); },'d2'); },
+     'Kommen die Klebis wieder? fragte Ehfje. Jeden Tag ein bisschen, sagte Mama. Darum putzen wir morgens und abends. Mit dem Zahnputz-Zauber!',
+     ()=>{ onPh('noch heute',()=>{ const R=TB.els.spiegel.querySelector('.zpzref'), [x,y]=relEl(R.querySelector('.bb'),[.5,.41]); glitterBurst(x,y,24,18); chime([1047,1318,1568,2093]); },'d3'); },
+     'Und wenn sie nicht eingeschlafen ist, dann glitzern ihre Zähne noch heute.', 1800]}
+ ]};
+/*<ZAHNPUTZ*/
 
 
 
@@ -22285,7 +22619,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},{k:'tale',t:ZPZ2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -22453,6 +22787,11 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2" style="left:18%;top:30%;width:18%;rotate:-12deg">${mutLoeweSVG()}</div>`+
     `<div class="tp2" style="left:16%;top:76%;width:12%;rotate:-20deg">${mutHoerSVG(true)}</div>`+
     [[30,12,3],[52,8,2.6],[66,16,3],[40,24,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#ffd84a;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<MUTART*/
+  if(id==='zahnputz') return `<div class="zpzartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 36%,#ffffff 0,#d4f0f0 55%,#8ad0d4 100%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:24%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#fff,#dce8f2)"></div>`+
+    `<div class="tp2 chr eef betpj" data-mood="grin" data-arm="putz" style="left:36%;top:64%;width:52%;--fm:.6"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 betbr zpzfunk" style="left:33%;top:57%;width:16%">${betBuersteSVG()}</div>`+
+    `<div class="tp2 zpzlupe an" style="left:76%;top:36%;width:36%">${zpzLupeHTML()}</div>`+
+    [[12,14,3],[50,8,2.6],[30,28,2.2],[60,22,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<ZPZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -22757,6 +23096,8 @@ regTale2(MTM2);
 regTale2(ZNK2);
 /* Ehfje ist mutig: after the quarrel, so the older lines keep their order in voice/clips.tsv */
 regTale2(MUT2);
+/* Ehfje und der Zahnputz-Zauber: after Mutig, so the older lines keep their order in voice/clips.tsv */
+regTale2(ZPZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
