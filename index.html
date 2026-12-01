@@ -2377,6 +2377,34 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.znkst{transition:opacity .4s} .znkstr{z-index:0}
 .znkartx .tp2{position:absolute} .znkartx .pepc>.bb,.znkartx .eef>.bb{animation:none}
 /*<STREITCSS*/
+/*MUTIGCSS>*/
+/* Ehfje ist mutig (all classes start with "mut") */
+.mutaq svg,.mutgir svg,.mutgk svg,.mutst svg,.mutsp svg,.mutpf svg,.mutlp svg,.muthoer svg,.mutfunke svg,.mutpfl svg,.mutloe svg{display:block;width:100%;overflow:visible}
+.tp2.mutaq,.tp2.mutgk,.tp2.mutst,.tp2.mutsp,.tp2.mutpf,.tp2.mutlp,.tp2.muthoer{filter:drop-shadow(0 .4vh .5vh rgba(0,0,0,.2))}
+.tp2.mutgir{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.12))}
+.mutaq .mutfi{transform-box:fill-box;transform-origin:50% 50%}
+.mutaq .mutfi0{animation:mutswim 11s linear infinite} .mutaq .mutfi1{animation:mutswim2 8s linear infinite -3s} .mutaq .mutfi2{animation:mutswim 13s linear infinite -6s} .mutaq .mutfi3{animation:mutswim2 9.5s linear infinite -1s}
+@keyframes mutswim{0%{transform:translate(0,0)} 44%{transform:translate(-160px,-6px)} 50%{transform:translate(-160px,-6px) scaleX(-1)} 94%{transform:translate(0,0) scaleX(-1)} 100%{transform:translate(0,0)}}
+@keyframes mutswim2{0%{transform:translate(0,0)} 44%{transform:translate(-90px,8px)} 50%{transform:translate(-90px,8px) scaleX(-1)} 94%{transform:translate(0,0) scaleX(-1)} 100%{transform:translate(0,0)}}
+.mutaq .mutpfl{transform-box:fill-box;transform-origin:50% 100%;animation:mutweed 3.2s ease-in-out infinite} .mutaq .mutpfl2{animation-delay:-1.4s} @keyframes mutweed{50%{transform:skewX(7deg)}}
+.mutzone{pointer-events:none;border-radius:50%} .mutzone.glow{box-shadow:0 0 2vh 1vh rgba(255,230,140,.75);animation:mutzg 1.2s ease-in-out infinite alternate} @keyframes mutzg{to{box-shadow:0 0 3.2vh 1.6vh rgba(255,200,120,.9)}}
+/* the Mutfunke: hidden until it is first felt; its halo grows with --mf, and it pulses when it gets brighter */
+.tp2.mutfunke{opacity:0;transition:opacity .8s;filter:none;--mf:0} .tp2.mutfunke.an{opacity:1}
+.mutfunke .mutfh{transform-box:fill-box;transform-origin:50% 50%;transform:scale(calc(.5 + var(--mf)*1.4));opacity:calc(.45 + var(--mf)*.55);transition:transform .8s,opacity .8s}
+.mutfunke .mutfs{transform-box:fill-box;transform-origin:50% 50%;transform:scale(calc(.55 + var(--mf)*.7));transition:transform .8s;animation:mutfdreh 6s linear infinite}
+@keyframes mutfdreh{to{rotate:360deg}}
+.mutfunke.puls>svg{animation:mutfpuls .9s ease-out} @keyframes mutfpuls{40%{transform:scale(1.7)}}
+.mutfunke.stern>svg{animation:mutfstern 1.6s ease-in-out infinite} @keyframes mutfstern{50%{transform:scale(1.25);filter:drop-shadow(0 0 1.4vh #ffe27a)}}
+/* trembling knees */
+.mutzit>.bb{animation:mutzit .14s linear infinite} @keyframes mutzit{25%{translate:-.4% 0} 75%{translate:.4% 0}}
+/* "Mund auf wie ein Löwe": --aa opens her mouth wider and wider */
+.eef.mutaah .m{display:none!important} .eef.mutaah .mo{display:inline;transform-box:fill-box;transform-origin:50% 30%;transform:scale(calc(1 + var(--aa,0)*.7),calc(.35 + var(--aa,0)*1.9))}
+.eef.mutaah .ey-o{display:none} .eef.mutaah .ey-j{display:inline}
+.tp2.mutnele{} .mutnele .mutnst{transition:opacity .3s}
+.tp2.mutpfl,.tp2.mutloe{filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.2))}
+.mutartx .tp2{position:absolute} .mutartx .eef>.bb,.mutartx .famp>.bb{animation:none}
+.tp2.mutmae{filter:none;opacity:0;scale:.3;transition:opacity .35s,scale .5s cubic-bezier(.3,1.6,.5,1)} .mutmae svg{display:block;width:100%;animation:mutfdreh 14s linear infinite} .tp2.mutmae.da{opacity:1;scale:1} .tp2.mutmae.weg{opacity:0;scale:.5}
+/*<MUTIGCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -21784,6 +21812,453 @@ const ZNK2={id:'streit', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Peppio 
      'Und wenn sie nicht müde geworden sind, dann bauen sie noch heute.', 1800]}
  ]};
 /*<STREIT*/
+/*MUTIG>*/
+/* ================= Ehfje ist mutig: a check-up at the paediatrician. In the morning Papa says: "Heute gehen wir zur Kinderärztin." –
+   "Ich will nicht! Ich hab Angst." Papa does not talk her out of it: "Angst haben ist in Ordnung. Wollen wir erst mal Arzt spielen?"
+   She listens to her teddy with her toy stethoscope (heart, ear, tummy) – and Teddy comes along. In the waiting room her tummy
+   flutters; at the big aquarium she breathes like a dragon (callback to the Wutdrache), the fish blow bubbles with her. Doktor Nele
+   explains everything before she does it and tries it on the unicorn first ("Pling, pling! Ein Glitzerherz!"); Ehfje may say "Stopp".
+   Tap along to her heartbeat. No mouse lives in her ears; "Mund auf wie ein Löwe" (hold) – a lion's roar. The giraffe on the wall
+   measures her: drag its head down onto hers. Then the honest part: "Das piekst kurz, wie ein Mückenstich. Du darfst Aua sagen. Und
+   weinen darfst du auch." On Papa's lap she counts herself – one, two, three (pat on Teddy, squeezing him) – "Aua!", a tear, "Schon vorbei."
+   A unicorn plaster. "Mutig sein heißt nicht, keine Angst zu haben. Mutig sein heißt: Du hast Angst, und machst es trotzdem." At home
+   she plays Doktor Ehfje (tap Janneke, Mama, Boris): "Ich hatte Angst. Und ich war trotzdem mutig."
+   Running element: the Mutfunke, a little golden spark in her tummy that glows a bit brighter after every brave step.
+   Pedagogy: fear is allowed and named; nobody lies to her (it does sting); everything is explained first and shown on someone else;
+   she gets a say (Stopp, she counts herself); crying is allowed and still brave; tools she already knows (dragon breath, a hand to hold).
+   All classes and helpers start with "mut" (checked: unused before). ================= */
+
+/* ---------- sounds (stopped by mutLate: only while this tale is on) ---------- */
+const mutLate=()=>!tale||!tale.t||tale.t.id!=='mutig'||!taleOn();
+function mutTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||mutLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function mutNoise(x,v,f0,f1,ms,type,dl,att){ const ac=feeAC(); if(!ac||mutLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(att!=null?att*d:Math.min(.05,d*.25))); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+/* the heartbeat: lub-dub (k: a bit higher for a tiny baby heart) */
+function mutHerz(x,hi){ const f=hi?120:70; mutTone(x,f,f*.6,150,.22,'sine'); mutTone(x,f*.9,f*.55,130,.16,'sine',.17); }
+function mutBlubb(x,dl){ const f=380+Math.random()*260; mutTone(x,f,f*2.2,110,.06,'sine',dl||0); }
+function mutPling(x,k){ const f=[1568,1976,2349,2637][k%4]; mutTone(x,f,f*.99,500,.05,'sine'); mutTone(x,f*2,f*1.98,300,.015,'sine'); }
+function mutKalt(x){ mutNoise(x,.05,3200,1800,260,'bandpass',0,.2); }
+function mutBruell(x,ms){ const d=ms||1300; mutTone(x,110,70,d,.09,'sawtooth'); mutTone(x,220,130,d,.035,'square'); mutNoise(x,.12,700,240,d,'lowpass',0,.25); }
+function mutAah(x,ms){ mutTone(x,330,300,ms||900,.03,'triangle'); }
+function mutLampe(x){ mutTone(x,1760,2093,90,.04,'sine'); }
+function mutSchieb(x){ mutNoise(x,.05,500,900,380,'bandpass',0,.4); mutTone(x,300,520,380,.03,'triangle'); }
+function mutPiks(x){ mutTone(x,2600,1800,50,.05,'square'); }
+function mutKleb(x){ mutNoise(x,.06,4200,2400,180,'bandpass',0,.1); mutTone(x,660,990,120,.04,'sine',.12); }
+function mutSchnief(x){ mutNoise(x,.04,1400,2200,260,'bandpass',0,.5); mutNoise(x,.03,1400,2400,200,'bandpass',.36,.5); }
+function mutTuer(x){ mutTone(x,180,140,180,.06,'triangle'); mutNoise(x,.03,900,500,240,'bandpass',.05); }
+function mutSchritt(x,n){ for(let i=0;i<(n||4);i++) mutNoise(x,.04,500,240,90,'lowpass',i*.22); }
+function mutEin(x){ mutNoise(x,.05,300,1300,1500,'bandpass',0,.85); }
+function mutAus(x){ mutNoise(x,.07,1500,280,2400,'bandpass',0,.12); }
+function mutFunkeKlang(x,k){ const b=[784,880,988,1175,1318,1568][Math.min(5,k|0)]; [1,1.25,1.5].forEach((m,i)=>mutTone(x,b*m,b*m*.995,700,.035,'sine',i*.08)); }
+
+/* ---------- drawn things ---------- */
+/* the rooms: the waiting room (warte) and the doctor's room (praxis) */
+function mutRoomSVG(kind){ const id='mur'+(++LANC); let pl=''; for(let i=0;i<14;i++) pl+=`<path d="M${i*120-40} 650 L${i*150-300} 1000"/>`;
+  const defs=(w1,w2,f1,f2)=>`<defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w1}"/><stop offset="1" stop-color="${w2}"/></linearGradient>
+    <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f1}"/><stop offset="1" stop-color="${f2}"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ac4ff"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient></defs>`;
+  const fl=(st)=>`<rect x="0" y="628" width="1600" height="26" fill="${st}"/><rect y="650" width="1600" height="350" fill="url(#${id}f)"/><g stroke="rgba(60,80,110,.22)" stroke-width="3">${pl}</g>`;
+  const fenster=(x,y,w,h,vh)=>`<g transform="translate(${x} ${y})"><rect width="${w}" height="${h}" rx="10" fill="url(#${id}s)"/>
+    <circle cx="${w*.74}" cy="${h*.26}" r="${h*.12}" fill="#ffe27a"/><path d="M0 ${h*.78} Q${w*.3} ${h*.62} ${w*.6} ${h*.74} Q${w*.82} ${h*.66} ${w} ${h*.72} V${h} H0Z" fill="#8ad46a"/>
+    <path d="M${w*.24} ${h*.76} V${h*.5}" stroke="#8a5a2e" stroke-width="12"/><circle cx="${w*.24}" cy="${h*.44}" r="${h*.14}" fill="#5ab85a"/><circle cx="${w*.17}" cy="${h*.5}" r="${h*.09}" fill="#4aa84a"/>
+    ${vh?`<path d="M${w*.5} ${h*.18} q14 -10 28 0 q14 -10 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`:''}
+    <rect width="${w}" height="${h}" rx="10" fill="none" stroke="#fff" stroke-width="18"/><path d="M${w/2} 0 V${h} M0 ${h/2} H${w}" stroke="#fff" stroke-width="12"/></g>`;
+  const bild=(x,y,r,inner,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-74" y="-60" width="148" height="120" rx="6" fill="#fffef6" stroke="${c||'#9ac8e8'}" stroke-width="8"/>${inner}</g>`;
+  if(kind==='warte'){ let st=''; for(let x=0;x<1600;x+=110) st+=`<rect x="${x}" y="0" width="55" height="640" fill="#fff" opacity=".22"/>`;
+    /* a row of chairs along the right wall, a toy shelf, a coat rack */
+    const stuhl=(x,c,cd)=>`<g transform="translate(${x} 560)"><path d="M-40 -110 Q-40 -126 -24 -126 H24 Q40 -126 40 -110 V0 H-40Z" fill="${c}" stroke="${cd}" stroke-width="7"/>
+      <rect x="-50" y="-6" width="100" height="26" rx="10" fill="${c}" stroke="${cd}" stroke-width="7"/><path d="M-40 20 V86 M40 20 V86" stroke="#7a8a9a" stroke-width="9" stroke-linecap="round"/></g>`;
+    return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs('#e4f6ee','#c8ecdc','#dfe6ee','#c4cfdc')}
+     <rect width="1600" height="1000" fill="url(#${id}w)"/>${st}
+     <path d="M0 470 H1600" stroke="#a8dcc4" stroke-width="10"/><path d="M0 482 H1600" stroke="#fff" stroke-width="4" opacity=".7"/>
+     ${fenster(90,130,380,300,1)}
+     ${bild(700,230,-3,`<circle cx="-22" cy="-6" r="26" fill="#ffd84a"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${-22+Math.cos(i*.785)*32} ${-6+Math.sin(i*.785)*32} L${-22+Math.cos(i*.785)*44} ${-6+Math.sin(i*.785)*44}" stroke="#ffa82a" stroke-width="6" stroke-linecap="round"/>`).join('')}<path d="M10 40 Q40 10 64 40" stroke="#5ab4ff" stroke-width="8" fill="none"/>`)}
+     ${bild(900,250,4,`<path d="M0 34 Q-46 4 -30 -22 Q-16 -40 0 -18 Q16 -40 30 -22 Q46 4 0 34Z" fill="#ff7aa8" stroke="#c84a7a" stroke-width="4"/>`,'#ffb0c8')}
+     <g transform="translate(1110 150)"><rect width="150" height="190" rx="12" fill="#fff" stroke="#9ac8e8" stroke-width="7"/><rect x="18" y="20" width="114" height="22" rx="8" fill="#5ab4ff"/><g stroke="#c8d8e8" stroke-width="7" stroke-linecap="round"><path d="M24 70 H126 M24 96 H110 M24 122 H120 M24 148 H96"/></g></g>
+     ${fl('#eef2f6')}
+     ${stuhl(1210,'#ff9a6a','#c4643a')}${stuhl(1330,'#6ad0a8','#2e9a72')}${stuhl(1450,'#ffd65a','#c4a02a')}
+     <g transform="translate(1290 470)"><rect x="-6" y="0" width="12" height="160" fill="#9a7a5a"/><circle cx="0" cy="-6" r="12" fill="#c8a07a"/></g>
+     <g transform="translate(120 640)"><rect x="0" y="-150" width="230" height="150" rx="10" fill="#f6dcb0" stroke="#b8865a" stroke-width="7"/><path d="M0 -76 H230" stroke="#b8865a" stroke-width="6"/>
+      <rect x="20" y="-140" width="44" height="54" rx="6" fill="#ff7a8a"/><rect x="74" y="-128" width="40" height="42" rx="6" fill="#5ab4ff"/><circle cx="150" cy="-108" r="22" fill="#ffe25a" stroke="#c4a02a" stroke-width="4"/>
+      <rect x="26" y="-62" width="60" height="50" rx="6" fill="#6ad87a"/><path d="M110 -12 L140 -66 L170 -12Z" fill="#a46af0"/><rect x="186" y="-56" width="30" height="44" rx="6" fill="#ffa84a"/></g></svg>`; }
+  /* the doctor's room: a window with a curtain, the examination couch with its paper roll, a cabinet with jars, an animal chart */
+  let st=''; for(let x=0;x<1600;x+=100) st+=`<rect x="${x}" y="0" width="50" height="640" fill="#fff" opacity=".2"/>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs('#e6f0fc','#cfe0f6','#e8eef4','#cad6e2')}
+   <rect width="1600" height="1000" fill="url(#${id}w)"/>${st}
+   <path d="M0 470 H1600" stroke="#b4d0f0" stroke-width="10"/>
+   ${fenster(120,120,340,290,0)}
+   <path d="M100 100 Q140 260 108 430 L160 430 Q190 260 150 100Z" fill="#ffb0c8" stroke="#d87a9a" stroke-width="5"/><path d="M100 96 H480" stroke="#b8a08a" stroke-width="10" stroke-linecap="round"/>
+   <g transform="translate(620 180)"><rect width="200" height="250" rx="10" fill="#fff" stroke="#9ac8e8" stroke-width="8"/>
+    <g transform="translate(100 56)"><circle r="30" fill="#ffb84a"/><circle r="20" fill="#ffd87a"/><circle cx="-7" cy="-4" r="3.4" fill="#2a1a2e"/><circle cx="7" cy="-4" r="3.4" fill="#2a1a2e"/><path d="M-5 7 q5 4 10 0" stroke="#2a1a2e" stroke-width="3" fill="none"/></g>
+    <g transform="translate(62 140)"><ellipse rx="26" ry="18" fill="#9ab0c8"/><circle cx="16" cy="-14" r="10" fill="#9ab0c8"/><circle cx="20" cy="-16" r="2.6" fill="#2a1a2e"/></g>
+    <g transform="translate(142 140)"><ellipse rx="22" ry="16" fill="#ff9ab8"/><circle cx="-16" cy="-10" r="9" fill="#ff9ab8"/><circle cx="-18" cy="-12" r="2.2" fill="#2a1a2e"/></g>
+    <g transform="translate(70 206)"><ellipse rx="16" ry="11" fill="#5ab4ff"/><path d="M14 0 l12 -8 v16Z" fill="#5ab4ff"/></g><g transform="translate(140 206)"><circle r="12" fill="#6ad87a"/><circle cx="-4" cy="-3" r="2" fill="#2a1a2e"/></g></g>
+   <g transform="translate(1180 220)"><rect width="320" height="250" rx="10" fill="#fff" stroke="#9ab0c8" stroke-width="8"/><path d="M0 125 H320" stroke="#9ab0c8" stroke-width="6"/>
+    <rect x="26" y="40" width="56" height="74" rx="10" fill="#f0f6ff" stroke="#9ab0c8" stroke-width="4"/><g fill="#fff" stroke="#e0e6f0" stroke-width="2"><circle cx="44" cy="96" r="10"/><circle cx="62" cy="98" r="10"/><circle cx="52" cy="82" r="10"/></g>
+    <rect x="104" y="30" width="56" height="84" rx="10" fill="#f0f6ff" stroke="#9ab0c8" stroke-width="4"/><g stroke="#e8c48a" stroke-width="7" stroke-linecap="round"><path d="M118 44 V104 M132 40 V104 M146 46 V104"/></g>
+    <rect x="186" y="54" width="48" height="60" rx="10" fill="#ffd0e0" stroke="#d88aa8" stroke-width="4"/><rect x="250" y="44" width="46" height="70" rx="8" fill="#d8f0d8" stroke="#7ac08a" stroke-width="4"/>
+    <rect x="26" y="146" width="130" height="86" rx="8" fill="#eef4fb" stroke="#9ab0c8" stroke-width="5"/><rect x="170" y="146" width="130" height="86" rx="8" fill="#eef4fb" stroke="#9ab0c8" stroke-width="5"/><circle cx="140" cy="190" r="7" fill="#9ab0c8"/><circle cx="184" cy="190" r="7" fill="#9ab0c8"/></g>
+   ${fl('#eef2f6')}
+   <g transform="translate(470 560)"><rect x="-8" y="-8" width="440" height="56" rx="20" fill="#7ac8c0" stroke="#3a8a82" stroke-width="7"/><rect x="40" y="-14" width="340" height="20" rx="8" fill="#fff" opacity=".95"/>
+    <path d="M-8 -8 Q-40 -60 0 -70 Q40 -74 60 -20" fill="#7ac8c0" stroke="#3a8a82" stroke-width="7"/><path d="M30 48 V150 M394 48 V150" stroke="#8a9aaa" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="-30" cy="-30" r="16" fill="#fff" stroke="#c8d0d8" stroke-width="4"/></g></svg>`; }
+Object.assign(ZHSROOM,{mutwarte:()=>mutRoomSVG('warte'), mutpraxis:()=>mutRoomSVG('praxis')});
+Object.assign(SETS2,{
+  mutwarte:{clean:1, sky:'#e4f6ee', zroom:'mutwarte'},
+  mutpraxis:{clean:1, sky:'#e6f0fc', zroom:'mutpraxis'}
+});
+
+/* Doktor Nele: Mama's drawing with blonde hair in a bun, a white coat with pockets, a stethoscope round her neck and a name badge */
+function neleSVG(){ let s=mamaSVG(); [['#8a4a26','#e8b84a'],['#5a2e14','#a8782a'],['#2aa198','#fbfdff'],['#17675f','#9aaec4']].forEach(([a,b])=>{ s=s.split(a).join(b); });
+  s=s.replace('<g fill="#fff" opacity=".85">','<g fill="#e2ecf6" opacity="0">');
+  s=s.replace('<path d="M57 110 Q80 116 103 110 L104 118 Q80 124 56 118Z" fill="#ffe27a" stroke="#b8862e" stroke-width="1.6"/>',
+    `<path d="M80 72 V200" stroke="#9aaec4" stroke-width="2"/><g fill="#9aaec4"><circle cx="84" cy="100" r="2"/><circle cx="84" cy="128" r="2"/><circle cx="84" cy="156" r="2"/></g>
+     <path d="M54 150 H74 V172 H52Z M86 150 H108 L110 172 H86Z" fill="#eef4fa" stroke="#9aaec4" stroke-width="2" stroke-linejoin="round"/><path d="M60 148 l3 -10 M66 148 l1 -12" stroke="#5ab4ff" stroke-width="3" stroke-linecap="round"/>
+     <path d="M72 68 Q80 84 88 68" fill="#ff8aa8" stroke="#c45a78" stroke-width="2"/>
+     <rect x="88" y="90" width="18" height="10" rx="2" fill="#ff6a8a" stroke="#b83a5a" stroke-width="1.4"/><path d="M91 95 h12" stroke="#fff" stroke-width="1.6"/>`);
+  /* the stethoscope round her neck: the tube hangs down on both sides, the chest piece dangles on the left */
+  s=s.replace('<rect x="74" y="56" width="12" height="14" rx="4"',`<path class="mutnst" d="M66 64 Q60 86 64 104 Q68 112 74 104 M94 64 Q100 86 96 100" fill="none" stroke="#5a6a8a" stroke-width="3.4" stroke-linecap="round"/>
+     <circle class="mutnst" cx="96" cy="103" r="4.6" fill="#d8e2ee" stroke="#5a6a8a" stroke-width="2.4"/><rect x="74" y="56" width="12" height="14" rx="4"`);
+  return s; }
+/* a stethoscope. The chest piece sits in the middle of the drawing (so the element's centre is the place it listens to); the tube
+   rises from it and ends in the two ear pieces. toy: pink and yellow (Ehfje's toy one); echt: silver and blue (Doktor Nele's) */
+function mutHoerSVG(toy){ const T=toy?'#ff7aa8':'#4a5a7a', TD=toy?'#c43a6a':'#2a3450', C=toy?'#ffd84a':'#dfe8f2', CD=toy?'#c4962a':'#7a8aa0';
+  return `<svg viewBox="-40 -80 80 160" style="overflow:visible"><path d="M0 0 Q-2 -30 10 -46 Q24 -64 12 -74 M10 -46 Q-12 -60 -10 -74" fill="none" stroke="${TD}" stroke-width="7" stroke-linecap="round"/>
+   <path d="M0 0 Q-2 -30 10 -46 Q24 -64 12 -74 M10 -46 Q-12 -60 -10 -74" fill="none" stroke="${T}" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="12" cy="-76" r="3.4" fill="${C}" stroke="${CD}" stroke-width="1.6"/><circle cx="-10" cy="-76" r="3.4" fill="${C}" stroke="${CD}" stroke-width="1.6"/>
+   <circle cx="0" cy="0" r="11" fill="${C}" stroke="${CD}" stroke-width="3"/><circle cx="0" cy="0" r="6" fill="#fff" opacity=".7"/>${toy?`<path d="M0 3 Q-6 -2 -3 -5 Q0 -6 0 -3 Q0 -6 3 -5 Q6 -2 0 3Z" fill="#ff5a8a"/>`:''}</svg>`; }
+/* Doktor Nele's little ear lamp */
+function mutLampeSVG(){ return `<svg viewBox="0 0 60 40" style="overflow:visible"><rect x="20" y="12" width="38" height="16" rx="7" fill="#5ab4ff" stroke="#2a64b0" stroke-width="2.4"/>
+  <path d="M20 14 L6 17 Q2 20 6 23 L20 26Z" fill="#dfe8f2" stroke="#7a8aa0" stroke-width="2"/><circle cx="4" cy="20" r="2.6" fill="#fff6b0"/><rect x="30" y="16" width="16" height="4" rx="2" fill="#fff" opacity=".6"/></svg>`; }
+/* the big aquarium on its little cupboard: glass, sand, plants, stones; the fish (.mutfi) swim to and fro */
+function mutAquaSVG(){ const id='mua'+(++LANC); const fisch=(c,cd,s,k,x,y)=>`<g transform="translate(${x} ${y})"><g class="mutfi mutfi${k}"><g transform="scale(${s})"><ellipse rx="16" ry="10" fill="${c}" stroke="${cd}" stroke-width="2"/><path d="M14 0 L26 -9 L26 9Z" fill="${c}" stroke="${cd}" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="-8" cy="-2" r="2.6" fill="#fff"/><circle cx="-8.6" cy="-2" r="1.5" fill="#2a1a2e"/><path d="M-2 -8 Q4 -14 8 -8" fill="${cd}" opacity=".6"/><path d="M-1 -6 V6 M5 -6 V6" stroke="#fff" stroke-width="2" opacity=".5"/></g></g></g>`;
+  return `<svg viewBox="0 0 300 260" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ae6ff"/><stop offset="1" stop-color="#3a9ad8"/></linearGradient></defs>
+   <ellipse cx="150" cy="256" rx="130" ry="6" fill="rgba(0,0,0,.15)"/>
+   <rect x="30" y="160" width="240" height="94" rx="8" fill="#f6dcb0" stroke="#b8865a" stroke-width="5"/><path d="M150 166 V250" stroke="#b8865a" stroke-width="4"/><circle cx="136" cy="208" r="5" fill="#b8865a"/><circle cx="164" cy="208" r="5" fill="#b8865a"/>
+   <rect x="16" y="20" width="268" height="142" rx="8" fill="url(#${id})" stroke="#5a7a9a" stroke-width="5"/>
+   <path d="M20 140 Q80 126 150 136 Q220 128 280 140 V158 H20Z" fill="#f2d48a"/><g fill="#d8b46a"><circle cx="60" cy="146" r="3"/><circle cx="120" cy="150" r="2.4"/><circle cx="190" cy="148" r="3"/><circle cx="240" cy="152" r="2.4"/></g>
+   <g class="mutpfl"><path d="M44 140 Q36 110 46 84 Q52 70 44 56 M52 140 Q60 112 54 90 Q50 76 58 62" fill="none" stroke="#3aa85a" stroke-width="6" stroke-linecap="round"/></g>
+   <g class="mutpfl mutpfl2"><path d="M246 140 Q238 112 248 92 M256 140 Q262 114 256 84 Q252 70 262 58 M266 140 Q272 118 268 102" fill="none" stroke="#4ac06a" stroke-width="6" stroke-linecap="round"/></g>
+   <ellipse cx="200" cy="138" rx="18" ry="10" fill="#9a9aaa"/><ellipse cx="216" cy="140" rx="12" ry="7" fill="#b0b0c0"/>
+   <g transform="translate(110 112)"><path d="M0 26 V0 L8 -6 V-14 H14 V-6 L22 0 V26Z" fill="#ffb0c8" stroke="#c45a78" stroke-width="2.4"/><path d="M8 26 V14 Q11 8 14 14 V26Z" fill="#7a3a5a"/></g>
+   ${fisch('#ff8a3a','#c44a1a',1,0,230,62)}${fisch('#ffd84a','#c4962a',.8,1,180,100)}${fisch('#5ab4ff','#2a64b0',.9,2,250,118)}${fisch('#ff7aa8','#c43a6a',.7,3,140,46)}
+   <rect x="16" y="20" width="268" height="142" rx="8" fill="none" stroke="#5a7a9a" stroke-width="5"/><path d="M30 34 L30 80" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+   <rect x="10" y="12" width="280" height="14" rx="6" fill="#5a7a9a"/></svg>`; }
+/* the giraffe on the wall that measures: legs, a long spotted neck, the scale beside it. Its head (mutGkopfSVG) slides on the rail. */
+function mutGiraffeSVG(){ const F='#ffc84a', FD='#c4862a', P='#c87a2a';
+  const spots=[[52,330,14],[70,300,10],[46,276,9],[62,246,11],[50,214,9],[64,186,10],[52,156,8],[62,128,9],[52,100,8],[60,74,7]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${P}" opacity=".85"/>`).join('');
+  let ticks=''; for(let i=0;i<=14;i++){ const y=380-i*24; ticks+=`<path d="M92 ${y} H${i%2?102:110}" stroke="#5a7aa0" stroke-width="3"/>`; if(i%2===0&&i) ticks+=`<text x="114" y="${y+5}" font-size="13" font-family="sans-serif" font-weight="bold" fill="#5a7aa0">${i/2}</text>`; }
+  return `<svg viewBox="0 0 140 400" style="overflow:visible"><rect x="88" y="16" width="8" height="370" rx="4" fill="#d8e4f0" stroke="#9ab0c8" stroke-width="2"/>${ticks}
+   <path d="M34 396 V356 M48 396 V360 M66 396 V360 M80 396 V356" stroke="${FD}" stroke-width="11" stroke-linecap="round"/><path d="M34 396 V356 M48 396 V360 M66 396 V360 M80 396 V356" stroke="${F}" stroke-width="7" stroke-linecap="round"/>
+   <path d="M28 362 Q24 330 44 324 L48 40 Q58 30 68 40 L72 322 Q90 330 86 362Z" fill="${F}" stroke="${FD}" stroke-width="3" stroke-linejoin="round"/>${spots}
+   <path d="M48 52 Q40 48 42 40" stroke="#a8642a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/></svg>`; }
+/* the giraffe's head on a little wooden board – it slides down the rail onto her head */
+function mutGkopfSVG(){ const F='#ffc84a', FD='#c4862a';
+  return `<svg viewBox="0 0 120 80" style="overflow:visible"><rect x="4" y="60" width="112" height="14" rx="5" fill="#e8b46a" stroke="#9a6430" stroke-width="3"/>
+   <path d="M44 60 Q40 40 50 30 L78 22 Q100 20 104 34 Q106 46 90 48 L70 50 Q66 58 66 60Z" fill="${F}" stroke="${FD}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M56 28 L52 10 M64 26 L64 8" stroke="${FD}" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="9" r="4" fill="#a8642a"/><circle cx="64" cy="7" r="4" fill="#a8642a"/>
+   <path d="M50 30 Q42 26 40 18 Q48 18 54 26" fill="${F}" stroke="${FD}" stroke-width="2.4"/><circle cx="76" cy="32" r="3.2" fill="#2a1a2e"/><circle cx="77" cy="31" r="1" fill="#fff"/>
+   <ellipse cx="98" cy="38" rx="2" ry="1.4" fill="#7a4a1a"/><path d="M84 42 q6 3 12 0" stroke="#7a4a1a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="66" cy="40" rx="6" ry="4" fill="#c87a2a" opacity=".7"/></svg>`; }
+/* a chair for Papa in the doctor's room */
+function mutStuhlSVG(){ return `<svg viewBox="0 0 120 140" style="overflow:visible"><ellipse cx="60" cy="136" rx="52" ry="4" fill="rgba(0,0,0,.14)"/>
+  <path d="M22 10 Q22 0 34 0 H86 Q98 0 98 10 V76 H22Z" fill="#6ad0a8" stroke="#2e9a72" stroke-width="5"/><rect x="12" y="72" width="96" height="20" rx="8" fill="#6ad0a8" stroke="#2e9a72" stroke-width="5"/>
+  <path d="M24 92 V134 M96 92 V134" stroke="#7a8a9a" stroke-width="8" stroke-linecap="round"/></svg>`; }
+/* the small syringe: pastel, the needle very short */
+function mutSpritzeSVG(){ return `<svg viewBox="0 0 80 24" style="overflow:visible"><rect x="20" y="6" width="38" height="12" rx="3" fill="#e8f6ff" stroke="#5a8ab8" stroke-width="2"/><rect x="22" y="8" width="16" height="8" rx="2" fill="#9ad8ff"/>
+  <path d="M58 9 H70 V15 H58Z" fill="#c8d8e8" stroke="#5a8ab8" stroke-width="1.6"/><path d="M4 10 H20 M4 14 H20" stroke="#5a8ab8" stroke-width="2"/><rect x="0" y="6" width="6" height="12" rx="2" fill="#5ab4ff"/>
+  <path d="M70 12 H77" stroke="#9aaac0" stroke-width="1.4" stroke-linecap="round"/><path d="M28 6 V10 M36 6 V10 M44 6 V10" stroke="#5a8ab8" stroke-width="1.2"/></svg>`; }
+/* the plaster with a unicorn on it */
+function mutPflasterSVG(){ return `<svg viewBox="0 0 60 28" style="overflow:visible"><rect x="1" y="1" width="58" height="26" rx="12" fill="#ffd0ec" stroke="#c86aa8" stroke-width="2"/><rect x="18" y="5" width="24" height="18" rx="4" fill="#fff4fb"/>
+  <path d="M24 20 Q23 12 29 10 L32 4 L33 10 Q38 12 37 20Z" fill="#fff" stroke="#b86ad8" stroke-width="1.4" stroke-linejoin="round"/><path d="M28 11 Q25 8 23 12 Q26 13 28 13" fill="#ff9ad8"/><circle cx="33" cy="14" r="1" fill="#2a1a2e"/>
+  <g fill="#c86aa8" opacity=".5"><circle cx="8" cy="9" r="1.2"/><circle cx="12" cy="18" r="1.2"/><circle cx="50" cy="9" r="1.2"/><circle cx="48" cy="19" r="1.2"/></g></svg>`; }
+/* the golden lion sticker from Doktor Nele */
+function mutLoeweSVG(){ const M='#ff9a2a', MD='#c4621a', F='#ffd84a', FD='#c4962a';
+  return `<svg viewBox="0 0 60 60" style="overflow:visible"><circle cx="30" cy="30" r="28" fill="#fff8e0" stroke="#e8b84a" stroke-width="2.4"/>
+   ${Array.from({length:12},(_,i)=>{ const a=i*Math.PI/6; return `<circle cx="${(30+Math.cos(a)*16).toFixed(1)}" cy="${(31+Math.sin(a)*16).toFixed(1)}" r="7" fill="${M}" stroke="${MD}" stroke-width="1.4"/>`; }).join('')}
+   <circle cx="30" cy="31" r="14" fill="${F}" stroke="${FD}" stroke-width="1.8"/><circle cx="20" cy="20" r="4" fill="${F}" stroke="${FD}" stroke-width="1.4"/><circle cx="40" cy="20" r="4" fill="${F}" stroke="${FD}" stroke-width="1.4"/>
+   <circle cx="25" cy="29" r="2" fill="#2a1a2e"/><circle cx="35" cy="29" r="2" fill="#2a1a2e"/><path d="M27 34 L33 34 L30 37Z" fill="#7a3a1a"/><path d="M25 39 q5 4 10 0" stroke="#7a3a1a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   <path d="M30 37 V39" stroke="#7a3a1a" stroke-width="1.4"/><path d="M8 12 l2 4 4 .5 -3 2.6 .8 4 -3.6 -2 -3.6 2 .8 -4 -3 -2.6 4 -.5Z" fill="#ffe27a" stroke="#c4962a" stroke-width=".8"/></svg>`; }
+/* a lion's mane for the roar: a ring of orange tufts that pops up behind her head */
+function mutMaehneSVG(){ return `<svg viewBox="-50 -50 100 100" style="overflow:visible">${Array.from({length:14},(_,i)=>{ const a=i*Math.PI/7; return `<ellipse cx="${(Math.cos(a)*34).toFixed(1)}" cy="${(Math.sin(a)*34).toFixed(1)}" rx="14" ry="10" transform="rotate(${(a*57.3).toFixed(0)} ${(Math.cos(a)*34).toFixed(1)} ${(Math.sin(a)*34).toFixed(1)})" fill="${i%2?'#ff9a2a':'#ffb84a'}" stroke="#c4621a" stroke-width="2"/>`; }).join('')}</svg>`; }
+/* the Mutfunke: a little golden spark of courage (its light grows with --mf) */
+function mutFunkeSVG(){ return `<svg viewBox="-20 -20 40 40" style="overflow:visible"><circle class="mutfh" r="16" fill="url(#mutfg)"/><defs><radialGradient id="mutfg"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb02a" stop-opacity="0"/></radialGradient></defs>
+  <path class="mutfs" d="M0 -9 L2.4 -2.4 9 0 2.4 2.4 0 9 -2.4 2.4 -9 0 -2.4 -2.4Z" fill="#fff3a0" stroke="#ffb02a" stroke-width="1"/></svg>`; }
+Object.assign(SVGP,{MUTAQUA:[mutAquaSVG,300/260],MUTGIRAFFE:[mutGiraffeSVG,140/400],MUTGKOPF:[mutGkopfSVG,1.5],MUTSTUHL:[mutStuhlSVG,120/140],
+  MUTSPRITZE:[mutSpritzeSVG,80/24],MUTPFLASTER:[mutPflasterSVG,60/28],MUTLAMPE:[mutLampeSVG,1.5],MUTHOER:[()=>mutHoerSVG(true),.5],MUTHOER2:[()=>mutHoerSVG(false),.5],MUTLOEWE:[mutLoeweSVG,1]});
+Object.assign(TSYL,{'BÄR':TSYL['BÄR']||'BÄR',FISCH:TSYL.FISCH||'FISCH',HERZ:TSYL.HERZ||'HERZ',ARM:TSYL.ARM||'ARM',GIRAFFE:TSYL.GIRAFFE||'GI-RAF-FE',PFLASTER:TSYL.PFLASTER||'PFLAS-TER','LÖWE':TSYL['LÖWE']||'LÖ-WE',HUND:TSYL.HUND||'HUND'});
+
+/* ---------- helpers ---------- */
+/* the Mutfunke on her tummy: glows with TST.mf (0..1); mutFunke(d) makes it brighter by d with a little burst and a chord */
+function mutFunkeEl(){ const E=TB&&TB.els.hexe; if(!E) return null; let F=TB.els.funke; if(F&&F.isConnected) return F;
+  F=el('div','tp2 kid mutfunke',mutFunkeSVG()); F.style.cssText='left:50%;top:63%;width:15%'; E.querySelector(':scope>.bb').appendChild(F); TB.els.funke=F; mutFunkeSet(); return F; }
+function mutFunkeSet(){ const F=TB&&TB.els.funke; if(!F) return; const m=TST.mf||0; F.style.setProperty('--mf',m.toFixed(2)); F.classList.toggle('an',m>0); }
+function mutFunke(d){ TST.mf=Math.min(1,(TST.mf||0)+(d||.16)); const F=mutFunkeEl(); if(!F) return; mutFunkeSet(); const [x,y]=ctr(F);
+  F.classList.remove('puls'); void F.offsetWidth; F.classList.add('puls'); glitterBurst(x,y,14+TST.mf*16,10+TST.mf*8); dingRing(x,y,vu()*(8+TST.mf*12),'#ffe27a'); mutFunkeKlang(x,TST.mf*6); }
+/* walk a figure somewhere (stage %) */
+function mutHin(id,x,y,ms,cb){ zhsHin(id,x,y,ms||1400,null,cb); }
+/* fly an element along an arc to (x,y) stage % */
+function mutFlug(E,x,y,ms,h,spin,cb){ if(!E) return; E.getAnimations().forEach(q=>q.cancel()); const x0=parseFloat(E.style.left), y0=parseFloat(E.style.top), r0=parseFloat(E.style.rotate)||0, r1=r0+(spin||0), kf=[];
+  for(let i=0;i<=10;i++){ const f=i/10, g=f*f*(3-2*f); kf.push({left:(x0+(x-x0)*g).toFixed(2)+'%',top:(y0+(y-y0)*g-Math.sin(f*Math.PI)*(h||0)).toFixed(2)+'%',rotate:(r0+(r1-r0)*g).toFixed(1)+'deg'}); }
+  try{ const an=E.animate(kf,{duration:ms||700}); E.style.left=x+'%'; E.style.top=y+'%'; E.style.rotate=r1+'deg'; an.onfinish=()=>{ if(E.isConnected&&cb) cb(); }; }catch(e){ E.style.left=x+'%'; E.style.top=y+'%'; if(cb) cb(); } }
+/* the place of a fraction of an element in stage % (for flying things onto it) */
+function mutAuf(id,f){ const E=TB.els[id]; if(!E) return [50,50]; return wpos(...relEl(E.querySelector(':scope>.bb')||E,f)); }
+function mutHops(id,h){ const E=TB&&TB.els[id]; if(!E) return; const b=E.querySelector(':scope>.bb'); try{ b.animate([{transform:'none'},{transform:`translateY(-${h||8}%)`},{transform:'none'}],{duration:420,easing:'ease-out'}); }catch(e){} }
+/* trembling knees / a shiver of fear */
+function mutZitter(id,on){ const E=TB&&TB.els[id]; if(E) E.classList.toggle('mutzit',!!on); }
+function mutTraenen(id,n){ const E=TB&&TB.els[id]; if(!E) return; const u=vu(); for(let i=0;i<(n||2);i++) bLater(()=>{ const [x,y]=relEl(E.querySelector('.bb'),[i%2?.42:.58,.4]); fxAdd({k:'dust',x,y,vx:(i%2?-1:1)*2*u,vy:7*u,s:.9,life:.9,c:'rgba(120,190,255,.9)'}); },i*320); }
+/* bubbles rising in the aquarium (and a blub) */
+function mutBlasen(n,dl){ const A=TB&&TB.els.aqua; if(!A) return; for(let i=0;i<(n||6);i++) bLater(()=>{ const [x,y]=relEl(A,[.15+Math.random()*.7,.5]), u=vu();
+  fxAdd({k:'warm',x,y,vy:-(7+Math.random()*6)*u,ph:Math.random()*6,s:1+Math.random()*1.2,life:1.2,c:'rgba(230,248,255,.95)'}); if(i%2===0) mutBlubb(x); },(dl||0)+i*140); }
+/* Teddy in Ehfje's arms */
+function mutTeddyArm(){ const mk=TB.mk; if(TB.els.teddy) TB.els.teddy.remove(); const T=mk('teddy','rfmtoy mutted',rfmTeddySVG(),50,70,0,'hexe'); T.style.width='40%'; efArm('hug'); return T; }
+/* a heart beat shown as a pulsing little heart over a chest */
+function mutHerzBild(x,y,small){ const u=vu(); particle('❤',x,y,u*(small?2.6:3.6),'#ff5a7a',(x,y)=>[{transform:`translate(${x}px,${y}px) scale(.4)`,opacity:0},{transform:`translate(${x}px,${y-u*2}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${x}px,${y-u*6}px) scale(.9)`,opacity:0}],900); }
+/* the lion's mane behind her head while she roars; it shrinks away after ms */
+function mutMaehne(ms){ const E=TB&&TB.els.hexe; if(!E) return; const b=E.querySelector(':scope>.bb'); let M=TB.els.maehne; if(!M){ M=el('div','tp2 kid mutmae',mutMaehneSVG()); M.style.cssText='left:50%;top:31%;width:62%'; b.insertBefore(M,b.firstChild); TB.els.maehne=M; }
+  M.classList.remove('weg'); void M.offsetWidth; M.classList.add('da'); bLater(()=>{ M.classList.add('weg'); },ms||4200); }
+/* the doctor's lamp shines: a soft cone of light from its tip */
+function mutLeucht(x,y){ glitterBurst(x,y,8,6); dingRing(x,y,vu()*7,'#fff6b0'); mutLampe(x); }
+
+const MUT2={id:'mutig', v2:true, eef:1, fam:1, dur:{}, title:'Eefje ist mutig', vtitle:'Ehfje ist mutig', icon:'🦁',
+ cover:'linear-gradient(180deg,#5ab4ff 0%,#9ad8ff 36%,#ffe6a0 70%,#ffc85a 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  HRZ2.cast.call(this,sc); const mk=TB.mk;
+  if(sc.nele){ const [x,y,z]=sc.nele, N=mk('nele','famp mutnele',neleSVG(),x,y,z); N.dataset.mood=TST.nem||'smile'; N.dataset.arm=TST.nea||'dn'; }
+  if(sc.ted==='arm'&&TB.els.hexe) mutTeddyArm();
+  if(Array.isArray(sc.ted)){ const [x,y,z]=sc.ted; mk('teddy','rfmtoy mutted',rfmTeddySVG(),x,y,z); }
+  if(sc.pa) TB.els.papa&&TB.els.papa.classList.add(sc.pa);
+  if(TB.els.hexe&&TST.mf) mutFunkeEl();
+  /* her plaster stays on her arm once she has it */
+  if(TST.pfl&&TB.els.hexe){ const P=el('div','tp2 kid mutpfl',mutPflasterSVG()); P.style.cssText='left:37%;top:58%;width:13%;rotate:-60deg'; TB.els.hexe.querySelector(':scope>.bb').appendChild(P); TB.els.pfl=P; }
+  if(TST.loewe&&TB.els.hexe){ const L=el('div','tp2 kid mutloe',mutLoeweSVG()); L.style.cssText='left:59%;top:57%;width:13%'; TB.els.hexe.querySelector(':scope>.bb').appendChild(L); TB.els.loewe=L; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='nele'){ sqs(b); bubble(rnd(['hallo!','huhu!','na, du?']),x,y-u*14,3.4,'#e8f4ff'); chimeAt([784,988],x); return true; }
+  if(id==='teddy'||/^t_/.test(id)){ sqs(TB.els.teddy||b); bubble('brumm!',x,y-u*5,3.2,'#ffe8c8'); chime([392,523]); return true; }
+  if(id==='aqua'){ sqs(b); mutBlasen(6); return true; }
+  if(id==='hoer'||id==='steth'||id==='lampe'||id==='spritze'){ sqs(b); chimeAt([1047,1318],x); return true; }
+  if(id==='giraffe'||id==='gkopf'){ sqs(b); bubble(rnd(['hihi!','so groß!']),x,y-u*6,3.2,'#fff0c8'); chimeAt([659,880],x); return true; }
+  if(id==='stuhl'){ sqs(b); chimeAt([523],x); return true; }
+  return HRZ2.react(id,b,x,y); },
+ sc:[
+ /* 1 – her room: "Heute gehen wir zur Kinderärztin." – "Ich will nicht! Ich hab Angst." Papa sits down with her: "Angst haben ist in
+    Ordnung. Wollen wir erst mal Arzt spielen?" Tap Teddy's heart, ear and tummy (tapall): her toy stethoscope listens. Teddy comes along
+    – and for the first time she feels it: a tiny golden spark deep in her tummy, the Mutfunke. */
+ {set:'hrzzimmer', dark:0, u:[90,84,11], ef:[30,66,27,'st'], papa:[70,58,25],
+  p:[['teddy','RFMTEDDY',46,80,13,'rfmtoy mutted'],['hoer','MUTHOER',37,71,14,'muthoer']],
+  st:{efm:'smile',efa:'dn',pam:'smile',paa:'dn',mf:0,pfl:0,loewe:0},
+  enter(){ const T=TB.els.teddy; [['t_herz',.5,.66],['t_ohr',.24,.14],['t_bauch',.5,.82]].forEach(([id,fx,fy])=>{ const Z=el('div','tp2 kid mutzone'); Z.style.cssText=`left:${fx*100}%;top:${fy*100}%;width:34%;height:22%`; T.appendChild(Z); TB.els[id]=Z; });
+    talk('papa','Heute gehen','sagte Papa'); onPh('Kinderärztin',()=>{ mood('papa','happy'); famArm('papa','up'); bLater(()=>famArm('papa','dn'),900); });
+    onPh('ob du gesund bist',()=>{ mood('papa','smile'); }); onPh('schüttelte den Kopf',()=>{ mood('hexe','worry'); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:900}); }catch(e){} });
+    talk('hexe','Ich will nicht','Papa setzte'); onPh('Ich will nicht',()=>{ mood('hexe','wut'); efArm('hug'); }); onPh('Ich hab Angst',()=>{ mood('hexe','worry'); mutZitter('hexe',1); });
+    onPh('Papa setzte sich',()=>{ const P=TB.els.papa; mutHin('papa',62,63,1200,()=>{ P.classList.add('splcross'); }); mood('papa','smile'); });
+    talk('papa','Angst haben','Tipp auf'); onPh('in Ordnung',()=>{ mutZitter('hexe',0); mood('hexe','oh'); efArm('dn'); hearts(...relEl(TB.els.papa,[.5,.25]),2); });
+    onPh('Arzt spielen',()=>{ mood('hexe','smile'); mood('papa','happy'); const H=TB.els.hoer; sqs(H); glitterBurst(...ctr(H),10,10); chimeAt([988,1318],ctr(H)[0]); }); },
+  ready(){ efReady(); mutZitter('hexe',0); const P=TB.els.papa; P.classList.add('splcross'); zhsDa('papa',62,63); mood('hexe','smile'); efArm('dn'); },
+  a:{t:'tapall',ids:['t_herz','t_ohr','t_bauch'],w:'BÄR'},
+  x:[['w1','Bumm, bumm! Teddys Herz.'],['w2','Die Ohren sind sauber!'],['w3','Kitzel, kitzel! Brumm!']],
+  h:'Tipp auf Teddys Herz, sein Ohr und seinen Bauch!',
+  s:'Heute gehen wir zur Kinderärztin, sagte Papa. Nur gucken, ob du gesund bist. Ehfje schüttelte den Kopf. Ich will nicht! Ich hab Angst. Papa setzte sich zu ihr. Angst haben ist in Ordnung. Wollen wir erst mal Arzt spielen? Tipp auf den Teddy, dann hört Ehfje ihn ab!',
+  item(id,b){ const k=['t_herz','t_ohr','t_bauch'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1)));
+    const [x,y]=wpos(...ctr(b)); mutFlug(TB.els.hoer,x,y,420,4,0); efArm('fwd'); mood('hexe',k===2?'laugh':'happy');
+    bLater(()=>{ const [px,py]=ctr(b); if(k===0){ mutHerz(px); bLater(()=>mutHerz(px),520); mutHerzBild(px,py); bLater(()=>mutHerzBild(px,py),520); }
+      if(k===1){ glitterBurst(px,py,10,8); chimeAt([1318,1568],px); } if(k===2){ bubble('brumm!',px,py-vu()*6,3.2,'#ffe8c8'); const T=TB.els.teddy; sqs(T); mutTone(px,140,110,260,.08,'triangle'); } },420); },
+  done(){ mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ talk('papa','Teddy war','Darf'); onPh('ganz mutig',()=>{ mood('papa','happy'); famArm('papa','up'); hearts(...relEl(TB.els.teddy,[.5,.2]),2); },'d1');
+       talk('hexe','Darf Teddy','fragte'); onPh('Darf Teddy',()=>{ famArm('papa','dn'); mood('hexe','oh'); },'d1');
+       onPh('Na klar',()=>{ mood('papa','laugh'); mood('hexe','laugh'); const T=TB.els.teddy, H=TB.els.hoer; H.style.transition='opacity .4s'; H.style.opacity=0;
+         const [x,y]=mutAuf('hexe',[.5,.66]); mutFlug(T,x,y,700,8,0,()=>{ T.style.opacity=0; mutTeddyArm(); }); },'d1');
+       talk('papa','Na klar',null,'d1'); onPh('Einhorn auch',()=>{ uniHop(); chime([784,988]); },'d1'); },
+     'Teddy war ganz mutig, sagte Papa. Darf Teddy mitkommen? fragte Ehfje. Na klar. Und dein Einhorn auch.',
+     ()=>{ onPh('ganz tief',()=>{ mood('hexe','oh'); },'d2'); onPh('winzigen goldenen Funken',()=>{ mutFunke(.12); },'d2');
+       onPh('Einen Mutfunken',()=>{ mood('hexe','smile'); const [x,y]=ctr(TB.els.funke||TB.els.hexe); glitterBurst(x,y,12,10); },'d2'); },
+     'Da spürte Ehfje etwas, ganz tief in ihrem Bauch. Einen winzigen goldenen Funken. Einen Mutfunken.', 700]},
+
+ /* 2 – the waiting room: the big aquarium; her tummy flutters, her knees shake. Papa takes her hand: "Weißt du noch, der Drachenatem?"
+    Hold the finger on Ehfje (hold): breathing in – and blowing out, the fish blow bubbles with her. "Ehfje, bitte!" */
+ {set:'mutwarte', dark:0, u:[12,84,11], ef:[60,66,25,'st'], papa:[80,58,25], ted:'arm',
+  p:[['aqua','MUTAQUA',32,58,40,'mutaq']],
+  st:{efm:'worry',efa:'hug',pam:'smile',paa:'dn'},
+  enter(){ onPh('großes Aquarium',()=>{ const A=TB.els.aqua; sqs(A); mutBlasen(5); chimeAt([784,988],ctr(A)[0]); });
+    onPh('Bunte Fische',()=>{ mood('hexe','oh'); }); onPh('kribbelte',()=>{ mood('hexe','worry'); mutZitter('hexe',1); }); onPh('zitterten',()=>{ const T=TB.els.teddy; if(T) sqs(T); });
+    onPh('Papa nahm ihre Hand',()=>{ mutHin('papa',72,58,900); famArm('papa','hold'); hearts(...relEl(TB.els.papa,[.3,.5]),2); });
+    talk('papa','Weißt du noch','Halt den'); onPh('Drachenatem',()=>{ mood('hexe','oh'); }); onPh('Ganz tief einatmen',()=>{ mood('papa','happy'); }); },
+  ready(){ efReady(); zhsDa('papa',72,58); famArm('papa','hold'); mutZitter('hexe',1); mood('hexe','worry');
+    let was=0; g2loop(()=>{ const p=TB.hp||0, on=TB.holding||TB.autoHold, b=TB.els.hexe.querySelector(':scope>.bb'); b.style.transformOrigin='50% 78%'; b.style.scale=`${(1+p*.05).toFixed(3)} ${(1+p*.02).toFixed(3)}`;
+      if(on&&!was){ mood('hexe','puff'); mutZitter('hexe',0); mutEin(innerWidth*.6); } if(!on&&was&&p<1){ mood('hexe','worry'); } was=on; }); },
+  a:{t:'hold',id:'hexe',ms:2600,grow:.001,pc:'rgba(190,230,255,.85)',w:'FISCH'},
+  h:'Halt den Finger lange auf Ehfje!',
+  s:'Im Wartezimmer stand ein großes Aquarium. Bunte Fische schwammen hin und her. Aber in Ehfjes Bauch kribbelte es, und ihre Knie zitterten ein bisschen. Papa nahm ihre Hand. Weißt du noch, der Drachenatem? Ganz tief einatmen, und langsam auspusten. Halt den Finger auf Ehfje!',
+  done(){ TB.els.hexe.querySelector(':scope>.bb').style.scale=''; mood('hexe','puste'); mutZitter('hexe',0); },
+  d:[()=>{ onPh('Fuuuh',()=>{ const [x,y]=relEl(TB.els.hexe.querySelector('.bb'),[.5,.42]); mutAus(x); for(let i=0;i<14;i++) bLater(()=>fxAdd({k:'spark',x,y,vx:-(10+Math.random()*20)*vu(),vy:(Math.random()-.6)*8*vu(),life:1,s:1,c:rnd(['rgba(255,226,122,.95)','rgba(255,255,255,.95)','rgba(180,220,255,.95)'])}),i*90); },'d1');
+       onPh('Fische pusteten mit',()=>{ mood('hexe','smile'); mutBlasen(8); },'d1'); onPh('Blubb, blubb',()=>{ mutBlasen(10,200); mood('hexe','laugh'); },'d1');
+       onPh('ein bisschen kleiner',()=>{ mood('hexe','smile'); mood('papa','happy'); },'d1'); },
+     'Ein, und aus. Fuuuh. Und die Fische pusteten mit: Blubb, blubb, blubb! Das Kribbeln wurde ein bisschen kleiner.',
+     ()=>{ onPh('ging eine Tür auf',()=>{ mutTuer(innerWidth*.9); mood('hexe','oh'); },'d2');
+       onPh('Ehfje, bitte',()=>{ bubble('Ehfje, bitte!',innerWidth*.9,innerHeight*.3,3.4,'#e8f4ff'); },'d2');
+       onPh('nahm Papas Hand',()=>{ mood('hexe','smile'); famArm('papa','hold'); },'d2'); onPh('ging hinein',()=>{ mutHin('hexe',96,66,2200); mutHin('papa',112,58,2400); mutSchritt(innerWidth*.8,6); },'d2');
+       onPh('Mutfunke leuchtete',()=>{ mutFunke(); },'d2'); },
+     'Da ging eine Tür auf. Ehfje, bitte! Ehfje nahm Papas Hand, und ging hinein. Und ihr Mutfunke leuchtete ein bisschen heller.', 600]},
+
+ /* 3 – the doctor's room: Doktor Nele explains first – and Ehfje may always say "Stopp". She listens to the unicorn first ("Pling, pling!
+    Ein Glitzerherz!"), then to Ehfje ("Huh, kalt!"). Tap along to her heartbeat (beat). "Dein Herz ist stark." */
+ {set:'mutpraxis', dark:0, u:[88,80,12], ef:[44,66,25,'st'], papa:[16,58,25], nele:[68,58,25], ted:[33,80,8],
+  p:[['steth','MUTHOER2',75,64,14,'muthoer']], front:['steth'],
+  st:{efm:'oh',efa:'dn',pam:'smile',paa:'dn',nem:'happy',nea:'dn'},
+  enter(){ const S=TB.els.steth; S.style.opacity=0;
+    talk('nele','Hallo, Ehfje','Zuerst beim'); onPh('Hallo, Ehfje',()=>{ famArm('nele','up'); mood('nele','laugh'); }); onPh('Doktor Nele',()=>{ famArm('nele','dn'); mood('nele','smile'); mood('hexe','smile'); });
+    onPh('immer erst',()=>{ mood('hexe','oh'); }); onPh('Stopp!',()=>{ famArm('nele','up'); bubble('Stopp!',...relEl(TB.els.nele,[.85,.1]),3.6,'#ffe0e0'); bLater(()=>famArm('nele','dn'),900); });
+    onPh('Mit meinem Hörrohr',()=>{ const S=TB.els.steth; S.style.transition='opacity .4s'; S.style.opacity=1; sqs(S); glitterBurst(...ctr(S),8,8); TB.els.nele.querySelectorAll('.mutnst').forEach(p=>p.style.opacity=0); famArm('nele','hold'); });
+    onPh('Zuerst beim Einhorn',()=>{ const [x,y]=wpos(...relEl(TB.els.uni.querySelector('.ub'),[.42,.55])); mutFlug(TB.els.steth,x,y,700,6,0); mutHin('nele',78,58,900); });
+    onPh('Pling, pling',()=>{ const [x,y]=ctr(TB.els.steth); [0,1,2].forEach(i=>bLater(()=>{ mutPling(x,i); glitterBurst(x,y-vu()*2,10,10); },i*260)); uniHop(); });
+    onPh('Glitzerherz',()=>{ const [x,y]=ctr(TB.els.steth); hearts(x,y-vu()*4,3); }); onPh('Ehfje kicherte',()=>{ mood('hexe','laugh'); mutHops('hexe',5); });
+    onPh('Jetzt du',()=>{ mood('hexe','oh'); mutHin('nele',64,58,700); const [x,y]=mutAuf('hexe',[.6,.6]); mutFlug(TB.els.steth,x,y,700,4,0); });
+    onPh('Huh, kalt',()=>{ mood('hexe','oh'); mutKalt(innerWidth*.45); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{translate:'0 0'},{translate:'-1% -2%'},{translate:'1% 0'},{translate:'0 0'}],{duration:400}); }catch(e){} }); },
+  ready(){ efReady(); const S=TB.els.steth; S.style.opacity=1; TB.els.nele.querySelectorAll('.mutnst').forEach(p=>p.style.opacity=0); famArm('nele','hold'); zhsDa('nele',64,58); const [x,y]=mutAuf('hexe',[.6,.6]); S.style.left=x+'%'; S.style.top=y+'%'; mood('hexe','smile'); },
+  a:{t:'beat',n:6,ms:640,win:220,at:['hexe',.4,.6],wait:700,w:'HERZ'},
+  h:'Tipp immer dann, wenn das Herz leuchtet! Bumm!',
+  s:'Hallo, Ehfje! Ich bin Doktor Nele. Ich erkläre dir immer erst, was ich mache. Und wenn du eine Pause brauchst, sagst du einfach: Stopp! Mit meinem Hörrohr höre ich, wie dein Herz klopft. Zuerst beim Einhorn? Pling, pling! Ein Glitzerherz! Ehfje kicherte. Jetzt du. Huh, kalt! Tipp im Takt von Ehfjes Herz!',
+  beat(i){ const [x,y]=relEl(TB.els.hexe.querySelector(':scope>.bb'),[.4,.6]); mutHerz(x); mutHerzBild(x,y,1); },
+  beatStep(k,on){ mood('hexe',k%2?'happy':'smile'); if(on) glitterBurst(...relEl(TB.els.hexe.querySelector(':scope>.bb'),[.4,.6]),6,6); if(k===3) mood('nele','laugh'); },
+  done(){ mood('hexe','happy'); mood('nele','happy'); },
+  d:[()=>{ onPh('Bumm, bumm',()=>{ const [x,y]=ctr(TB.els.steth); [0,1,2].forEach(i=>bLater(()=>{ mutHerz(x); mutHerzBild(x,y); },i*620)); },'d1');
+       talk('nele','Dein Herz','Das ist','d1'); talk('nele','Das ist',null,'d1'); onPh('ist stark',()=>{ famArm('nele','up'); mood('nele','laugh'); mood('hexe','laugh'); },'d1');
+       onPh('ein bisschen schnell',()=>{ famArm('nele','hold'); mood('hexe','oh'); },'d1'); onPh('ganz normal',()=>{ mood('hexe','smile'); mood('nele','happy'); },'d1'); },
+     'Bumm, bumm, bumm. Dein Herz ist stark, sagte Doktor Nele. Es klopft ein bisschen schnell, weil du aufgeregt bist. Das ist ganz normal.',
+     ()=>{ onPh('Mutfunke leuchtete',()=>{ mutFunke(); mood('hexe','happy'); },'d2'); },
+     'Und Ehfjes Mutfunke leuchtete ein bisschen heller.', 600]},
+
+ /* 4 – ears and mouth: the little lamp in one ear, then the other – "Da wohnt ja gar keine Maus drin!" Then "Mund ganz weit auf, wie ein
+    Löwe!" – hold the finger on her mouth (open): it opens wider and wider, and her "Aaaah" becomes a lion's roar. */
+ {set:'mutpraxis', dark:0, u:[88,80,12], ef:[44,66,25,'st'], papa:[16,58,25], nele:[64,58,25], ted:[33,80,8],
+  p:[['lampe','MUTLAMPE',70,52,5,'mutlp']], front:['lampe'],
+  st:{efm:'smile',efa:'dn',pam:'smile',paa:'dn',nem:'smile',nea:'hold'},
+  enter(){ TB.els.nele.querySelectorAll('.mutnst').forEach(p=>p.style.opacity=1); const Z=el('div','tp2 kid mutzone mutmund'); Z.style.cssText='left:50%;top:41%;width:22%;height:14%'; TB.els.hexe.querySelector(':scope>.bb').appendChild(Z); TB.els.mund=Z;
+    talk('nele','Jetzt gucke','sagte Doktor'); onPh('ihre kleine Lampe',()=>{ const L=TB.els.lampe; sqs(L); mutLeucht(...relEl(L,[.05,.5])); famArm('nele','up'); bLater(()=>famArm('nele','hold'),700); });
+    onPh('in das eine Ohr',()=>{ const [x,y]=mutAuf('hexe',[.31,.33]); mutFlug(TB.els.lampe,x-3,y,700,3,0,()=>mutLeucht(...relEl(TB.els.lampe,[.05,.5]))); mood('hexe','oh'); });
+    onPh('in das andere',()=>{ const [x,y]=mutAuf('hexe',[.69,.33]); mutFlug(TB.els.lampe,x+3,y,700,6,0,()=>mutLeucht(...relEl(TB.els.lampe,[.05,.5]))); const L=TB.els.lampe; L.style.scale='-1 1'; });
+    talk('nele','Da wohnt','Ehfje lachte'); onPh('keine Maus drin',()=>{ mood('nele','laugh'); bubble('🐭?',...relEl(TB.els.hexe,[.72,.1]),3.4,'#fff'); });
+    onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); mutHops('hexe',6); const L=TB.els.lampe; L.style.scale='1 1'; mutFlug(L,70,52,700,4,0); });
+    talk('nele','Und jetzt','Halt den'); onPh('wie ein Löwe',()=>{ mood('nele','happy'); famArm('nele','up'); bLater(()=>famArm('nele','hold'),900); mood('hexe','oh'); }); },
+  ready(){ efReady(); TB.els.lampe.style.scale='1 1'; mood('hexe','smile'); TB.els.hexe.classList.add('mutaah'); TB.els.hexe.style.setProperty('--aa',0); },
+  a:{t:'open',id:'mund',ms:2600,rs:18,w:'LÖWE'},
+  h:'Halt den Finger lange auf Ehfjes Mund!',
+  s:'Jetzt gucke ich in deine Ohren, sagte Doktor Nele, und zeigte Ehfje ihre kleine Lampe. Sie leuchtete in das eine Ohr, und in das andere. Da wohnt ja gar keine Maus drin! Ehfje lachte. Und jetzt den Mund ganz weit auf, wie ein Löwe! Halt den Finger auf Ehfjes Mund!',
+  opening(p){ const E=TB.els.hexe; E.style.setProperty('--aa',p.toFixed(3)); const q=Math.floor(p*4); if(q!==TB.mq){ TB.mq=q; mutAah(ctr(E)[0],500); if(q>=2) mood('nele','oh'); } },
+  done(){ const E=TB.els.hexe; E.style.setProperty('--aa',1); mutMaehne(); const [x,y]=relEl(E.querySelector(':scope>.bb'),[.5,.41]); mutBruell(x,1300); glitterBurst(x,y,20,16);
+    for(let i=0;i<10;i++) bLater(()=>fxAdd({k:'streak',x,y,vx:(Math.random()-.5)*60*vu(),vy:-(10+Math.random()*30)*vu(),len:4*vu(),life:.6}),i*60); mood('nele','laugh'); },
+  d:[()=>{ onPh('Grrraaah',()=>{ mutMaehne(3000); const E=TB.els.hexe, [x,y]=relEl(E.querySelector(':scope>.bb'),[.5,.41]); mutBruell(x,1100); bubble('GRRRAAAH!',x,y-vu()*16,4.2,'#ffd27a'); },'d1');
+       onPh('brüllte wie ein richtiger Löwe',()=>{ const E=TB.els.hexe; E.classList.remove('mutaah'); mood('hexe','laugh'); mutHops('hexe',8); },'d1');
+       onPh('große Augen',()=>{ mood('nele','oh'); famArm('nele','up'); },'d1'); onPh('und lachte',()=>{ mood('nele','laugh'); mood('papa','laugh'); },'d1');
+       talk('nele','So ein starker',null,'d1'); onPh('Alles gesund',()=>{ famArm('nele','hold'); hearts(...relEl(TB.els.hexe,[.5,.15]),3); chime([784,988,1175]); },'d1'); },
+     'Aaaah! Grrraaah! Ehfje brüllte wie ein richtiger Löwe. Doktor Nele machte große Augen, und lachte. So ein starker Löwe! Alles gesund.',
+     ()=>{ onPh('Mutfunke leuchtete',()=>{ mutFunke(); mood('hexe','happy'); },'d2'); },
+     'Und Ehfjes Mutfunke leuchtete ein bisschen heller.', 600]},
+
+ /* 5 – measuring: the big giraffe on the wall; Ehfje stands up straight with her back to the wall. Drag the giraffe's head down onto
+    her head (drag). "So groß bist du schon!" – "Eine richtige große Schwester." */
+ {set:'mutpraxis', dark:0, u:[90,82,11], ef:[56,68,25,'st'], papa:[18,58,25], nele:[80,58,25], ted:[44,82,8],
+  p:[['giraffe','MUTGIRAFFE',57,46,66,'mutgir'],['gkopf','MUTGKOPF',57,16,10,'mutgk']],
+  front:['hexe','gkopf'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',nem:'happy',nea:'dn'},
+  enter(){ const Z=el('div','tp2 kid mutzone'); Z.style.cssText='left:50%;top:10%;width:40%;height:16%'; TB.els.hexe.querySelector(':scope>.bb').appendChild(Z); TB.els.kopf=Z;
+    talk('nele','Jetzt wird','An der Wand'); onPh('gemessen',()=>{ famArm('nele','up'); mood('nele','laugh'); bLater(()=>famArm('nele','dn'),900); });
+    onPh('große Giraffe',()=>{ const G=TB.els.giraffe; sqs(G); glitterBurst(...relEl(G,[.4,.2]),12,12); chimeAt([659,784,988],ctr(G)[0]); mood('hexe','laugh'); });
+    onPh('ganz gerade',()=>{ mood('hexe','smile'); efArm('dn'); }); onPh('so groß sie konnte',()=>{ const b=TB.els.hexe.querySelector(':scope>.bb'); b.style.transition='scale .6s'; b.style.transformOrigin='50% 92%'; b.style.scale='1 1.04'; mood('hexe','happy'); });
+    onPh('Zieh',()=>{ const K=TB.els.gkopf; wiggle(K); }); },
+  ready(){ efReady(); efArm('dn'); const K=TB.els.kopf; if(K) K.classList.add('glow'); },
+  a:{t:'drag',ids:['gkopf'],to:'kopf',w:'GIRAFFE'},
+  h:'Zieh den Kopf der Giraffe nach unten, bis auf Ehfjes Kopf!',
+  s:'Jetzt wird gemessen! An der Wand stand eine große Giraffe. Ehfje stellte sich ganz gerade davor, mit dem Rücken zur Wand, und machte sich so groß sie konnte. Zieh den Giraffenkopf auf Ehfjes Kopf!',
+  item(id,b){ const K=TB.els.kopf; if(K) K.classList.remove('glow'); mutSchieb(ctr(b)[0]); mood('hexe','laugh'); bLater(()=>{ const [x,y]=ctr(b); glitterBurst(x,y,14,12); chimeAt([988,1318,1568],x); },450); },
+  done(){ mood('hexe','laugh'); const b=TB.els.hexe.querySelector(':scope>.bb'); b.style.scale=''; },
+  d:[()=>{ talk('nele','So groß','sagte Doktor','d1'); onPh('So groß bist du schon',()=>{ mood('nele','laugh'); famArm('nele','up'); mutHops('hexe',6); },'d1');
+       onPh('Viel größer',()=>{ famArm('nele','dn'); },'d1'); talk('papa','Eine richtige','sagte Papa','d1'); onPh('große Schwester',()=>{ mood('papa','happy'); famArm('papa','up'); },'d1');
+       onPh('Ehfje strahlte',()=>{ mood('hexe','laugh'); famArm('papa','dn'); hearts(...relEl(TB.els.hexe,[.5,.2]),3); },'d1'); },
+     'So groß bist du schon! sagte Doktor Nele. Viel größer als beim letzten Mal. Eine richtige große Schwester, sagte Papa, und Ehfje strahlte.',
+     ()=>{ onPh('Mutfunke leuchtete',()=>{ mutFunke(); },'d2'); },
+     'Und Ehfjes Mutfunke leuchtete ein bisschen heller.', 600]},
+
+ /* 6 – the honest part: "Das piekst kurz, wie ein Mückenstich. Du darfst Aua sagen. Und weinen darfst du auch." On Papa's lap, Teddy
+    pressed tight, she counts herself: squeeze Teddy three times (pat on him) – eins, zwei – drei! Piks. "Aua!" – a tear – "Schon vorbei."
+    A unicorn plaster. "Ich hatte aber Angst." – "Mutig sein heißt nicht, keine Angst zu haben. Mutig sein heißt: Du hast Angst, und
+    machst es trotzdem." */
+ {set:'mutpraxis', dark:0, u:[90,82,11], ef:[40,61,23,'sitb'], papa:[40,58,25], pa:'splsitz', nele:[68,58,25], ted:'arm',
+  p:[['stuhl','MUTSTUHL',40,60,22,'mutst'],['spritze','MUTSPRITZE',75,62,6,'mutsp'],['pflaster','MUTPFLASTER',75,62,4,'mutpf']],
+  front:['stuhl','papa','hexe'],
+  st:{efm:'oh',efa:'hug',pam:'smile',paa:'hug',nem:'smile',nea:'hold'},
+  enter(){ const S=TB.els.spritze, P=TB.els.pflaster; S.style.opacity=0; P.style.opacity=0; TB.els.nele.querySelectorAll('.mutnst').forEach(p=>p.style.opacity=1);
+    talk('nele','Zum Schluss','Ehfje kletterte'); onPh('kleinen Piks',()=>{ S.style.transition='opacity .4s'; S.style.opacity=1; mood('hexe','worry'); });
+    onPh('nicht krank wirst',()=>{ mood('nele','smile'); }); onPh('wie ein Mückenstich',()=>{ mood('hexe','oh'); });
+    onPh('Aua sagen',()=>{ mood('nele','happy'); famArm('nele','up'); bLater(()=>famArm('nele','hold'),900); }); onPh('weinen darfst du auch',()=>{ mood('hexe','worry'); mutZitter('hexe',1); });
+    onPh('drückte ihren Teddy',()=>{ const T=TB.els.teddy; if(T) sqs(T); hearts(...relEl(TB.els.hexe,[.5,.6]),2); });
+    onPh('zählt selbst',()=>{ mood('hexe','oh'); mutZitter('hexe',0); }); },
+  ready(){ efReady(); mutZitter('hexe',0); TB.els.spritze.style.opacity=1; mood('hexe','oh'); },
+  a:{t:'pat',id:'teddy',at:[.5,.55],n:3,wait:2400,w:'ARM'},
+  x:[['w1','Eins!'],['w2','Zwei!'],['w3','Drei! Piks.']],
+  h:'Tipp dreimal auf den Teddy, und zähl mit!',
+  s:'Zum Schluss bekommst du noch einen kleinen Piks in den Arm, sagte Doktor Nele. Damit du nicht krank wirst. Das piekst kurz, wie ein Mückenstich. Du darfst Aua sagen. Und weinen darfst du auch. Ehfje kletterte auf Papas Schoß und drückte ihren Teddy ganz fest. Ehfje zählt selbst bis drei. Drück dreimal den Teddy!',
+  patStep(k,x,y){ bubble(['eins!','zwei!','drei!'][k-1],x,y-vu()*8,3.6,'#fff0c8'); mood('hexe',k<3?'oh':'worry'); hearts(x,y-vu()*3,1);
+    if(k===2) mutHin('nele',56,58,900);
+    /* three: the jab itself, while "Drei! Piks." is spoken (the word comes only after it) */
+    if(k===3){ say(TB.n('w3')); bLater(()=>{ const S=TB.els.spritze, [sx,sy]=mutAuf('hexe',[.38,.62]); mutFlug(S,sx+3,sy,300,0,0,()=>{ mutPiks(innerWidth*.4); glitterBurst(...relEl(TB.els.hexe.querySelector(':scope>.bb'),[.38,.62]),6,4); mood('hexe','cry'); }); },700); } },
+  done(){ mood('hexe','cry'); },
+  d:[()=>{ talk('hexe','Aua!','rief Ehfje','d1'); onPh('Aua!',()=>{ mood('hexe','cry'); mutTraenen('hexe',2); },'d1');
+       onPh('dicke Träne',()=>{ mutTraenen('hexe',1); mutSchnief(innerWidth*.4); const S=TB.els.spritze; S.style.transition='opacity .4s'; S.style.opacity=0; },'d1');
+       talk('nele','Schon vorbei',null,'d1'); onPh('Schon vorbei',()=>{ mood('nele','smile'); mutHin('nele',62,58,700); },'d1');
+       onPh('sehr mutig',()=>{ mood('nele','happy'); mood('hexe','worry'); },'d1'); },
+     'Aua! rief Ehfje, und eine dicke Träne kullerte über ihre Backe. Schon vorbei, sagte Doktor Nele leise. Du warst sehr mutig.',
+     ()=>{ onPh('klebte sie ein Pflaster',()=>{ const P=TB.els.pflaster, [x,y]=mutAuf('hexe',[.38,.6]); P.style.transition='opacity .3s'; P.style.opacity=1;
+         mutFlug(P,x,y,600,6,-60,()=>{ P.style.opacity=0; TST.pfl=1; const Q=el('div','tp2 kid mutpfl',mutPflasterSVG()); Q.style.cssText='left:37%;top:58%;width:13%;rotate:-60deg'; TB.els.hexe.querySelector(':scope>.bb').appendChild(Q); TB.els.pfl=Q; mutKleb(innerWidth*.4); }); },'d2');
+       onPh('Einhorn drauf',()=>{ mood('hexe','oh'); uniHop(); const Q=TB.els.pfl; if(Q) glitterBurst(...ctr(Q),10,8); chime([988,1318]); },'d2');
+       onPh('einen Kuss',()=>{ hearts(...relEl(TB.els.papa,[.5,.18]),3); mood('papa','happy'); chime([659,784]); },'d2');
+       talk('hexe','Ich hatte aber','schniefte','d2'); onPh('Ich hatte aber Angst',()=>{ mood('hexe','cry'); },'d2'); onPh('schniefte',()=>{ mutSchnief(innerWidth*.4); },'d2'); },
+     'Dann klebte sie ein Pflaster auf Ehfjes Arm. Mit einem Einhorn drauf! Papa gab Ehfje einen Kuss. Ich hatte aber Angst, schniefte Ehfje.',
+     ()=>{ talk('papa','Mutig sein heißt nicht','Und Ehfjes','d3'); onPh('keine Angst zu haben',()=>{ mood('hexe','oh'); },'d3');
+       onPh('Du hast Angst',()=>{ mood('papa','happy'); },'d3'); onPh('machst es trotzdem',()=>{ mood('hexe','smile'); hearts(...relEl(TB.els.papa,[.5,.2]),2); },'d3');
+       onPh('heller als je zuvor',()=>{ mutFunke(.3); mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('hug'),1400); },'d3'); },
+     'Mutig sein heißt nicht, keine Angst zu haben, sagte Papa. Mutig sein heißt: Du hast Angst, und machst es trotzdem. Und Ehfjes Mutfunke leuchtete heller als je zuvor.', 700]},
+
+ /* 7 – at home in the evening: the golden lion sticker, her plaster, and her toy stethoscope – "Jetzt bin ich Doktor Ehfje!" Tap
+    Janneke, Mama and Boris (tapall, in order): a tiny fast heart, a calm one, a woofing one. "Ich hatte Angst. Und ich war trotzdem
+    mutig!" The Mutfunke shines like a star. */
+ {set:'hrzwohnab', dark:.08, u:[9,84,11], ef:[30,64,27,'st'], mama:[62,58,25], jm:1, boris:[86,90,15,'lie'], sk:[46,92,7],
+  p:[['hoer','MUTHOER',36,70,14,'muthoer'],['teddy','RFMTEDDY',14,86,9,'rfmtoy mutted']],
+  front:['hexe','hoer'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'hug',jam:'smile',bom:'smile',skm:'smile',loewe:1},
+  enter(){ const T=TB.els.teddy; const P=el('div','tp2 kid mutpfl',mutPflasterSVG()); P.style.cssText='left:28%;top:62%;width:34%;rotate:-30deg'; T.appendChild(P);
+    onPh('Zu Hause',()=>{ chime([659,784,988]); });
+    onPh('ihren Aufkleber',()=>{ const L=TB.els.loewe; if(L){ sqs(L); glitterBurst(...ctr(L),14,12); dingRing(...ctr(L),vu()*8,'#ffd84a'); } mood('hexe','laugh'); mood('mama','oh'); });
+    onPh('goldenen Löwen',()=>{ mood('mama','laugh'); chime([784,988,1175]); });
+    onPh('Spielzeug-Hörrohr',()=>{ const H=TB.els.hoer; sqs(H); glitterBurst(...ctr(H),10,10); efArm('fwd'); });
+    talk('hexe','Jetzt bin ich','Tipp auf'); onPh('Doktor Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); mutHops('hexe',8); bLater(()=>efArm('fwd'),900); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['janneke','mama','boris'],seq:1,w:'HUND'},
+  x:[['wj','Tapp, tapp, tapp! Ganz klein und ganz schnell.'],['wm','Bumm, bumm. Schön ruhig.'],['wb','Wuff, bumm! Wuff, bumm!']],
+  h:'Tipp auf Janneke, auf Mama und auf Boris!',
+  s:'Zu Hause zeigte Ehfje allen ihren Aufkleber von Doktor Nele: einen goldenen Löwen. Dann holte sie ihr Spielzeug-Hörrohr. Jetzt bin ich Doktor Ehfje! Tipp auf Janneke, Mama und Boris!',
+  item(id,b){ const k=['janneke','mama','boris'].indexOf(id); if(!TB.autoing) say(TB.n(['wj','wm','wb'][k]));
+    const f=[[.5,.5],[.5,.38],[.5,.5]][k], B=id==='janneke'?b:b, [x,y]=wpos(...relEl(B.querySelector(':scope>.bb')||B,f)); mutFlug(TB.els.hoer,x,y,420,4,0); efArm('fwd');
+    bLater(()=>{ const [px,py]=relEl(B.querySelector(':scope>.bb')||B,f);
+      if(k===0){ [0,1,2,3].forEach(i=>bLater(()=>{ mutHerz(px,1); mutHerzBild(px,py,1); },i*260)); mood('janneke','laugh'); famGiggle(px,3); }
+      if(k===1){ [0,1].forEach(i=>bLater(()=>{ mutHerz(px); mutHerzBild(px,py); },i*620)); mood('mama','laugh'); }
+      if(k===2){ famWoof(px); famWag(1); bLater(()=>famWag(0),1800); [0,1].forEach(i=>bLater(()=>{ mutHerz(px); mutHerzBild(px,py); },300+i*620)); mood('boris','happy'); }
+      mood('hexe','laugh'); },420); },
+  done(){ mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ talk('hexe','Alle gesund','rief Doktor','d1'); onPh('Alle gesund',()=>{ efArm('up'); mutHops('hexe',8); chime([784,988,1175]); },'d1');
+       onPh('Mama nahm sie',()=>{ efArm('dn'); mutHin('hexe',48,64,900); famArm('mama','hug'); hearts(...relEl(TB.els.mama,[.4,.3]),3); },'d1');
+       talk('mama','Du warst','Ich hatte','d1'); onPh('so mutig',()=>{ mood('mama','happy'); },'d1');
+       talk('hexe','Ich hatte Angst',null,'d1'); onPh('Ich hatte Angst',()=>{ mood('hexe','oh'); },'d1'); onPh('trotzdem mutig',()=>{ mood('hexe','laugh'); efArm('up'); mutHops('hexe',10); },'d1'); },
+     'Alle gesund! rief Doktor Ehfje. Mama nahm sie in den Arm. Du warst heute so mutig. Ich hatte Angst, sagte Ehfje. Und ich war trotzdem mutig!',
+     ()=>{ onPh('so hell wie ein Stern',()=>{ mutFunke(1); const F=TB.els.funke; if(F){ F.classList.add('stern'); const [x,y]=ctr(F); glitterBurst(x,y,30,26); } chime([1047,1318,1568,2093]); },'d2');
+       onPh('noch heute',()=>{ const T=TB.els.teddy; if(T){ sqs(T); glitterBurst(...ctr(T),12,10); } },'d2'); },
+     'Und der kleine goldene Mutfunke in ihrem Bauch leuchtete so hell wie ein Stern. Und wenn sie nicht müde geworden ist, dann untersucht sie ihren Teddy noch heute.', 1800]}
+ ]};
+/*<MUTIG*/
 
 
 
@@ -21810,7 +22285,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -21972,6 +22447,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:22%;top:66%;width:38%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2 chr pepc pepp" data-mood="happy" data-arm="up" style="left:78%;top:66%;width:38%"><div class="bb">${peppioSVG()}</div></div>`+
     [[40,22,3],[60,18,2.6],[50,30,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#ff7aa8;animation-delay:${-k*.5}s">❤</span>`).join('')+`</div>`+tw;/*<ZNKART*/
+  if(id==='mutig') return `<div class="mutartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,#fffbe8 0,#d8ecff 52%,#8ac0f0 100%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:24%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#e8eef4,#c4cfdc)"></div>`+
+    `<div class="tp2" style="left:80%;top:52%;width:20%">${mutGiraffeSVG()}</div><div class="tp2" style="left:79%;top:29%;width:15%">${mutGkopfSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:42%;top:64%;width:46%"><div class="bb">${eefjeSVG()}<div class="tp2 kid mutfunke an stern" style="left:50%;top:63%;width:22%;--mf:1">${mutFunkeSVG()}</div></div></div>`+
+    `<div class="tp2" style="left:18%;top:30%;width:18%;rotate:-12deg">${mutLoeweSVG()}</div>`+
+    `<div class="tp2" style="left:16%;top:76%;width:12%;rotate:-20deg">${mutHoerSVG(true)}</div>`+
+    [[30,12,3],[52,8,2.6],[66,16,3],[40,24,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#ffd84a;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<MUTART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -22274,6 +22755,8 @@ regTale2(WUT2);
 regTale2(MTM2);
 /* Ehfje und Peppio streiten sich: after Mitmachen, so the older lines keep their order in voice/clips.tsv */
 regTale2(ZNK2);
+/* Ehfje ist mutig: after the quarrel, so the older lines keep their order in voice/clips.tsv */
+regTale2(MUT2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
