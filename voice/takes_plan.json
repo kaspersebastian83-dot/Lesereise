@@ -5128,6 +5128,17 @@
      "say": "Schaum"
     }
    ]
+  },
+  {
+   "id": "w_x076_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Name.",
+   "items": [
+    {
+     "key": "wort_name",
+     "say": "Name"
+    }
+   ]
   }
  ]
 }
