@@ -5113,6 +5113,21 @@
      "say": "Kanne"
     }
    ]
+  },
+  {
+   "id": "w_x075_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Erbse. Schaum.",
+   "items": [
+    {
+     "key": "wort_erbse",
+     "say": "Erbse"
+    },
+    {
+     "key": "wort_schaum",
+     "say": "Schaum"
+    }
+   ]
   }
  ]
 }
