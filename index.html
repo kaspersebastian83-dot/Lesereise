@@ -2435,6 +2435,27 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .zpzsp>.dust{z-index:3}
 .zpzartx .tp2{position:absolute} .zpzartx .eef>.bb,.zpzartx .famp>.bb{animation:none}
 /*<ZAHNPUTZCSS*/
+/*BILDERSCHRIFTCSS>*/
+/* Ehfje und die Bilderschrift (all classes start with "bls") */
+.blsstein svg,.blsgl svg,.blswand svg,.blsnp svg,.blskr svg,.blsbildk svg,.blsboot svg{display:block;width:100%;overflow:visible}
+.tp2.blsstein{filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.2))} .tp2.blsstein.blsglow{filter:drop-shadow(0 0 1.4vh rgba(255,226,122,.95))}
+.tp2.blsgl{filter:none;opacity:0;scale:.4;transition:opacity .4s,scale .5s cubic-bezier(.3,1.6,.5,1)} .tp2.blsgl.da{opacity:1;scale:1}
+.tp2.blskart{filter:drop-shadow(0 0 .6vh rgba(255,210,90,.9));opacity:0;transition:opacity .8s} .tp2.blskart.da{opacity:1}
+.tp2.blswand{filter:none;opacity:.88;padding:.6vh;border-radius:1vh;transition:filter .4s,opacity .4s} .tp2.blswand.an{opacity:1;filter:drop-shadow(0 0 1.2vh rgba(255,226,122,.95))}
+.tp2.blskr{filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.25))}
+.blsboot>.bb{isolation:isolate} .blsboot .imboot{z-index:-1}
+.blsboot .blsr0,.blsboot .blsr1{transform-box:view-box} .blsboot .blsr0{transform-origin:90px 70px} .blsboot .blsr1{transform-origin:310px 70px}
+.blsboot .blsr0.zug{animation:blszug0 .6s ease-in-out} .blsboot .blsr1.zug{animation:blszug1 .6s ease-in-out} @keyframes blszug0{50%{transform:rotate(28deg)}} @keyframes blszug1{50%{transform:rotate(-28deg)}}
+.tp2.blsnp{opacity:0;translate:-50% -30%} .blsnp.blinz .blsnpa{animation:blsblinz 1.6s ease-in-out 2} @keyframes blsblinz{45%,55%{transform:scaleY(.1)}} .blsnp .blsnpa{transform-box:fill-box;transform-origin:50% 50%}
+.betbuch.blsgold{filter:drop-shadow(0 0 2.4vh rgba(255,214,90,.95)) brightness(1.08)}
+.blspic{border-radius:.6vh;overflow:hidden;box-shadow:inset 0 0 0 .3vh rgba(160,120,60,.35)} .blspic .tp2{position:absolute}
+.blsrow{display:flex;justify-content:space-around;align-items:center;height:46%;padding:0 4%} .blsrow svg{width:16%;height:auto}
+.blsbildk .blszw{transition:opacity .2s} .blsbildk.zwink .blsauge{opacity:0} .blsbildk.zwink .blszw{opacity:1}
+.betti.blsti span{font-size:.95em}
+.blsmer.wink>.bb{animation:blswink .5s ease-in-out 4} @keyframes blswink{50%{transform:rotate(-6deg) translateY(-4%)}}
+.blsartx .tp2{position:absolute} .blsartx .eef>.bb,.blsartx .pepc>.bb,.blsartx .sck>.bb{animation:none}
+.blstaf{background:#fbf3de;border:.4vh solid #d8b47a;border-radius:1.2vh;padding:12%;box-shadow:0 .4vh .8vh rgba(120,80,30,.18)} .blstaf svg{display:block;width:100%}
+/*<BILDERSCHRIFTCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -22593,6 +22614,360 @@ const ZPZ2={id:'zahnputz', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Z
      'Und wenn sie nicht eingeschlafen ist, dann glitzern ihre Zähne noch heute.', 1800]}
  ]};
 /*<ZAHNPUTZ*/
+/*BILDERSCHRIFT>*/
+/* ================= Ehfje und die Bilderschrift: Papa's big old book about ancient Egypt; he goes to make tea, she turns the pages
+   (pyramids – little pictures – a painted cat). The cat winks: "Miu!" – and Ehfje, Socke and the unicorn are pulled into the picture.
+   Hot sand, a big sun; follow the cat's paw prints to a village of white houses under a mountain shaped like a pyramid – the village
+   of the painters who painted the kings' tombs (Deir el-Medina). Meret, a painter's daughter: "Und das ist meine Katze Miu. Miu heißt
+   bei uns Katze!" Her father taught her the picture writing: every picture is a sound – the owl says Mmm (like Mama!), the water Nnn,
+   the mouth Rrr ("Wie meine Buchstaben!"). On a smooth white stone she paints Ehfje's name, left to right (connect the dots): a reed
+   leaf for E, a little house for H, a snake with little horns for F, two reed leaves for J, a reed leaf – Eh-fje! Queens and kings get
+   a ring round their name: draw the golden cartouche; a crown of blue lotus flowers. At sunset a reed boat on the Nile (row), a fat blue
+   hippo blinks in the papyrus; "Bei uns erzählt man: die Sonne fährt in einem goldenen Boot über den Himmel, und morgen früh kommt sie
+   wieder." Meret gives her the stone – and she is home on the sofa as Papa comes back with the tea. Show Papa the stone (drag): "Das ist
+   ja Bilderschrift!" – "Das ist mein Name. Und die Eule ist ein M, wie Mama!"
+   Learning: letters were once pictures, a picture for a sound (it ties in with the reading game: M, N, R); writing has a direction;
+   a little real history (the painters' village, cats in Egypt, "miu", the cartouche, the reed boat, the sun boat as a story people
+   told). All classes and helpers start with "bls" (checked: unused before). ================= */
+
+/* ---------- sounds (stopped by blsLate: only while this tale is on) ---------- */
+const blsLate=()=>!tale||!tale.t||tale.t.id!=='bilderschrift'||!taleOn();
+function blsTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||blsLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function blsNoise(x,v,f0,f1,ms,type,dl,att){ const ac=feeAC(); if(!ac||blsLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(att!=null?att*d:Math.min(.05,d*.25))); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+/* a little Egyptian tune: harp-like plucks in a pentatonic mode */
+function blsHarfe(x,notes,gap){ (notes||[587,659,784,880,784]).forEach((f,i)=>{ blsTone(x,f,f*.995,900,.045,'triangle',i*(gap||.16)); blsTone(x,f*2,f*1.99,500,.012,'sine',i*(gap||.16)); }); }
+function blsMiau(x,hi){ const f=hi?820:640; blsTone(x,f,f*1.5,180,.05,'sawtooth'); blsTone(x,f*1.5,f*.9,260,.05,'triangle',.17); }
+function blsWind(x,ms){ blsNoise(x,.05,500,1400,ms||1800,'bandpass',0,.5); }
+function blsPinsel(x){ blsNoise(x,.05,3600,2200,240,'bandpass',0,.3); }
+function blsLaut(x,k){ const f=[220,262,330][k%3]; blsTone(x,f,f,500,.05,'triangle'); }
+function blsPlatsch(x){ blsNoise(x,.08,1400,500,360,'bandpass',0,.08); blsTone(x,420,180,200,.04,'sine',.05); }
+function blsNilpferd(x){ blsTone(x,90,60,600,.12,'sawtooth'); blsNoise(x,.05,300,160,500,'lowpass'); }
+function blsZauber(x){ [523,659,784,1047,1319,1568].forEach((f,i)=>blsTone(x,f,f*1.01,700,.04,'sine',i*.08)); blsNoise(x,.03,6000,2400,1200,'bandpass',0,.2); }
+
+/* ---------- drawn things: the hieroglyphs (viewBox 60×60, black ink unless coloured) ---------- */
+const BLSG={
+ eule:(c)=>`<path d="M30 10 Q44 10 46 24 Q48 40 40 50 L44 56 H24 L28 50 Q16 40 18 24 Q18 12 30 10Z" fill="${c||'#2a1e1a'}"/><circle cx="25" cy="22" r="4.4" fill="#fff6e0"/><circle cx="37" cy="22" r="4.4" fill="#fff6e0"/><circle cx="25" cy="22" r="2" fill="${c||'#2a1e1a'}"/><circle cx="37" cy="22" r="2" fill="${c||'#2a1e1a'}"/><path d="M29 27 L31 31 L33 27Z" fill="#e8a040"/><path d="M22 34 Q30 40 38 34 M22 40 Q30 46 38 40" stroke="#fff6e0" stroke-width="1.6" fill="none" opacity=".5"/>`,
+ wasser:(c)=>`<path d="M4 30 L10 24 L16 30 L22 24 L28 30 L34 24 L40 30 L46 24 L52 30 L56 26" fill="none" stroke="${c||'#2a6ad0'}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`,
+ mund:(c)=>`<path d="M6 30 Q30 14 54 30 Q30 46 6 30Z" fill="${c||'#d03a2a'}"/><path d="M12 30 Q30 24 48 30" stroke="#fff6e0" stroke-width="1.6" fill="none" opacity=".45"/>`,
+ schilf:(c)=>`<path d="M30 54 Q22 40 26 22 Q28 10 34 4 Q34 18 34 30 Q34 44 30 54Z" fill="${c||'#2a1e1a'}"/><path d="M30 50 Q28 34 31 14" stroke="#fff6e0" stroke-width="1.2" fill="none" opacity=".45"/>`,
+ haus:(c)=>`<path d="M10 14 H50 V48 H34 V40 H42 V22 H18 V48 H10Z" fill="${c||'#2a1e1a'}"/>`,
+ viper:(c)=>`<path d="M6 44 Q14 34 24 40 Q34 46 42 38 Q48 32 48 26" fill="none" stroke="${c||'#2a1e1a'}" stroke-width="6" stroke-linecap="round"/><ellipse cx="50" cy="24" rx="6" ry="4.6" fill="${c||'#2a1e1a'}"/><path d="M48 20 L46 13 M53 20 L55 13" stroke="${c||'#2a1e1a'}" stroke-width="2.4" stroke-linecap="round"/><circle cx="52" cy="23" r="1.2" fill="#fff6e0"/>`,
+ doppel:(c)=>`<g transform="translate(-9 0)">${'<path d="M30 54 Q22 40 26 22 Q28 10 34 4 Q34 18 34 30 Q34 44 30 54Z" fill="C"/>'.replace('C',c||'#2a1e1a')}</g><g transform="translate(9 0)">${'<path d="M30 54 Q22 40 26 22 Q28 10 34 4 Q34 18 34 30 Q34 44 30 54Z" fill="C"/>'.replace('C',c||'#2a1e1a')}</g>`
+};
+function blsGlyph(k,c){ return `<svg viewBox="0 0 60 60" style="overflow:visible">${BLSG[k](c)}</svg>`; }
+/* her name: reed leaf (E), little house (H), horned viper (F), two reed leaves (J), reed leaf (E) */
+const BLSNAME=['schilf','haus','viper','doppel','schilf'];
+
+/* ---------- the places (full backdrops, 1600×1000 slice) ---------- */
+function blsBerg(id){ return `<path d="M820 470 L1010 170 Q1030 150 1050 172 L1260 470Z" fill="url(#${id}b)"/><path d="M1010 170 Q1030 150 1050 172 L1110 270 Q1060 250 1030 262 Q1000 250 960 262Z" fill="#f6d8a8" opacity=".55"/>
+   <path d="M600 470 Q720 380 830 330 Q900 300 980 330 L1000 470Z" fill="#d8a066"/><path d="M1180 470 Q1300 360 1420 340 Q1530 330 1600 380 V470Z" fill="#d8a066"/>
+   <path d="M640 470 Q760 410 860 390 M1260 470 Q1340 410 1440 392" stroke="#c08a52" stroke-width="6" fill="none" opacity=".6"/>`; }
+function blsHaeuser(x,y,s){ let h=''; [[0,0,90,70],[80,-14,100,84],[170,4,80,66],[240,-6,96,76],[330,8,84,62]].forEach(([dx,dy,w,hh],i)=>{ h+=`<rect x="${dx}" y="${dy-hh}" width="${w}" height="${hh}" fill="${i%2?'#fbf2dc':'#f4e6c4'}" stroke="#c8a878" stroke-width="3"/><rect x="${dx+w*.38}" y="${dy-hh*.5}" width="${w*.24}" height="${hh*.5}" fill="#6a4a2a"/><rect x="${dx+w*.38}" y="${dy-hh*.5}" width="${w*.24}" height="${hh*.5}" fill="none" stroke="#c8402a" stroke-width="3"/>`; });
+  return `<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`; }
+function blsPalme(x,y,s,c){ const L=c||'#3a9a4a'; return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 Q-6 -60 6 -130" stroke="#8a5a2e" stroke-width="12" fill="none"/><path d="M0 -6 Q-6 -60 6 -130" stroke="#a87440" stroke-width="5" fill="none" stroke-dasharray="6 8"/>
+  ${[[-70,-110],[-60,-150],[0,-175],[60,-150],[72,-108],[30,-168],[-30,-168]].map(([dx,dy])=>`<path d="M6 -130 Q${(dx*.5).toFixed(0)} ${(dy-20).toFixed(0)} ${dx} ${dy}" stroke="${L}" stroke-width="12" fill="none" stroke-linecap="round"/>`).join('')}<circle cx="2" cy="-126" r="7" fill="#7a4a1e"/><circle cx="12" cy="-122" r="6" fill="#7a4a1e"/></g>`; }
+function blsPapyrus(x,y,s){ return `<g transform="translate(${x} ${y}) scale(${s})">${[-30,-12,6,22,36].map((dx,i)=>{ const h=110+((i*37)%40); return `<path d="M${dx} 0 Q${dx+4} ${-h/2} ${dx+(i%2?8:-6)} ${-h}" stroke="#4a8a3a" stroke-width="5" fill="none"/><path d="M${dx+(i%2?8:-6)} ${-h} l-16 -22 q16 -8 32 0Z" fill="#7ac05a" stroke="#4a8a3a" stroke-width="2"/>`; }).join('')}</g>`; }
+function blsRoomSVG(kind){ const id='blr'+(++LANC);
+  const defs=`<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1">${kind==='nil'?'<stop offset="0" stop-color="#5a4aa8"/><stop offset=".45" stop-color="#ff8a6a"/><stop offset=".8" stop-color="#ffc87a"/>':'<stop offset="0" stop-color="#3aa0e8"/><stop offset=".7" stop-color="#a8dcf8"/><stop offset="1" stop-color="#fff0c8"/>'}</linearGradient>
+    <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8b878"/><stop offset="1" stop-color="#c88a4a"/></linearGradient>
+    <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79a"/><stop offset="1" stop-color="#e8b870"/></linearGradient>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${kind==='nil'?'#ff9a7a':'#5ab8e8'}"/><stop offset="1" stop-color="${kind==='nil'?'#6a5ab8':'#2a7ac0'}"/></linearGradient>
+    <radialGradient id="${id}g"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>`;
+  if(kind==='wueste') return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs}
+   <rect width="1600" height="1000" fill="url(#${id}s)"/><circle cx="300" cy="170" r="190" fill="url(#${id}g)"/><circle cx="300" cy="170" r="70" fill="#fff3a0"/>
+   ${blsBerg(id)}<path d="M0 470 Q200 440 420 460 Q620 476 820 456 Q1100 430 1600 460 V540 H0Z" fill="#7ab84a"/>
+   <path d="M0 500 Q400 480 800 498 Q1200 514 1600 490 V530 Q1200 552 800 536 Q400 520 0 540Z" fill="url(#${id}w)" opacity=".9"/>
+   ${blsPalme(120,470,.7)}${blsPalme(230,480,.55)}${blsPalme(1500,470,.6)}
+   ${blsHaeuser(1090,560,.9)}
+   <path d="M0 540 Q300 520 620 560 Q980 600 1300 560 Q1480 540 1600 552 V1000 H0Z" fill="url(#${id}d)"/>
+   <path d="M0 700 Q400 640 800 700 Q1200 760 1600 690 V1000 H0Z" fill="#f2c884" opacity=".7"/>
+   <g fill="#e0a860" opacity=".6">${[[140,780,40],[420,880,60],[760,820,46],[1100,900,56],[1400,800,44]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.22}"/>`).join('')}</g></svg>`;
+  if(kind==='dorf'){ let ziegel=''; for(let y=120;y<640;y+=44) for(let x=(y/44)%2?-40:0;x<1600;x+=96) ziegel+=`<rect x="${x}" y="${y}" width="92" height="40" rx="4"/>`;
+    return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs}
+   <rect width="1600" height="1000" fill="url(#${id}s)"/><circle cx="1360" cy="90" r="140" fill="url(#${id}g)"/><circle cx="1360" cy="90" r="52" fill="#fff3a0"/>
+   <g transform="translate(-300 -120) scale(1)">${blsBerg(id)}</g>
+   <rect x="0" y="120" width="1600" height="520" fill="#f4e2bc"/><g fill="#efd8aa" stroke="#e0c490" stroke-width="2">${ziegel}</g>
+   <rect x="0" y="108" width="1600" height="24" fill="#e8cc98"/>
+   <g transform="translate(980 640)"><rect x="-120" y="-420" width="240" height="420" fill="#c8402a"/><rect x="-96" y="-396" width="192" height="396" fill="#3a2a1e"/>
+    <rect x="-140" y="-444" width="280" height="36" fill="#2a8aa8"/><g fill="#ffd84a">${[-110,-70,-30,10,50,90].map(x=>`<circle cx="${x+10}" cy="-426" r="7"/>`).join('')}</g>
+    <path d="M-96 -396 H96" stroke="#ffd84a" stroke-width="6"/></g>
+   <g transform="translate(240 640)"><rect x="-110" y="-200" width="220" height="200" fill="#fbf2dc" stroke="#c8a878" stroke-width="5"/><rect x="-60" y="-150" width="120" height="70" fill="#7ac0e8" stroke="#2a6ab0" stroke-width="5"/>
+    <path d="M-60 -116 H60" stroke="#2a6ab0" stroke-width="4"/></g>
+   ${blsPalme(1450,660,1.1)}${blsPalme(60,660,.9,'#4aa85a')}
+   <g transform="translate(580 640)"><ellipse cx="0" cy="-60" rx="54" ry="64" fill="#d8884a" stroke="#9a5a2a" stroke-width="5"/><rect x="-30" y="-136" width="60" height="24" rx="6" fill="#d8884a" stroke="#9a5a2a" stroke-width="5"/><path d="M-40 -70 H40" stroke="#2a6ab0" stroke-width="6"/></g>
+   <g transform="translate(700 640)"><ellipse cx="0" cy="-44" rx="40" ry="46" fill="#c87a3e" stroke="#9a5a2a" stroke-width="5"/><path d="M-30 -50 H30" stroke="#ffd84a" stroke-width="5"/></g>
+   <rect x="0" y="628" width="1600" height="22" fill="#e0c088"/><rect y="650" width="1600" height="350" fill="url(#${id}d)"/>
+   <g transform="translate(560 800)" opacity=".9"><rect x="-230" y="-40" width="460" height="120" rx="10" fill="#e8c878" stroke="#b8904a" stroke-width="5"/>${Array.from({length:10},(_,i)=>`<path d="M${-210+i*46} -36 V76" stroke="#c8a458" stroke-width="5"/>`).join('')}</g></svg>`; }
+  /* the Nile at sunset */
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs}
+   <rect width="1600" height="1000" fill="url(#${id}s)"/><circle cx="1050" cy="430" r="260" fill="url(#${id}g)"/><circle cx="1050" cy="440" r="92" fill="#ffd25a"/>
+   <g opacity=".75">${blsBerg(id).replace(/url\(#[^)]+b\)/,'#b8705a').replace(/#d8a066/g,'#a8604e').replace(/#f6d8a8/,'#e8a888')}</g>
+   ${blsPalme(160,500,.8,'#2a6a4a')}${blsPalme(300,500,.6,'#2a6a4a')}${blsPalme(1450,500,.75,'#2a6a4a')}
+   <rect x="0" y="480" width="1600" height="30" fill="#6a5a6a" opacity=".7"/>
+   <rect x="0" y="500" width="1600" height="500" fill="url(#${id}w)"/>
+   <g stroke="#ffe0a0" stroke-width="6" stroke-linecap="round" opacity=".7">${[[940,560,220],[980,620,160],[1010,690,100],[900,760,140]].map(([x,y,w])=>`<path d="M${x} ${y} H${x+w}"/>`).join('')}</g>
+   <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35">${[[120,640,90],[360,760,120],[620,880,100],[1280,820,110],[1400,660,80]].map(([x,y,w])=>`<path d="M${x} ${y} q${w/4} -10 ${w/2} 0 q${w/4} 10 ${w/2} 0"/>`).join('')}</g>
+   ${blsPapyrus(70,1000,2.4)}${blsPapyrus(260,1010,1.8)}${blsPapyrus(1500,1000,2.2)}${blsPapyrus(1330,1010,1.6)}</svg>`; }
+Object.assign(ZHSROOM,{blswueste:()=>blsRoomSVG('wueste'), blsdorf:()=>blsRoomSVG('dorf'), blsnil:()=>blsRoomSVG('nil')});
+Object.assign(SETS2,{
+  blswueste:{clean:1, sky:'#a8dcf8', zroom:'blswueste'},
+  blsdorf:{clean:1, sky:'#a8dcf8', zroom:'blsdorf'},
+  blsnil:{clean:1, sky:'#ff9a7a', zroom:'blsnil', dcol:'60,30,70'}
+});
+
+/* ---------- figures ---------- */
+/* Meret: Peppio's drawing with a black bob, a white linen dress with a blue and gold bead collar, bare legs and sandals */
+function meretSVG(){ let s=peppioSVG().replace(/<g class="pepdr">[\s\S]*?<\/g>/,'');
+  s=s.replace(/<g fill="#e2582a" stroke="#a83a16" stroke-width="2">[\s\S]*?<\/g>/,'<path d="M54 62 Q48 22 80 20 Q112 22 106 62 L106 70 Q98 68 98 52 Q94 42 86 38 Q76 34 68 40 Q62 46 62 54 Q62 68 54 70Z" fill="#2a1e1a" stroke="#120a08" stroke-width="2"/><path d="M60 36 Q80 26 100 36" stroke="#4a3a30" stroke-width="2" fill="none" opacity=".7"/><circle cx="96" cy="30" r="4.2" fill="#2ab8a8" stroke="#1a7a70" stroke-width="1.4"/>');
+  s=s.replace(/<g fill="none" stroke="#ff9a6a"[\s\S]*?<\/g>/,'').replace('<path d="M62 40 Q70 33 78 38 Q86 32 96 39" fill="none" stroke="#a83a16"','<path d="M62 40 Q70 33 78 38 Q86 32 96 39" fill="none" stroke="none"');
+  [['#ffe0c8','#e8b48a'],['#d49478','#a8724a'],['#4cae52','#fbf6ea'],['#24743a','#b8a47a'],['#a6e67c','#fbf6ea'],['#1e3470','#a8724a'],['#3a5aa8','#e8b48a'],['#e2363a','#c8964a'],['#8a1418','#7a5a2a'],['#ff8a8a','#e8c48a'],['#d9845a','#c8885a']].forEach(([a,b])=>{ s=s.split(a).join(b); });
+  s=s.replace('<path d="M68 77 L104 108" stroke="#c8902e"','<path d="M68 77 L104 108" stroke="none"');
+  s=s.replace('<path d="M70 74 Q80 82 90 74" fill="none" stroke="#b8a47a" stroke-width="3" stroke-linecap="round"/>','<path d="M64 76 Q80 96 96 76" fill="none" stroke="#1a7a70" stroke-width="8" stroke-linecap="round"/><path d="M64 76 Q80 96 96 76" fill="none" stroke="#2ab8a8" stroke-width="5" stroke-linecap="round"/><path d="M67 80 Q80 98 93 80" fill="none" stroke="#ffd84a" stroke-width="2.6" stroke-dasharray="2 2.4"/>');
+  return s; }
+/* Miu: Socke's drawing in sand colours, with a gold collar and a little gold earring */
+function miuSVG(){ let s=sockeSVG(); [['#2c2840','#e2b070'],['#141220','#8a5a2a'],['#4a4460','#f6dcb0']].forEach(([a,b])=>{ s=s.split(a).join(b); });
+  s=s.replace('<circle cx="40" cy="30" r="18"','<g fill="#b8864a" opacity=".55"><path d="M30 14 l2 8 M40 12 v9 M50 14 l-2 8"/></g><circle cx="40" cy="30" r="18"');
+  return s.replace('</svg>','<path d="M27 46 Q40 54 53 46" fill="none" stroke="#2a8aa8" stroke-width="4.4" stroke-linecap="round"/><path d="M27 46 Q40 54 53 46" fill="none" stroke="#ffd84a" stroke-width="2" stroke-dasharray="2 3"/><circle cx="40" cy="52" r="3" fill="#ffd84a" stroke="#c8962a" stroke-width="1"/><circle cx="23" cy="20" r="2.2" fill="none" stroke="#ffd84a" stroke-width="1.6"/></svg>'); }
+/* the painted cat in the book (and on the stone): a sitting cat in profile, ochre on the page */
+function blsKatzeBildSVG(){ return `<svg viewBox="0 0 80 90" style="overflow:visible"><path d="M30 86 Q14 84 16 60 Q18 42 30 36 L28 20 Q27 10 32 6 L36 16 L44 16 L48 6 Q52 10 51 20 L50 36 Q60 44 60 62 Q62 84 46 86Z" fill="#d8904a" stroke="#2a1e1a" stroke-width="2.6"/>
+  <path d="M46 86 Q70 86 72 70 Q74 60 66 58" fill="none" stroke="#2a1e1a" stroke-width="4" stroke-linecap="round"/><circle class="blsauge" cx="34" cy="26" r="2.6" fill="#2a1e1a"/><circle cx="45" cy="26" r="2.6" fill="#2a1e1a"/>
+  <path class="blszw" d="M31 26 q3 2 6 0" stroke="#2a1e1a" stroke-width="2" fill="none" opacity="0"/><path d="M38 31 l2 2 l2 -2" fill="#2a1e1a"/><path d="M30 50 Q38 54 46 50" stroke="#2a8aa8" stroke-width="3" fill="none"/><circle cx="38" cy="54" r="2" fill="#ffd84a"/></svg>`; }
+
+/* ---------- things ---------- */
+/* the white stone (ostracon): a smooth limestone shard with rough edges; the glyphs of her name sit on it as children */
+function blsSteinSVG(){ return `<svg viewBox="0 0 300 160" style="overflow:visible"><ellipse cx="150" cy="156" rx="130" ry="6" fill="rgba(0,0,0,.15)"/>
+  <path d="M14 70 Q8 30 40 18 L90 8 Q130 2 170 10 L240 6 Q286 14 292 60 Q298 110 268 136 L200 150 Q140 158 80 150 L30 140 Q6 116 14 70Z" fill="#f6eedc" stroke="#c8b08a" stroke-width="4"/>
+  <path d="M30 40 Q80 26 140 30 M200 140 Q240 136 262 122 M40 128 Q60 136 90 138" stroke="#e0d0b0" stroke-width="3" fill="none"/><g fill="#e8dcc0">${[[60,50,6],[250,100,5],[110,120,4],[220,40,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g></svg>`; }
+/* the reed boat: a bundle of papyrus, tied, both ends curving up; two paddles (.blsr0 left, .blsr1 right) */
+function blsBootSVG(){ const id='bbt'+(++LANC); return `<svg viewBox="0 0 400 150" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8d070"/><stop offset="1" stop-color="#a89040"/></linearGradient></defs>
+  <g class="blsr0"><path d="M90 70 L40 140" stroke="#7a4a22" stroke-width="7" stroke-linecap="round"/><ellipse cx="36" cy="142" rx="10" ry="18" transform="rotate(35 36 142)" fill="#c8864a" stroke="#7a4a22" stroke-width="3"/></g>
+  <g class="blsr1"><path d="M310 70 L360 140" stroke="#7a4a22" stroke-width="7" stroke-linecap="round"/><ellipse cx="364" cy="142" rx="10" ry="18" transform="rotate(-35 364 142)" fill="#c8864a" stroke="#7a4a22" stroke-width="3"/></g>
+  <path d="M10 20 Q30 90 110 104 L290 104 Q370 90 390 20 Q392 10 384 14 Q356 76 290 82 L110 82 Q44 76 16 14 Q8 10 10 20Z" fill="url(#${id})" stroke="#7a6a20" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M30 60 Q80 96 200 96 Q320 96 370 60" fill="none" stroke="#c8b050" stroke-width="3"/><g stroke="#7a4a22" stroke-width="5">${[60,120,200,280,340].map(x=>`<path d="M${x} ${x<200?82+(200-x)*.06:82+(x-200)*.06} V104"/>`).join('')}</g>
+  <path d="M110 82 L290 82" stroke="#fff6c0" stroke-width="3" opacity=".6"/></svg>`; }
+/* the fat blue hippo peeking out of the water (ears, eyes, nose) */
+function blsNilpferdSVG(){ return `<svg viewBox="0 0 120 60" style="overflow:visible"><path d="M8 50 Q10 18 46 16 Q70 14 86 26 Q112 24 114 42 Q114 54 100 56 L20 56Z" fill="#4ab0d8" stroke="#1a6a9a" stroke-width="3"/>
+  <ellipse cx="40" cy="14" rx="7" ry="6" fill="#4ab0d8" stroke="#1a6a9a" stroke-width="3"/><circle cx="50" cy="26" r="5" fill="#fff"/><circle class="blsnpa" cx="51" cy="26" r="2.6" fill="#1a2a3a"/>
+  <circle cx="100" cy="36" r="2.6" fill="#1a6a9a"/><circle cx="108" cy="38" r="2.4" fill="#1a6a9a"/><g stroke="#1a6a9a" stroke-width="2" fill="none" opacity=".7"><path d="M30 34 q6 -4 12 0 M64 40 q6 -4 12 0"/></g>
+  <path d="M0 54 Q60 48 120 54" stroke="#fff" stroke-width="3" opacity=".5" fill="none"/></svg>`; }
+/* a crown of blue lotus flowers */
+function blsLotusSVG(){ const bl=(x,r)=>`<g transform="translate(${x} 16) rotate(${r})"><path d="M0 0 Q-7 -10 0 -20 Q7 -10 0 0Z" fill="#6a9aff" stroke="#2a4ab0" stroke-width="1.4"/><path d="M0 0 Q-12 -6 -12 -14 Q-4 -10 0 0Z M0 0 Q12 -6 12 -14 Q4 -10 0 0Z" fill="#9ab8ff" stroke="#2a4ab0" stroke-width="1.2"/></g>`;
+  return `<svg viewBox="0 0 100 30" style="overflow:visible"><path d="M6 22 Q50 30 94 22" stroke="#3a9a4a" stroke-width="4" fill="none"/>${bl(14,-25)+bl(32,-10)+bl(50,0)+bl(68,10)+bl(86,25)}<circle cx="50" cy="24" r="3" fill="#ffd84a"/></svg>`; }
+const blsTafel=g=>`<div class="blstaf">${blsGlyph(g)}</div>`;
+Object.assign(SVGP,{BLSSTEIN:[blsSteinSVG,300/160],BLSNILPFERD:[blsNilpferdSVG,2],BLSE:[()=>blsTafel('eule'),1],BLSW:[()=>blsTafel('wasser'),1],BLSM:[()=>blsTafel('mund'),1]});
+Object.assign(TSYL,{BUCH:TSYL.BUCH||'BUCH',KATZE:TSYL.KATZE||'KAT-ZE',EULE:TSYL.EULE||'EU-LE',NAME:TSYL.NAME||'NA-ME',RING:TSYL.RING||'RING',BOOT:TSYL.BOOT||'BOOT',PAPA:TSYL.PAPA||'PA-PA'});
+
+/* ---------- the pages of Papa's book ---------- */
+function blsPic(inner,bg){ return `<div class="betpg"><div class="betpic blspic" style="background:${bg||'linear-gradient(180deg,#a8dcf8,#ffe8b0)'}">${inner}</div><div class="betln">${[78,64].map(w=>`<i style="width:${w}%"></i>`).join('')}</div></div>`; }
+function blsPage(k,side){
+  if(side==='l'){ if(k===0) return `<div class="betpg betti blsti"><b>✦ ☀ ✦</b><span>Das alte Ägypten</span><b>✧ ✦ ✧</b></div>`; return null; }
+  if(k===0) return blsPic(`<svg viewBox="0 0 100 70" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMax slice"><circle cx="78" cy="18" r="8" fill="#ffe27a"/><path d="M10 60 L32 22 L54 60Z" fill="#e8b46a" stroke="#a8743a" stroke-width="1.2"/><path d="M32 22 L54 60 L44 60Z" fill="#c8904a"/><path d="M46 60 L64 30 L82 60Z" fill="#f0c47a" stroke="#a8743a" stroke-width="1.2"/><path d="M64 30 L82 60 L74 60Z" fill="#d09a52"/><rect y="58" width="100" height="12" fill="#f2d48a"/></svg>`);
+  if(k===1) return blsPic(`<div class="blsrow">${['eule','wasser','mund','schilf','haus'].map(g=>blsGlyph(g,g==='wasser'?null:g==='mund'?null:'#2a1e1a')).join('')}</div><div class="blsrow">${['viper','doppel','eule','schilf','wasser'].map(g=>blsGlyph(g)).join('')}</div>`,'linear-gradient(180deg,#fbf2dc,#f0dcb0)');
+  if(k===2) return blsPic(`<svg viewBox="0 0 100 70" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMax slice"><rect width="100" height="70" fill="#ffb07a"/><circle cx="70" cy="34" r="10" fill="#ffd25a"/><rect y="42" width="100" height="28" fill="#5a7ac0"/><path d="M18 40 Q24 52 40 52 H62 Q76 52 82 40 Q80 46 62 47 H40 Q26 47 18 40Z" fill="#e8d070" stroke="#7a6a20" stroke-width="1"/><path d="M50 47 V22 M50 24 L64 38 H50" stroke="#7a4a22" stroke-width="1.4" fill="#fff6dc"/></svg>`);
+  if(k===3){ if(TST.heim) return blsPic(`<div class="tp2 chr pepc blsmer" data-mood="happy" data-arm="up" style="left:36%;top:60%;width:64%"><div class="bb">${meretSVG()}</div></div><div class="tp2 chr sck blsmiu" data-mood="happy" style="left:76%;top:80%;width:30%"><div class="bb">${miuSVG()}</div></div>`,'linear-gradient(180deg,#a8dcf8,#ffe8b0)');
+    return blsPic(`<div class="tp2 blsbildk" style="left:50%;top:54%;width:52%">${blsKatzeBildSVG()}</div>`,'linear-gradient(180deg,#fbf2dc,#f0dcb0)'); }
+  return null; }
+
+/* ---------- helpers ---------- */
+function blsHops(id,h){ const E=TB&&TB.els[id]; if(!E) return; const b=E.querySelector(':scope>.bb'); try{ b.animate([{transform:'none'},{transform:`translateY(-${h||8}%)`},{transform:'none'}],{duration:420,easing:'ease-out'}); }catch(e){} }
+function blsHin(id,x,y,ms,cb){ zhsHin(id,x,y,ms||1400,null,cb); }
+/* Meret and Miu */
+function blsMeret(x,y,z,par){ const K=TB.mk('meret','pepc blsmer',meretSVG(),x,y,z,par); if(par) K.style.width=z+'%'; K.dataset.mood=TST.mem||'smile'; K.dataset.arm=TST.mea||'dn'; return K; }
+function blsMiu(x,y,z,par){ const K=TB.mk('miu','sck blsmiu',miuSVG(),x,y,z,par); if(par) K.style.width=z+'%'; K.dataset.mood='smile'; return K; }
+function blsArm(id,a){ const E=TB&&TB.els[id]; if(!E) return; if(id==='hexe'){ efArm(a); return; } if(id==='papa'||id==='mama'){ famArm(id,a); return; } E.dataset.arm=a; }
+/* golden magic: sparkles all over the stage and a warm wind */
+function blsMagie(){ const u=vu(); for(let i=0;i<40;i++) bLater(()=>fxAdd({k:'spark',x:Math.random()*innerWidth,y:innerHeight*(.2+Math.random()*.7),vx:(Math.random()-.5)*20*u,vy:-(4+Math.random()*16)*u,life:1.4,s:.8+Math.random(),c:rnd(['rgba(255,226,122,.95)','rgba(255,255,255,.95)','rgba(255,190,90,.95)'])}),i*40); blsZauber(innerWidth/2); blsWind(innerWidth/2,1800); }
+/* the glyphs of her name on the stone: hidden until painted (k = how many are there) */
+function blsName(k,c){ const S=TB.els.stein; if(!S) return; BLSNAME.forEach((g,i)=>{ let G=TB.els['g'+i]; if(!G){ G=el('div','tp2 kid blsgl',blsGlyph(g,c)); G.style.cssText=`left:${20+i*15}%;top:48%;width:17%`; S.appendChild(G); TB.els['g'+i]=G; } G.classList.toggle('da',i<k); }); }
+function blsKartusche(on){ const S=TB.els.stein; if(!S) return; let K=TB.els.kart; if(!K){ K=el('div','tp2 kid blskart','<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible"><rect x="2" y="2" width="96" height="36" rx="18" fill="none" stroke="#d8a020" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M98 8 V32" stroke="#d8a020" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg>'); K.style.cssText='left:50%;top:48%;width:86%;height:52%'; S.appendChild(K); TB.els.kart=K; } K.classList.toggle('da',!!on); }
+/* the cartouche path round the name on the stone (stage %) */
+function blsKartPfad(){ const S=TB.els.stein, P=[]; for(let i=0;i<=24;i++){ const t=i/24*Math.PI*2-Math.PI/2*0, x=.5+Math.cos(t+Math.PI)*.44, y=.48+Math.sin(t+Math.PI)*.27; P.push(eikAt(S,x,y)); } return P; }
+/* the lotus crown on her head */
+function blsKrone(){ const E=TB.els.hexe; if(!E||TB.els.krone) return; const K=el('div','tp2 kid blskr',blsLotusSVG()); K.style.cssText='left:50%;top:15%;width:46%'; E.querySelector(':scope>.bb').appendChild(K); TB.els.krone=K; }
+/* the stone in her hand (the last scene) */
+function blsSteinHand(){ const E=TB.els.hexe; const S=el('div','tp2 blsstein blsklein',blsSteinSVG()); E.after(S); TB.els.stein=S; const [x,y]=eikAt(E,.72,.66); S.style.cssText=`left:${x}%;top:${y}%;width:9vh`; blsName(5); blsKartusche(true); return S; }
+/* the paddles of the reed boat */
+function blsRuder(s){ const B=TB.els.boot; if(!B) return; const g=B.querySelector('.blsr'+s); if(!g) return; g.classList.remove('zug'); void g.getBoundingClientRect(); g.classList.add('zug'); blsPlatsch(ctr(B)[0]+(s?1:-1)*vu()*20); }
+
+const BLS2={id:'bilderschrift', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Bilderschrift', vtitle:'Ehfje und die Bilderschrift', icon:'🏺',
+ cover:'linear-gradient(180deg,#3aa0e8 0%,#a8dcf8 34%,#ffe8b0 62%,#e8b870 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  TB.bookPage=sc.buch?blsPage:null;
+  /* the boat comes first, so Ehfje, Meret and the cats can sit in it */
+  if(sc.boot){ const [x,y,w]=sc.boot, B=el('div','tp2 chr blsboot',`<div class="bb">${blsBootSVG()}</div>`); B.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; A.appendChild(B); TB.els.boot=B; }
+  HRZ2.cast.call(this,sc); const mk=TB.mk;
+  if(sc.mer){ const [x,y,z,par]=sc.mer; blsMeret(x,y,z,par); }
+  if(sc.miu){ const [x,y,z,par]=sc.miu; blsMiu(x,y,z,par); }
+  if(TST.krone&&TB.els.hexe) blsKrone();
+  if(sc.stein){ const [x,y,w]=sc.stein, S=el('div','tp2 blsstein',blsSteinSVG()); S.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; A.appendChild(S); TB.els.stein=S; blsName(TST.nk||0); blsKartusche(!!TST.kart); }
+  if(TB.els.buch&&TST.heim){ betBookSet(3); }
+  if(TB.els.boot){ ['hexe','meret','socke','miu'].forEach(id=>{ const E=TB.els[id]; if(E&&E.classList.contains('kid')) E.classList.add('imboot'); }); A.appendChild(TB.els.boot); }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='meret'){ sqs(b); blsHops('meret',8); bubble(rnd(['hallo!','hihi!','Ehfje!']),x,y-u*10,3.2,'#fff6dc'); blsHarfe(x,[659,784,880]); return true; }
+  if(id==='miu'){ sqs(b); bubble('miu!',x,y-u*4,3.2,'#fff0d8'); blsMiau(x,1); return true; }
+  if(id==='stein'||/^g\d$/.test(id)){ sqs(TB.els.stein||b); glitterBurst(x,y,8,8); chimeAt([988,1318],x); return true; }
+  if(id==='boot'){ sqs(b); blsPlatsch(x); return true; }
+  if(id==='nilpferd'){ sqs(b); blsNilpferd(x); bubble('blubb!',x,y-u*5,3,'#e0f4ff'); return true; }
+  if(/^h[emw]$/.test(id)){ sqs(b); blsLaut(x,'emw'.indexOf(id[1])); return true; }
+  return HRZ2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the living room in the evening: Papa's big old book about ancient Egypt. He goes to make tea – "Blätter schon mal um!" Three
+    turns (blaettern): pyramids, little pictures, a boat – and a painted cat. It winks: "Miu!" – golden light, a warm wind, schwupps. */
+ {set:'hrzwohnab', dark:.1, u:[9,84,11], ef:[24,64,27,'st'], papa:[72,57,26], sk:[40,90,7.5], buch:[54,82,40],
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',skm:'smile',krone:0,nk:0,kart:0,heim:0},
+  enter(){ onPh('dickes, altes Buch',()=>{ const B=TB.els.buch; sqs(B); glitterBurst(...ctr(B),10,12); chime([523,659]); });
+    onPh('Pyramiden',()=>{ mood('hexe','oh'); }); talk('papa','Ich hole','sagte Papa'); onPh('Tee',()=>{ famArm('papa','up'); mood('papa','laugh'); });
+    onPh('Blätter',()=>{ famArm('papa','dn'); blsHin('papa',118,57,2400); mood('hexe','happy'); }); },
+  ready(){ efReady(); zhsDa('papa',118,57); },
+  a:{t:'blaettern',id:'buch',n:3,w:'BUCH'},
+  x:[['w1','Lauter kleine Bilder!'],['w2','Ein Boot!'],['w3','Eine Katze!']],
+  h:'Zieh die Seite mit dem Finger nach links!',
+  s:'Papa hatte ein dickes, altes Buch. Ein Buch über das alte Ägypten, wo die Pyramiden stehen. Ich hole uns schnell einen Tee, sagte Papa. Blätter schon mal um!',
+  turned(k){ if(!TB.autoing||k===3) say(TB.n('w'+k)); mood('hexe',['oh','happy','laugh'][k-1]||'happy'); if(k===3){ mood('socke','oh'); const S=TB.els.socke; if(S) sqs(S); } },
+  done(){ mood('hexe','oh'); },
+  d:[()=>{ onPh('zwinkerte',()=>{ const P=TB.els.buch.querySelector('.blsbildk'); if(P){ P.classList.add('zwink'); glitterBurst(...ctr(P),10,8); } },'d1');
+       onPh('Miu!',()=>{ const P=TB.els.buch.querySelector('.blsbildk'); if(P){ sqs(P); bubble('miu!',...ctr(P),3.4,'#fff0d8'); } blsMiau(innerWidth*.55,1); },'d1');
+       onPh('spitzte die Ohren',()=>{ const S=TB.els.socke; if(S){ sqs(S); mood('socke','oh'); bubble('?',...relEl(S,[.5,0]),3,'#fff'); } },'d1');
+       onPh('ganz golden',()=>{ const B=TB.els.buch; B.classList.add('blsgold'); const [x,y]=ctr(B); glitterBurst(x,y,30,24); dingRing(x,y,vu()*30,'#ffd84a'); blsHarfe(x); mood('hexe','laugh'); },'d1'); },
+     'Die Katze auf dem Bild zwinkerte. Miu! sagte sie. Socke spitzte die Ohren. Und auf einmal leuchtete das Buch, ganz golden.',
+     ()=>{ onPh('warmer Wind',()=>{ blsMagie(); },'d2'); onPh('glitzerte und funkelte',()=>{ blsMagie(); },'d2');
+       onPh('schwupps',()=>{ ['hexe','socke','uni'].forEach((id,i)=>{ const E=TB.els[id]; if(!E) return; const [bx,by]=wpos(...ctr(TB.els.buch)); bLater(()=>{ E.style.transition='left 1s ease-in,top 1s ease-in,scale 1s ease-in,opacity 1s ease-in'; E.style.left=bx+'%'; E.style.top=by+'%'; E.style.scale='.1'; E.style.opacity=0; },i*200); }); blsZauber(innerWidth*.5); },'d2'); },
+     'Ein warmer Wind wehte, es glitzerte und funkelte, und schwupps! waren Ehfje, Socke und dein Einhorn im Bild verschwunden.', 1200]},
+
+ /* 2 – the desert: hot sand, a big sun; the painted cat is real – "Miu!" – and runs off, Socke after her: follow the paw prints (trace)
+    to the village of white houses under the pyramid mountain, the village of the painters. Meret comes: "Miu heißt bei uns Katze!" */
+ {set:'blswueste', dark:0, u:[10,78,12], ef:[22,68,24,'st'], sk:[30,80,7], miu:[44,78,8],
+  st:{efm:'oh',efa:'dn',skm:'oh',mem:'happy',mea:'up'},
+  enter(){ onPh('Heißer Sand',()=>{ mood('hexe','oh'); blsWind(innerWidth*.5,1400); }); onPh('große Sonne',()=>{ chime([784,988]); });
+    onPh('Da saß die Katze',()=>{ const M=TB.els.miu; sqs(M); glitterBurst(...ctr(M),12,10); mood('hexe','laugh'); });
+    onPh('Miu! sagte sie',()=>{ blsMiau(ctr(TB.els.miu)[0],1); bubble('miu!',...relEl(TB.els.miu,[.5,0]),3.2,'#fff0d8'); });
+    onPh('lief los',()=>{ blsHin('miu',54,80,1100); }); onPh('Socke lief',()=>{ blsHin('socke',46,82,1100); mood('socke','happy'); }); },
+  ready(){ efReady(); zhsDa('miu',54,80); zhsDa('socke',46,82); mood('socke','happy'); mood('hexe','happy');
+    g2loop(()=>{ const S=TB.S, M=TB.els.miu, K=TB.els.socke; if(!S||!M) return; const k=TB.k||0, p=S[Math.min(S.length-1,k+4)], q=S[Math.max(0,k-3)]; M.style.left=p[0].toFixed(2)+'%'; M.style.top=(p[1]-3).toFixed(2)+'%'; if(K){ K.style.left=q[0].toFixed(2)+'%'; K.style.top=(q[1]-2.6).toFixed(2)+'%'; } }); },
+  a:{t:'trace',path:[[50,84],[58,88],[66,84],[72,78],[78,74],[84,70],[90,66]],paw:1,w:'KATZE'},
+  h:'Fahr mit dem Finger den Pfotenspuren nach!',
+  s:'Heißer Sand, blauer Himmel, und eine große Sonne. Da saß die Katze aus dem Buch! Miu! sagte sie, und lief los. Socke lief hinterher. Folge den Pfotenspuren!',
+  done(){ mood('hexe','happy'); blsHin('hexe',70,68,2200); },
+  d:[()=>{ onPh('kleinen Dorf',()=>{ chime([659,784,988]); },'d1'); onPh('wie eine Pyramide',()=>{ blsHarfe(innerWidth*.6,[587,659,784]); mood('hexe','oh'); },'d1');
+       onPh('Hier wohnten die Maler',()=>{ mood('hexe','happy'); },'d1'); },
+     'Die Spuren führten zu einem kleinen Dorf mit weißen Häusern, unter einem Berg, der aussah wie eine Pyramide. Hier wohnten die Maler, die die schönen Bilder für die Könige malten.',
+     ()=>{ onPh('stand ein Mädchen',()=>{ blsMeret(112,64,24); blsHin('meret',84,64,1800); },'d2');
+       talk('meret','Hallo!','Ehfje lachte','d2'); onPh('Hallo!',()=>{ blsArm('meret','up'); mood('meret','happy'); },'d2'); onPh('Ich bin Meret',()=>{ blsArm('meret','dn'); },'d2');
+       onPh('Miu heißt bei uns Katze',()=>{ blsMiau(ctr(TB.els.miu)[0],0); sqs(TB.els.miu); },'d2'); onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); blsHops('hexe',6); },'d2'); },
+     'Vor einem Haus stand ein Mädchen mit schwarzen Haaren. Hallo! Ich bin Meret. Und das ist meine Katze Miu. Miu heißt bei uns Katze! Ehfje lachte.', 600]},
+
+ /* 3 – Meret's courtyard: her father, a painter, taught her the picture writing – every picture is a sound. Tap the pictures on the
+    wall (tapall): the owl says Mmm, like Mama; the water Nnn; the mouth Rrr. "Wie meine Buchstaben! Die Eule ist ein M!" */
+ {set:'blsdorf', dark:0, u:[90,82,11], ef:[26,68,24,'st'], mer:[46,66,24], sk:[14,88,7], miu:[60,86,8],
+  p:[['he','BLSE',17,26,13,'blswand'],['hw','BLSW',32,26,13,'blswand'],['hm','BLSM',47,26,13,'blswand']],
+  st:{efm:'happy',efa:'dn',skm:'smile',mem:'happy',mea:'dn'},
+  enter(){ talk('meret','Mein Papa','Tipp die'); onPh('ist Maler',()=>{ blsArm('meret','up'); mood('meret','proud'); bLater(()=>blsArm('meret','dn'),900); });
+    onPh('Bilderschrift',()=>{ ['he','hw','hm'].forEach((id,i)=>bLater(()=>{ const H=TB.els[id]; sqs(H); glitterBurst(...ctr(H),8,8); },i*250)); blsHarfe(innerWidth*.5); mood('hexe','oh'); });
+    onPh('Jedes Bild ist ein Laut',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'tapall',ids:['he','hw','hm'],seq:1,w:'EULE'},
+  x:[['w1','Die Eule macht Mmm. Wie Mama!'],['w2','Das Wasser macht Nnn.'],['w3','Der Mund macht Rrr.']],
+  h:'Tipp die Bilder an der Wand an!',
+  s:'Mein Papa ist Maler, sagte Meret. Und er hat mir die Bilderschrift beigebracht. Jedes Bild ist ein Laut. Tipp die Bilder an!',
+  item(id,b){ const k=['he','hw','hm'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1))); blsLaut(ctr(b)[0],k); b.classList.add('an'); bubble(['M','N','R'][k],...relEl(b,[.5,-.1]),4.4,'#fff6dc'); mood('meret',k%2?'happy':'proud'); mood('hexe',k===0?'laugh':'happy'); if(k===0) uniHop(); },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ talk('hexe','Wie meine Buchstaben','Soll','d1'); onPh('Wie meine Buchstaben',()=>{ efArm('up'); blsHops('hexe',8); chime([784,988,1175]); },'d1');
+       onPh('Die Eule ist ein M',()=>{ efArm('dn'); const H=TB.els.he; sqs(H); glitterBurst(...ctr(H),14,12); },'d1'); },
+     'Wie meine Buchstaben! rief Ehfje. Die Eule ist ein M!',
+     ()=>{ talk('meret','Soll ich','fragte Meret','d2'); onPh('deinen Namen',()=>{ mood('hexe','laugh'); },'d2');
+       onPh('glatten, weißen Stein',()=>{ blsArm('meret','up'); mood('meret','happy'); glitterBurst(...relEl(TB.els.meret,[.7,.4]),10,8); },'d2'); onPh('Pinsel aus Schilf',()=>{ blsArm('meret','dn'); },'d2'); },
+     'Soll ich deinen Namen schreiben? fragte Meret, und holte einen glatten, weißen Stein und einen Pinsel aus Schilf.', 600]},
+
+ /* 4 – her name in pictures: Meret paints from left to right – connect the dots (dots), each one brings a glyph: reed leaf, little house,
+    horned viper, two reed leaves, reed leaf. "Eh – fje!" */
+ {set:'blsdorf', dark:0, u:[90,82,11], ef:[22,68,24,'st'], mer:[80,66,24], sk:[12,88,7], miu:[90,86,8], stein:[50,52,58],
+  st:{efm:'oh',efa:'dn',skm:'smile',mem:'happy',mea:'dn',nk:0},
+  enter(){ blsName(0); const S=TB.els.stein; this.a.pts=BLSNAME.map((g,i)=>eikAt(S,.20+i*.15,.48));
+    talk('meret','Wir schreiben','Verbinde'); onPh('schwarze Farbe',()=>{ blsArm('meret','up'); blsPinsel(innerWidth*.7); });
+    onPh('von links nach rechts',()=>{ blsArm('meret','dn'); const S=TB.els.stein; const [x0,y0]=relEl(S,[.2,.3]), [x1]=relEl(S,[.85,.3]); for(let i=0;i<8;i++) bLater(()=>fxAdd({k:'spark',x:x0+(x1-x0)*i/7,y:y0,vx:0,vy:-4*vu(),life:.8,s:1,c:'rgba(255,226,122,.95)'}),i*90); }); },
+  ready(){ efReady(); },
+  a:{t:'dots',pts:[[30,52],[40,52],[50,52],[60,52],[70,52]],sz:5,r:9,w:'NAME'},
+  h:'Verbinde die Punkte, einen nach dem anderen!',
+  s:'Meret tauchte den Pinsel in schwarze Farbe. Wir schreiben von links nach rechts, sagte sie. Verbinde die Punkte, dann malt Meret Ehfjes Namen!',
+  dotStep(k,s){ TST.nk=k; blsName(k); blsPinsel(ctr(s)[0]); s.style.opacity=0; const G=TB.els['g'+(k-1)]; if(G){ sqs(G); glitterBurst(...ctr(G),8,6); } mood('hexe',k%2?'happy':'laugh'); if(k===3) mood('meret','proud'); },
+  done(){ TST.nk=5; blsName(5); if(TB.dsv) TB.dsv.style.opacity=0; mood('hexe','laugh'); },
+  d:[()=>{ ['Schilfblatt für E','Häuschen für H','Hörnchen für F','Zwei Schilfblätter für J','noch ein Schilfblatt'].forEach((ph,i)=>onPh(ph,()=>{ const G=TB.els['g'+(i===4?4:i)]; if(G){ sqs(G); glitterBurst(...ctr(G),10,8); } blsLaut(innerWidth*.5,i); },'d1'));
+       talk('hexe','Eh – fje','rief Ehfje','d1'); onPh('Eh – fje',()=>{ efArm('up'); blsHops('hexe',10); hearts(...relEl(TB.els.stein,[.5,.2]),3); chime([784,988,1175]); },'d1'); },
+     'Ein Schilfblatt für E. Ein Häuschen für H. Eine Schlange mit Hörnchen für F. Zwei Schilfblätter für J, und noch ein Schilfblatt. Eh – fje! rief Ehfje.', 700]},
+
+ /* 5 – the cartouche: queens and kings get a ring round their name; draw the golden ring (trace). "Jetzt bist du eine Königin!" – a
+    crown of blue lotus flowers; the cats purr in the shade. "Komm, wir fahren auf dem Nil!" */
+ {set:'blsdorf', dark:0, u:[90,82,11], ef:[22,68,24,'st'], mer:[80,66,24], sk:[12,88,7], miu:[90,86,8], stein:[50,52,58],
+  st:{efm:'happy',efa:'dn',skm:'smile',mem:'happy',mea:'dn',nk:5,kart:0},
+  enter(){ blsName(5); this.a.path=blsKartPfad(); talk('meret','Bei uns','Mal einen'); onPh('Königinnen und Könige',()=>{ blsArm('meret','up'); mood('meret','proud'); });
+    onPh('Ring um ihren Namen',()=>{ blsArm('meret','dn'); const S=TB.els.stein; glitterBurst(...ctr(S),12,16); }); },
+  ready(){ efReady(); },
+  a:{t:'trace',path:[[50,52]],straw:1,w:'RING'},
+  h:'Fahr mit dem Finger den goldenen Ring um den Namen!',
+  s:'Bei uns bekommen Königinnen und Könige einen Ring um ihren Namen, sagte Meret. Mal einen goldenen Ring um Ehfjes Namen!',
+  done(){ TST.kart=1; blsKartusche(true); const S=TB.els.stein; glitterBurst(...ctr(S),26,22); blsHarfe(ctr(S)[0],[587,659,784,880,1047]); },
+  d:[()=>{ talk('meret','Jetzt bist du','rief Meret','d1'); onPh('eine Königin',()=>{ mood('hexe','laugh'); blsArm('meret','up'); },'d1');
+       onPh('Lotusblumen auf',()=>{ blsArm('meret','dn'); TST.krone=1; blsKrone(); const K=TB.els.krone; sqs(K); glitterBurst(...ctr(K),16,12); chime([988,1175,1568]); uniHop(); },'d1');
+       onPh('schnurrten im Schatten',()=>{ ['socke','miu'].forEach(id=>{ const E=TB.els[id]; if(E){ sqs(E); mood(id,'happy'); } }); zzzAt(...ctr(TB.els.miu)); },'d1'); },
+     'Jetzt bist du eine Königin! rief Meret, und setzte Ehfje einen Kranz aus blauen Lotusblumen auf. Socke und Miu schnurrten im Schatten.',
+     ()=>{ talk('meret','Komm',null,'d2'); onPh('geht bald unter',()=>{ blsArm('meret','up'); },'d2'); onPh('auf dem Nil',()=>{ blsArm('meret','dn'); mood('hexe','laugh'); blsHops('hexe',8); },'d2'); },
+     'Komm, sagte Meret. Die Sonne geht bald unter. Wir fahren auf dem Nil!', 600]},
+
+ /* 6 – the Nile at sunset: a little reed boat; row (rudern) – a fat blue hippo blinks in the papyrus; the sun turns orange. "Bei uns
+    erzählt man: die Sonne fährt in einem goldenen Boot über den Himmel, und morgen früh kommt sie wieder." Meret gives her the stone. */
+ {set:'blsnil', dark:.22, u:[82,40,13], flyU:1, boot:[46,74,62], ef:[34,24,30,'st','boot'], mer:[64,24,30,'boot'], sk:[18,38,13,'boot'], miu:[82,38,13,'boot'],
+  p:[['nilpferd','BLSNILPFERD',84,88,10,'blsnp']],
+  lights:[{id:'boot',r0:26,rT:26,k0:.25,kT:.25,warm:1}],
+  st:{efm:'happy',efa:'dn',skm:'smile',mem:'happy',mea:'dn'},
+  enter(){ onPh('Boot aus Schilf',()=>{ const B=TB.els.boot; sqs(B); glitterBurst(...ctr(B),10,10); chime([523,659]); });
+    onPh('kletterten hinein',()=>{ mood('hexe','laugh'); mood('meret','happy'); }); onPh('flog nebenher',()=>uniHop());
+    onPh('Ruder mit',()=>{ blsRuder(0); bLater(()=>blsRuder(1),300); }); },
+  ready(){ efReady(); TB.els.nilpferd.style.opacity=0; },
+  a:{t:'rudern',id:'boot',n:5,r:17,len:8,w:'BOOT'},
+  h:'Wisch mit dem Finger durchs Wasser, einmal links und einmal rechts vom Boot!',
+  s:'Am Fluss lag ein kleines Boot aus Schilf. Ehfje und Meret kletterten hinein, mit Socke und Miu. Dein Einhorn flog nebenher. Ruder mit, einmal links und einmal rechts!',
+  rowing(s,p){ blsRuder(s-1); const B=TB.els.boot; try{ B.querySelector(':scope>.bb').animate([{transform:'none'},{transform:'translateY(-1.5%) rotate(-1deg)'},{transform:'none'}],{duration:500}); }catch(e){} if(p>.5) mood('hexe','laugh'); if(p>.7) mood('meret','proud'); },
+  done(){ mood('hexe','happy'); mood('meret','happy'); },
+  d:[()=>{ onPh('Platsch',()=>{ blsRuder(0); blsRuder(1); },'d1'); onPh('Palmen',()=>{ chime([659,784]); },'d1');
+       onPh('dickes blaues Nilpferd',()=>{ const N=TB.els.nilpferd; N.style.transition='opacity .8s, translate 1.4s'; N.style.opacity=1; N.style.translate='-50% -64%'; blsNilpferd(ctr(N)[0]); mood('hexe','oh'); },'d1');
+       onPh('blinzelte',()=>{ const N=TB.els.nilpferd; N.classList.add('blinz'); bubble('blubb!',...relEl(N,[.4,0]),3,'#e0f4ff'); mood('hexe','laugh'); },'d1');
+       onPh('ganz orange',()=>{ FX.darkT=.32; blsHarfe(innerWidth*.6,[523,587,659,784]); },'d1'); },
+     'Platsch, platsch! Am Ufer standen Palmen, im Schilf blinzelte ein dickes blaues Nilpferd, und die Sonne wurde ganz orange.',
+     ()=>{ talk('meret','Weißt du','Ehfje gähnte','d2'); onPh('wohin die Sonne',()=>{ blsArm('meret','up'); mood('hexe','oh'); },'d2');
+       onPh('goldenen Boot',()=>{ blsArm('meret','dn'); for(let i=0;i<14;i++) bLater(()=>fxAdd({k:'spark',x:innerWidth*(.5+Math.random()*.3),y:innerHeight*(.3+Math.random()*.15),vx:0,vy:-3*vu(),life:1.2,s:1,c:'rgba(255,214,90,.95)'}),i*80); },'d2');
+       onPh('morgen früh',()=>{ mood('meret','happy'); },'d2'); onPh('Ehfje gähnte',()=>{ mood('hexe','yawn'); },'d2'); },
+     'Weißt du, wohin die Sonne jetzt fährt? fragte Meret. Bei uns erzählt man: Sie fährt in einem goldenen Boot über den Himmel, und morgen früh kommt sie wieder. Ehfje gähnte.',
+     ()=>{ talk('meret','Für dich','Und da','d3'); onPh('Stein mit ihrem Namen',()=>{ mood('hexe','oh'); const [x,y]=relEl(TB.els.meret,[.6,.5]); glitterBurst(x,y,14,10); chime([988,1318]); },'d3');
+       onPh('nicht vergisst',()=>{ mood('hexe','happy'); hearts(innerWidth*.48,innerHeight*.45,3); },'d3'); onPh('glitzerte es wieder',()=>{ blsMagie(); },'d3'); },
+     'Meret drückte Ehfje den Stein mit ihrem Namen in die Hand. Für dich, damit du mich nicht vergisst. Und da glitzerte es wieder, und schwupps …', 1200]},
+
+ /* 7 – home on the sofa as Papa comes back with the tea; show him the stone (drag): "Das ist ja Bilderschrift!" – "Das ist mein Name.
+    Und die Eule ist ein M, wie Mama!" In the book two cats and a girl with black hair wave. */
+ {set:'hrzwohnab', dark:.1, u:[9,84,11], ef:[26,64,27,'st'], papa:[118,57,26], sk:[40,90,7.5], buch:[54,84,34],
+  st:{efm:'oh',efa:'fwd',pam:'happy',paa:'dn',skm:'sleepy',heim:1,krone:1},
+  enter(){ blsSteinHand(); onPh('wieder zu Hause',()=>{ mood('hexe','oh'); }); onPh('kam Papa',()=>{ blsHin('papa',72,57,1800); mood('papa','happy'); });
+    talk('papa','Was hast du','Zeig'); onPh('Was hast du denn da',()=>{ mood('papa','oh'); }); },
+  ready(){ efReady(); zhsDa('papa',72,57); const S=TB.els.stein; if(S) S.classList.add('blsglow'); },
+  a:{t:'drag',ids:['stein'],to:'papa',w:'PAPA'},
+  h:'Zieh den Stein zu Papa!',
+  s:'… war Ehfje wieder zu Hause, auf dem Sofa. Da kam Papa mit dem Tee. Was hast du denn da? Zeig Papa den Stein!',
+  item(id,b){ b.classList.remove('blsglow'); TB.act.appendChild(b); famArm('papa','hold'); mood('papa','oh'); efArm('dn'); },
+  done(){ mood('hexe','happy'); },
+  d:[()=>{ onPh('große Augen',()=>{ mood('papa','oh'); },'d1'); talk('papa','Das ist ja','Das ist mein','d1'); onPh('Bilderschrift',()=>{ mood('papa','laugh'); glitterBurst(...ctr(TB.els.stein),12,10); },'d1');
+       talk('hexe','Das ist mein','sagte Ehfje','d1'); talk('hexe','Und die Eule',null,'d1'); onPh('mein Name',()=>{ mood('hexe','laugh'); efArm('up'); },'d1');
+       onPh('ein M, wie Mama',()=>{ efArm('dn'); hearts(...relEl(TB.els.hexe,[.5,.15]),3); chime([784,988,1175]); },'d1'); },
+     'Papa machte große Augen. Das ist ja Bilderschrift! Wie im alten Ägypten! Das ist mein Name, sagte Ehfje stolz. Und die Eule ist ein M, wie Mama!',
+     ()=>{ onPh('Im Buch auf dem Tisch',()=>{ const B=TB.els.buch; sqs(B); glitterBurst(...ctr(B),18,14); blsHarfe(ctr(B)[0]); },'d2');
+       onPh('winkten',()=>{ const B=TB.els.buch, M=B.querySelector('.blsmer'); if(M) M.classList.add('wink'); },'d2');
+       onPh('noch heute',()=>{ const S=TB.els.stein; glitterBurst(...ctr(S),20,16); chime([1047,1318,1568,2093]); },'d2'); },
+     'Im Buch auf dem Tisch winkten zwei Katzen und ein Mädchen mit schwarzen Haaren. Und wenn sie nicht müde geworden ist, dann schreibt sie noch heute mit Bildern.', 1800]}
+ ]};
+/*<BILDERSCHRIFT*/
 
 
 
@@ -22619,7 +22994,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},{k:'tale',t:ZPZ2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},{k:'tale',t:ZPZ2},{k:'tale',t:BLS2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -22792,6 +23167,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 betbr zpzfunk" style="left:33%;top:57%;width:16%">${betBuersteSVG()}</div>`+
     `<div class="tp2 zpzlupe an" style="left:76%;top:36%;width:36%">${zpzLupeHTML()}</div>`+
     [[12,14,3],[50,8,2.6],[30,28,2.2],[60,22,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<ZPZART*/
+  if(id==='bilderschrift') return `<div class="blsartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#3aa0e8 0,#a8dcf8 48%,#fff0c8 66%)"></div><svg viewBox="0 0 100 60" preserveAspectRatio="none" style="position:absolute;left:0;bottom:22%;width:100%;height:30%"><path d="M30 60 L58 10 L86 60Z" fill="#e0aa6a"/><path d="M58 10 L86 60 L74 60Z" fill="#c88a4a"/></svg><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:30%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#f6d79a,#e8b870)"></div>`+
+    `<div class="tp2 blsstein" style="left:52%;top:30%;width:62%">${blsSteinSVG()}${BLSNAME.map((g,i)=>`<div class="tp2 kid blsgl da" style="left:${20+i*15}%;top:48%;width:17%">${blsGlyph(g)}</div>`).join('')}<div class="tp2 kid blskart da" style="left:50%;top:48%;width:86%;height:52%"><svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible"><rect x="2" y="2" width="96" height="36" rx="18" fill="none" stroke="#d8a020" stroke-width="2.4" vector-effect="non-scaling-stroke"/><path d="M98 8 V32" stroke="#d8a020" stroke-width="2.4" vector-effect="non-scaling-stroke"/></svg></div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:30%;top:68%;width:40%"><div class="bb">${eefjeSVG()}<div class="tp2 kid blskr" style="left:50%;top:15%;width:46%">${blsLotusSVG()}</div></div></div>`+
+    `<div class="tp2 chr pepc" data-mood="happy" data-arm="dn" style="left:72%;top:68%;width:38%"><div class="bb">${meretSVG()}</div></div>`+
+    `<div class="tp2 chr sck" data-mood="happy" style="left:90%;top:86%;width:14%"><div class="bb">${miuSVG()}</div></div>`+
+    [[14,10,3],[86,12,2.6],[40,8,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<BLSART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -23098,6 +23479,8 @@ regTale2(ZNK2);
 regTale2(MUT2);
 /* Ehfje und der Zahnputz-Zauber: after Mutig, so the older lines keep their order in voice/clips.tsv */
 regTale2(ZPZ2);
+/* Ehfje und die Bilderschrift: after the Zahnputz-Zauber, so the older lines keep their order in voice/clips.tsv */
+regTale2(BLS2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
