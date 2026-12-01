@@ -2344,6 +2344,27 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .famdog.wutsacht .famtl{animation:famtl 1.3s ease-in-out infinite}
 .wutartx .tp2{position:absolute} .wutartx .famp>.bb,.wutartx .eef>.bb,.wutartx .famdog>.bb{animation:none} .wutartx .wutfc>.bb>svg{animation:none}
 /*<WUTDRACHECSS*/
+/*MITMACHENCSS>*/
+/* Ehfje macht mit (all classes start with "mtm") */
+.mtmgard svg,.mtmtuch svg,.mtmmt svg,.mtmtisch svg,.mtmtp svg,.mtmks svg,.mtmball svg,.mtmst svg{display:block;width:100%;overflow:visible}
+.tp2.mtmgard{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.18))} .tp2.mtmtisch{filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.18))} .tp2.mtmtp{filter:none}
+.tp2.mtmmt{filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.22))} .tp2.mtmmt.mtmhaengt{rotate:0deg;transform-origin:50% 6%;animation:mtmpend 3s ease-in-out infinite} @keyframes mtmpend{50%{rotate:3deg}}
+.mtmhk{pointer-events:none;border-radius:50%} .mtmhk.glow{box-shadow:0 0 2vh 1vh rgba(255,230,140,.75);animation:mtmhkg 1.2s ease-in-out infinite alternate} @keyframes mtmhkg{to{box-shadow:0 0 3.2vh 1.6vh rgba(230,170,255,.9)}}
+.tp2.mtmtuch{filter:drop-shadow(0 .8vh 1vh rgba(0,0,0,.2))}
+.mtmtuch .mtmgr.frei{fill:#fffbe0;stroke:#ffb020;stroke-width:2.2} .mtmtuch .mtmgr.frei.blink{animation:mtmbl .5s ease-in-out infinite alternate} @keyframes mtmbl{to{fill:#ffd84a}}
+.mtmtuch .mtmgr.frei.besetzt{fill:#fff;stroke:#5a3a7a;stroke-width:1.6;animation:none}
+.tp2.mtmball{filter:drop-shadow(0 .4vh .5vh rgba(0,0,0,.25))}
+.mtmkind.mtmkl>.bb{animation:mtmklap .42s ease-out 2} @keyframes mtmklap{40%{transform:translateY(-3%) scale(1.03,.97)}}
+.mtmkind.mtmkl .pepa-dn{display:none} .mtmkind.mtmkl .pepa-up{display:inline}
+.famp.mtmlotte.mtmkl>.bb{animation:mtmklap .42s ease-out 2}
+.tp2.mtmst{transition:opacity .5s,scale .5s,filter .6s;filter:drop-shadow(0 0 .6vh rgba(255,255,255,.6))} .tp2.mtmst.aus{opacity:0;scale:.4} .tp2.mtmst.aus.da{opacity:.45;scale:.85;filter:grayscale(.6) brightness(1.2)}
+.tp2.mtmst.an{opacity:1;scale:1.15;filter:drop-shadow(0 0 1.4vh #fff6b0) drop-shadow(0 0 2.8vh rgba(255,230,140,.8))} .tp2.mtmst.funkel svg{animation:mtmfu 1.4s ease-in-out infinite alternate} @keyframes mtmfu{to{transform:scale(1.18) rotate(12deg)}}
+.tp2.mtmwink{opacity:0;pointer-events:none}
+.tp2.mtmks{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.2))}
+.mtmartx .tp2{position:absolute} .mtmartx .pepc>.bb,.mtmartx .eef>.bb{animation:none}
+.mtmkind .pepdr,.mtmkind .pepsat,.mtmkind path[stroke="#c8902e"],.mtmkind path[d="M93 76 L58 114"],.mtmartx .pepdr,.mtmartx path[stroke="#c8902e"]{display:none}
+.famp.mtmlotte.mtmhinten>.bb{clip-path:inset(-20% -20% 37% -20%)}
+/*<MITMACHENCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -20984,6 +21005,452 @@ const WUT2={id:'wutdrache', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der 
      'Und wenn er nicht aufgewacht ist, dann schläft er noch heute.', 1800]}
  ]};
 /*<WUTDRACHE*/
+/*MITMACHEN>*/
+/* ================= Ehfje macht mit: Kita day. Ehfje hangs her coat on her hook (the one with the unicorn). In the Morgenkreis all the
+   children sit on the carpet – only Ehfje stays at the painting table: "Ich male lieber." Lotte, the Kita teacher, does not push her:
+   "Das ist in Ordnung. Du kannst erst mal zugucken." The children clap their names in syllables (Pep-pi-o, Nik-las, Mi-la) – and then
+   hers: "Eh-fje!" The unicorn cushion stays free for her. Then the big rainbow Schwungtuch: one handle stays free, and every time the
+   ball rolls out through the gap – straight to Ehfje. Mila: "Willst du mitmachen? Da ist noch ein Griff frei." Ehfje decides herself –
+   with her own condition: "Aber nur, wenn ich den Ball aufs Tuch werfen darf!" With every handle held, the ball flies higher than ever
+   ("Zusammen geht es viel höher!"), then "Pilz!" – everyone sits under the cloth, and now the others join in with HER idea: a magic sky.
+   Papa at pick-up: "Machst du morgen wieder mit?" – "Manchmal. Und manchmal male ich lieber." – "Beides ist gut."
+   Pedagogy: an invitation, never pressure; the group is warm (they clap her name, her place stays free); curiosity instead of
+   persuasion (the ball keeps rolling to her); her own decision, her own idea counts; playing alone is fine too.
+   All classes and helpers start with "mtm" (checked: unused before). New gesture: mtmtuch (wave the cloth up and down). ================= */
+
+/* ---------- sounds (stopped by mtmLate: only while this tale is on) ---------- */
+const mtmLate=()=>!tale||!tale.t||tale.t.id!=='mitmachen'||!taleOn();
+function mtmTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||mtmLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function mtmNoise(x,v,f0,f1,ms,type,dl,att){ const ac=feeAC(); if(!ac||mtmLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(att!=null?att*d:Math.min(.05,d*.25))); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function mtmKlatsch(x,dl){ mtmNoise(x,.16,2400,1400,90,'bandpass',dl||0,.05); mtmNoise(x,.07,900,600,70,'bandpass',(dl||0)+.005,.05); }
+function mtmKlatschen(x,n,gap){ for(let i=0;i<n;i++) mtmKlatsch(x+(Math.random()-.5)*60,i*(gap||.42)); }
+function mtmGlocke(x){ [1568,2093,1568,2093].forEach((f,i)=>{ mtmTone(x,f,f*.995,700,.05,'sine',i*.16); mtmTone(x,f*2.76,f*2.7,400,.012,'sine',i*.16); }); }
+function mtmWusch(x,up){ mtmNoise(x,.07,up?380:900,up?1100:300,520,'bandpass',0,.45); }
+function mtmBoing(x,k){ const f=220+(k||0)*40; mtmTone(x,f,f*2.4,140,.07,'sine'); mtmTone(x,f*2.4,f,200,.05,'sine',.13); }
+function mtmPlopp(x){ mtmTone(x,620,180,160,.09,'sine'); mtmNoise(x,.05,1400,500,120); }
+function mtmRoll(x,ms){ mtmNoise(x,.03,300,200,ms||900,'lowpass',0,.3); }
+function mtmJubel(x){ for(let i=0;i<8;i++) mtmNoise(x+(Math.random()-.5)*300,.035,1400+Math.random()*900,900,260,'bandpass',i*.06); chime([784,988,1175,1568]); }
+function mtmSchritt(x,n){ for(let i=0;i<(n||4);i++) mtmNoise(x,.04,500,240,90,'lowpass',i*.22); }
+
+/* ---------- drawn things ---------- */
+/* the rooms: the Kita cloakroom (flur), the group room (raum), inside the Schwungtuch tent (zelt) */
+function mtmRoomSVG(kind){ const id='mtr'+(++LANC); let pl=''; for(let i=0;i<14;i++) pl+=`<path d="M${i*120-40} 650 L${i*150-300} 1000"/>`;
+  const fl=(c1,c2,st)=>`<rect x="0" y="628" width="1600" height="26" fill="${st}"/><rect y="650" width="1600" height="350" fill="url(#${id}f)"/><g stroke="rgba(90,60,30,.35)" stroke-width="3">${pl}</g>`;
+  const defs=(w1,w2,f1,f2)=>`<defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w1}"/><stop offset="1" stop-color="${w2}"/></linearGradient>
+    <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f1}"/><stop offset="1" stop-color="${f2}"/></linearGradient>
+    <linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ac4ff"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient></defs>`;
+  const bild=(x,y,r,inner)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-70" y="-56" width="140" height="112" fill="#fffef6" stroke="#d8ccb0" stroke-width="4"/>${inner}<circle cx="0" cy="-58" r="9" fill="#ff5a7a"/></g>`;
+  const wimpel=(y0)=>{ let s=`<path d="M40 ${y0} Q800 ${y0+90} 1560 ${y0}" fill="none" stroke="#c8962a" stroke-width="5"/>`; const C=['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'];
+    for(let i=0;i<19;i++){ const t=(i+.5)/19, x=40+t*1520, y=y0+Math.sin(t*Math.PI)*68; s+=`<path d="M${x-30} ${y} L${x+30} ${y} L${x} ${y+56}Z" fill="${C[i%6]}" stroke="rgba(0,0,0,.18)" stroke-width="3" stroke-linejoin="round"/>`; } return s; };
+  if(kind==='flur'){ let st=''; for(let x=0;x<1600;x+=90) st+=`<rect x="${x}" y="0" width="45" height="640" fill="#fff" opacity=".25"/>`;
+    return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs('#e2f6ea','#c4ead4','#b8c6d8','#98aac0')}
+     <rect width="1600" height="1000" fill="url(#${id}w)"/>${st}${wimpel(40)}
+     ${bild(620,250,-4,`<circle cx="-30" cy="-14" r="20" fill="#ffd84a"/><path d="M-60 40 Q0 -10 60 40" stroke="#5ac85a" stroke-width="10" fill="none"/>`)}
+     ${bild(830,230,3,`<path d="M-40 30 L0 -30 L40 30Z" fill="#ff7aa8"/><rect x="-14" y="6" width="28" height="24" fill="#5ab4ff"/>`)}
+     <g transform="translate(1250 120)"><rect width="270" height="520" rx="10" fill="#ffb05a" stroke="#a8641e" stroke-width="10"/><rect x="34" y="40" width="200" height="180" rx="90" fill="url(#${id}s)" stroke="#a8641e" stroke-width="8"/>
+      <path d="M134 40 V220 M34 130 H234" stroke="#a8641e" stroke-width="6"/><circle cx="226" cy="320" r="14" fill="#ffe27a" stroke="#a8641e" stroke-width="4"/>
+      <g transform="translate(135 420)"><circle r="44" fill="#fff6c8" stroke="#a8641e" stroke-width="5"/><circle r="18" fill="#ffd84a"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${Math.cos(i*.785)*24} ${Math.sin(i*.785)*24} L${Math.cos(i*.785)*36} ${Math.sin(i*.785)*36}" stroke="#ffa82a" stroke-width="6" stroke-linecap="round"/>`).join('')}</g></g>
+     ${fl('#b8c6d8','#98aac0','#e8f0f8')}
+     <ellipse cx="760" cy="860" rx="520" ry="80" fill="#ffd0e0" opacity=".7"/><ellipse cx="760" cy="860" rx="440" ry="56" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="40 26" opacity=".8"/></svg>`; }
+  if(kind==='zelt'){ const C=['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'], n=14; let seg='';
+    for(let i=0;i<n;i++){ const a0=Math.PI*(i/n), a1=Math.PI*((i+1)/n), R=1500, cx=800, cy=-120;
+      seg+=`<path d="M${cx} ${cy} L${cx-Math.cos(a0)*R} ${cy+Math.sin(a0)*R} L${cx-Math.cos(a1)*R} ${cy+Math.sin(a1)*R}Z" fill="${C[i%6]}"/>`; }
+    return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs>
+      <radialGradient id="${id}l" cx=".5" cy=".08" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#2a1a40" stop-opacity=".35"/></radialGradient>
+      <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5aa8"/><stop offset="1" stop-color="#4a3270"/></linearGradient></defs>
+     <rect width="1600" height="1000" fill="#ff9a6a"/>${seg}<g stroke="rgba(255,255,255,.55)" stroke-width="6">${Array.from({length:n+1},(_,i)=>{ const a=Math.PI*(i/n); return `<path d="M800 -120 L${800-Math.cos(a)*1500} ${-120+Math.sin(a)*1500}"/>`; }).join('')}</g>
+     <rect width="1600" height="1000" fill="url(#${id}l)"/><circle cx="800" cy="-60" r="90" fill="#fff" opacity=".5"/>
+     <path d="M0 760 Q800 690 1600 760 V1000 H0Z" fill="url(#${id}f)"/><path d="M0 760 Q800 690 1600 760" fill="none" stroke="#fff" stroke-width="6" opacity=".35"/></svg>`; }
+  /* the group room */
+  let st=''; for(let x=0;x<1600;x+=90) st+=`<rect x="${x}" y="0" width="45" height="640" fill="#fff" opacity=".22"/>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${defs('#fff2cc','#ffe2a6','#e2a866','#c48548')}
+   <rect width="1600" height="1000" fill="url(#${id}w)"/>${st}
+   <g transform="translate(110 150)"><rect width="420" height="320" rx="8" fill="url(#${id}s)"/><circle cx="320" cy="80" r="40" fill="#ffe27a"/><path d="M0 250 Q120 200 240 240 Q340 210 420 240 V320 H0Z" fill="#8ad46a"/>
+    <path d="M90 250 V170" stroke="#8a5a2e" stroke-width="14"/><circle cx="90" cy="150" r="50" fill="#5ab85a"/><circle cx="60" cy="170" r="30" fill="#4aa84a"/><circle cx="120" cy="168" r="34" fill="#4aa84a"/>
+    <rect width="420" height="320" rx="8" fill="none" stroke="#fff" stroke-width="18"/><path d="M210 0 V320 M0 160 H420" stroke="#fff" stroke-width="12"/></g>
+   ${wimpel(30)}
+   ${bild(690,230,-5,`<circle cx="-24" cy="-12" r="18" fill="#ffd84a"/><path d="M-56 36 L-20 -4 L10 30 L36 0 L60 36Z" fill="#6ad87a"/>`)}
+   ${bild(880,250,4,`<ellipse cx="0" cy="10" rx="40" ry="24" fill="#5ab4ff"/><circle cx="-14" cy="4" r="5" fill="#2a1a2e"/><path d="M40 10 l22 -14 v28Z" fill="#5ab4ff"/>`)}
+   ${bild(1060,226,-3,`<path d="M-40 30 Q-40 -30 0 -30 Q40 -30 40 30Z" fill="#ff7aa8"/><circle cx="-14" cy="-4" r="5" fill="#2a1a2e"/><circle cx="14" cy="-4" r="5" fill="#2a1a2e"/>`)}
+   <g transform="translate(1200 290)"><rect width="330" height="350" rx="8" fill="#e8b46a" stroke="#9a6430" stroke-width="10"/><path d="M0 118 H330 M0 236 H330 M110 0 V350 M220 0 V350" stroke="#9a6430" stroke-width="8"/>
+    ${[['#ff7a8a',8,14],['#5ab4ff',118,14],['#ffe25a',228,14],['#6ad87a',8,132],['#a46af0',118,132],['#ffa84a',228,132],['#5ab4ff',8,250],['#ff7a8a',118,250],['#6ad87a',228,250]].map(([c,x,y])=>`<rect x="${x+6}" y="${y+28}" width="82" height="66" rx="8" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="4"/>`).join('')}</g>
+   ${fl('#e2a866','#c48548','#f6c890')}</svg>`; }
+
+/* the cloakroom: a rail with five hooks and their pictures (sun, car, flower, fish, unicorn), the jackets of the others, a bench with shoes.
+   Ehfje's hook (the unicorn, the last one) is free; 'haken' is a child at the place where her coat will hang. */
+function mtmGardSVG(){ const sym=[`<circle r="13" fill="#ffd84a"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${Math.cos(i*.785)*16} ${Math.sin(i*.785)*16} L${Math.cos(i*.785)*22} ${Math.sin(i*.785)*22}" stroke="#ffa82a" stroke-width="4" stroke-linecap="round"/>`).join('')}`,
+   `<rect x="-20" y="-8" width="40" height="14" rx="5" fill="#e8443a"/><path d="M-12 -8 L-6 -18 H8 L14 -8" fill="#8ad0ff" stroke="#e8443a" stroke-width="3"/><circle cx="-11" cy="8" r="6" fill="#2a2a3a"/><circle cx="11" cy="8" r="6" fill="#2a2a3a"/>`,
+   `${[0,1,2,3,4].map(i=>`<circle cx="${Math.cos(i*1.257)*10}" cy="${Math.sin(i*1.257)*10}" r="8" fill="#ff8ac0"/>`).join('')}<circle r="7" fill="#ffd84a"/>`,
+   `<ellipse rx="16" ry="10" fill="#5ab4ff"/><path d="M14 0 l12 -9 v18Z" fill="#5ab4ff"/><circle cx="-7" cy="-2" r="2.6" fill="#2a1a2e"/>`,
+   `<path d="M-14 12 Q-16 -6 -2 -10 L4 -24 L6 -9 Q16 -4 14 12Z" fill="#fff" stroke="#b86ad8" stroke-width="2.4" stroke-linejoin="round"/><path d="M-8 -9 Q-14 -14 -18 -6 Q-12 -4 -8 -4" fill="#ff9ad8"/><circle cx="4" cy="-2" r="2" fill="#2a1a2e"/>`];
+  const jk=(x,c,cd)=>`<g transform="translate(${x} 64)"><path d="M-16 0 Q0 -8 16 0 L26 80 Q0 88 -26 80Z" fill="${c}" stroke="${cd}" stroke-width="3" stroke-linejoin="round"/><path d="M-16 0 Q-30 40 -28 70 M16 0 Q30 40 28 70" stroke="${cd}" stroke-width="3" fill="none"/>
+    <path d="M0 -6 V82" stroke="${cd}" stroke-width="2.4"/><path d="M-14 -2 Q0 -24 14 -2" fill="${c}" stroke="${cd}" stroke-width="3"/></g>`;
+  return `<svg viewBox="0 0 400 230" style="overflow:visible"><rect x="10" y="40" width="380" height="20" rx="8" fill="#c8864a" stroke="#7a4a1e" stroke-width="4"/>
+   ${[45,122,200,278,355].map((x,i)=>`<g transform="translate(${x} 22)"><circle r="20" fill="#fff" stroke="#d8ccb0" stroke-width="3"/>${sym[i]}</g><path d="M${x} 56 v12 q0 8 8 8" fill="none" stroke="#5a5a6a" stroke-width="5" stroke-linecap="round"/>`).join('')}
+   ${jk(45,'#6ad87a','#2a8a3a')}${jk(122,'#5ab4ff','#2a64b0')}${jk(200,'#ff8ac0','#b8407a')}${jk(278,'#ffa84a','#b8641a')}
+   <rect x="20" y="186" width="360" height="16" rx="5" fill="#c8864a" stroke="#7a4a1e" stroke-width="3.6"/><path d="M40 202 V226 M360 202 V226" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round"/>
+   ${[[60,'#e8443a'],[140,'#2a64b0'],[220,'#ff8ac0'],[300,'#3a3a4a']].map(([x,c])=>`<path d="M${x-14} 224 Q${x-14} 210 ${x} 210 L${x+16} 216 Q${x+22} 224 ${x+14} 226Z" fill="${c}" stroke="rgba(0,0,0,.4)" stroke-width="2"/>`).join('')}</svg>`; }
+/* Ehfje's coat: lilac with little stars and a hood */
+function mtmMantelSVG(){ return `<svg viewBox="0 0 80 110" style="overflow:visible"><path d="M24 14 Q40 4 56 14 L68 96 Q40 106 12 96Z" fill="#a46af0" stroke="#5a2aa0" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 14 Q8 52 10 86 M56 14 Q72 52 70 86" stroke="#5a2aa0" stroke-width="3" fill="none"/><path d="M40 10 V100" stroke="#5a2aa0" stroke-width="2.4"/>
+  ${[[30,40],[50,56],[28,74],[52,86]].map(([x,y])=>`<path d="M${x} ${y-5} l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.8 -3.3 1.8 .8 -3.6 -2.7 -2.4 3.6 -.4Z" fill="#ffe27a"/>`).join('')}
+  <path d="M22 16 Q40 -16 58 16 Q40 8 22 16Z" fill="#b88af8" stroke="#5a2aa0" stroke-width="3" stroke-linejoin="round"/><path d="M36 4 q4 -6 8 0" fill="none" stroke="#5a2aa0" stroke-width="3"/></svg>`; }
+/* the low painting table with her unicorn picture and crayons */
+function mtmTischSVG(){ return `<svg viewBox="0 0 220 120" style="overflow:visible"><ellipse cx="110" cy="116" rx="96" ry="5" fill="rgba(0,0,0,.15)"/>
+  <path d="M30 40 V114 M190 40 V114" stroke="#9a6430" stroke-width="10" stroke-linecap="round"/><rect x="8" y="22" width="204" height="22" rx="7" fill="#ffd27a" stroke="#9a6430" stroke-width="4"/>
+  <g transform="translate(88 6) rotate(-6)"><rect width="74" height="22" fill="#fff" stroke="#d8ccb0" stroke-width="2"/><path d="M14 18 Q16 8 26 7 L30 1 L31 7 Q38 9 37 18Z" fill="#fff" stroke="#b86ad8" stroke-width="2"/><path d="M46 18 Q56 4 66 18" stroke="#ff7aa8" stroke-width="3" fill="none"/><path d="M48 18 Q56 8 64 18" stroke="#5ab4ff" stroke-width="3" fill="none"/></g>
+  ${[['#e8443a',30],['#5ab4ff',44],['#6ad87a',58],['#ffd84a',172]].map(([c,x],i)=>`<rect x="${x}" y="${14+i%2*2}" width="5" height="22" rx="2" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width="1" transform="rotate(${-60+i*30} ${x+2} ${25})"/>`).join('')}</svg>`; }
+/* the round carpet of the Morgenkreis and Ehfje's unicorn cushion */
+function mtmTeppichSVG(){ const C=['#ff7a8a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0']; return `<svg viewBox="0 0 300 80" style="overflow:visible">${C.map((c,i)=>`<ellipse cx="150" cy="40" rx="${148-i*22}" ry="${38-i*5.6}" fill="${c}"/>`).join('')}<ellipse cx="150" cy="40" rx="148" ry="38" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="3"/></svg>`; }
+function mtmKissenSVG(){ return `<svg viewBox="0 0 100 60" style="overflow:visible"><path d="M8 30 Q4 6 30 8 Q50 4 70 8 Q96 6 92 30 Q96 54 70 52 Q50 56 30 52 Q4 54 8 30Z" fill="#ffd0ec" stroke="#c86aa8" stroke-width="3"/>
+  <path d="M34 42 Q32 26 44 22 L50 10 L51 22 Q62 26 60 42Z" fill="#fff" stroke="#b86ad8" stroke-width="2.4" stroke-linejoin="round"/><path d="M42 23 Q36 18 32 26 Q38 28 42 28" fill="#ff9ad8"/><circle cx="52" cy="30" r="2" fill="#2a1a2e"/></svg>`; }
+/* a star for the magic sky inside the tent */
+function mtmSternSVG(c){ return `<svg viewBox="0 0 60 60" style="overflow:visible"><path d="M30 4 l7.4 16 17.6 2 -13 11.8 3.6 17.4 -15.6 -8.8 -15.6 8.8 3.6 -17.4 -13 -11.8 17.6 -2Z" fill="${c}" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linejoin="round"/><circle class="mtmsk" cx="24" cy="22" r="3" fill="#fff" opacity=".8"/></svg>`; }
+const MTMSC=['#ff7a6a','#ffd84a','#6ad87a','#5ab4ff','#c88af8'];
+
+/* the Schwungtuch: a rainbow parachute seen a little from above. lift > 0 raises the middle (a dome), < 0 lets it sag. The rim is an
+   ellipse (svg 0 0 200 110, centre 100/70, radii 94/24); the handles sit at the angles of MTMHALT (deg, 0 = right, 90 = front). */
+const MTMHALT={peppio:198, mila:238, lotte:292, niklas:346, frei:132};
+function mtmTuchSVG(){ return `<svg viewBox="0 0 200 110" style="overflow:visible"><g class="mtmtg"></g></svg>`; }
+function mtmRim(a){ const r=a*Math.PI/180; return [100+94*Math.cos(r),70+24*Math.sin(r)]; }
+function mtmTuchSet(l){ const T=TB&&TB.els.tuch; if(!T) return; TB.tl=l; const g=T.querySelector('.mtmtg'); if(!g) return;
+  const C=['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'], n=12, ax=100, ay=70-l*52, seg=[];
+  for(let i=0;i<n;i++){ const a0=i*360/n, a1=(i+1)*360/n, am=(a0+a1)/2, [x0,y0]=mtmRim(a0), [x1,y1]=mtmRim(a1), [xm,ym]=mtmRim(am);
+    const sg=Math.sin(am*Math.PI/180), wob=(TB.tw||0)*Math.sin(am*Math.PI/60+(TB.tph||0))*3;
+    seg.push({z:sg,d:`<path d="M${ax} ${ay.toFixed(1)} L${x0.toFixed(1)} ${(y0+wob).toFixed(1)} Q${xm.toFixed(1)} ${(ym+wob).toFixed(1)} ${x1.toFixed(1)} ${(y1+wob).toFixed(1)}Z" fill="${C[i%6]}" stroke="rgba(255,255,255,.75)" stroke-width="1" stroke-linejoin="round" opacity="${l<0&&sg<0?.92:1}"/>`}); }
+  seg.sort((p,q)=>l>=0?p.z-q.z:q.z-p.z);
+  const sh=l>.05?`<ellipse cx="100" cy="74" rx="${90-l*20}" ry="20" fill="rgba(0,0,0,${(.08+l*.06).toFixed(2)})"/>`:'';
+  const hd=Object.entries(MTMHALT).map(([k,a])=>{ const [x,y]=mtmRim(a); return `<circle class="mtmgr${k==='frei'?' frei':''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#fff" stroke="#5a3a7a" stroke-width="1.6"/>`; }).join('');
+  g.innerHTML=sh+seg.map(s=>s.d).join('')+`<circle cx="${ax}" cy="${ay.toFixed(1)}" r="5" fill="#fff" opacity=".85"/>`+hd; }
+/* a point of the cloth in screen px: rim angle a, or the apex (a == null) */
+function mtmTuchW(a){ const T=TB.els.tuch, W=TB.W, ww=W.offsetWidth, wh=W.offsetHeight, tw=T.offsetWidth, k=tw/200, l=parseFloat(T.style.left)/100*ww-tw/2, t=parseFloat(T.style.top)/100*wh-tw*110/400;
+  const [x,y]=a==null?[100,70-(TB.tl||0)*52]:mtmRim(a); return [(l+x*k)/ww*100,(t+y*k)/wh*100]; }
+function mtmTuchPx(a){ return wpx(...mtmTuchW(a)); }
+/* the ball sits on top of the cloth (or h vh above it) */
+function mtmBallAuf(h){ const B=TB.els.ball; if(!B||!TB.els.tuch) return; const [x,y]=mtmTuchW(null), u=vu()/TB.W.offsetHeight*100; B.style.left=x.toFixed(2)+'%'; B.style.top=(y-u*(2.6+(h||0))).toFixed(2)+'%'; }
+/* one wave of the cloth: up to amp and back (ms), the ball hops; f(t) can add something along the way */
+function mtmWelle(amp,ms,hop,f){ const t0=now(), sc=TB.sc, l0=TB.tl||0; TB.tw=1; mtmWusch(innerWidth*.55,1); bLater(()=>mtmWusch(innerWidth*.55,0),(ms||1000)*.5);
+  const step=()=>{ if(!TB||TB.sc!==sc) return; const t=Math.min(1,(now()-t0)/(ms||1000)), s=Math.sin(t*Math.PI);
+    TB.tph=t*7; TB.tw=1-t; mtmTuchSet(l0*(1-t)+amp*s-.08*Math.sin(t*Math.PI*2)*(1-t));
+    if(TB.ballOn) mtmBallAuf((hop||0)*Math.sin(Math.min(1,t*1.15)*Math.PI));
+    if(f) f(t); if(t<1) requestAnimationFrame(step); else { TB.tw=0; mtmTuchSet(0); if(TB.ballOn) mtmBallAuf(0); } };
+  requestAnimationFrame(step);
+  ['peppio','mila','lotte','niklas','hexe'].forEach(id=>{ if(TB.els[id]&&(id!=='hexe'||TB.hexeHalt)){ mtmArm(id,'up'); bLater(()=>mtmArm(id,id==='hexe'?'fwd':'dn'),(ms||1000)*.5); } }); }
+/* arms: the children (pepc: dn/up), Lotte (famp: dn/up/wide/hug), Ehfje (dn/up/fwd/hug) */
+function mtmArm(id,a){ const E=TB&&TB.els[id]; if(!E) return; if(id==='hexe'){ efArm(a==='dn'&&TB.hexeHalt?'fwd':a); return; } if(E.classList.contains('pepc')&&a!=='up') a='dn'; E.dataset.arm=a; if(id==='peppio') TST.pea=a; if(id==='niklas') TST.nia=a; }
+/* put a figure so that its hands are at the rim angle a of the cloth (hand height = hf of its height) */
+function mtmAnDenRand(id,a,hf){ const E=TB.els[id]; if(!E) return; const [x,y]=mtmTuchW(a), h=E.offsetHeight/TB.W.offsetHeight*100; E.style.left=x.toFixed(2)+'%'; E.style.top=(y-((hf||.67)-.5)*h).toFixed(2)+'%'; }
+/* the ball rolls out through the free gap and across the floor to (x,y) world % */
+function mtmBallRaus(x,y,cb){ const B=TB.els.ball; if(!B) return; TB.ballOn=false; const [gx,gy]=mtmTuchPx(MTMHALT.frei), u=vu(), [cx,cy]=ctr(B);
+  try{ B.animate([{transform:'none'},{transform:`translate(${gx-cx}px,${gy-cy-u*2}px) rotate(-200deg)`}],{duration:420,easing:'ease-in',fill:'forwards'}).onfinish=()=>{ if(!B.isConnected) return; B.getAnimations().forEach(q=>q.cancel()); putAt(B,gx,gy-u*2); B.style.rotate='-200deg'; mtmBoing(gx,1);
+    mtmFlug(B,x,y,900,6,-540,()=>{ mtmBoing(...wpx(x,y).slice(0,1),2); sqs(B); if(cb) cb(); }); mtmRoll(gx,900); }; }catch(e){ mtmFlug(B,x,y,900,6,-540,cb); } }
+/* fly an element along an arc to (x,y) world % (left/top/rotate animated, so a rotation on the element does not bend the path) */
+function mtmFlug(E,x,y,ms,h,spin,cb){ if(!E) return; E.getAnimations().forEach(q=>q.cancel()); const x0=parseFloat(E.style.left), y0=parseFloat(E.style.top), r0=parseFloat(E.style.rotate)||0, r1=r0+(spin||0), kf=[];
+  for(let i=0;i<=10;i++){ const f=i/10, g=f*f*(3-2*f); kf.push({left:(x0+(x-x0)*g).toFixed(2)+'%',top:(y0+(y-y0)*g-Math.sin(f*Math.PI)*(h||10)).toFixed(2)+'%',rotate:(r0+(r1-r0)*g).toFixed(1)+'deg'}); }
+  try{ const an=E.animate(kf,{duration:ms||700}); E.style.left=x+'%'; E.style.top=y+'%'; E.style.rotate=r1+'deg'; an.onfinish=()=>{ if(E.isConnected&&cb) cb(); }; }catch(e){ E.style.left=x+'%'; E.style.top=y+'%'; if(cb) cb(); } }
+/* a little hop of a figure (and optionally a few claps) */
+function mtmHops(id,h){ const E=TB&&TB.els[id]; if(!E) return; const b=E.querySelector(':scope>.bb'); try{ b.animate([{transform:'none'},{transform:`translateY(-${h||8}%)`},{transform:'none'}],{duration:420,easing:'ease-out'}); }catch(e){} }
+/* clapping a name in syllables: the group claps once per syllable, the syllables pop up above the child */
+function mtmNamen(id,syl,col){ const E=TB.els[id]; if(!E) return; const [x,y]=relEl(E,[.5,-.02]), u=vu(); mtmHops(id,10); mtmArm(id,'up');
+  syl.forEach((s,i)=>bLater(()=>{ bubble(s,x+(i-(syl.length-1)/2)*u*7,y-u*(i%2?2:0),3.4,col||'#fff0c8'); mtmKlatschen(x,1); ['peppio','mila','niklas','lotte'].forEach(k=>{ if(k!==id&&TB.els[k]) mtmKlatschAnim(k); }); },i*430));
+  bLater(()=>mtmArm(id,'dn'),syl.length*430+400); }
+function mtmKlatschAnim(id){ const E=TB.els[id]; if(!E) return; E.classList.remove('mtmkl'); void E.offsetWidth; E.classList.add('mtmkl'); clearTimeout(E._kl); E._kl=setTimeout(()=>E.classList.remove('mtmkl'),900); }
+
+/* the girl Mila: Peppio's drawing with brown curls, a pink jumper and a yellow bow, no drum */
+function milaSVG(){ let s=peppioSVG(); const R=[['#e2582a','#6a3a1c'],['#a83a16','#3a200c'],['#4cae52','#f06aa0'],['#24743a','#a8306a'],['#a6e67c','#ffc4de'],['#ff9a6a','#9a6a48'],['#d9845a','#e8a888']];
+  R.forEach(([a,b])=>{ s=s.split(a).join(b); });
+  s=s.replace('<g class="pepbl">',`<g transform="translate(101 30) rotate(18)"><path d="M0 0 L-12 -8 L-12 8Z M0 0 L12 -8 L12 8Z" fill="#ffd84a" stroke="#b8862e" stroke-width="1.8" stroke-linejoin="round"/><circle r="3.4" fill="#ffd84a" stroke="#b8862e" stroke-width="1.6"/></g><g class="pepbl">`);
+  return s.replace('<path d="M68 77 L104 108" stroke="#c8902e"','<path d="M68 77 L104 108" stroke="none"'); }
+/* Lotte, the Kita teacher: Mama's drawing with dark hair, a mustard dress and round glasses */
+function lotteSVG(){ let s=mamaSVG(); [['#8a4a26','#3a2a3e'],['#5a2e14','#1e1424'],['#2aa198','#f0b030'],['#17675f','#a8741a']].forEach(([a,b])=>{ s=s.split(a).join(b); });
+  s=s.replace('fill="#ffe27a" stroke="#b8862e" stroke-width="1.6"/>','fill="#5ab4ff" stroke="#2a64b0" stroke-width="1.6"/>');
+  return s.replace('<ellipse cx="80" cy="49" rx="2" ry="1.5" fill="#e0a088"/>',`<g fill="none" stroke="#5a3a6a" stroke-width="1.8"><circle cx="72" cy="43" r="6.6"/><circle cx="88" cy="43" r="6.6"/><path d="M78.6 42.4 Q80 41 81.4 42.4 M65.4 42 L60 40 M94.6 42 L100 40"/></g><ellipse cx="80" cy="49" rx="2" ry="1.5" fill="#e0a088"/>`); }
+
+Object.assign(SVGP,{MTMMANTEL:[mtmMantelSVG,1],MTMTISCH:[mtmTischSVG,1],MTMTEPPICH:[mtmTeppichSVG,1],MTMKISSEN:[mtmKissenSVG,1],MTMBALL:[betBallSVG,1],
+  MTMST0:[()=>mtmSternSVG(MTMSC[0]),1],MTMST1:[()=>mtmSternSVG(MTMSC[1]),1],MTMST2:[()=>mtmSternSVG(MTMSC[2]),1],MTMST3:[()=>mtmSternSVG(MTMSC[3]),1],MTMST4:[()=>mtmSternSVG(MTMSC[4]),1]});
+Object.assign(SETS2,{
+  mtmflur:{clean:1, sky:'#e2f6ea', mtroom:'flur'},
+  mtmraum:{clean:1, sky:'#fff2cc', mtroom:'raum'},
+  mtmzelt:{clean:1, sky:'#ff9a6a', mtroom:'zelt'}
+});
+Object.assign(TSYL,{MANTEL:TSYL.MANTEL||'MAN-TEL',HAND:TSYL.HAND||'HAND',WELLE:TSYL.WELLE||'WEL-LE',BALL:TSYL.BALL||'BALL',PILZ:TSYL.PILZ||'PILZ',STERN:TSYL.STERN||'STERN',PAPA:TSYL.PAPA||'PA-PA'});
+
+/* ---------- new gesture: mtmtuch – wave the cloth: the finger goes down and up again (anywhere); every way up of len vh is one wave.
+   a:{n, len, ms (one wave)}; hook wave(k) ---------- */
+Object.assign(G2,{
+ mtmtuch:{ setup(){ TB.tu={k:0,dn:false,lo:0,sy:0,mv:0,busy:false,fin:false,auto:false,tap:0}; },
+   down(x,y){ const s=TB.tu; if(s.fin||s.auto) return; s.dn=true; s.lo=y; s.sy=y; s.mv=0; },
+   move(x,y){ const s=TB.tu; if(!s.dn||s.fin) return; s.mv=Math.max(s.mv,Math.abs(y-s.sy)); if(y>s.lo) s.lo=y;
+     if(Math.random()<.3) fxAdd({k:'dust',x,y,vx:0,vy:-3*vu(),life:.6,s:1,c:'rgba(255,240,200,.85)'});
+     if(!s.busy&&s.lo-y>vu()*(TB.a.len||8)){ s.lo=y; this.wave(); } },
+   up(){ const s=TB.tu; if(!s.dn) return; s.dn=false; if(s.mv<vu()*2&&!s.busy){ if(++s.tap>=2){ s.tap=0; hint2(false); } } },
+   wave(){ const s=TB.tu, a=TB.a; if(s.fin||s.busy||TB.done) return; s.busy=true; s.k++; poke2(); if(TB.sc.wave) TB.sc.wave(s.k);
+     bLater(()=>{ s.busy=false; if(s.k>=a.n){ s.fin=true; bLater(()=>done2(),500); } else if(s.auto) bLater(()=>this.wave(),300); },a.ms||1200); },
+   hint(){ const s=TB.tu; if(s.auto||s.fin) return; const [x,y]=mtmTuchPx(null), u=vu();
+     ghost([[x,y+u*6,1,0],[x,y+u*4,.82,1],[x,y+u*14,.82,1],[x,y-u*2,.82,1],[x,y+u*14,.82,1],[x,y-u*2,.82,1],[x,y-u*2,1,0]],2400); },
+   auto(){ const s=TB.tu; if(s.auto||s.fin) return; s.auto=true; this.hint(); if(!s.busy) bLater(()=>this.wave(),700); } }
+});
+
+/* the children of the group: the same faces as in the Mondinsel tale (pepc moods smile/happy/oh/worry/proud, arms dn/up) */
+function mtmKind(id,fn,x,y,z){ const K=TB.mk(id,'pepc mtmkind '+(id==='peppio'?'pepp':id==='niklas'?'pepn':'mtmmila'),fn(),x,y,z); K.dataset.mood=TST[id+'M']||'smile'; K.dataset.arm='dn'; return K; }
+
+const MTM2={id:'mitmachen', v2:true, eef:1, fam:1, dur:{}, title:'Eefje macht mit', vtitle:'Ehfje macht mit', icon:'🌈',
+ cover:'linear-gradient(180deg,#ff8a8a 0%,#ffc07a 25%,#ffe68a 45%,#a8e6a0 65%,#8ac8ff 85%,#c8a8f8 100%)',
+ cast(sc){ const A=TB.act, B=SETS2[sc.set]; if(sc.st) Object.assign(TST,sc.st);
+  if(B.mtroom){ const R=el('div','eikroom',mtmRoomSVG(B.mtroom)); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  /* the cloakroom rail; her hook is a child where the coat hangs */
+  if(sc.gard){ const [x,y,w]=sc.gard, G=el('div','tp2 mtmgard',mtmGardSVG()); G.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; A.appendChild(G); TB.els.gard=G;
+    const H=el('div','tp2 kid mtmhk'); H.style.cssText='left:88.75%;top:58%;width:15%;height:44%'; G.appendChild(H); TB.els.haken=H; }
+  FAM2.cast.call(this,sc); const mk=TB.mk;
+  if(sc.lotte){ const [x,y,z]=sc.lotte, L=mk('lotte','famp mtmlotte',lotteSVG(),x,y,z); L.dataset.mood=TST.lom||'smile'; L.dataset.arm=TST.loa||'dn'; }
+  (sc.kids||[]).forEach(([id,x,y,z])=>mtmKind(id,{peppio:peppioSVG,niklas:niklasSVG,mila:milaSVG}[id],x,y,z));
+  if(sc.tuch){ const [x,y,w]=sc.tuch, T=el('div','tp2 mtmtuch',mtmTuchSVG()); T.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; A.appendChild(T); TB.els.tuch=T; TB.tl=0; mtmTuchSet(sc.tl||0);
+    /* who holds the cloth: behind it the ones at the back, in front the ones at the sides; Ehfje too once she has a handle */
+    TB.hexeHalt=!!TST.halt; const hold=['mila','lotte','peppio','niklas'].concat(TB.hexeHalt?['hexe']:[]);
+    requestAnimationFrame(()=>{ if(!TB||!TB.els.tuch) return; hold.forEach(id=>{ const a=id==='hexe'?MTMHALT.frei:MTMHALT[id]; mtmAnDenRand(id,a,id==='lotte'?.47:id==='hexe'?.6:.67); });
+      ['mila','lotte'].forEach(id=>{ if(TB.els[id]) A.insertBefore(TB.els[id],T); }); if(TB.els.lotte) TB.els.lotte.classList.add('mtmhinten'); ['peppio','niklas','hexe','ball'].forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); });
+      if(TB.hexeHalt) efArm('fwd'); if(TB.ballOn) mtmBallAuf(0); }); }
+  if(TB.els.ball&&sc.ballOn){ TB.ballOn=true; }
+  if(TB.els.gard) A.insertBefore(TB.els.gard,A.children[1]||null);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(['peppio','niklas','mila'].includes(id)){ sqs(b); mtmHops(id,8); bubble(rnd(['hihi!','hallo!','juhu!']),x,y-u*12,3.2,'#fff0d8'); chimeAt([659,784],x); return true; }
+  if(id==='lotte'){ sqs(b); b.dataset.mood='laugh'; bubble('hallo!',x,y-u*20,3.2,'#fff6c8'); return true; }
+  if(id==='tuch'){ mtmWelle(.35,900,4); return true; }
+  if(id==='ball'){ sqs(b); mtmBoing(x,2); return true; }
+  if(id==='kissen'){ sqs(b); glitterBurst(x,y,10,10); chimeAt([988,1318],x); return true; }
+  if(/^s\d$/.test(id)){ sqs(b); glitterBurst(x,y,8,8); chimeAt([1047+(+id.slice(1))*110],x); return true; }
+  if(id==='gard'||id==='tisch'||id==='mantel'){ sqs(b); chimeAt([523],x); return true; }
+  return false; },
+ sc:[
+ /* 1 – the cloakroom: every child has a hook with a picture – Ehfje's has a unicorn; drag her coat there (drag). Lotte comes:
+    "Guten Morgen, Ehfje! Schön, dass du da bist." Papa: "Tschüss, mein Schatz! Ich hole dich nach dem Mittagessen ab." */
+ {set:'mtmflur', dark:0, u:[90,82,10], ef:[47,66,27,'st'], papa:[66,57,27], lotte:[118,57,25], gard:[24,47,70],
+  p:[['mantel','MTMMANTEL',53,69,10,'mtmmt']],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',lom:'happy',loa:'dn',halt:0},
+  enter(){ onPh('Kita-Tag',()=>{ mood('hexe','laugh'); efArm('up'); chime([659,784,988]); bLater(()=>efArm('fwd'),900); });
+    onPh('eigenen Haken',()=>{ const G=TB.els.gard; sqs(G); glitterBurst(...relEl(G,[.5,.2]),10,12); });
+    onPh('hatte ein Einhorn',()=>{ const H=TB.els.haken, G=TB.els.gard; const [x,y]=relEl(G,[.89,.1]); glitterBurst(x,y,14,12); chimeAt([988,1318],x); dingRing(x,y,vu()*6,'#e8b0ff'); uniHop(); });
+    onPh('Zieh',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); const H=TB.els.haken; if(H) H.classList.add('glow'); },
+  a:{t:'drag',ids:['mantel'],to:'haken',w:'MANTEL'},
+  h:'Zieh den Mantel zu dem Haken mit dem Einhorn!',
+  s:'Heute war Kita-Tag! Papa brachte Ehfje in die Kita. In der Garderobe hatte jedes Kind einen eigenen Haken mit einem Bild. Ehfjes Haken hatte ein Einhorn. Zieh Ehfjes Mantel an ihren Haken!',
+  item(id,b){ const H=TB.els.haken; if(H) H.classList.remove('glow'); b.classList.add('mtmhaengt'); efArm('dn'); mood('hexe','laugh'); uniHop(); },
+  done(){ efArm('dn'); mood('hexe','happy'); },
+  d:[()=>{ onPh('Da kam Lotte',()=>{ zhsHin('lotte',84,57,1800); mtmSchritt(innerWidth*.8,5); },'d1');
+       talk('lotte','Guten Morgen','Papa gab','d1'); onPh('Guten Morgen',()=>{ famArm('lotte','up'); mood('lotte','laugh'); mood('hexe','smile'); },'d1');
+       onPh('Schön, dass du da bist',()=>{ famArm('lotte','dn'); hearts(...relEl(TB.els.lotte,[.5,.12]),2); },'d1');
+       onPh('Papa gab',()=>{ const P=TB.els.papa; famArm('papa','hug'); efArm('hug'); hearts(...relEl(TB.els.hexe,[.6,.18]),3); chime([659,784]); },'d1');
+       talk('papa','Tschüss','ab.','d1'); onPh('Tschüss, mein Schatz',()=>{ famArm('papa','up'); efArm('dn'); mood('papa','happy'); },'d1');
+       onPh('Mittagessen ab',()=>{ famArm('papa','dn'); },'d1'); },
+     'Da kam Lotte, die Erzieherin. Guten Morgen, Ehfje! Schön, dass du da bist. Papa gab Ehfje einen Kuss. Tschüss, mein Schatz! Ich hole dich nach dem Mittagessen ab.',
+     ()=>{ onPh('winkte Papa',()=>{ efArm('up'); mood('hexe','smile'); famArm('papa','up'); bLater(()=>{ zhsHin('papa',125,57,2200); mtmSchritt(innerWidth*.7,6); },500); },'d2');
+       onPh('Gruppenraum',()=>{ efArm('dn'); mood('hexe','happy'); zhsHin('hexe',-15,66,2200); },'d2');
+       onPh('Peppio, Niklas und Mila',()=>{ chime([784,988,1175]); },'d2'); },
+     'Ehfje winkte Papa. Dann lief sie in den Gruppenraum. Da waren schon Peppio, Niklas und Mila.', 600]},
+
+ /* 2 – the Morgenkreis: everybody runs to the carpet; Ehfje stays at the painting table ("Ich male lieber"). Lotte: "Das ist in Ordnung.
+    Du kannst erst mal zugucken." Tap the children (tapall): the group claps each name in syllables – Pep-pi-o, Nik-las, Mi-la – then
+    "Eh-fje!"; the unicorn cushion next to Lotte stays free for her, "auch wenn du heute lieber malst". */
+ {set:'mtmraum', dark:0, u:[24,62,9], ef:[12,63,25,'st'], lotte:[86,61,25],
+  kids:[['peppio',46,71,23],['mila',60,69,23],['niklas',73,71,23]],
+  p:[['teppich','MTMTEPPICH',62,88,74,'mtmtp'],['kissen','MTMKISSEN',78,89,8,'mtmks'],['tisch','MTMTISCH',13,78,30,'mtmtisch']],
+  front:['tisch'],
+  st:{efm:'smile',efa:'dn',lom:'happy',loa:'dn',peppioM:'happy',milaM:'happy',niklasM:'smile'},
+  enter(){ onPh('kleine Glocke',()=>{ famArm('lotte','up'); mtmGlocke(innerWidth*.86); const [x,y]=relEl(TB.els.lotte,[.78,.12]); glitterBurst(x,y,10,10); });
+    talk('lotte','Morgenkreis','Alle Kinder'); onPh('Morgenkreis',()=>{ famArm('lotte','dn'); mood('lotte','laugh'); });
+    onPh('liefen auf den bunten Teppich',()=>{ ['peppio','mila','niklas'].forEach((id,i)=>bLater(()=>{ mtmHops(id,10); mood(id,'happy'); },i*200)); mtmSchritt(innerWidth*.6,6); });
+    onPh('Nur Ehfje',()=>{ mood('hexe','oh'); }); talk('hexe','Ich male lieber','sagte sie'); onPh('Ich male lieber',()=>{ mood('hexe','smile'); efArm('fwd'); });
+    talk('lotte','Das ist in Ordnung','Tipp die'); onPh('in Ordnung',()=>{ mood('lotte','smile'); efArm('dn'); }); onPh('erst mal zugucken',()=>{ mood('lotte','happy'); mood('hexe','smile'); });
+    onPh('unsere Namen',()=>{ mtmKlatschen(innerWidth*.6,3); ['peppio','mila','niklas'].forEach(mtmKlatschAnim); });
+    onPh('Tipp die',()=>{ mood('lotte','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'tapall',ids:['peppio','niklas','mila'],w:'HAND'},
+  x:[['w1','Pep – pi – o!'],['w2','Nik – las!'],['w3','Mi – la!']],
+  h:'Tipp die Kinder auf dem Teppich an!',
+  s:'Lotte läutete die kleine Glocke. Morgenkreis! Alle Kinder liefen auf den bunten Teppich. Nur Ehfje blieb am Maltisch. Ich male lieber, sagte sie. Das ist in Ordnung, sagte Lotte. Du kannst erst mal zugucken. Wir klatschen jetzt unsere Namen. Tipp die Kinder an!',
+  item(id,b){ const k=['peppio','niklas','mila'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1)));
+    mtmNamen(id,[['Pep','pi','o'],['Nik','las'],['Mi','la']][k],['#d8ffd0','#d8e8ff','#ffe0f0'][k]); mood(id,'proud'); bLater(()=>mood(id,'happy'),1800);
+    if(k===2) mood('hexe','smile'); },
+  done(){ mood('lotte','happy'); },
+  d:[()=>{ talk('lotte','Und wer fehlt','fragte Lotte','d1'); onPh('Und wer fehlt',()=>{ famArm('lotte','wide'); mood('lotte','oh'); },'d1');
+       onPh('riefen alle',()=>{ ['peppio','mila','niklas'].forEach(id=>{ mtmArm(id,'up'); mood(id,'happy'); mtmHops(id,10); }); famArm('lotte','dn'); mood('lotte','laugh'); bubble('Ehfje!',...relEl(TB.els.mila,[.5,-.1]),3.6,'#ffe8f8'); },'d1');
+       onPh('klatschten sie',()=>{ ['peppio','mila','niklas'].forEach(id=>mtmArm(id,'dn')); },'d1');
+       onPh('Eh – fje',()=>{ const [x,y]=relEl(TB.els.hexe,[.5,-.04]), u=vu(); ['Eh','fje'].forEach((s,i)=>bLater(()=>{ bubble(s,x+(i-.5)*u*7,y,3.6,'#f0e0ff'); mtmKlatschen(innerWidth*.6,1); ['peppio','mila','niklas','lotte'].forEach(mtmKlatschAnim); },i*450)); },'d1');
+       onPh('guckte von ihrem Bild hoch',()=>{ mood('hexe','oh'); sqs(TB.els.hexe); },'d1');
+       onPh('ein bisschen lächeln',()=>{ mood('hexe','happy'); glitterBurst(...relEl(TB.els.hexe,[.5,.3]),10,10); chime([784,988]); },'d1'); },
+     'Und wer fehlt noch? fragte Lotte. Ehfje! riefen alle. Und dann klatschten sie: Eh – fje! Ehfje guckte von ihrem Bild hoch. Sie musste ein bisschen lächeln.',
+     ()=>{ onPh('Kissen mit einem Einhorn',()=>{ const K=TB.els.kissen; sqs(K); const [x,y]=ctr(K); glitterBurst(x,y,14,12); dingRing(x,y,vu()*6,'#ffc0e8'); chimeAt([988,1318],x); },'d2');
+       talk('lotte','Das ist dein Platz','sagte Lotte','d2'); talk('lotte','Er bleibt',null,'d2'); onPh('Das ist dein Platz',()=>{ famArm('lotte','up'); mood('lotte','happy'); },'d2');
+       onPh('bleibt für dich frei',()=>{ famArm('lotte','dn'); mood('hexe','smile'); hearts(...relEl(TB.els.kissen,[.5,0]),2); },'d2');
+       onPh('lieber malst',()=>{ efArm('fwd'); mood('hexe','happy'); uniHop(); },'d2'); },
+     'Neben Lotte lag ein Kissen mit einem Einhorn darauf. Das ist dein Platz, sagte Lotte. Er bleibt für dich frei. Auch wenn du heute lieber malst.', 700]},
+
+ /* 3 – the big rainbow Schwungtuch: everybody holds a handle, one stays free. Wave it (mtmtuch, 4 waves): the ball hops – and on the
+    2nd and 4th wave it rolls out through the free gap, straight to Ehfje (the 1st time she rolls it back). */
+ {set:'mtmraum', dark:0, u:[24,62,9], ef:[12,63,25,'st'], lotte:[60,50,25],
+  kids:[['peppio',30,70,23],['mila',40,62,23],['niklas',86,70,23]],
+  p:[['tisch','MTMTISCH',13,78,30,'mtmtisch'],['ball','MTMBALL',57,60,6,'mtmball']],
+  tuch:[58,74,74], front:['tisch'],
+  st:{efm:'smile',efa:'dn',lom:'happy',loa:'dn',peppioM:'happy',milaM:'happy',niklasM:'happy',halt:0},
+  enter(){ const T=TB.els.tuch, B=TB.els.ball; T.style.opacity=0; B.style.opacity=0;
+    onPh('das große Schwungtuch',()=>{ T.style.transition='opacity .8s'; T.style.opacity=1; mtmWelle(.25,900,0); mtmWusch(innerWidth*.6,1); chime([523,659,784,1047]); });
+    onPh('bunt wie ein Regenbogen',()=>{ const [x,y]=mtmTuchPx(null); glitterBurst(x,y,22,24); mood('hexe','oh'); });
+    onPh('an den Griffen fest',()=>{ ['peppio','mila','niklas'].forEach(id=>{ mtmHops(id,6); mood(id,'happy'); }); });
+    onPh('Nur ein Griff blieb frei',()=>{ const G=TB.els.tuch.querySelector('.mtmgr.frei'); if(G) G.classList.add('blink'); const [x,y]=mtmTuchPx(MTMHALT.frei); dingRing(x,y,vu()*5,'#fff'); chimeAt([1318],x); });
+    onPh('legte einen Ball',()=>{ B.style.transition='opacity .4s'; B.style.opacity=1; TB.ballOn=true; mtmBallAuf(8); bLater(()=>{ mtmBallAuf(0); mtmBoing(innerWidth*.58,0); sqs(B); },300); });
+    talk('lotte','Und jetzt alle','Wisch'); onPh('hoch und runter',()=>{ mtmWelle(.3,900,3); mood('lotte','laugh'); }); },
+  ready(){ efReady(); const T=TB.els.tuch, B=TB.els.ball; T.style.opacity=1; B.style.opacity=1; TB.ballOn=true; mtmBallAuf(0); mood('hexe','oh'); },
+  a:{t:'mtmtuch',n:4,len:8,ms:1300,w:'WELLE'},
+  x:[['w2','Hoppla! Der Ball!'],['w4','Schon wieder!']],
+  h:'Wisch mit dem Finger hoch und runter, dann fliegt das Tuch!',
+  s:'Dann holte Lotte das große Schwungtuch. Es war bunt wie ein Regenbogen! Alle Kinder hielten es an den Griffen fest. Nur ein Griff blieb frei. Lotte legte einen Ball auf das Tuch. Und jetzt alle: hoch und runter! Wisch mit dem Finger hoch und runter!',
+  wave(k){ const u=vu(); mtmWelle(.42+k*.04,1100,6+k*2,null); ['peppio','mila','niklas'].forEach(id=>mood(id,'happy'));
+    if(k===2||k===4){ bLater(()=>{ if(!TB.autoing) say(TB.n('w'+k)); mood('lotte','oh'); ['peppio','mila','niklas'].forEach(id=>mood(id,'oh'));
+        mtmBallRaus(22,87,()=>{ mood('hexe','oh'); sqs(TB.els.hexe); bubble('!',...relEl(TB.els.hexe,[.6,0]),3.4,'#fff'); }); },650); }
+    if(k===3){ /* Ehfje rolls it back */ const B=TB.els.ball; efArm('fwd'); mood('hexe','happy'); B.getAnimations().forEach(q=>q.cancel());
+      const [x,y]=wpos(...mtmTuchPx(null)); mtmRoll(innerWidth*.3,700); mtmFlug(B,x,y-2.6,700,10,540,()=>{ TB.ballOn=true; mtmBallAuf(0); mtmBoing(innerWidth*.58,1); ['peppio','mila','niklas'].forEach(id=>mood(id,'happy')); mood('lotte','happy'); }); } },
+  done(){ mood('lotte','smile'); },
+  d:[()=>{ onPh('Hui',()=>{ mtmWelle(.5,1100,0); },'d1'); onPh('immer wieder',()=>{ const G=TB.els.tuch.querySelector('.mtmgr.frei'); if(G) G.classList.add('blink'); },'d1');
+       onPh('Genau zu Ehfje',()=>{ const B=TB.els.ball; sqs(B); mtmBoing(ctr(B)[0],2); mood('hexe','laugh'); uniHop(); },'d1'); },
+     'Hui! Das Tuch flog hoch und runter. Aber der Ball rollte immer wieder an der freien Stelle hinaus. Und wohin rollte er? Genau zu Ehfje!',
+     ()=>{ onPh('hob den Ball auf',()=>{ const B=TB.els.ball, [x,y]=wpos(...relEl(TB.els.hexe,[.66,.66])); mtmFlug(B,x,y,500,6,90,()=>{ sqs(B); efArm('hug'); }); },'d2');
+       onPh('schaute auf den Ball',()=>{ mood('hexe','oh'); },'d2');
+       onPh('auf den freien Griff',()=>{ const [x,y]=mtmTuchPx(MTMHALT.frei); dingRing(x,y,vu()*5,'#fff'); glitterBurst(x,y,10,10); chimeAt([1318],x); },'d2');
+       onPh('lachenden Kinder',()=>{ ['peppio','mila','niklas'].forEach((id,i)=>bLater(()=>{ mood(id,'happy'); mtmHops(id,6); },i*180)); mood('lotte','happy'); mood('hexe','smile'); },'d2'); },
+     'Ehfje hob den Ball auf. Sie schaute auf den Ball. Und auf den freien Griff. Und auf die lachenden Kinder.', 700]},
+
+ /* 4 – Mila: "Willst du mitmachen? Da ist noch ein Griff frei." Ehfje thinks – her decision: "Ja! Aber nur, wenn ich den Ball aufs Tuch
+    werfen darf!" – "Abgemacht!" Pull the ball back and let go (swing): bull's-eye in the middle of the cloth; she takes the free handle. */
+ {set:'mtmraum', dark:0, u:[24,62,9], ef:[12,63,25,'st'], lotte:[60,50,25],
+  kids:[['peppio',30,70,23],['mila',40,62,23],['niklas',86,70,23]],
+  p:[['tisch','MTMTISCH',13,78,30,'mtmtisch'],['ball','MTMBALL',22,70,6,'mtmball']],
+  tuch:[58,74,74], front:['tisch','ball'],
+  st:{efm:'smile',efa:'hug',lom:'smile',loa:'dn',peppioM:'happy',milaM:'smile',niklasM:'happy',halt:0},
+  enter(){ talk('mila','Willst du','Ehfje überlegte'); onPh('Willst du mitmachen',()=>{ mood('mila','happy'); mtmHops('mila',6); });
+    onPh('noch ein Griff frei',()=>{ const [x,y]=mtmTuchPx(MTMHALT.frei); dingRing(x,y,vu()*5,'#fff'); chimeAt([1318],x); });
+    onPh('Ehfje überlegte',()=>{ mood('hexe','oh'); bubble('…',...relEl(TB.els.hexe,[.65,0]),3.2,'#fff'); });
+    talk('hexe','Ja!','Abgemacht'); onPh('Ja!',()=>{ mood('hexe','laugh'); efArm('up'); ['peppio','mila','niklas'].forEach(id=>mood(id,'happy')); });
+    onPh('Aber nur',()=>{ efArm('hug'); mood('hexe','grin'); }); onPh('werfen darf',()=>{ mood('lotte','laugh'); });
+    talk('lotte','Abgemacht','Zieh'); onPh('Abgemacht',()=>{ famArm('lotte','up'); mtmJubel(innerWidth*.5); ['peppio','mila','niklas'].forEach(id=>{ mtmArm(id,'up'); mtmHops(id,8); }); bLater(()=>{ famArm('lotte','dn'); ['peppio','mila','niklas'].forEach(id=>mtmArm(id,'dn')); },900); });
+    onPh('Zieh den Ball',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'swing',id:'ball',to:'tuch',at:[.5,.5],min:6,max:18,lift:22,ms:1000,w:'BALL'},
+  h:'Zieh den Ball nach hinten und lass ihn los!',
+  s:'Willst du mitmachen? fragte Mila. Da ist noch ein Griff frei. Ehfje überlegte. Dann sagte sie: Ja! Aber nur, wenn ich den Ball aufs Tuch werfen darf! Abgemacht! sagte Lotte. Zieh den Ball zurück und lass los!',
+  flung(){ efArm('up'); mood('hexe','laugh'); },
+  landed(){ const B=TB.els.ball; B.getAnimations().forEach(q=>q.cancel()); B.style.rotate='0deg'; TB.ballOn=true; mtmBallAuf(0); sqs(B); mtmPlopp(ctr(B)[0]); mtmWelle(.2,700,4);
+    const [x,y]=ctr(B); glitterBurst(x,y,20,20); mtmJubel(x); ['peppio','mila','niklas'].forEach(id=>{ mood(id,'happy'); mtmHops(id,10); mtmArm(id,'up'); }); mood('lotte','laugh'); },
+  done(){ const B=TB.els.ball; if(B&&!TB.ballOn){ B.getAnimations().forEach(q=>q.cancel()); TB.ballOn=true; mtmBallAuf(0); } },
+  d:[()=>{ onPh('Treffer',()=>{ const B=TB.els.ball; sqs(B); glitterBurst(...ctr(B),14,14); chime([784,988,1175]); },'d1');
+       onPh('genau in der Mitte',()=>{ ['peppio','mila','niklas'].forEach(id=>mtmArm(id,'dn')); },'d1');
+       onPh('Alle jubelten',()=>{ mtmJubel(innerWidth*.5); ['peppio','mila','niklas'].forEach((id,i)=>bLater(()=>mtmHops(id,10),i*150)); },'d1');
+       onPh('nahm den freien Griff',()=>{ const E=TB.els.hexe, [x,y]=mtmTuchPx(MTMHALT.frei), r=E.getBoundingClientRect(), [wx,wy]=wpos(x,y-(.6-.5)*r.height);
+         efArm('dn'); mtmSchritt(innerWidth*.2,4); mtmFlug(E,wx,wy,1300,4,0,()=>{ TB.hexeHalt=true; TST.halt=1; efArm('fwd'); mood('hexe','laugh'); TB.act.appendChild(E); const G=TB.els.tuch.querySelector('.mtmgr.frei'); if(G){ G.classList.remove('blink'); G.classList.add('besetzt'); } glitterBurst(x,y,12,12); chimeAt([1047,1318],x); }); },'d1'); },
+     'Treffer! Der Ball landete genau in der Mitte. Alle jubelten. Und Ehfje nahm den freien Griff in die Hand.',
+     ()=>{ onPh('ganz rund',()=>{ mtmWelle(.3,1000,3); hearts(innerWidth*.55,innerHeight*.5,4); },'d2'); onPh('Kein Griff',()=>{ mood('lotte','happy'); uniHop(); },'d2'); },
+     'Jetzt war das Tuch ganz rund. Kein Griff war mehr frei.', 600]},
+
+ /* 5 – all at the same time: Lotte counts "Eins, zwei, drei, hoch!"; tap in time (beat): the cloth flies up, the ball higher every time
+    – and it stays on, now that every handle is held. "Zusammen geht es viel höher!" Then: "Pilz!" – everybody under the cloth. */
+ {set:'mtmraum', dark:0, u:[14,60,9], ef:[30,72,25,'st'], lotte:[60,50,25],
+  kids:[['peppio',30,70,23],['mila',40,62,23],['niklas',86,70,23]],
+  p:[['tisch','MTMTISCH',9,78,24,'mtmtisch'],['ball','MTMBALL',57,60,6,'mtmball']],
+  tuch:[58,74,74], ballOn:1,
+  st:{efm:'happy',efa:'fwd',lom:'happy',loa:'dn',peppioM:'happy',milaM:'happy',niklasM:'happy',halt:1},
+  enter(){ talk('lotte','Jetzt machen','Tipp im'); onPh('alle gleichzeitig',()=>{ mood('lotte','laugh'); famArm('lotte','up'); bLater(()=>famArm('lotte','dn'),700); });
+    onPh('Eins',()=>{ mtmWelle(.12,500,1); }); onPh('zwei',()=>{ mtmWelle(.16,500,1); }); onPh('drei',()=>{ mtmWelle(.2,500,2); }); onPh('hoch!',()=>{ mtmWelle(.6,1000,10); mtmJubel(innerWidth*.5); });
+    onPh('Tipp im Takt',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); TB.ballOn=true; mtmBallAuf(0); efArm('fwd'); },
+  a:{t:'beat',n:5,ms:900,win:240,at:['tuch',.5,.62],wait:700,w:'PILZ'},
+  h:'Tipp immer dann, wenn der Kreis leuchtet! Hoch!',
+  s:'Jetzt machen wir es alle gleichzeitig, sagte Lotte. Eins, zwei, drei, hoch! Tipp im Takt, dann fliegt das Tuch!',
+  beat(i){ mtmWelle(.08,420,0); tock(false); },
+  beatStep(k,on){ mtmWelle(.5+k*.12,880,8+k*5); const [x,y]=mtmTuchPx(null); bubble('hoch!',x+(k%2?1:-1)*vu()*12,y-vu()*8,3.2,'#fff6c8'); ['peppio','mila','niklas'].forEach(id=>mood(id,'happy')); mood('hexe',k%2?'laugh':'happy'); if(k>=3) uniHop(); },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ onPh('höher und höher',()=>{ mtmWelle(1,1400,30); },'d1'); onPh('Decke',()=>{ const B=TB.els.ball; glitterBurst(...ctr(B),12,12); chimeAt([1568,2093],ctr(B)[0]); },'d1');
+       onPh('fiel nicht mehr hinaus',()=>{ mtmWelle(.5,1000,8); },'d1'); onPh('gut festgehalten',()=>{ ['peppio','mila','niklas','lotte'].forEach(id=>mood(id,'happy')); hearts(innerWidth*.55,innerHeight*.55,4); },'d1');
+       talk('hexe','Zusammen geht','rief Ehfje','d1'); onPh('Zusammen geht',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,.1]),14,14); chime([784,988,1175,1568]); bLater(()=>efArm('fwd'),900); },'d1'); },
+     'Der Ball flog höher und höher, fast bis an die Decke! Und er fiel nicht mehr hinaus, denn jetzt war das Tuch überall gut festgehalten. Zusammen geht es viel höher! rief Ehfje.',
+     ()=>{ talk('lotte','Und jetzt','rief Lotte','d2'); onPh('Pilz',()=>{ mood('lotte','laugh'); const B=TB.els.ball; TB.ballOn=false; B.style.transition='opacity .5s'; B.style.opacity=0; },'d2');
+       onPh('ganz hoch',()=>{ const t0=now(), sc=TB.sc, step=()=>{ if(!TB||TB.sc!==sc) return; const t=Math.min(1,(now()-t0)/1400); mtmTuchSet(Math.sin(t*Math.PI/2)*1.5); if(t<1) requestAnimationFrame(step); }; requestAnimationFrame(step);
+         mtmWusch(innerWidth*.55,1); ['peppio','mila','niklas','lotte','hexe'].forEach(id=>mtmArm(id,'up')); },'d2');
+       onPh('liefen darunter',()=>{ const [cx,cy]=wpos(...mtmTuchPx(null)); ['peppio','mila','niklas','lotte','hexe'].forEach((id,i)=>{ const E=TB.els[id]; if(!E) return; mtmFlug(E,cx+(i-2)*4,parseFloat(E.style.top),900,3,0); bLater(()=>{ E.style.transition='opacity .6s'; E.style.opacity=.0; },700); }); mtmSchritt(innerWidth*.55,6); },'d2');
+       onPh('Plopp',()=>{ mtmPlopp(innerWidth*.55); const t0=now(), sc=TB.sc, step=()=>{ if(!TB||TB.sc!==sc) return; const t=Math.min(1,(now()-t0)/700); mtmTuchSet(1.5-t*.6); if(t<1) requestAnimationFrame(step); }; requestAnimationFrame(step); },'d2');
+       onPh('bunten Zelt',()=>{ const [x,y]=mtmTuchPx(null); glitterBurst(x,y+vu()*14,24,24); chime([659,784,988,1318]); uniHop(); },'d2'); },
+     'Und jetzt: Pilz! rief Lotte. Alle hoben das Tuch ganz hoch, liefen darunter und setzten sich hin. Plopp! Da waren sie in einem bunten Zelt.', 700]},
+
+ /* 6 – inside the tent: "Ehfje, hast du eine Idee, was wir hier drin machen können?" – "Wir machen einen Zauberhimmel! Jeder bekommt
+    einen Stern." Tap the stars (tapall), each one lights up for one child; her spell makes them all sparkle – this time everybody joins in
+    with Ehfje's idea. */
+ {set:'mtmzelt', dark:0, u:[94,64,9], ef:[50,90,27,'st'], lotte:[86,80,25],
+  kids:[['peppio',16,93,25],['mila',33,92,25],['niklas',68,92,25]],
+  p:[['s0','MTMST0',16,42,8,'mtmst'],['s1','MTMST1',32,33,8,'mtmst'],['s2','MTMST2',50,29,8,'mtmst'],['s3','MTMST3',68,33,8,'mtmst'],['s4','MTMST4',84,42,8,'mtmst']],
+  st:{efm:'happy',efa:'dn',lom:'happy',loa:'dn',peppioM:'happy',milaM:'happy',niklasM:'happy',halt:0},
+  enter(){ ['s0','s1','s2','s3','s4'].forEach(id=>TB.els[id].classList.add('aus'));
+    onPh('ganz still und bunt',()=>{ ['peppio','mila','niklas'].forEach(id=>mood(id,'oh')); mood('hexe','oh'); });
+    talk('lotte','Ehfje, hast du','fragte Lotte'); onPh('eine Idee',()=>{ mood('lotte','happy'); famArm('lotte','up'); bLater(()=>famArm('lotte','dn'),800); });
+    onPh('Ehfje nickte',()=>{ mood('hexe','laugh'); mtmHops('hexe',6); });
+    talk('hexe','Wir machen','Tipp die'); onPh('Zauberhimmel',()=>{ efArm('up'); efSpell(14); ['peppio','mila','niklas'].forEach(id=>mood(id,'happy')); });
+    onPh('einen Stern',()=>{ ['s0','s1','s2','s3','s4'].forEach((id,i)=>bLater(()=>{ const S=TB.els[id]; S.classList.add('da'); sqs(S); chimeAt([784+i*120],ctr(S)[0]); },i*160)); efArm('dn'); }); },
+  ready(){ efReady(); ['s0','s1','s2','s3','s4'].forEach(id=>TB.els[id].classList.add('da')); TB.sk=0; },
+  a:{t:'tapall',ids:['s0','s1','s2','s3','s4'],w:'STERN'},
+  h:'Tipp die Sterne an!',
+  s:'Unter dem Tuch war es ganz still und bunt. Ehfje, hast du eine Idee, was wir hier drin machen können? fragte Lotte. Ehfje nickte. Wir machen einen Zauberhimmel! Jeder bekommt einen Stern. Tipp die Sterne an!',
+  item(id,b){ const k=+id.slice(1), who=['peppio','mila','hexe','niklas','lotte'][k], u=vu(); b.classList.remove('aus'); b.classList.add('an'); const [x,y]=ctr(b); glitterBurst(x,y,16,14);
+    const W=TB.els[who]; if(W){ const [wx,wy]=relEl(W,[.5,.2]); fxAdd({k:'spark',x,y,vx:(wx-x)*.9,vy:(wy-y)*.9,life:1,s:1.6,c:MTMSC[k]}); bLater(()=>{ mood(who,who==='lotte'?'laugh':who==='hexe'?'laugh':'proud'); if(who!=='lotte'&&who!=='hexe') mtmHops(who,6); },400); } },
+  done(){ mood('hexe','happy'); },
+  d:[()=>{ talk('hexe','Kribbel','Da funkelten','d1'); onPh('Kribbel',()=>{ efArm('up'); efSpell(28); mood('hexe','laugh'); },'d1');
+       onPh('Da funkelten',()=>{ efArm('dn'); ['s0','s1','s2','s3','s4'].forEach((id,i)=>bLater(()=>{ const S=TB.els[id]; S.classList.add('funkel'); glitterBurst(...ctr(S),14,12); chimeAt([1047+i*130],ctr(S)[0]); },i*180)); },'d1');
+       onPh('staunten',()=>{ ['peppio','mila','niklas'].forEach(id=>mood(id,'oh')); mood('lotte','oh'); },'d1');
+       onPh('Peppio summte',()=>{ mood('peppio','happy'); mtmHops('peppio',5); chime([523,587,659]); },'d1');
+       onPh('Niklas zählte',()=>{ mood('niklas','happy'); const N=TB.els.niklas; if(N) N.dataset.arm='point'; bLater(()=>{ if(TB.els.niklas) TB.els.niklas.dataset.arm='dn'; },1200); },'d1');
+       onPh('Mila lachte',()=>{ mood('mila','happy'); mtmHops('mila',8); famGiggle(ctr(TB.els.mila)[0],3); },'d1'); },
+     'Kribbel, krabbel, bunter Schein – im Zelt soll es wie im Himmel sein! Da funkelten alle Sterne. Die Kinder staunten. Peppio summte leise, Niklas zählte die Sterne, und Mila lachte.',
+     ()=>{ onPh('weißt du was',()=>{ mood('hexe','oh'); },'d2');
+       onPh('bei Ehfjes Idee mit',()=>{ ['peppio','mila','niklas'].forEach(id=>{ mtmArm(id,'up'); mood(id,'happy'); mtmHops(id,8); }); mood('hexe','laugh'); efArm('up'); hearts(innerWidth*.5,innerHeight*.45,6); chime([784,988,1175,1568]); },'d2'); },
+     'Und weißt du was? Diesmal machten alle bei Ehfjes Idee mit.', 800]},
+
+ /* 7 – pick-up: Papa comes; Ehfje runs to him: "Ich hab beim Schwungtuch mitgemacht! Und alle haben bei meinem Zauberhimmel mitgemacht!"
+    Wave goodbye (rock on an invisible zone, w2 "Tschüss, Ehfje!", w3 "Bis morgen!"). "Machst du morgen wieder mit?" – "Manchmal. Und
+    manchmal male ich lieber." – "Beides ist gut." The unicorn cushion always stays free for her. */
+ {set:'mtmflur', dark:0, u:[90,82,10], ef:[56,66,27,'st'], papa:[118,57,27], lotte:[9,57,24], gard:[24,47,70],
+  kids:[['mila',21,70,22],['peppio',31,71,22],['niklas',41,70,22]],
+  p:[['mantel','MTMMANTEL',0,0,10,'mtmmt mtmhaengt'],['wink','💫',70,52,30,'mtmwink']],
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',lom:'happy',loa:'dn',peppioM:'happy',milaM:'happy',niklasM:'happy',halt:0},
+  enter(){ const M=TB.els.mantel, H=TB.els.haken; if(M&&H){ putAt(M,...ctr(H)); }
+    onPh('kam Papa',()=>{ zhsHin('papa',78,57,2000); mtmSchritt(innerWidth*.8,6); chime([523,659,784]); });
+    onPh('rannte zu ihm',()=>{ mood('hexe','laugh'); zhsHin('hexe',62,66,900); bLater(()=>{ efArm('hug'); famArm('papa','hug'); hearts(...relEl(TB.els.hexe,[.6,.15]),3); },900); });
+    talk('hexe','Papa, ich hab','Wink'); onPh('Papa, ich hab',()=>{ efArm('up'); famArm('papa','dn'); mood('papa','oh'); });
+    onPh('beim Schwungtuch',()=>{ mood('papa','happy'); }); onPh('Zauberhimmel',()=>{ efSpell(10); mood('papa','laugh'); });
+    onPh('Wink',()=>{ efArm('dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); zhsDa('papa',78,57); zhsDa('hexe',62,66); const M=TB.els.mantel, H=TB.els.haken; if(M&&H) putAt(M,...ctr(H)); },
+  a:{t:'rock',id:'wink',n:3,len:6,gap:500,nofoam:1,wait:900,w:'PAPA'},
+  x:[['w2','Tschüss, Ehfje!'],['w3','Bis morgen!']],
+  h:'Wisch mit dem Finger hin und her, dann winkt Ehfje!',
+  s:'Nach dem Mittagessen kam Papa. Ehfje rannte zu ihm. Papa, ich hab beim Schwungtuch mitgemacht! Und alle haben bei meinem Zauberhimmel mitgemacht! Wink deinen Freunden zum Abschied, hin und her!',
+  rocking(l){ const E=TB.els.hexe; if(E&&Math.abs(l)>.2) efArm('up'); },
+  rockStep(k){ efArm('up'); mood('hexe','laugh'); bLater(()=>efArm('dn'),900); const who=[['mila','peppio'],['niklas','lotte'],['mila','peppio','niklas','lotte']][k-1];
+    who.forEach(id=>{ mtmArm(id,'up'); mood(id,id==='lotte'?'laugh':'happy'); mtmHops(id,6); bLater(()=>mtmArm(id,'dn'),900); }); chime([784+k*110]); },
+  done(){ efArm('dn'); mood('hexe','happy'); },
+  d:[()=>{ talk('papa','Machst du','Ehfje überlegte','d1'); onPh('Machst du morgen',()=>{ mood('papa','smile'); },'d1');
+       onPh('Ehfje überlegte',()=>{ mood('hexe','oh'); bubble('…',...relEl(TB.els.hexe,[.65,0]),3.2,'#fff'); },'d1');
+       talk('hexe','Manchmal','Papa lachte','d1'); onPh('Manchmal.',()=>{ mood('hexe','smile'); },'d1'); onPh('male ich lieber',()=>{ mood('hexe','happy'); efArm('fwd'); },'d1');
+       onPh('Papa lachte',()=>{ mood('papa','laugh'); efArm('dn'); },'d1');
+       talk('papa','Beides ist gut',null,'d1'); onPh('Beides ist gut',()=>{ famArm('papa','wide'); hearts(...relEl(TB.els.papa,[.5,.15]),2); },'d1');
+       onPh('Allein spielen',()=>{ mood('hexe','smile'); },'d1');
+       onPh('zusammen spielen ist auch schön',()=>{ famArm('papa','hug'); efArm('hug'); hearts(...relEl(TB.els.hexe,[.6,.18]),4); chime([784,988,1175]); },'d1'); },
+     'Machst du morgen wieder mit? fragte Papa. Ehfje überlegte. Manchmal. Und manchmal male ich lieber. Papa lachte. Beides ist gut. Allein spielen ist schön. Und zusammen spielen ist auch schön.',
+     ()=>{ onPh('Einhorn-Kissen',()=>{ uniHop(); glitterBurst(...relEl(TB.els.hexe,[.5,.2]),14,14); },'d2');
+       onPh('immer für Ehfje frei',()=>{ mood('hexe','laugh'); hearts(innerWidth*.5,innerHeight*.4,5); chime([1047,1318,1568,2093]); ['mila','peppio','niklas'].forEach(id=>{ mtmArm(id,'up'); mtmHops(id,6); }); },'d2'); },
+     'Und das Einhorn-Kissen im Morgenkreis? Das bleibt immer für Ehfje frei.', 1800]}
+ ]};
+/*<MITMACHEN*/
 
 
 
@@ -21010,7 +21477,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -21159,6 +21626,13 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:28%;top:60%;width:44%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2 chr wutfc ruhig" data-mood="happy" style="left:57%;top:76%;width:28%"><div class="bb">${wutFauchiSVG()}</div></div>`+
     [[12,14,3],[50,8,2.6],[88,14,3],[30,28,2.2],[60,24,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<WUTART*/
+  if(id==='mitmachen') return `<div class="mtmartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#fffbe8 0,#ffe8b0 50%,#f0b860 100%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:24%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#e2a866,#c48548)"></div>`+
+    `<div class="tp2" style="left:50%;top:66%;width:96%"><svg viewBox="0 0 200 110" style="overflow:visible;display:block;width:100%">${(()=>{ const C=['#ff5a6a','#ffa84a','#ffe25a','#6ad87a','#5ab4ff','#a46af0'], seg=[]; for(let i=0;i<12;i++){ const a0=i*30, a1=a0+30, am=a0+15, [x0,y0]=mtmRim(a0), [x1,y1]=mtmRim(a1), [xm,ym]=mtmRim(am); seg.push({z:Math.sin(am*Math.PI/180),d:`<path d="M100 30 L${x0} ${y0} Q${xm} ${ym} ${x1} ${y1}Z" fill="${C[i%6]}" stroke="rgba(255,255,255,.75)" stroke-width="1"/>`}); } return seg.sort((p,q)=>p.z-q.z).map(s=>s.d).join(''); })()}</svg></div>`+
+    `<div class="tp2" style="left:50%;top:24%;width:12%">${betBallSVG()}</div>`+
+    `<div class="tp2 chr pepc" data-mood="happy" data-arm="up" style="left:14%;top:58%;width:30%"><div class="bb">${peppioSVG()}</div></div>`+
+    `<div class="tp2 chr pepc" data-mood="happy" data-arm="up" style="left:86%;top:58%;width:30%"><div class="bb">${milaSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:50%;top:76%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    [[12,14,3],[50,8,2.6],[88,14,3],[30,30,2.2],[70,30,2.4]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<MITART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -21457,6 +21931,8 @@ regTale2(SNW2);
 regTale2(HRZ2);
 /* Ehfje und der Wutdrache: after the Herzlicht, so the older lines keep their order in voice/clips.tsv */
 regTale2(WUT2);
+/* Ehfje macht mit: after the Wutdrache, so the older lines keep their order in voice/clips.tsv */
+regTale2(MTM2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
