@@ -2508,6 +2508,39 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.wrnfla{filter:drop-shadow(0 .2vh .3vh rgba(0,0,0,.25))}
 .wrnartx .tp2{position:absolute} .wrnartx .eef>.bb{animation:none}
 /*<WARTENCSS*/
+/*TSCHUESSCSS>*/
+/* Ehfje sagt Tschüss (all classes start with "tsu") */
+.tsubl svg,.tsukl svg,.tsukt svg,.tsufh svg,.tsumhz svg{display:block;width:100%;overflow:visible}
+/* a hand in a round close-up bubble */
+.tp2.tsubl{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fffaf4 0,#fde8f0 70%,#f6d0e0 100%);border:.6vh solid #fff;box-shadow:0 .8vh 2vh rgba(120,60,90,.25),inset 0 0 0 .3vh rgba(232,120,160,.35);
+  filter:none;transition:opacity .6s,scale .6s cubic-bezier(.3,1.5,.5,1)}
+.tp2.tsubl.aus{opacity:0;scale:.85} .tp2.tsubl.drauf{scale:.82;z-index:20}
+.tsubl .tsuin{position:absolute;left:14%;top:8%;width:72%}
+.tsubl .tsuhz{opacity:0;transition:opacity .4s} .tsubl.hz .tsuhz{opacity:1}
+.tsubl.mal .tsuhp{stroke-dasharray:1;stroke-dashoffset:1;animation:tsumal 1.2s ease-out forwards} @keyframes tsumal{to{stroke-dashoffset:0}}
+.tsubl .tsuhg{opacity:0;transition:opacity .8s} .tsubl.leucht .tsuhg{opacity:1;animation:tsuhg 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%} @keyframes tsuhg{50%{transform:scale(.85);opacity:.7}}
+.tsubl.leucht .tsuhp{fill-opacity:.8;filter:drop-shadow(0 0 1.2vh rgba(255,120,170,.95))}
+.tsubl.leucht{box-shadow:0 0 3vh 1vh rgba(255,170,210,.8),0 .8vh 2vh rgba(120,60,90,.25)}
+/* Mama outside the window of the group room */
+.tsufen{position:absolute;overflow:hidden;pointer-events:none;border-radius:.4vh}
+.tsufen>i{position:absolute;background:#fff;box-shadow:0 0 .3vh rgba(0,0,0,.12)} .tsufen .tsuv{left:48.5%;top:0;width:3%;height:100%} .tsufen .tsuh{left:0;top:48%;width:100%;height:4%}
+.tsufen .tsumini{transition:left 3s ease-in,opacity 3s ease-in;filter:none} .tsufen .tsumini.weg{left:130%}
+.tsufen .tsumini.wink>.bb{animation:tsuwink .7s ease-in-out infinite;transform-origin:50% 90%} @keyframes tsuwink{50%{transform:rotate(4deg)}}
+/* Mama at work in a thought cloud */
+.tp2.tsugdk{aspect-ratio:200/150;opacity:0;scale:.3;transition:opacity 1s,scale 1.2s cubic-bezier(.3,1.5,.5,1);filter:drop-shadow(0 .6vh 1.4vh rgba(90,70,140,.3))} .tp2.tsugdk.da{opacity:1;scale:1}
+.tsugdk .tsugin{position:absolute;inset:0;border-radius:46% 50% 44% 52%/52% 46% 54% 48%;overflow:hidden;border:.7vh solid #fff;background:#e8f0f8}
+.tsugdk .tsugin>svg{position:absolute;inset:0}
+.tsugdk .tsugin .famma{filter:none} .tsugdk .tsugin .famma>.bb{animation:none}
+.tsugdk>i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 .3vh .6vh rgba(90,70,140,.2)} .tsugdk .tsug1{left:-6%;top:88%;width:9%;aspect-ratio:1} .tsugdk .tsug2{left:-16%;top:104%;width:5%;aspect-ratio:1}
+.tsugdk .tsumhz{opacity:0;transition:opacity .6s} .tsugdk.glow .tsumhz{opacity:1;filter:drop-shadow(0 0 1vh rgba(255,120,170,.95));animation:tsuhpuls 1.2s ease-in-out infinite} @keyframes tsuhpuls{50%{transform:scale(1.2)}}
+.tp2.tsufh{filter:drop-shadow(0 0 1.2vh rgba(255,140,190,.95))}
+/* the blocks and the picture plan */
+.tp2.tsukl{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.2))}
+.tsuplan{position:absolute;translate:-50% -50%;border-radius:1.4vh;background:linear-gradient(180deg,#e8c49a,#d4a874);border:.6vh solid #a8784a;box-shadow:0 .6vh 1.2vh rgba(0,0,0,.18);pointer-events:none}
+.tp2.tsukt{filter:drop-shadow(0 .4vh .5vh rgba(0,0,0,.2));transition:filter .4s} .tsukt .tsuok{opacity:0;transition:opacity .4s;transform-box:fill-box;transform-origin:50% 50%}
+.tp2.tsukt.ok{filter:drop-shadow(0 0 1.2vh rgba(255,226,122,.95))} .tsukt.ok .tsuok{opacity:1;animation:tsuok .5s cubic-bezier(.3,1.8,.5,1)} @keyframes tsuok{from{transform:scale(0)}}
+.tsuartx .tp2{position:absolute} .tsuartx .eef>.bb,.tsuartx .famp>.bb{animation:none}
+/*<TSCHUESSCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -23411,6 +23444,299 @@ const WRN2={id:'warten', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das War
      'Und auf Weihronte? Darauf wartet Ehfje jetzt auch. Ganz geduldig. Na ja … fast. Und die Sternblume? Die leuchtet noch heute an ihrem Fenster.', 1800]}
  ]};
 /*<WARTEN*/
+/*TSCHUESS>*/
+/* ================= Ehfje sagt Tschüss: a Monday morning, Ehfje does not want to go to Kita: "Ich will bei dir bleiben!" Mama: "Ich
+   weiß, Tschüss sagen ist schwer." They draw a heart on each other's hand (trace): "Wenn du mich vermisst, drückst du auf dein Herz. Und
+   ich drücke auf meins." In the cloakroom Mama says honestly when she comes back ("nach dem Mittagessen") and they do their goodbye
+   ritual – one long squeeze (hold), a kiss, waving at the window (rock). Mama goes; a tear. Lotte: "Du bist traurig, weil Mama weg ist.
+   Das darf sein. Ich bin bei dir." Ehfje presses her heart (hold) – it glows, a sparkle flies out of the window, and at work Mama's heart
+   glows too. Peppio, Niklas and Mila build the highest tower in the world with her (stapeln) – rumms! – and she forgets to be sad. "Wann
+   kommt Mama?" – the picture plan on the wall (tapall in order): Spielen, Essen, Mama. After lunch the door opens: Mama! Heart on heart
+   (drag). "Ich komme immer wieder. Immer." The next morning Tschüss is a little easier.
+   Pedagogy: saying goodbye is hard and sadness may be there; a clear, honest goodbye (no sneaking out) with a fixed ritual; the child
+   knows when Mama comes back, in her own time units (after lunch, the picture plan); a link object (the heart on the hand); a trusted
+   carer who names the feeling; play helps; Mama always comes back.
+   All classes and helpers start with "tsu" (checked: unused before). Uses the hall at home (tale at home) and the Kita with Lotte,
+   Peppio, Niklas and Mila (Mitmachen). ================= */
+
+/* ---------- sounds (stopped by tsuLate: only while this tale is on) ---------- */
+const tsuLate=()=>!tale||!tale.t||tale.t.id!=='tschuess'||!taleOn();
+function tsuTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||tsuLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function tsuNoise(x,v,f0,f1,ms,type,dl,att){ const ac=feeAC(); if(!ac||tsuLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(att!=null?att*d:Math.min(.05,d*.25))); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function tsuKuss(x){ tsuNoise(x,.09,2400,1400,110,'bandpass',0,.1); tsuTone(x,900,1400,90,.04,'sine',.04); }
+function tsuSchnief(x){ tsuNoise(x,.05,1200,2600,380,'bandpass',0,.4); }
+function tsuKlack(x){ tsuTone(x,520,300,90,.1,'triangle'); tsuNoise(x,.06,2200,1200,70,'bandpass'); }
+function tsuRumms(x){ for(let i=0;i<5;i++){ tsuTone(x+(i-2)*40,300-i*30,160,120,.09,'triangle',i*.09); tsuNoise(x,.05,1800,700,90,'bandpass',i*.09); } }
+function tsuHerz(x){ [523,659,784,1047].forEach((f,i)=>tsuTone(x,f,f,900,.035,'sine',i*.1)); }
+function tsuTuer(x){ tsuTone(x,180,120,260,.08,'triangle'); tsuNoise(x,.04,600,300,300,'lowpass',.05); [784,988].forEach((f,i)=>tsuTone(x,f,f,500,.03,'sine',.25+i*.12)); }
+
+/* ---------- drawn things ---------- */
+/* a hand, palm to us (viewBox 200×240); kind: Ehfje's (violet sleeve) or Mama's (teal sleeve); the drawn heart (.tsuhz) shows with .hz */
+const TSUHZ=(()=>{ const pts=[]; for(let i=0;i<=48;i++){ const t=i/48*Math.PI*2, x=16*Math.pow(Math.sin(t),3), y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t); pts.push([100+x*3.1,150-y*3.1]); } return pts; })();
+const tsuHerzD=()=>'M'+TSUHZ.map(([x,y])=>x.toFixed(1)+' '+y.toFixed(1)).join(' L')+'Z';
+function tsuHandSVG(mama){ const K=mama?'#f8d6bc':'#ffe2cc', KS=mama?'#c99a7a':'#d79a7a', S=mama?'#2aa198':'#7b4fd6', SD=mama?'#17675f':'#3e2290', id='tsh'+(++LANC);
+  const fi=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w/2}" fill="${K}" stroke="${KS}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 200 240" style="overflow:visible"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#fff2f6"/><stop offset=".55" stop-color="#ff9ac0" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a8a" stop-opacity="0"/></radialGradient></defs>
+   <rect x="62" y="206" width="78" height="40" rx="8" fill="${S}" stroke="${SD}" stroke-width="3"/>
+   <g transform="rotate(-34 52 176)">${fi(34,118,26,70)}</g>${fi(58,40,24,92)}${fi(85,26,24,100)}${fi(112,34,24,94)}${fi(138,58,21,76)}
+   <rect x="52" y="100" width="100" height="120" rx="42" fill="${K}" stroke="${KS}" stroke-width="3"/><rect x="56" y="98" width="92" height="40" rx="14" fill="${K}"/>
+   <path d="M70 60 h8 M97 48 h8 M124 56 h8 M148 80 h6" stroke="${KS}" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+   <path d="M70 196 Q100 208 132 194" stroke="${KS}" stroke-width="2" fill="none" opacity=".45"/>
+   <g class="tsuhz"><circle class="tsuhg" cx="100" cy="150" r="70" fill="url(#${id})"/><path class="tsuhp" d="${tsuHerzD()}" fill="#ff7aa6" fill-opacity=".35" stroke="#e8305a" stroke-width="6" stroke-linejoin="round" pathLength="1"/></g></svg>`; }
+/* a wooden block (viewBox 60×56: the top face, then the front face 0..44) */
+const TSUKC=[['#ff6a6a','#b02a3a'],['#ffd84a','#b8860b'],['#5ab4ff','#1e5aa8'],['#6ad87a','#2a8a3a']];
+function tsuKlotzSVG(k){ const [c,d]=TSUKC[k%4], sym=['★','●','▲','♥'][k%4]; return `<svg viewBox="0 0 60 56" style="overflow:visible"><ellipse cx="30" cy="55" rx="26" ry="2.4" fill="rgba(0,0,0,.18)"/>
+  <path d="M4 12 L14 2 H58 L48 12Z" fill="${c}" stroke="${d}" stroke-width="2.4" stroke-linejoin="round" opacity=".85"/><path d="M48 12 L58 2 V44 L48 54Z" fill="${d}" opacity=".55"/>
+  <rect x="4" y="12" width="44" height="42" rx="3" fill="${c}" stroke="${d}" stroke-width="2.4"/><text x="26" y="42" font-size="24" text-anchor="middle" fill="#fff" font-family="sans-serif" opacity=".9">${sym}</text></svg>`; }
+/* the picture cards of the daily plan: spiel (blocks and a ball), essen (a plate with spoon), mama (Mama's face with a heart) */
+function tsuKarteSVG(k){ const fr=['#5ab4ff','#ffa84a','#ff6a9a'][k], ic=[
+   `<rect x="22" y="52" width="26" height="24" rx="3" fill="#ff6a6a" stroke="#b02a3a" stroke-width="2"/><rect x="30" y="30" width="24" height="22" rx="3" fill="#ffd84a" stroke="#b8860b" stroke-width="2"/><circle cx="70" cy="62" r="15" fill="#5ab4ff" stroke="#1e5aa8" stroke-width="2.4"/><path d="M56 62 Q70 50 84 62" stroke="#fff" stroke-width="3" fill="none"/>`,
+   `<ellipse cx="50" cy="62" rx="32" ry="13" fill="#fff" stroke="#b8b0a0" stroke-width="2.4"/><ellipse cx="50" cy="60" rx="20" ry="7" fill="#ffb86a"/><path d="M84 30 V72" stroke="#a0a8b0" stroke-width="4" stroke-linecap="round"/><ellipse cx="84" cy="30" rx="5" ry="8" fill="#c8ced4" stroke="#a0a8b0" stroke-width="2"/><path d="M40 40 q4 -8 0 -14 M52 40 q4 -8 0 -14" stroke="#c8c8d0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+   `<circle cx="50" cy="24" r="9" fill="#8a4a26"/><circle cx="50" cy="50" r="22" fill="#8a4a26"/><circle cx="50" cy="54" r="17" fill="#f8d6bc" stroke="#c99a7a" stroke-width="2"/><circle cx="44" cy="52" r="2" fill="#2a1a2e"/><circle cx="56" cy="52" r="2" fill="#2a1a2e"/><path d="M44 60 q6 5 12 0" stroke="#a8323e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M80 66 C72 60 70 54 74 51 C77 49 80 51 80 54 C80 51 83 49 86 51 C90 54 88 60 80 66Z" fill="#ff5a8a" stroke="#c42a5a" stroke-width="1.6"/>`][k];
+  return `<svg viewBox="0 0 100 100" style="overflow:visible"><rect x="3" y="3" width="94" height="94" rx="12" fill="#fffef6" stroke="${fr}" stroke-width="6"/>${ic}
+   <g class="tsuok"><circle cx="86" cy="14" r="12" fill="#6ad87a" stroke="#2a8a3a" stroke-width="2.4"/><path d="M80 14 l4 4 8 -9" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`; }
+/* Mama at work, in a thought cloud: a desk with a laptop and a cup (the figure is added as HTML) */
+function tsuArbeitSVG(){ return `<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><rect width="200" height="140" fill="#e8f0f8"/>
+  <rect x="120" y="14" width="56" height="44" rx="4" fill="#bfe0ff" stroke="#8aa8c8" stroke-width="3"/><path d="M148 14 V58 M120 36 H176" stroke="#8aa8c8" stroke-width="2.4"/>
+  <rect x="0" y="96" width="200" height="44" fill="#c8a07a"/><rect x="96" y="86" width="104" height="12" rx="3" fill="#a8784a" stroke="#7a5230" stroke-width="2"/>
+  <path d="M128 86 L134 66 H170 L176 86Z" fill="#8a96a8" stroke="#4a5468" stroke-width="2"/><rect x="138" y="70" width="28" height="12" fill="#bfe8ff"/><rect x="180" y="74" width="10" height="12" rx="2" fill="#ff8a6a" stroke="#b04a3a" stroke-width="1.6"/></svg>`; }
+const TSUHERZ=`<svg viewBox="0 0 40 36" style="overflow:visible"><path d="M20 34 C6 24 2 16 6 9 C10 2 18 4 20 10 C22 4 30 2 34 9 C38 16 34 24 20 34Z" fill="#ff6a9a" stroke="#c42a5a" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="13" cy="12" rx="4" ry="2.4" fill="#fff" opacity=".6"/></svg>`;
+
+Object.assign(SVGP,{TSUK0:[()=>tsuKlotzSVG(0),60/56],TSUK1:[()=>tsuKlotzSVG(1),60/56],TSUK2:[()=>tsuKlotzSVG(2),60/56],TSUK3:[()=>tsuKlotzSVG(3),60/56],TSUC0:[()=>tsuKarteSVG(0),1],TSUC1:[()=>tsuKarteSVG(1),1],TSUC2:[()=>tsuKarteSVG(2),1]});
+Object.assign(TSYL,{HERZ:TSYL.HERZ||'HERZ',ARM:TSYL.ARM||'ARM',FENSTER:TSYL.FENSTER||'FENS-TER',HAND:TSYL.HAND||'HAND',TURM:TSYL.TURM||'TURM',ESSEN:TSYL.ESSEN||'ES-SEN',MAMA:TSYL.MAMA||'MA-MA'});
+
+/* ---------- helpers ---------- */
+/* a hand in a round close-up bubble: [x,y,w] stage % / vh; with TST.hz (her heart) or TST.mhz (Mama's) the heart is drawn */
+function tsuHand(id,x,y,w,mama){ const H=el('div','tp2 tsubl'+((mama?TST.mhz:TST.hz)?' hz':'')+(TST.blAus&&TST.blAus.includes(id)?' aus':''),`<div class="tsuin">${tsuHandSVG(mama)}</div>`);
+  H.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`; TB.act.appendChild(H); TB.els[id]=H; return H; }
+function tsuBlase(id,on){ const H=TB&&TB.els[id]; if(!H) return; H.classList.toggle('aus',!on); if(on){ const [x,y]=ctr(H); glitterBurst(x,y,12,12); chimeAt([988,1318],x); } }
+/* the heart on a hand: drawn (stroke animation), glowing */
+function tsuHerzMal(id){ const H=TB&&TB.els[id]; if(!H) return; H.classList.add('hz','mal'); if(id==='ehand') TST.hz=1; else TST.mhz=1; const [x,y]=relEl(H,[.5,.6]); glitterBurst(x,y,16,12); tsuHerz(x); }
+function tsuLeucht(id,on){ const H=TB&&TB.els[id]; if(H) H.classList.toggle('leucht',!!on); }
+/* the heart trace on Ehfje's hand (stage %) */
+function tsuHerzPfad(){ const H=TB.els.ehand, s=H.querySelector('svg'), r=s.getBoundingClientRect(); return TSUHZ.filter((_,i)=>i%4===0).map(([hx,hy])=>{ const p=wpos(r.left+r.width*hx/200,r.top+r.height*hy/240); return [+p[0].toFixed(2),+p[1].toFixed(2)]; }); }
+/* the window of the group room, from the room's layout (not getBoundingClientRect: the stage may still be flying in) */
+function tsuFensterRect(){ const W=TB.W, ww=W.offsetWidth, wh=W.offsetHeight, rw=ww*1.08, rh=wh*1.06, s=Math.max(rw/1600,rh/1000), ox=-ww*.04+(rw-1600*s)/2, oy=-wh*.03+(rh-1000*s)/2;
+  return [(ox+119*s)/ww*100,(oy+159*s)/wh*100,402*s/ww*100,302*s/wh*100]; }
+/* Mama outside the window: a clipped view of the window glass with her in it, the window bars over her */
+function tsuFenster(){ const [l,t,w,h]=tsuFensterRect(), F=el('div','tsufen'); F.style.cssText=`left:${l}%;top:${t}%;width:${w}%;height:${h}%`;
+  F.innerHTML=`<div class="tp2 chr famp famma tsumini" data-mood="happy" data-arm="up" style="left:72%;top:74%;width:30%"><div class="bb">${mamaSVG()}</div></div><i class="tsuv"></i><i class="tsuh"></i>`;
+  const R=TB.els.room; if(R) R.after(F); else TB.act.insertBefore(F,TB.act.firstChild); TB.els.fen=F; TB.els.mamaw=F.querySelector('.tsumini'); if(TST.mweg){ TB.els.mamaw.classList.add('weg'); TB.els.mamaw.style.display='none'; } }
+/* Mama at work in a thought cloud */
+function tsuGedanke(){ if(TB.els.gedanke) return; const G=el('div','tp2 tsugdk',`<i class="tsug1"></i><i class="tsug2"></i><div class="tsugin">${tsuArbeitSVG()}
+   <div class="tp2 chr famp famma" data-mood="smile" data-arm="dn" style="left:36%;top:66%;width:44%"><div class="bb">${mamaSVG()}<div class="tp2 kid tsumhz" style="left:77.5%;top:12%;width:22%">${TSUHERZ}</div></div></div></div>`);
+  G.style.cssText='left:71%;top:30%;width:38vh'; TB.act.appendChild(G); TB.els.gedanke=G; TB.els.gmama=G.querySelector('.famma'); requestAnimationFrame(()=>G.classList.add('da')); const [x,y]=ctr(G); bLater(()=>{ glitterBurst(x,y,16,14); chimeAt([1318,1568],x); },500); }
+/* a glowing little heart flies from her hand out of the window */
+function tsuHerzFlug(){ const H=TB.els.ehand, F=TB.els.fen; if(!H) return; const [x0,y0]=wpos(...relEl(H,[.5,.6])), [l,t,w,h]=F?[parseFloat(F.style.left),parseFloat(F.style.top),parseFloat(F.style.width),parseFloat(F.style.height)]:[8,15,25,30];
+  const S=el('div','tp2 tsufh',TSUHERZ); S.style.cssText=`left:${x0}%;top:${y0}%;width:5vh`; TB.act.appendChild(S); trail(S,2600);
+  kiPath(S,[[x0,y0-8],[(x0+l+w*.6)/2,Math.min(y0,t)-6],[l+w*.62,t+h*.4],[l+w*.9,t+h*.2]],2600,()=>{ const [x,y]=ctr(S); glitterBurst(x,y,14,12); S.remove(); }); tsuHerz(ctr(H)[0]); }
+/* the tower: a base block on the rug; blocks are stacked onto it (stage %), and fall in the end */
+const TSUSTK=44/60;
+G2.tsubau=Object.assign(Object.create(G2.stapeln),{
+  zone(){ const T=TB.els[TB.a.to], k=TB.stk||0, [x,y]=relEl(T,[.42,0]), u=vu(); return {x,y:y-k*T.offsetWidth*TSUSTK,r:Math.max(T.getBoundingClientRect().width*1.3,u*15)}; },
+  slot(id){ const T=TB.els[TB.a.to], k=TB.stk||0, b=TB.els[id], [x,y]=ctr(T); return [x+[1,-2,2][k%3]*vu()*.3,y-(k+1)*T.offsetWidth*TSUSTK]; },
+  success(id){ if(!TB.left.includes(id)) return; const b=TB.els[id]; b.style.zIndex=10+(TB.stk||0); TB.act.appendChild(b); G2.drag.success.call(this,id); TB.stk=(TB.stk||0)+1; } });
+function tsuUmfallen(){ ['turm','k1','k2','k3'].forEach((id,i)=>{ const B=TB.els[id]; if(!B) return; const u=vu(), dx=[-6,9,-12,16][i]*u, dy=[0,i*5.2,i*5.2,i*5.2][i]*u*.9, r=[-12,40,-70,110][i];
+  try{ B.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${-u*2}px) rotate(${r*.4}deg)`,offset:.3},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`}],{duration:900+i*120,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}); }catch(e){} });
+  bLater(()=>{ const [x,y]=ctr(TB.els.turm); fxBurst(x,y,18,['rgba(255,236,150,.95)','rgba(255,255,255,.9)']); tsuRumms(x); },800); }
+
+const TSU2={id:'tschuess', v2:true, eef:1, fam:1, dur:{}, title:'Eefje sagt Tschüss', vtitle:'Ehfje sagt Tschüss', icon:'👋',
+ cover:'linear-gradient(180deg,#ff8aa8 0%,#ffc0a0 38%,#ffe6a8 66%,#a8dcf0 100%)',
+ cast(sc){ const A=TB.act, B=SETS2[sc.set]; if(sc.st) Object.assign(TST,sc.st);
+  if(B.mtroom) MTM2.cast.call(this,sc); else HRZ2.cast.call(this,sc);
+  if(sc.fen) tsuFenster();
+  if(sc.turm){ const [x,y,w]=sc.turm, T=prop('TSUK0',x,y,w,'tp2 tsukl'); A.appendChild(T); TB.els.turm=T; }
+  if(sc.brett){ const [x,y,w,h]=sc.brett, P=el('div','tp2 tsuplan'); P.style.cssText=`left:${x}%;top:${y}%;width:${w}vh;height:${h}vh`; const R=TB.els.room; R?R.after(P):A.appendChild(P); TB.els.plan=P; }
+  (sc.karten||[]).forEach(([id,k,x,y,w])=>{ const K=prop('TSUC'+k,x,y,w,'tp2 tsukt'+((TST.ok||[]).includes(id)?' ok':'')); A.appendChild(K); TB.els[id]=K; });
+  if(sc.ehand) tsuHand('ehand',...sc.ehand,false);
+  if(sc.mhand) tsuHand('mhand',...sc.mhand,true);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='ehand'||id==='mhand'){ sqs(b); if(b.classList.contains('hz')){ tsuHerz(x); glitterBurst(x,y,10,10); } else chimeAt([988],x); return true; }
+  if(id==='fen'||id==='mamaw'){ chimeAt([1318],x); return true; }
+  if(/^k\d$/.test(id)||id==='turm'){ sqs(b); tsuKlack(x); return true; }
+  if(/^c\d$/.test(id)){ sqs(b); chimeAt([988,1318],x); return true; }
+  if(id==='gedanke'){ sqs(b); glitterBurst(x,y,10,10); tsuHerz(x); return true; }
+  if(SETS2[TB.sc.set].mtroom) return MTM2.react(id,b,x,y);
+  return HRZ2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the hall at home on Monday morning: "Ich will bei dir bleiben, Mama!" – "Ich weiß, Tschüss sagen ist schwer. Wir malen uns ein
+    Herz. Eins für dich und eins für mich." Draw a heart on her hand (trace); she draws one on Mama's. "Wenn du mich vermisst, drückst du
+    auf dein Herz. Und ich drücke auf meins. Dann sind wir uns ganz nah." */
+ {set:'zhsflur', dark:0, u:[93,82,10], ef:[24,66,26,'st'], mama:[84,58,25], sk:[8,88,8], boris:[66,90,15,'lie'], ehand:[40,38,32], mhand:[77,32,22],
+  st:{efm:'worry',efa:'hug',mam:'smile',maa:'dn',skm:'smile',bom:'smile',pj:0,hz:0,mhz:0,blAus:['ehand','mhand'],mweg:0,ok:[]},
+  enter(){ onPh('Montagmorgen',()=>{ mood('hexe','worry'); });
+    onPh('wollte nicht',()=>{ mood('hexe','cry'); efArm('hug'); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'0deg'}],{duration:800}); }catch(e){} });
+    talk('hexe','Ich will bei dir','Mama ging'); onPh('Ich will bei dir',()=>{ mood('hexe','cry'); });
+    onPh('Mama ging',()=>{ zhsHin('mama',58,58,1400); mood('mama','smile'); });
+    talk('mama','Ich weiß','Mal Ehfje'); onPh('Tschüss sagen ist schwer',()=>{ famArm('mama','hug'); mood('hexe','worry'); efArm('dn'); hearts(...relEl(TB.els.mama,[.5,.2]),2); });
+    onPh('ein Herz',()=>{ famArm('mama','dn'); mood('hexe','oh'); tsuBlase('ehand',true); TST.blAus=['mhand']; });
+    onPh('Eins für dich',()=>{ mood('hexe','smile'); }); onPh('Mal Ehfje',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); tsuBlase('ehand',true); TST.blAus=['mhand']; mood('hexe','smile'); },
+  a:{t:'trace',rainbow:1,get path(){ return tsuHerzPfad(); },w:'HERZ'},
+  h:'Mal mit dem Finger ein Herz auf Ehfjes Hand!',
+  s:'Es war Montagmorgen, und Ehfje sollte in die Kita. Aber sie wollte nicht. Ich will bei dir bleiben, Mama! Mama ging zu ihr. Ich weiß, sagte Mama. Tschüss sagen ist schwer. Weißt du was? Wir malen uns ein Herz. Eins für dich und eins für mich. Mal Ehfje ein Herz auf die Hand!',
+  done(){ hrzSpurWeg(900); tsuHerzMal('ehand'); mood('hexe','laugh'); },
+  d:[()=>{ onPh('malte Ehfje',()=>{ tsuBlase('mhand',true); TST.blAus=[]; efArm('fwd'); },'d1'); onPh('auf Mamas Hand',()=>{ bLater(()=>tsuHerzMal('mhand'),400); mood('mama','happy'); },'d1');
+       talk('mama','Wenn du mich','sagte Mama','d1'); talk('mama','dann drückst','Dann sind','d1'); talk('mama','Dann sind',null,'d1');
+       onPh('drückst du auf dein Herz',()=>{ tsuLeucht('ehand',1); efArm('dn'); },'d1'); onPh('drücke auf meins',()=>{ tsuLeucht('mhand',1); },'d1');
+       onPh('ganz nah',()=>{ hearts(...relEl(TB.els.hexe,[.5,.2]),3); mood('hexe','smile'); },'d1'); },
+     'Und dann malte Ehfje ein Herz auf Mamas Hand. Wenn du mich vermisst, sagte Mama, dann drückst du auf dein Herz. Und ich drücke auf meins. Dann sind wir uns ganz nah.',
+     ()=>{ onPh('guckte auf ihr Herz',()=>{ tsuLeucht('ehand',0); tsuLeucht('mhand',0); mood('hexe','oh'); },'d2'); talk('hexe','Na gut','Und sie','d2');
+       onPh('Na gut',()=>{ mood('hexe','smile'); ['ehand','mhand'].forEach(id=>tsuBlase(id,false)); TST.blAus=['ehand','mhand']; },'d2'); onPh('Und sie',()=>{ famArm('mama','hug'); efArm('hug'); },'d2'); },
+     'Ehfje guckte auf ihr Herz. Hmm. Na gut, sagte sie leise. Und sie nahm Mamas Hand.', 700]},
+
+ /* 2 – the Kita cloakroom: her jacket hangs on the unicorn hook. Mama says when she comes back: "nach dem Mittagessen". Their Tschüss
+    spell: one long squeeze (hold), a kiss – "Tschüss, mein Schatz. Ich winke dir noch am Fenster." No sneaking away. */
+ {set:'mtmflur', dark:0, u:[90,82,10], ef:[55,66,27,'st'], mama:[65,57,25], lotte:[118,57,25], gard:[24,47,70],
+  p:[['mantel','MTMMANTEL',0,0,10,'mtmmt mtmhaengt']],
+  st:{efm:'worry',efa:'dn',mam:'smile',maa:'dn',lom:'happy',loa:'dn',halt:0,hz:1,mhz:1},
+  enter(){ const M=TB.els.mantel, H=TB.els.haken; if(M&&H) putAt(M,...ctr(H));
+    onPh('Haken mit dem Einhorn',()=>{ const G=TB.els.gard, [x,y]=relEl(G,[.89,.1]); glitterBurst(x,y,12,10); chimeAt([988,1318],x); });
+    onPh('kam Lotte',()=>{ zhsHin('lotte',88,57,1800); mtmSchritt(innerWidth*.85,5); });
+    talk('lotte','Guten Morgen','sagte Lotte'); onPh('Guten Morgen',()=>{ mood('lotte','laugh'); famArm('lotte','up'); bLater(()=>famArm('lotte','dn'),900); });
+    onPh('ganz fest',()=>{ mood('hexe','worry'); efArm('fwd'); });
+    talk('mama','Ich hole dich','Halt den'); onPh('nach dem Mittagessen',()=>{ famArm('mama','up'); mood('mama','happy'); bLater(()=>famArm('mama','dn'),1000); });
+    onPh('Tschüss-Zauber',()=>{ mood('hexe','oh'); const [x,y]=relEl(TB.els.mama,[.5,.2]); glitterBurst(x,y,10,10); });
+    onPh('Halt den',()=>{ mood('hexe','smile'); }); },
+  ready(){ efReady(); zhsDa('lotte',88,57); const M=TB.els.mantel, H=TB.els.haken; if(M&&H) putAt(M,...ctr(H));
+    let on=0; g2loop(()=>{ const h=TB.holding||TB.autoHold; if(h&&!on){ on=1; efArm('hug'); famArm('mama','hug'); mood('hexe','smile'); mood('mama','happy'); } if(h&&Math.random()<.05) hearts(...relEl(TB.els.hexe,[.6,.15]),1); }); },
+  a:{t:'hold',id:'hexe',ms:2200,grow:.03,pc:'rgba(255,150,190,.85)',w:'ARM'},
+  h:'Halt den Finger lange auf Ehfje!',
+  s:'In der Kita hängte Ehfje ihre Jacke an den Haken mit dem Einhorn. Da kam Lotte. Guten Morgen, Ehfje! sagte Lotte. Aber Ehfje hielt Mamas Hand ganz fest. Ich hole dich nach dem Mittagessen ab, sagte Mama. Und jetzt machen wir unseren Tschüss-Zauber: einmal ganz fest drücken! Halt den Finger lange auf Ehfje!',
+  done(){ efArm('hug'); famArm('mama','hug'); const [x,y]=relEl(TB.els.hexe,[.6,.2]); hearts(x,y,5); mood('hexe','happy'); },
+  d:[()=>{ onPh('Schmatz',()=>{ const [x,y]=relEl(TB.els.hexe,[.62,.12]); bubble('schmatz!',x,y,3.2,'#ffe0ea'); tsuKuss(x); hearts(x,y,3); mood('hexe','laugh'); },'d1');
+       talk('mama','Tschüss, mein','Und Ehfje','d1'); onPh('Tschüss, mein',()=>{ famArm('mama','up'); efArm('dn'); mood('mama','happy'); },'d1');
+       onPh('am Fenster',()=>{ famArm('mama','dn'); },'d1');
+       onPh('Und Ehfje',()=>{ zhsHin('mama',120,57,2400); mtmSchritt(innerWidth*.8,6); zhsHin('hexe',30,66,2200); zhsHin('lotte',42,57,2200); famArm('lotte','dn'); mood('hexe','smile'); },'d1'); },
+     'Und noch ein Küsschen. Schmatz! Tschüss, mein Schatz, sagte Mama. Ich winke dir noch am Fenster. Und Ehfje ging mit Lotte in den Gruppenraum.', 700]},
+
+ /* 3 – the group room window: outside stands Mama and waves. Wave back (rock): "Tschüss, Mama!" – "Bis nach dem Mittagessen!" Mama blows
+    a kiss and goes. A big tear. Lotte: "Du bist traurig, weil Mama weg ist. Das darf sein. Ich bin bei dir." */
+ {set:'mtmraum', dark:0, u:[40,62,9], ef:[20,72,26,'st'], lotte:[56,60,25], fen:1,
+  p:[['wink','💫',22,50,30,'mtmwink']],
+  st:{efm:'happy',efa:'dn',lom:'smile',loa:'dn',halt:0,hz:1,mhz:1,mweg:0},
+  enter(){ onPh('zum Fenster',()=>{ mood('hexe','happy'); }); onPh('stand Mama',()=>{ const M=TB.els.mamaw; sqs(M); const [x,y]=relEl(M,[.5,.2]); glitterBurst(x,y,10,10); chimeAt([784,988],x); });
+    onPh('und winkte',()=>{ TB.els.mamaw.classList.add('wink'); }); onPh('Wink Mama',()=>{ efArm('up'); }); },
+  ready(){ efReady(); TB.els.mamaw.classList.add('wink'); efArm('up'); },
+  a:{t:'rock',id:'wink',n:3,len:6,gap:500,nofoam:1,wait:900,w:'FENSTER'},
+  x:[['w2','Tschüss, Mama!'],['w3','Bis nach dem Mittagessen!']],
+  h:'Wisch mit dem Finger hin und her, dann winkt Ehfje!',
+  s:'Im Gruppenraum lief Ehfje gleich zum Fenster. Und da draußen stand Mama und winkte. Wink Mama zu, hin und her!',
+  rocking(l){ if(Math.abs(l)>.2) efArm('up'); },
+  rockStep(k){ efArm(k%2?'up':'fwd'); mood('hexe','happy'); const M=TB.els.mamaw; sqs(M); const [x,y]=relEl(M,[.5,.15]); hearts(x,y,1); },
+  done(){ efArm('up'); },
+  d:[()=>{ onPh('Kuss zu',()=>{ const M=TB.els.mamaw, [x,y]=relEl(M,[.6,.2]); hearts(x,y,4); tsuKuss(x); },'d1');
+       onPh('Dann ging sie',()=>{ const M=TB.els.mamaw; M.classList.remove('wink'); M.classList.add('weg'); M.style.left='140%'; TST.mweg=1; efArm('dn'); mood('hexe','oh'); },'d1');
+       onPh('dicke Träne',()=>{ mood('hexe','cry'); efArm('hug'); tsuSchnief(ctr(TB.els.hexe)[0]); },'d1'); },
+     'Mama warf ihr noch einen Kuss zu. Dann ging sie. Und auf einmal kullerte bei Ehfje eine dicke Träne.',
+     ()=>{ onPh('Lotte kam',()=>{ zhsHin('lotte',34,60,1300); },'d2'); talk('lotte','Du bist traurig',null,'d2');
+       onPh('Das darf sein',()=>{ famArm('lotte','hug'); mood('lotte','smile'); },'d2'); onPh('Ich bin bei dir',()=>{ hearts(...relEl(TB.els.lotte,[.4,.25]),2); mood('hexe','worry'); },'d2'); },
+     'Lotte kam zu ihr. Du bist traurig, weil Mama weg ist, sagte Lotte. Das darf sein. Ich bin bei dir.', 700]},
+
+ /* 4 – the heart: "Weißt du noch, das Herz auf deiner Hand?" Press it (hold) – it glows, a glowing heart flies out of the window, far away.
+    At work Mama looks at her hand: her heart glows too. "Ich denk an dich, mein Schatz." It gets a little warmer in Ehfje's tummy. */
+ {set:'mtmraum', dark:0, u:[40,62,9], ef:[20,72,26,'st'], lotte:[34,60,25], fen:1, ehand:[50,38,28],
+  st:{efm:'worry',efa:'hug',lom:'smile',loa:'dn',halt:0,hz:1,mhz:1,mweg:1,blAus:['ehand']},
+  enter(){ talk('lotte','Weißt du noch','fragte Lotte'); onPh('Weißt du noch',()=>{ famArm('lotte','dn'); mood('lotte','happy'); });
+    onPh('auf deiner Hand',()=>{ tsuBlase('ehand',true); TST.blAus=[]; mood('hexe','oh'); efArm('dn'); });
+    onPh('schniefte',()=>{ tsuSchnief(ctr(TB.els.hexe)[0]); }); onPh('Drück ganz fest',()=>{ mood('hexe','smile'); }); },
+  ready(){ efReady(); tsuBlase('ehand',true); TST.blAus=[];
+    g2loop(()=>{ const H=TB.els.ehand, p=TB.hp||0; H.style.setProperty('--lg',p.toFixed(2)); if(p>.3) H.classList.add('leucht'); }); },
+  a:{t:'hold',id:'ehand',ms:2000,grow:.06,pc:'rgba(255,150,190,.85)',w:'HAND'},
+  h:'Halt den Finger lange auf das Herz!',
+  s:'Weißt du noch, das Herz auf deiner Hand? fragte Lotte. Ehfje nickte und schniefte. Drück ganz fest auf dein Herz! Halt den Finger lange auf das Herz!',
+  done(){ tsuLeucht('ehand',1); mood('hexe','oh'); },
+  d:[()=>{ onPh('fing an zu leuchten',()=>{ tsuLeucht('ehand',1); const [x,y]=relEl(TB.els.ehand,[.5,.6]); glitterBurst(x,y,20,16); },'d1');
+       onPh('kleines Funkeln',()=>{ tsuHerzFlug(); mood('hexe','oh'); },'d1'); onPh('ganz weit weg',()=>{ tsuBlase('ehand',false); TST.blAus=['ehand']; },'d1'); },
+     'Das Herz fing an zu leuchten. Und ein kleines Funkeln flog zum Fenster hinaus, über die Bäume, ganz weit weg.',
+     ()=>{ onPh('Bei der Arbeit',()=>{ tsuGedanke(); },'d2'); onPh('auf ihre Hand',()=>{ const M=TB.els.gmama; if(M) M.dataset.arm='up'; },'d2');
+       onPh('Ihr Herz leuchtete',()=>{ const G=TB.els.gedanke; if(G){ G.classList.add('glow'); const [x,y]=relEl(G.querySelector('.tsumhz'),[.5,.5]); glitterBurst(x,y,12,10); tsuHerz(x); } },'d2');
+       onPh('Und Mama lächelte',()=>{ const M=TB.els.gmama; if(M) M.dataset.mood='happy'; },'d2'); talk('gmama','Ich denk an dich',null,'d2'); },
+     'Bei der Arbeit guckte Mama auf ihre Hand. Ihr Herz leuchtete! Und Mama lächelte: Ich denk an dich, mein Schatz.',
+     ()=>{ onPh('ein bisschen wärmer',()=>{ const [x,y]=relEl(TB.els.hexe,[.5,.5]); hearts(x,y,3); glitterBurst(x,y,10,10); mood('hexe','smile'); },'d3');
+       onPh('Träne weg',()=>{ efArm('up'); mood('hexe','happy'); bLater(()=>efArm('dn'),900); const G=TB.els.gedanke; if(G){ G.classList.remove('da'); } },'d3'); },
+     'Da wurde es in Ehfjes Bauch ein bisschen wärmer. Und sie wischte sich die Träne weg.', 700]},
+
+ /* 5 – Peppio, Niklas and Mila build the highest tower in the world – "Ehfje, baust du mit?" Stack the blocks (tsubau). Rumms! It falls,
+    everybody laughs, and Ehfje laughs loudest. She has forgotten to be sad. */
+ {set:'mtmraum', dark:0, u:[8,62,9], ef:[24,72,25,'st'], kids:[['peppio',40,71,22],['niklas',72,71,22],['mila',85,70,22]], turm:[56,85,9],
+  p:[['k1','TSUK1',13,90,8,'tsukl'],['k2','TSUK2',33,92,8,'tsukl'],['k3','TSUK3',90,92,8,'tsukl']],
+  st:{efm:'smile',efa:'dn',peppioM:'happy',milaM:'happy',niklasM:'happy',halt:0},
+  enter(){ onPh('Da kamen',()=>{ ['peppio','niklas','mila'].forEach((id,i)=>bLater(()=>mtmHops(id,8),i*200)); });
+    talk('peppio','Ehfje, baust','Wir bauen'); talk('niklas','Wir bauen','Ehfje überlegte'); onPh('höchsten Turm',()=>{ const T=TB.els.turm; sqs(T); glitterBurst(...ctr(T),10,10); });
+    onPh('Ehfje überlegte',()=>{ mood('hexe','oh'); }); onPh('Dann nickte',()=>{ mood('hexe','happy'); efArm('up'); bLater(()=>efArm('dn'),900); }); },
+  ready(){ efReady(); mood('hexe','happy'); },
+  a:{t:'tsubau',ids:['k1','k2','k3'],to:'turm',w:'TURM'},
+  h:'Zieh die Bausteine auf den Turm!',
+  s:'Da kamen Peppio, Niklas und Mila. Ehfje, baust du mit? Wir bauen den höchsten Turm der Welt! Ehfje überlegte. Dann nickte sie. Setz die Bausteine aufeinander!',
+  item(id,b){ tsuKlack(ctr(b)[0]); mood('hexe',TB.stk%2?'happy':'laugh'); const k=['peppio','niklas','mila'][TB.stk%3]; mtmHops(k,8); const T=TB.els.turm; sqs(T); },
+  done(){ mood('hexe','laugh'); efArm('up'); const B=TB.els.k3, [x,y]=relEl(B,[.5,0]); glitterBurst(x,y,20,16); ['peppio','niklas','mila'].forEach(k=>mood(k,'happy')); },
+  d:[()=>{ onPh('höher und höher',()=>{ ['peppio','niklas','mila'].forEach((k,i)=>bLater(()=>mtmHops(k,10),i*150)); efArm('dn'); },'d1');
+       onPh('rumms',()=>{ tsuUmfallen(); ['peppio','niklas','mila'].forEach(k=>mood(k,'oh')); mood('hexe','oh'); },'d1');
+       onPh('Alle lachten',()=>{ ['peppio','niklas','mila'].forEach((k,i)=>{ mood(k,'happy'); bLater(()=>mtmHops(k,8),i*160); }); famGiggle(innerWidth*.6,5); },'d1');
+       onPh('am lautesten',()=>{ mood('hexe','laugh'); mtmHops('hexe',8); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d1'); },
+     'Der Turm wurde höher und höher. Und dann: rumms! fiel er um. Alle lachten, und Ehfje lachte am lautesten.',
+     ()=>{ onPh('ganz vergessen',()=>{ const [x,y]=relEl(TB.els.hexe,[.5,.3]); glitterBurst(x,y,14,12); chime([988,1175,1318]); mood('hexe','happy'); },'d2'); },
+     'Ehfje hatte ganz vergessen, traurig zu sein.', 700]},
+
+ /* 6 – "Wann kommt Mama?" Lotte shows the picture plan on the wall: tap the pictures in order (tapall seq) – Spielen (done), Essen, Mama.
+    Then lunch; she eats her plate empty. "Jetzt kommt Mama!" */
+ {set:'mtmraum', dark:0, u:[8,62,9], ef:[40,72,25,'st'], lotte:[86,61,25], brett:[60,30,50,18], karten:[['c1',0,46,30,13],['c2',1,60,30,13],['c3',2,74,30,13]],
+  st:{efm:'oh',efa:'dn',lom:'smile',loa:'dn',halt:0,ok:[]},
+  enter(){ talk('hexe','Wann kommt Mama','Lotte zeigte'); onPh('Wann kommt Mama',()=>{ mood('hexe','worry'); efArm('fwd'); });
+    onPh('Lotte zeigte',()=>{ famArm('lotte','up'); mood('lotte','happy'); efArm('dn'); const P=TB.els.plan; sqs(P); ['c1','c2','c3'].forEach((id,i)=>bLater(()=>{ const C=TB.els[id]; sqs(C); glitterBurst(...ctr(C),8,8); chimeAt([784+i*200],ctr(C)[0]); },i*300)); });
+    talk('lotte','Guck mal','Tipp die'); onPh('Tipp die',()=>{ famArm('lotte','dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['c1','c2','c3'],seq:1,w:'ESSEN'},
+  h:'Tipp die Bilder der Reihe nach an!',
+  s:'Nach dem Spielen fragte Ehfje: Wann kommt Mama? Lotte zeigte auf den Tagesplan an der Wand. Guck mal, hier steht es. Tipp die Bilder der Reihe nach an!',
+  item(id,b){ b.classList.add('ok'); (TST.ok=TST.ok||[]).push(id); const [x,y]=ctr(b); bubble(['spielen!','essen!','Mama!'][+id.slice(1)-1],x,y-vu()*9,3,'#fff6c8'); mood('hexe',id==='c3'?'laugh':'happy'); if(id==='c3') hearts(x,y,3); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),1000); },
+  d:[()=>{ talk('lotte','Zuerst spielen','Ehfje zählte','d1'); onPh('Zuerst spielen',()=>{ const C=TB.els.c1; sqs(C); famArm('lotte','up'); },'d1');
+       onPh('Dann essen wir',()=>{ const C=TB.els.c2; sqs(C); },'d1'); onPh('kommt Mama',()=>{ const C=TB.els.c3; sqs(C); glitterBurst(...ctr(C),12,10); famArm('lotte','dn'); },'d1');
+       onPh('Ehfje zählte',()=>{ efArm('up'); mood('hexe','happy'); },'d1'); talk('hexe','Spielen, Essen',null,'d1');
+       onPh('Spielen, Essen',()=>{ sqs(TB.els.c1); bLater(()=>sqs(TB.els.c2),500); bLater(()=>{ sqs(TB.els.c3); mood('hexe','laugh'); },1000); },'d1'); },
+     'Zuerst spielen. Das haben wir schon gemacht, sagte Lotte. Dann essen wir. Und nach dem Essen kommt Mama. Ehfje zählte an den Fingern: Spielen, Essen, Mama!',
+     ()=>{ onPh('Mittagessen',()=>{ efArm('dn'); bubble('🍽️',...relEl(TB.els.hexe,[.75,.05]),4.4,'#fff'); },'d2');
+       onPh('ganz leer',()=>{ mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d2');
+       talk('hexe','Jetzt kommt Mama',null,'d2'); onPh('Jetzt kommt Mama',()=>{ efArm('up'); const C=TB.els.c3; sqs(C); glitterBurst(...ctr(C),16,14); chime([988,1175,1318]); },'d2'); },
+     'Und dann gab es Mittagessen. Ehfje aß ihren Teller ganz leer. Jetzt kommt Mama! rief sie.', 700]},
+
+ /* 7 – the cloakroom after lunch: the door opens – Mama! Ehfje runs into her arms. Heart on heart (drag her hand onto Mama's). "Du bist
+    wiedergekommen!" – "Ich komme immer wieder. Immer." – "Ich hab auf mein Herz gedrückt." – "Ich weiß. Ich hab es gespürt." The next
+    morning Tschüss is a little easier, because now she knows: Mama comes back. */
+ {set:'mtmflur', dark:0, u:[90,82,10], ef:[38,66,27,'st'], mama:[118,57,25], lotte:[9,57,24], gard:[24,47,70], ehand:[30,34,22], mhand:[68,30,28],
+  p:[['mantel','MTMMANTEL',0,0,10,'mtmmt mtmhaengt']],
+  st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',lom:'happy',loa:'dn',halt:0,hz:1,mhz:1,blAus:['ehand','mhand']},
+  enter(){ const M=TB.els.mantel, H=TB.els.haken; if(M&&H) putAt(M,...ctr(H));
+    onPh('ging die Tür auf',()=>{ zhsHin('mama',70,57,1800); tsuTuer(innerWidth*.85); mtmSchritt(innerWidth*.8,5); });
+    talk('hexe','Mama!','Ehfje rannte'); onPh('Mama!',()=>{ mood('hexe','laugh'); efArm('up'); });
+    onPh('Ehfje rannte',()=>{ zhsHin('hexe',61,66,900); bLater(()=>{ efArm('hug'); famArm('mama','hug'); hearts(...relEl(TB.els.hexe,[.6,.15]),4); },900); });
+    onPh('zeigte Mama ihre Hand',()=>{ famArm('mama','up'); tsuBlase('mhand',true); bLater(()=>tsuBlase('ehand',true),400); TST.blAus=[]; });
+    onPh('Leg dein Herz',()=>{ famArm('mama','dn'); efArm('dn'); }); },
+  ready(){ efReady(); zhsDa('mama',70,57); zhsDa('hexe',61,66); ['ehand','mhand'].forEach(id=>TB.els[id].classList.remove('aus')); TST.blAus=[]; const M=TB.els.mantel, H=TB.els.haken; if(M&&H) putAt(M,...ctr(H)); },
+  a:{t:'drag',ids:['ehand'],to:'mhand',w:'MAMA'},
+  h:'Zieh Ehfjes Hand auf Mamas Hand!',
+  s:'Und dann ging die Tür auf. Mama! Ehfje rannte los, mitten in Mamas Arme. Dann zeigte Mama ihre Hand, mit dem Herz darauf. Leg dein Herz an Mamas Herz!',
+  item(id,b){ b.classList.add('drauf'); },
+  done(){ tsuLeucht('ehand',1); tsuLeucht('mhand',1); const [x,y]=ctr(TB.els.mhand); glitterBurst(x,y,24,20); hearts(x,y,5); tsuHerz(x); mood('hexe','laugh'); mood('mama','laugh'); },
+  d:[()=>{ talk('hexe','Du bist wieder','rief Ehfje','d1'); onPh('Du bist wieder',()=>{ ['ehand','mhand'].forEach(id=>tsuBlase(id,false)); TST.blAus=['ehand','mhand']; efArm('up'); },'d1');
+       talk('mama','Ich komme immer','sagte Mama','d1'); talk('mama','Immer.',null,'d1'); onPh('Ich komme immer',()=>{ efArm('hug'); famArm('mama','hug'); },'d1');
+       onPh('Immer.',()=>{ hearts(...relEl(TB.els.mama,[.45,.2]),4); mood('mama','happy'); },'d1'); },
+     'Du bist wiedergekommen! rief Ehfje. Ich komme immer wieder, mein Schatz, sagte Mama. Immer.',
+     ()=>{ talk('hexe','Ich hab auf','flüsterte','d2'); onPh('Ich hab auf',()=>{ mood('hexe','smile'); efArm('dn'); },'d2');
+       talk('mama','Ich weiß','Ich hab es','d2'); talk('mama','Ich hab es',null,'d2'); onPh('gespürt',()=>{ mood('mama','laugh'); mood('hexe','laugh'); glitterBurst(...relEl(TB.els.mama,[.5,.3]),14,12); tsuHerz(innerWidth*.6); },'d2'); },
+     'Ich hab auf mein Herz gedrückt, flüsterte Ehfje. Ich weiß, sagte Mama. Ich hab es gespürt.',
+     ()=>{ onPh('nächsten Morgen',()=>{ mood('hexe','smile'); },'d3'); onPh('wieder Tschüss',()=>{ efArm('up'); bLater(()=>efArm('dn'),900); },'d3');
+       onPh('leichter als gestern',()=>{ mood('hexe','happy'); },'d3'); onPh('Mama kommt wieder',()=>{ const [x,y]=relEl(TB.els.hexe,[.5,.2]); hearts(x,y,4); glitterBurst(x,y,20,16); chime([1047,1318,1568,2093]); mood('hexe','laugh'); },'d3'); },
+     'Und am nächsten Morgen? Da sagte Ehfje wieder Tschüss. Ein bisschen leichter als gestern. Denn jetzt wusste sie: Mama kommt wieder. Immer.', 1800]}
+ ]};
+/*<TSCHUESS*/
 
 
 
@@ -23437,7 +23763,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},{k:'tale',t:ZPZ2},{k:'tale',t:BLS2},{k:'tale',t:WRN2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},{k:'tale',t:ZPZ2},{k:'tale',t:BLS2},{k:'tale',t:WRN2},{k:'tale',t:TSU2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -23620,6 +23946,11 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 wrntopf pl sA sB sC l1 l2 l3 fl" style="left:64%;top:47%;width:34%">${wrnTopfSVG()}</div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:27%;top:66%;width:46%"><div class="bb">${eefjeSVG()}</div></div>`+
     [[12,12,3],[40,8,2.4],[88,16,2.6],[20,32,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<WRNART*/
+  if(id==='tschuess') return `<div class="tsuartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#fff6e8 0,#ffd0dc 45%,#ff9ab8 100%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:24%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#c8e0f0,#9ab8d8)"></div>`+
+    `<div class="tp2 chr famp famma" data-mood="happy" data-arm="hug" style="left:62%;top:56%;width:52%"><div class="bb">${mamaSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="hug" style="left:40%;top:68%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 tsubl hz leucht" style="left:24%;top:24%;width:30%">${'<div class="tsuin">'+tsuHandSVG(false)+'</div>'}</div>`+
+    [[80,10,3],[52,8,2.4],[90,28,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">♥</span>`).join('')+`</div>`+tw;/*<TSUART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -23930,6 +24261,8 @@ regTale2(ZPZ2);
 regTale2(BLS2);
 /* Ehfje und das Warten: after the Bilderschrift, so the older lines keep their order in voice/clips.tsv */
 regTale2(WRN2);
+/* Ehfje sagt Tschüss: after das Warten, so the older lines keep their order in voice/clips.tsv */
+regTale2(TSU2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
