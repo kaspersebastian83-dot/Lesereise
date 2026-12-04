@@ -2670,6 +2670,86 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .mote{position:absolute;width:.7vh;height:.7vh;border-radius:50%;background:#ffe9a0;box-shadow:0 0 1.2vh #ffd86a,0 0 .4vh #fff;pointer-events:none;z-index:3;opacity:0;animation:mote 7s linear infinite}
 @keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--mx),-38vh);opacity:0}}
 #bookScr.closedS .mote{display:none}
+/*BUCHNAVCSS>*/
+/* contents page, chapter pages, coloured fore-edge tabs, the velvet bookmark, riffled leaves */
+.toc{position:absolute;inset:7% 8% 8% 10%;display:flex;flex-direction:column;align-items:center}
+.toc .tth{font:700 5.4vh/1 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#4a2412;letter-spacing:.04em}
+.toc .ini,.pt .ini{display:inline-block;font-size:1.8em;line-height:.8;color:#a3181e;-webkit-text-stroke:.12vh #c8962e;text-shadow:.2vh .25vh 0 rgba(90,40,10,.3);margin-right:.03em;vertical-align:-.08em}
+.toc .orn2{width:56%;height:auto;display:block;margin:.4vh 0 .6vh}
+.toc .tl{width:100%;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+.toc .tr{display:flex;align-items:center;gap:1vh;padding:.35vh .8vh;border-radius:.8vh;font:600 2.3vh/1.1 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#4a2412;transition:background .25s,scale .25s}
+.toc .tro{width:3.4vh;flex:none;text-align:right;font-style:italic;color:#a3181e;font-size:1.9vh}
+.toc .tre{width:4.3vh;height:4.3vh;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:2.3vh;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 55%),var(--c);box-shadow:0 0 0 .25vh #e8c470,0 0 0 .4vh #8a5a14,0 .3vh .6vh rgba(60,30,5,.45)}
+.toc .trn{white-space:nowrap}
+.toc .trd{flex:1;min-width:2vh;border-bottom:.32vh dotted rgba(120,80,30,.5);translate:0 .7vh}
+.toc .trp{font-style:italic;color:#8a6a3a;min-width:2.6vh;text-align:right}
+.toc .tr.prs,.tbm.prs{background:rgba(232,184,74,.35);scale:.97}
+.toc .tl.pulse .tre,.mgrid.pulse .mm{animation:mpl .7s ease-in-out 2} @keyframes mpl{50%{scale:1.14;filter:brightness(1.2)}}
+.pt .tsh{font:italic 600 2.1vh/1 "Palatino Linotype",Palatino,Georgia,serif;color:#a0782e;letter-spacing:.22em;text-transform:uppercase}
+.toc2{gap:1.8vh} .toc2 .orn2{width:44%}
+.tbm{display:flex;align-items:center;gap:1.4vh;padding:.6vh 1.6vh .6vh .8vh;border-radius:1vh;font:italic 2.2vh/1.2 "Palatino Linotype",Palatino,Georgia,serif;color:#4a2412;max-width:94%;transition:background .25s,scale .25s}
+.tbm .mm{width:6.4vh;height:6.4vh;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:3vh;box-shadow:inset 0 0 1.2vh rgba(0,0,0,.35),0 0 0 .3vh #f2e2bb,0 0 0 .55vh #b8862e}
+.tbm span{text-align:left} .tbm b{font-weight:600;color:#8a6a3a;margin-left:.6vh}
+.tbm .tbr{width:2.2vh;height:7vh;flex:none;background:linear-gradient(90deg,#1a1050,#4a38b8 50%,#1a1050);box-shadow:inset .3vh 0 0 #e0b04a,inset -.3vh 0 0 #e0b04a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.mgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.7vh 1.9vh;max-width:98%;--ms:8.4vh}
+.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh}
+.toc2 .mgrid.few{--ms:9.2vh;gap:1.4vh 1.6vh;flex-wrap:nowrap}
+.bmi{position:relative;width:var(--ms);display:flex;flex-direction:column;align-items:center;gap:.7vh;transition:scale .2s}
+.bmi .mm{width:var(--ms);height:var(--ms);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--ms)*.46);
+  box-shadow:inset 0 0 1.6vh rgba(0,0,0,.35),0 0 0 .3vh #f2e2bb,0 0 0 .55vh #b8862e,0 .5vh .9vh rgba(60,30,5,.45)}
+.bmi .mm span{filter:drop-shadow(0 .2vh .3vh rgba(0,0,0,.45))}
+.bmi .ms{position:absolute;right:-8%;top:-8%;font-size:calc(var(--ms)*.3);line-height:1;filter:drop-shadow(0 0 .8vh rgba(255,210,90,.95))}
+.bmi.nw .mm{animation:mnw 2.8s ease-in-out infinite}
+@keyframes mnw{50%{box-shadow:inset 0 0 1.6vh rgba(0,0,0,.35),0 0 0 .3vh #fff6d0,0 0 0 .55vh #f0c860,0 0 2.4vh .5vh rgba(255,215,110,.9)}}
+.bmi .mb{position:absolute;left:24%;top:-14%;width:16%;height:46%;background:linear-gradient(90deg,#1a1050,#4a38b8 50%,#1a1050);box-shadow:inset .2vh 0 0 #e0b04a,inset -.2vh 0 0 #e0b04a;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.5))}
+.bmi em{font:italic 1.6vh/1.18 "Palatino Linotype",Palatino,Georgia,serif;color:#5a3a1e;text-align:center;width:calc(var(--ms)*1.3);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bmi.prs{scale:.88}
+.kpt{gap:1.7vh} .kpt .kord{font:italic 600 2vh/1 "Palatino Linotype",Palatino,Georgia,serif;color:#a0782e;letter-spacing:.28em;text-transform:uppercase}
+.kpt .orn2{margin:-.6vh 0 .4vh}
+.kill .kbn{position:absolute;left:50%;bottom:4.5%;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:1.1vh;padding:.8vh 2.6vh .8vh .9vh;white-space:nowrap;
+  font:700 2.5vh/1 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#4a2412;background:linear-gradient(180deg,#f8ecca,#e4ca92);border-radius:.5vh;
+  box-shadow:0 .5vh 1.2vh rgba(0,0,0,.5),inset 0 0 0 .22vh #b8862e,inset 0 0 0 .5vh #f8ecca,inset 0 0 0 .62vh #c8962e}
+.kill .kbn span{width:4.4vh;height:4.4vh;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.4vh;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 55%),var(--c);box-shadow:0 0 0 .25vh #e8c470,0 0 0 .4vh #8a5a14}
+/* tabs: under the right board, sticking out of the fore-edge */
+#bkTabs{position:absolute;left:100.6%;top:0;bottom:0;width:9.2%;transition:opacity .6s}
+#bookWrap.closed #bkTabs,#bookWrap.go #bkTabs,#bookWrap.opening #bkTabs{opacity:0;pointer-events:none}
+.btab{position:absolute;left:0;width:100%;border-radius:0 1.4vh 1.4vh 0;display:flex;align-items:center;justify-content:flex-end;cursor:pointer;
+  background:linear-gradient(90deg,rgba(0,0,0,.45),transparent 45%),radial-gradient(ellipse at 75% 25%,rgba(255,255,255,.32),transparent 60%),var(--texL) 0 0/128px 128px,var(--c);
+  box-shadow:inset 0 0 0 .22vh rgba(255,215,140,.65),inset 0 0 0 .5vh rgba(0,0,0,.15),.3vh .35vh .7vh rgba(0,0,0,.55);translate:-22% 0;
+  transition:translate .45s cubic-bezier(.3,1.5,.5,1),filter .45s}
+.btab span{width:62%;text-align:center;font-size:2.7vh;line-height:1;filter:drop-shadow(0 .2vh .2vh rgba(0,0,0,.6))}
+.btab.on{translate:0 0;filter:brightness(1.12) drop-shadow(0 0 1.3vh rgba(255,215,120,.85))}
+.btab.prs{filter:brightness(1.4)}
+/* the bookmark: lying in the gutter on its page, otherwise peeking out of the top of the page block */
+.bmk{position:absolute;left:48.75%;top:-9%;width:2.5%;height:119%;z-index:7;touch-action:none;cursor:grab;filter:drop-shadow(.3vh .5vh .45vh rgba(0,0,0,.5));
+  transition:left .65s cubic-bezier(.4,.1,.3,1),top .65s cubic-bezier(.4,.1,.3,1),height .65s cubic-bezier(.4,.1,.3,1),opacity .35s}
+.bmk::before{content:"";position:absolute;left:-90%;right:-90%;top:-2vh;height:calc(100% + 2vh);max-height:16vh}
+.bmk .bmb{position:absolute;left:0;right:0;top:2.6vh;bottom:0;
+  background:radial-gradient(circle at 50% 50%,#f3d27a 0 .24vh,transparent .34vh) 50% .9vh/100% 3.4vh repeat-y,
+    linear-gradient(90deg,#d8a440 0 9%,#241660 9% 15%,transparent 15% 85%,#241660 85% 91%,#d8a440 91%),
+    linear-gradient(90deg,#160c48,#3a2a9a 33%,#5c4ad0 50%,#3a2a9a 67%,#160c48)}
+.bmk.here .bmb{clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 2.2vh),0 100%)}
+.bmk .bmm{position:absolute;left:50%;top:0;width:250%;aspect-ratio:1;translate:-50% -46%;transform-origin:50% 90%}
+.bmk .bmm svg,.bmk .bmt svg{width:100%;height:auto;display:block}
+.bmk.away .bmm{animation:bmw 3.2s ease-in-out infinite} @keyframes bmw{0%,100%{rotate:-7deg}50%{rotate:7deg}}
+.bmk .bms{animation:cstw 2.2s ease-in-out infinite}
+.bmk .bmt{position:absolute;left:50%;top:calc(100% - 1.6vh);width:150%;translate:-50% 0;transform-origin:50% 0;animation:tsw 3.6s ease-in-out infinite;transition:opacity .3s}
+@keyframes tsw{0%,100%{rotate:-5deg}50%{rotate:6deg}}
+.bmk.away{top:-12.5%;height:13.6%} .bmk.away .bmt{opacity:0}
+.bmk.turn.here{opacity:0;transition:opacity .2s}
+.bmk.drag{transition:none;z-index:9;cursor:grabbing;filter:drop-shadow(1vh 1.8vh 1.2vh rgba(0,0,0,.45))}
+.bmk.drag .bmm{animation:none;scale:1.15}
+.bmk.lay .bmm{animation:bml 1s ease-out} @keyframes bml{0%{scale:1.7;filter:brightness(1.7)}100%{scale:1}}
+.bmk.wig .bmm{animation:bmw2 .6s ease-in-out} @keyframes bmw2{25%{rotate:-14deg}75%{rotate:14deg}}
+#bookWrap.closed .bmk,#bookWrap.go .bmk,#bookWrap.opening .bmk{opacity:0;pointer-events:none}
+/* riffled leaves: faint lines of text on the blank ones */
+.leaf.rif>div:empty::before{content:"";position:absolute;inset:14% 13% 16% 13%;opacity:.75;
+  background:repeating-linear-gradient(180deg,rgba(90,55,20,.18) 0 .32vh,transparent .32vh 2.5vh)}
+/*<BUCHNAVCSS*/
 /*<OLDBOOKCSS*/
 </style>
 </head>
@@ -2734,7 +2814,7 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 </section>
 
 <section id="bookScr" class="screen">
-  <div id="bookWrap"><div id="bk"><div class="bd bdL"></div><div class="bd bdR"></div><div class="spn"></div><div class="rbn"></div><div class="pg pgL"></div><div class="pg pgR"></div><div class="gut"></div></div><div class="corner cL">◀</div><div class="corner cR">▶</div></div>
+  <div id="bookWrap"><div id="bkTabs"></div><div id="bk"><div class="bd bdL"></div><div class="bd bdR"></div><div class="spn"></div><div class="rbn"></div><div class="pg pgL"></div><div class="pg pgR"></div><div class="gut"></div></div><div class="corner cL">◀</div><div class="corner cR">▶</div><div class="bmk away" id="bmk"><div class="bmb"></div><div class="bmt"></div><div class="bmm"></div></div></div>
   <div id="bkDots"></div><div id="owl"></div><div id="bkFinger">👆</div>
   <button class="round gear" id="btnGear2" aria-label="Elternbereich (lange drücken)">⚙</button>
 </section>
@@ -24182,7 +24262,119 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
-const bItems=()=>[{k:'lesen'},{k:'advent'},...((flaumiOn()||!FLAUMI2.wip)?[{k:'tale',t:FLAUMI2}]:[]),{k:'tale',t:EEFJE2},{k:'tale',t:FEEN2},{k:'tale',t:KLONKI2},{k:'tale',t:PEPPIO2},{k:'tale',t:TAS2},{k:'tale',t:KIKI2},{k:'tale',t:FAM2},{k:'tale',t:EINK2},{k:'tale',t:MAL2},{k:'tale',t:SPL2},{k:'tale',t:BETT2},{k:'tale',t:WLD2},{k:'tale',t:TUI2},{k:'tale',t:GAS2},{k:'tale',t:KRD2},{k:'tale',t:URK2},{k:'tale',t:WRT2},{k:'tale',t:WKK2},{k:'tale',t:RFM2},{k:'tale',t:ZHS2},{k:'tale',t:LWL2},{k:'tale',t:OMA2},{k:'tale',t:SNW2},{k:'tale',t:HRZ2},{k:'tale',t:WUT2},{k:'tale',t:MTM2},{k:'tale',t:ZNK2},{k:'tale',t:MUT2},{k:'tale',t:ZPZ2},{k:'tale',t:BLS2},{k:'tale',t:WRN2},{k:'tale',t:TSU2},{k:'tale',t:HSO2},...(nikoPage()?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))];
+/* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2];
+const bItems=()=>bNav().items;
+/*BUCHNAV>*/
+/* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
+   Spread 0 is the table of contents; every chapter opens with its own spread (picture + round miniatures of its stories).
+   Coloured leather tabs on the fore-edge jump to a chapter; a velvet bookmark marks one story (default: the newest one) –
+   tap it to riffle there, drag it onto the open book to lay it in. Long jumps riffle through several leaves (bJump).
+   A tale whose id is in no chapter lands in "Neue Geschichten" at the end (or in the chapter named by t.kap). */
+const KAPITEL=[
+ {id:'start',     n:'Lesen und Advent',       emo:'✨', c:'#2e4196', rep:'lesen',     ids:['lesen','advent']},
+ {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
+ {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren']},
+ {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz']},
+ {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','nikolaus']}];
+const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
+const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
+const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
+let BNAV=null;
+function bNav(){ const fl=flaumiOn()||!FLAUMI2.wip, nk=nikoPage(), sig=`${fl|0}${nk|0}${TALES.length}${bMainTales().length}`; if(BNAV&&BNAV.sig===sig) return BNAV;
+  const pool=[{k:'lesen'},{k:'advent'},...bMainTales().map(t=>({k:'tale',t})),...(nk?[{k:'tale',t:NIKO2}]:[]),...TALES.map(t=>({k:'tale',t}))], by={}, used=new Set(), caps=[];
+  pool.forEach(x=>by[bKey(x)]=x);
+  [...KAPITEL,KAPNEU].forEach(c=>{ const mem=[]; c.ids.forEach(id=>{ if(by[id]&&!used.has(id)){ used.add(id); mem.push(by[id]); } });
+    pool.forEach(x=>{ const k=bKey(x); if(!used.has(k)&&(c===KAPNEU||(x.t&&x.t.kap===c.id))){ used.add(k); mem.push(x); } }); if(mem.length) caps.push({c,mem}); });
+  const items=[{k:'inhalt'}], chaps=[];
+  caps.forEach(({c,mem},n)=>{ const ch={c,n,i:items.length,mem:[]}; items.push({k:'kap',c,ch}); mem.forEach(x=>{ x.ch=ch; ch.mem.push(items.length); items.push(x); }); ch.end=items.length-1; chaps.push(ch); });
+  return BNAV={sig,items,chaps}; }
+const bChapOf=i=>bNav().chaps.find(ch=>i>=ch.i&&i<=ch.end)||null;
+function bStartIdx(){ const k=S.bookKey; if(!k) return 0; const i=bItems().findIndex(x=>bKey(x)===k); return i<0?0:i; }
+function bMiniBg(it){ return it.k==='lesen'?TBG.nacht:it.k==='advent'?'linear-gradient(180deg,#060a24 0%,#15205a 55%,#3a5090 100%)':it.t.cover; }
+function bName(it){ return it.k==='lesen'?'Lesen lernen mit Funkel':it.k==='advent'?'Funkels Adventskalender':(it.t.title||'').replace(/Ehfje/g,'Eefje'); }
+/* a round, gold-rimmed miniature of a page; tap = riffle there */
+function bMini(idx,big){ const it=bItems()[idx]; if(!it) return ''; const ic=it.k==='lesen'?'🦄':it.k==='advent'?'🎄':it.t.icon, done=it.k==='tale'&&!!S.tales[it.t.id];
+  return `<div class="bmi${done?' dn':it.k==='tale'?' nw':''}" data-go="${idx}"><i class="mm" style="background:${bMiniBg(it)}"><span>${ic}</span></i>${done?'<b class="ms">⭐</b>':''}${bmkKey()===bKey(it)?'<b class="mb"></b>':''}${big?`<em>${bName(it)}</em>`:''}</div>`; }
+function bTocL(){ const N=bNav();
+  return `<div class="toc"><div class="tth"><span class="ini">I</span>nhalt</div>${BORN}<div class="tl">${N.chaps.map(ch=>`<div class="tr" data-go="${ch.i}" style="--c:${ch.c.c}"><span class="tro">${ROEM[ch.n]||ch.n+1}</span><i class="tre">${ch.c.emo}</i><span class="trn">${ch.c.n}</span><span class="trd"></span><span class="trp">${ch.i+1}</span></div>`).join('')}</div></div>`; }
+function bTocR(){ const N=bNav(), neu=bMainTales().slice(-4).reverse().map(t=>N.items.findIndex(x=>x.t===t)).filter(k=>k>=0), bm=bmkIdx(), bi=N.items[bm];
+  return `<div class="pt toc2"><div class="tsh">Neu im Zauberbuch</div><div class="mgrid few">${neu.map(k=>bMini(k,1)).join('')}</div>${BORN}
+    <div class="tsh">Dein Lesezeichen</div><div class="tbm" data-go="${bm}"><i class="tbr"></i><i class="mm" style="background:${bMiniBg(bi)}"><span>${bi.k==='lesen'?'🦄':bi.k==='advent'?'🎄':bi.k==='tale'?bi.t.icon:bi.k==='kap'?bi.c.emo:'📖'}</span></i><span>${bi.k==='kap'?bi.c.n:bi.k==='inhalt'?'Inhalt':bName(bi)}</span><b>${bm+1}</b></div><div class="pn">1</div></div>`; }
+function bKapRep(ch){ const its=bItems(); return its.find(x=>x.ch===ch&&bKey(x)===ch.c.rep)||its[ch.mem[0]]; }
+function bKapL(it){ const ch=it.ch, rep=bKapRep(ch);
+  return `<div class="ill kill" style="background:${bMiniBg(rep)}">${bArt(rep)}<div class="kbn" style="--c:${ch.c.c}"><span>${ch.c.emo}</span>${ch.c.n}</div></div>`+bFrame(); }
+function bKapR(it,i){ const ch=it.ch, m=ch.mem.length;
+  return `<div class="pt kpt"><div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}<div class="mgrid${m<=6?' few':m>9?' many':''}">${ch.mem.map(k=>bMini(k)).join('')}</div><div class="pn">${i+1}</div></div>`; }
+/* fore-edge tabs: one coloured leather tab per chapter, the current one sticks out and glows */
+function bTabs(){ const t=$('bkTabs'), N=bNav(); if(!t) return;
+  if(t.dataset.sig!==N.sig){ t.dataset.sig=N.sig; const n=N.chaps.length, g=1.1, h=Math.min(12.5,(95-(n-1)*g)/n);
+    t.innerHTML=N.chaps.map((ch,k)=>`<div class="btab" data-go="${ch.i}" style="--c:${ch.c.c};top:${(2.5+k*(h+g)).toFixed(2)}%;height:${h.toFixed(2)}%"><span>${ch.c.emo}</span></div>`).join(''); }
+  const cur=bChapOf(BOOK.i); [...t.children].forEach((x,k)=>x.classList.toggle('on',N.chaps[k]===cur)); }
+/* the bookmark */
+function bmkKey(){ const its=bItems(); if(S.bmk&&its.some(x=>bKey(x)===S.bmk)) return S.bmk; const m=bMainTales(); return m.length?m[m.length-1].id:'lesen'; }
+function bmkIdx(){ const k=bmkKey(); return Math.max(0,bItems().findIndex(x=>bKey(x)===k)); }
+function bmkUpd(){ const b=$('bmk'); if(!b||b.classList.contains('drag')) return; const d=bmkIdx()-BOOK.i; b.classList.remove('turn'); b.classList.toggle('here',!d); b.classList.toggle('away',!!d);
+  if(d){ const off=6+Math.min(1,Math.abs(d)/24)*16; b.style.left=(d>0?50+off:50-off).toFixed(1)+'%'; } else b.style.left=''; }
+function bmkTurn(){ const b=$('bmk'); if(b) b.classList.add('turn'); }
+function bNavUpd(){ bTabs(); bmkUpd(); }
+function bmkTap(){ const b=$('bmk'), j=bmkIdx(); if(!BOOK.open||BOOK.busy) return;
+  if(j!==BOOK.i) return bJump(j);
+  b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); chime([988,1318]); owlDo('joy',900); bTitle(j); bIdle(); }
+function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); save(); bmkUpd(); bSet('L',BOOK.i); bSet('R',BOOK.i);
+  b.classList.remove('lay'); void b.offsetWidth; b.classList.add('lay'); setTimeout(()=>b.classList.remove('lay'),1000);
+  pageSnd(.4); chime([784,988,1318]); const r=$('bookWrap').getBoundingClientRect(); glitterBurst(r.left+r.width/2,r.top+r.height*.1,30,18); owlDo('joy',1200);
+  owlSay('b_lz_hier').then(()=>bIdle()); }
+/* the bookmark itself: a gold rosette with a blue enamel moon, a velvet band, a gold tassel */
+(function(){ const b=$('bmk'); if(!b) return;
+  const P=[...Array(8)].map((_,k)=>{ const a=k*Math.PI/4+Math.PI/8; return `<circle cx="${(30+Math.cos(a)*19.5).toFixed(1)}" cy="${(34+Math.sin(a)*19.5).toFixed(1)}" r="6.4"/>`; }).join('');
+  b.querySelector('.bmm').innerHTML=`<svg viewBox="0 0 60 60" overflow="visible"><defs><radialGradient id="bmkG" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#fff4c0"/><stop offset=".42" stop-color="#e6b44c"/><stop offset=".8" stop-color="#9a6416"/><stop offset="1" stop-color="#c8962e"/></radialGradient>
+    <radialGradient id="bmkE" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#6a7cf0"/><stop offset=".55" stop-color="#2c2290"/><stop offset="1" stop-color="#120a44"/></radialGradient></defs>
+    <circle cx="30" cy="6" r="3.6" fill="none" stroke="url(#bmkG)" stroke-width="2.2"/>
+    <g fill="url(#bmkG)" stroke="#6a4410" stroke-width=".8">${P}<circle cx="30" cy="34" r="20"/></g>
+    <circle cx="30" cy="34" r="16.5" fill="none" stroke="#7a4e14" stroke-width=".7" stroke-dasharray=".1 2.1" stroke-linecap="round"/>
+    <circle cx="30" cy="34" r="14" fill="url(#bmkE)" stroke="#fff0b0" stroke-width="1.1"/>
+    <path d="M32.5 24.5 A10 10 0 1 0 32.5 43.5 A7.6 7.6 0 1 1 32.5 24.5Z" fill="#ffe38a" stroke="#b8862e" stroke-width=".5"/>
+    <path class="bms" d="M37.5 27.5 l1.1 2.6 2.8 .3 -2.1 1.9 .6 2.8 -2.4 -1.5 -2.4 1.5 .6 -2.8 -2.1 -1.9 2.8 -.3Z" fill="#fff8d8"/>
+    <circle cx="23" cy="27" r=".9" fill="#fff8d8"/><circle cx="38" cy="40" r=".7" fill="#fff8d8"/>
+    <ellipse cx="25" cy="22.5" rx="5" ry="2" fill="#fff" opacity=".35" transform="rotate(-30 25 22.5)"/></svg>`;
+  b.querySelector('.bmt').innerHTML=`<svg viewBox="0 0 30 64" overflow="visible"><defs><linearGradient id="bmkT" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6416"/><stop offset=".45" stop-color="#ffe08a"/><stop offset="1" stop-color="#a87422"/></linearGradient></defs>
+    <path d="M15 0 V11" stroke="#c8962e" stroke-width="2.2"/><ellipse cx="15" cy="14.5" rx="5.4" ry="4.6" fill="url(#bmkG)" stroke="#6a4410" stroke-width=".7"/>
+    <g stroke="url(#bmkT)" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M10 19 Q7.5 40 5.5 58"/><path d="M11.8 19 Q10.4 42 9.4 61"/><path d="M13.6 19 Q13 42 12.8 62"/><path d="M15.4 19 Q15.8 42 16.4 62"/><path d="M17.2 19 Q18.6 42 20 61"/><path d="M19.6 19 Q22 40 24.4 58"/></g>
+    <rect x="8.6" y="20.5" width="12.8" height="3.4" rx="1.4" fill="url(#bmkG)" stroke="#6a4410" stroke-width=".5"/></svg>`; })();
+(function(){ const b=$('bmk'); if(!b) return; let d=null;
+  b.addEventListener('pointerdown',e=>{ e.stopPropagation(); e.preventDefault(); if(!BOOK.open||BOOK.busy||d) return; try{ b.setPointerCapture(e.pointerId); }catch(_){}
+    d={id:e.pointerId,x:e.clientX,y:e.clientY,m:0}; clearTimeout(BOOK.idle); });
+  b.addEventListener('pointermove',e=>{ if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; d.m=Math.max(d.m,Math.hypot(dx,dy));
+    if(d.m>14){ if(!b.classList.contains('drag')){ b.classList.add('drag'); pageSnd(.3); } b.style.translate=`${dx}px ${dy}px`; } });
+  const up=e=>{ if(!d||d.id!==e.pointerId) return; d=null; const dragged=b.classList.contains('drag'); b.classList.remove('drag'); b.style.translate='';
+    if(!dragged){ if(e.type==='pointerup') bmkTap(); return; }
+    const r=$('bookWrap').getBoundingClientRect(), inBook=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top+r.height*.08&&e.clientY<r.bottom;
+    if(e.type==='pointerup'&&inBook&&BOOK.open&&!BOOK.busy&&bmkIdx()!==BOOK.i) bmkPlace(); else { bmkUpd(); bIdle(); } };
+  b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); })();
+/* riffle: jump several pages at once – a little stack of leaves flips over, the last one shows the target */
+function bJump(j){ const n=bItems().length; j=Math.max(0,Math.min(n-1,j|0)); if(!BOOK.open||BOOK.busy) return; const i=BOOK.i;
+  if(j===i){ owlDo('joy',900); bTitle(i); bIdle(); return; }
+  if(Math.abs(j-i)===1){ clearTimeout(BOOK.idle); return bTurn(j-i); }
+  BOOK.busy=true; BOOK.run++; clearTimeout(BOOK.idle); stopAll(); bmkTurn();
+  const dir=j>i?1:-1, m=Math.min(Math.abs(j-i),7), bk=$('bk'), dur=560, gap=Math.round(Math.min(150,420/m)), Ls=[];
+  bSet(dir>0?'R':'L',j);
+  for(let k=0;k<m;k++){ const L=el('div','leaf rif','<div class="lf"></div><div class="lb"></div>');
+    if(dir>0){ if(!k) L.querySelector('.lf').innerHTML=bPageR(i); if(k===m-1) L.querySelector('.lb').innerHTML=bPageL(j); }
+    else { if(!k) L.querySelector('.lb').innerHTML=bPageL(i); if(k===m-1) L.querySelector('.lf').innerHTML=bPageR(j); }
+    const z0=((m-k)*.6+.4).toFixed(1), z1=((k+1)*.6+.4).toFixed(1), a0=dir>0?0:-180, a1=dir>0?-180:0;
+    L.style.transform=`translateZ(${z0}px) rotateY(${a0}deg)`; L.dataset.t=`translateZ(${z1}px) rotateY(${a1}deg)`;
+    L.style.transition=`transform ${dur}ms cubic-bezier(.45,.05,.3,1) ${k*gap}ms`; bk.appendChild(L); Ls.push(L);
+    setTimeout(()=>pageSnd(!k||k===m-1?.55:.3),k*gap+40); }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>Ls.forEach(L=>L.style.transform=L.dataset.t)));
+  chime(dir>0?[784,988,1175,1318]:[1318,1175,988,784]);
+  setTimeout(()=>{ bSet(dir>0?'L':'R',j); Ls.forEach(L=>L.remove()); BOOK.i=j; S.bookPage=j; S.bookKey=bKey(bItems()[j]); save(); BOOK.busy=false; BOOK.flow=(BOOK.flow||0)+1;
+    bDots(); owlDo('joy',900); bTitle(j); bIdle(); },(m-1)*gap+dur+40); }
+/* on the contents and chapter pages a tap off the miniatures makes them shimmer */
+function bPulse(){ const p=$('bk'); p.querySelectorAll('.mgrid,.tl').forEach(g=>{ g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); }); }
+/*<BUCHNAV*/
 function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map(([x,y],k)=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${-k*.4}s">✦</span>`).join('');
   if(it.k==='lesen'){ const L=letters().slice(0,8); return `<div class="art" style="width:66%">${uniSVG(HERD[0],{cls:'uni'})}</div>`+tw+
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
@@ -24397,7 +24589,7 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="art" style="position:absolute;right:8%;bottom:8%;width:19%;animation-delay:-.9s"><div class="chr rkh flip" data-mood="sing" style="position:relative;width:100%">${robinSVG()}</div></div>`+
     [[14,14,5],[30,30,3.4],[78,14,4.2],[88,40,3],[64,8,3],[20,52,3.6]].map(([x,y,z],k)=>`<span class="mfl" style="left:${x}%;top:${y}%;width:${z}vh;animation-delay:${-k*.7}s">${miniFlakeSVG()}</span>`).join('')+tw; }
   return `<div class="art"><span class="emo">${t.icon}</span></div>`+tw; }
-function bPageL(i){ const it=bItems()[i]; return `<div class="ill" style="background:${it.k==='lesen'?TBG.nacht:it.k==='advent'?'linear-gradient(180deg,#060a24 0%,#15205a 55%,#3a5090 100%)':it.t.cover}">${bArt(it)}</div>`+bFrame(); }
+function bPageL(i){ const it=bItems()[i]; if(it.k==='inhalt') return bTocL(); if(it.k==='kap') return bKapL(it); return `<div class="ill" style="background:${it.k==='lesen'?TBG.nacht:it.k==='advent'?'linear-gradient(180deg,#060a24 0%,#15205a 55%,#3a5090 100%)':it.t.cover}">${bArt(it)}</div>`+bFrame(); }
 /* gold flourishes at the corners of the picture frame */
 const BFC=`<svg viewBox="0 0 40 40"><defs><linearGradient id="bfcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4d27a"/><stop offset=".5" stop-color="#b07a22"/><stop offset="1" stop-color="#e0b450"/></linearGradient></defs>
   <g fill="none" stroke="url(#bfcg)" stroke-linecap="round"><path d="M3 30 C3 12 12 3 30 3" stroke-width="2.2"/><path d="M8 26 C8 15 15 8 26 8" stroke-width="1"/>
@@ -24414,7 +24606,7 @@ const BSEAL=`<svg viewBox="0 0 100 100"><defs><radialGradient id="sealg" cx="38%
   <path d="M42 33 L68 50 L42 67Z" fill="#f6d06a" stroke="#7a4a0a" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 38 L60 48" stroke="#fff3c0" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`;
 function bExcerpt(t){ let s=((t.sc&&t.sc[0]&&t.sc[0].s)||'').replace(/Ehfje/g,'Eefje'); const m=s.match(/^[^.!?]*[.!?](\s[^.!?]*[.!?])?/); let e=m?m[0]:s;
   if(e.length>118){ e=e.slice(0,e.lastIndexOf(' ',112))+' …'; } return e; }
-function bPageR(i){ const it=bItems()[i], done=it.k==='tale'&&S.tales[it.t.id];
+function bPageR(i){ const it=bItems()[i], done=it.k==='tale'&&S.tales[it.t.id]; if(it.k==='inhalt') return bTocR(); if(it.k==='kap') return bKapR(it,i);
   const ttl=it.k==='lesen'?'Lesen lernen mit Funkel':it.k==='advent'?'Funkels Adventskalender':it.t.title;
   const extra=it.k==='lesen'?`<div class="chips">${letters().map(l=>`<b>${dLetter(l)}</b>`).join('')}</div><div class="orn">★ ${S.stars}</div>`
     :`<div class="exc">${it.k==='advent'?'Vierundzwanzig Türchen, vierundzwanzig kleine Geschichten bis Weihnachten …':bExcerpt(it.t)}</div>`;
@@ -24463,15 +24655,15 @@ function pageSnd(v){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudi
 function bMotes(){ const scr=$('bookScr'); if(scr.querySelector('.mote')) return; const r=seeded(31);
   for(let k=0;k<14;k++){ const m=el('i','mote'); m.style.cssText=`left:${45+r()*24}%;top:${46+r()*20}%;animation-delay:${(-r()*7).toFixed(2)}s;animation-duration:${(6+r()*4).toFixed(1)}s;--mx:${((r()-.5)*14).toFixed(1)}vh`; scr.appendChild(m); } }
 function bSet(side,i){ $('bk').querySelector('.pg'+side).innerHTML=side==='L'?bPageL(i):bPageR(i); }
-function bDots(){ bStack(); const n=bItems().length; $('bkDots').innerHTML=Array.from({length:n},(_,k)=>`<i class="${k===BOOK.i?'on':''}"></i>`).join('');
-  $('bookWrap').querySelector('.cL').classList.toggle('off',BOOK.i===0); $('bookWrap').querySelector('.cR').classList.toggle('off',BOOK.i>=n-1); }
+function bDots(){ bStack(); const n=bItems().length, ch=bChapOf(BOOK.i); $('bkDots').innerHTML=ch?Array.from({length:ch.end-ch.i+1},(_,k)=>`<i class="${ch.i+k===BOOK.i?'on':''}"></i>`).join(''):'';
+  $('bookWrap').querySelector('.cL').classList.toggle('off',BOOK.i===0); $('bookWrap').querySelector('.cR').classList.toggle('off',BOOK.i>=n-1); bNavUpd(); }
 function owlSay(...k){ return say(...k); }
 /* the beak moves exactly while something is spoken in the book */
 setInterval(()=>{ const on=$('bookScr').classList.contains('on')||$('advScr').classList.contains('on'); let sp=false; try{ sp=on&&((curAudio&&!curAudio.paused&&!curAudio.ended)||speechSynthesis.speaking); }catch(e){}
   $('owl').classList.toggle('talk',!!sp); },150);
 function owlDo(c,ms){ const o=$('owl'); o.classList.remove(c); void o.offsetWidth; o.classList.add(c); setTimeout(()=>o.classList.remove(c),ms||2200); }
 const bLive=(run,fl)=>BOOK.run===run&&(fl==null||BOOK.flow===fl)&&$('bookScr').classList.contains('on');
-function bTitle(i){ const it=bItems()[i]; return owlSay(it.k==='lesen'?'b_lesen':it.k==='advent'?'adv_titel':'t_'+it.t.id+'_titel'); }
+function bTitle(i){ const it=bItems()[i]; if(it.k==='inhalt') return owlSay('b_inhalt'); if(it.k==='kap') return owlSay('b_kap_'+it.c.id); return owlSay(it.k==='lesen'?'b_lesen':it.k==='advent'?'adv_titel':'t_'+it.t.id+'_titel'); }
 function bIdle(){ clearTimeout(BOOK.idle); const run=BOOK.run; if(BOOK.hints>=2) return;
   BOOK.idle=setTimeout(()=>{ if(!bLive(run)||!BOOK.open||BOOK.busy||BOOK.drag) return; BOOK.hints++; bHint(); owlSay('b_tipp'); bIdle(); },BOOK.hints?26000:13000); }
 /* show the gesture: a finger lifts the page corner a little, then lets it fall back */
@@ -24484,10 +24676,10 @@ function bLeafMake(dir){ const n=bItems().length, i=BOOK.i, j=i+dir; if(j<0||j>=
   const L=el('div','leaf',`<div class="lf"></div><div class="lb"></div>`); L.dataset.dir=dir;
   if(dir>0){ L.querySelector('.lf').innerHTML=bPageR(i); L.querySelector('.lb').innerHTML=bPageL(j); bSet('R',j); L.style.transform='rotateY(0deg)'; }
   else { L.querySelector('.lf').innerHTML=bPageR(j); L.querySelector('.lb').innerHTML=bPageL(i); bSet('L',j); L.style.transform='rotateY(-180deg)'; L.dataset.a=180; }
-  $('bk').appendChild(L); BOOK.leaf=L; return L; }
+  $('bk').appendChild(L); BOOK.leaf=L; bmkTurn(); return L; }
 function bLeafAngle(a){ const L=BOOK.leaf; if(!L) return; L.dataset.a=a; L.style.transform=`rotateY(${-a}deg)`; const sh=Math.sin(a*Math.PI/180); L.style.setProperty('--sh',sh.toFixed(2)); $('bk').style.setProperty('--ts',(sh*.9).toFixed(2)); }
 function bLeafEnd(ok){ const L=BOOK.leaf; if(!L) return; const dir=+L.dataset.dir, i=BOOK.i, j=i+dir;
-  if(ok){ BOOK.flow=(BOOK.flow||0)+1; BOOK.i=j; S.bookPage=j; save(); bSet(dir>0?'L':'R',j); pageSnd(.45); chime([dir>0?988:880,dir>0?1318:1175]); }
+  if(ok){ BOOK.flow=(BOOK.flow||0)+1; BOOK.i=j; S.bookPage=j; S.bookKey=bKey(bItems()[j]); save(); bSet(dir>0?'L':'R',j); pageSnd(.45); chime([dir>0?988:880,dir>0?1318:1175]); }
   else bSet(dir>0?'R':'L',i);
   L.remove(); BOOK.leaf=null; BOOK.busy=false; $('bk').style.setProperty('--ts',0); bDots(); if(ok){ owlDo('joy',900); bTitle(BOOK.i); } bIdle(); }
 function bTurn(dir,from){ if(BOOK.busy||!BOOK.open) return; const L=BOOK.leaf||bLeafMake(dir);
@@ -24506,7 +24698,7 @@ function bOpen(){ if(BOOK.open||BOOK.opening) return Promise.resolve(); BOOK.ope
     setTimeout(()=>{ bSet('L',BOOK.i); L.remove(); BOOK.open=true; BOOK.opening=false; bDots(); res(); },1250); },700)); }
 /* mode 'start': closed book, greeting; 'back': open at page i */
 function openBook(i,mode){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); }catch(e){} tale=null; TA=null; TB=null; G=null; storyQ=null; hideWord();
-  const run=++BOOK.run, n=bItems().length; BOOK.i=Math.max(0,Math.min(n-1,i!=null?i:(S.bookPage|0))); BOOK.busy=false; BOOK.drag=null; BOOK.leaf=null; BOOK.hints=0; BOOK.opening=false; clearTimeout(BOOK.idle);
+  const run=++BOOK.run, n=bItems().length; BOOK.i=Math.max(0,Math.min(n-1,i!=null?i:bStartIdx())); BOOK.busy=false; BOOK.drag=null; BOOK.leaf=null; BOOK.hints=0; BOOK.opening=false; clearTimeout(BOOK.idle);
   const w=$('bookWrap'), bk=$('bk'); w.classList.remove('go'); bk.querySelectorAll('.leaf').forEach(l=>l.remove()); $('owl').className=''; $('owl').style.transform='';
   $('bookScr').insertBefore($('owl'),$('bkFinger')); bSet('R',BOOK.i); bSet('L',BOOK.i); bDots(); show('bookScr');
   bMotes();
@@ -24517,11 +24709,12 @@ function openBook(i,mode){ stopAll(); stopScene(); try{ qClear(); tClear(); fxSt
       await owlSay(first?'b_hallo1':rnd(['b_hallo2','b_hallo3'])); if(!bLive(run)) return;
       L.classList.add('unclasp'); chime([392,523]); await wait(550); if(!bLive(run)) return; await bOpen(); const fl=BOOK.flow||0; if(!bLive(run,fl)) return;
       if(first){ await wait(300); if(!bLive(run,fl)) return; await owlSay('b_auf'); if(!bLive(run,fl)) return; }
-      await bTitle(BOOK.i); if(bLive(run,fl)) bIdle(); })(); }
+      if(!S.seen.bnav){ S.seen.bnav=true; save(); bPulse(); await owlSay('b_nav_neu'); } else await bTitle(BOOK.i); if(bLive(run,fl)) bIdle(); })(); }
   else { BOOK.open=true; w.classList.remove('closed'); $('bookScr').classList.remove('closedS');
     (async()=>{ await wait(350); if(!bLive(run)) return; owlDo('wave',1400); await owlSay('b_weiter'); if(bLive(run)) bIdle(); })(); } }
 /* start what is on the page */
-function bGo(){ if(!BOOK.open||BOOK.busy) return; const it=bItems()[BOOK.i], w=$('bookWrap'); if(it.k==='tale'&&it.t.flx&&S.tilt) tiltAsk(); BOOK.busy=true; BOOK.run++; clearTimeout(BOOK.idle); stopAll();
+function bGo(){ if(!BOOK.open||BOOK.busy) return; const it=bItems()[BOOK.i], w=$('bookWrap');
+  if(it.k==='inhalt'||it.k==='kap'){ clearTimeout(BOOK.idle); owlDo('joy',900); bPulse(); chime([660,880]); owlSay(it.k==='inhalt'?'b_inhalt_tipp':'b_kap_tipp').then(()=>{ if(BOOK.open&&!BOOK.busy) bIdle(); }); return; } if(it.k==='tale'&&it.t.flx&&S.tilt) tiltAsk(); BOOK.busy=true; BOOK.run++; clearTimeout(BOOK.idle); stopAll();
   chime([784,1047,1318]); const r=w.getBoundingClientRect(); glitterBurst(r.left+r.width*.5,r.top+r.height*.5,40,30); w.classList.add('go');
   setTimeout(()=>{ w.classList.remove('go'); BOOK.busy=false;
     if(it.k==='lesen'){ if(!S.seen.intro){ S.seen.intro=true; save(); story(INTRO,()=>{ goHome(); say('g_wohin'); }); } else { goHome(); say('p_start','g_wohin'); } }
@@ -24530,7 +24723,7 @@ function bGo(){ if(!BOOK.open||BOOK.busy) return; const it=bItems()[BOOK.i], w=$
 /* one finger: drag a page to turn it (it follows the finger), tap the corner to turn, tap anywhere else to open the page */
 (function(){ const w=$('bookWrap');
   w.addEventListener('pointerdown',e=>{ if(BOOK.drag) return; e.preventDefault(); try{ w.setPointerCapture(e.pointerId); }catch(_){}
-    BOOK.drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:now(),dir:0,moved:0}; clearTimeout(BOOK.idle); });
+    BOOK.drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:now(),dir:0,moved:0,go:e.target.closest&&e.target.closest('[data-go]')}; clearTimeout(BOOK.idle); });
   w.addEventListener('pointermove',e=>{ const d=BOOK.drag; if(!d||d.id!==e.pointerId||!BOOK.open) return; const dx=e.clientX-d.x; d.moved=Math.max(d.moved,Math.abs(dx),Math.abs(e.clientY-d.y));
     if(!d.dir&&Math.abs(dx)>14&&!BOOK.busy){ d.dir=dx<0?1:-1; if(!bLeafMake(d.dir)){ d.dir=0; d.none=true; return; } stopAll(); pageSnd(.7); }
     if(d.dir&&BOOK.leaf){ const pw=w.getBoundingClientRect().width/2; let a=d.dir>0? Math.min(180,Math.max(0,-dx/pw*180)) : 180-Math.min(180,Math.max(0,dx/pw*180)); bLeafAngle(a); } });
@@ -24540,6 +24733,7 @@ function bGo(){ if(!BOOK.open||BOOK.busy) return; const it=bItems()[BOOK.i], w=$
     if(d.none){ bTurn(-Math.sign(e.clientX-d.x)||1); bIdle(); return; }
     if(d.moved>20){ bIdle(); return; }
     if(!BOOK.open){ const c=$('bookWrap').querySelector('.cov'); if(c&&!c.classList.contains('unclasp')){ c.classList.add('unclasp'); chime([392,523]); setTimeout(()=>bOpen(),500); } else if(!c) bOpen(); return; }
+    if(d.go&&!BOOK.busy){ const g=d.go; g.classList.add('prs'); setTimeout(()=>g.classList.remove('prs'),450); return bJump(+g.dataset.go); }
     const r=w.getBoundingClientRect(), fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
     if(fy>.72&&fx>.86) return bTurn(1); if(fy>.72&&fx<.14) return bTurn(-1); bGo(); };
   w.addEventListener('pointerup',up); w.addEventListener('pointercancel',e=>{ BOOK.drag=null; if(BOOK.leaf&&!BOOK.busy){ BOOK.busy=true; BOOK.leaf.classList.add('anim'); bLeafAngle(+BOOK.leaf.dataset.dir>0?0:180); setTimeout(()=>bLeafEnd(false),780); } });
@@ -24689,6 +24883,20 @@ regTale2(WRN2);
 regTale2(TSU2);
 /* Ehfje und die Hasenohren: after Tschüss, so the older lines keep their order in voice/clips.tsv */
 regTale2(HSO2);
+/* contents, chapters and the bookmark (BUCHNAV): after the newest tale, so the older lines keep their order in voice/clips.tsv */
+reg('b_inhalt','Das ist das Inhaltsverzeichnis. Hier stehen alle Kapitel von unserem Zauberbuch.',null,'Märchen');
+reg('b_inhalt_tipp','Tippe auf ein Kapitel, dann blättere ich für dich hin!',null,'Märchen');
+reg('b_kap_tipp','Tippe auf ein Bild, dann blättere ich zu der Geschichte!',null,'Märchen');
+reg('b_kap_start','Das erste Kapitel: Lesen und Advent.',null,'Märchen');
+reg('b_kap_maerchen','Das zweite Kapitel: Märchen aus alter Zeit.',null,'Märchen');
+reg('b_kap_zauber','Das dritte Kapitel: Ehfjes Zauberwelt.',null,'Märchen');
+reg('b_kap_unterwegs','Das vierte Kapitel: Ehfje unterwegs.',null,'Märchen');
+reg('b_kap_zuhause','Das fünfte Kapitel: Ehfje zu Hause.',null,'Märchen');
+reg('b_kap_gross','Das sechste Kapitel: Ehfje wird groß.',null,'Märchen');
+reg('b_kap_weihnacht','Das siebte Kapitel: Weihnachtszeit.',null,'Märchen');
+reg('b_kap_neu','Hier kommen die neuesten Geschichten.',null,'Märchen');
+reg('b_lz_hier','So! Jetzt liegt dein Lesezeichen hier. Dann finden wir diese Seite ganz schnell wieder.',null,'Märchen');
+reg('b_nav_neu','Schau mal, unser Zauberbuch ist so dick geworden! Jetzt hat es ein Inhaltsverzeichnis, und am Rand kleben bunte Fähnchen, eins für jedes Kapitel. Und oben guckt ein Lesezeichen heraus. Tippe darauf, dann blättere ich zu seiner Geschichte!',null,'Märchen');
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');

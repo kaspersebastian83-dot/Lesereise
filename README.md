@@ -8,6 +8,14 @@ Seite 1 ist das Lesespiel mit Funkel (die Stationen unten), danach kommt je ein 
 dem Finger ziehen (sie folgt dem Finger) oder die runden Ecken antippen; antippen sonst irgendwo öffnet die Seite. Ulla liest beim
 Blättern den Titel vor und zeigt nach einer Weile, wie man blättert. Nach einem Märchen geht es zurück auf dieselbe Seite.
 
+**Inhaltsverzeichnis, Kapitel und Lesezeichen** (Code zwischen `/*BUCHNAV>*/` … `/*<BUCHNAV*/`): Die erste Doppelseite ist das
+Inhaltsverzeichnis (Kapitel mit Seitenzahl, rechts „Neu im Zauberbuch“ und das Lesezeichen). Jedes Kapitel beginnt mit einer
+Kapitelseite: links ein Bild, rechts runde Miniaturen aller Geschichten des Kapitels (Stern = schon gehört, Leuchten = noch neu).
+Bunte Leder-Fähnchen am Buchrand springen zu den Kapiteln. Das samtblaue Lesezeichen mit Gold-Rosette guckt oben aus dem
+Buch: antippen = dorthin blättern, auf das offene Buch ziehen = dort hineinlegen (Standard: die neueste Geschichte).
+Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** in `bMainTales` anhängen und die id in
+`KAPITEL` eintragen – sonst landet sie im Kapitel „Neue Geschichten“ am Ende.
+
 ## Stationen
 1. **Flüsterwald (Laute hören)** – Laut hören, Buchstaben finden
 2. **Mondwiese (Anlaut)** – Womit fängt das Wort an?
