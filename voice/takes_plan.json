@@ -5139,6 +5139,17 @@
      "say": "Name"
     }
    ]
+  },
+  {
+   "id": "w_x077_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Schwein.",
+   "items": [
+    {
+     "key": "wort_schwein",
+     "say": "Schwein"
+    }
+   ]
   }
  ]
 }
