@@ -5173,6 +5173,17 @@
      "say": "Freunde"
     }
    ]
+  },
+  {
+   "id": "w_x079_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Schwester.",
+   "items": [
+    {
+     "key": "wort_schwester",
+     "say": "Schwester"
+    }
+   ]
   }
  ]
 }
