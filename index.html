@@ -2660,6 +2660,12 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .hfrkar{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.25))} .hfrsch{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.25))}
 .hfrbach,.hfrplatz{filter:none} .hfrbr{filter:drop-shadow(0 .6vh .6vh rgba(0,0,0,.25))}
 /*<HFRCSS*/
+/*JNKCSS>*/
+.jnkloe{transform-origin:20% 80%;rotate:-30deg} .jnkloe.jnkhau{animation:jnkhau .3s ease-out} @keyframes jnkhau{0%{rotate:-30deg}40%{rotate:30deg}100%{rotate:-30deg}}
+.jnkbrei{aspect-ratio:1.4;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff8e8,#f2dcb0);box-shadow:0 0 0 .15vh #d8b880}
+.jnkfb,.jnknb{pointer-events:none}
+.jnkartx .famjn .famjh{transform:translateY(-12%)}
+/*<JNKCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -25230,6 +25236,295 @@ const HFR2={id:'hoffreunde', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und ihr
      'Dann fuhren sie nach Hause. Und alle Tiere riefen: Gack! Muh! Grunz! I-aah! Und wenn Fridolin nicht eingeschlafen ist, dann ruft er noch heute: I-aah!', 1800]}
  ]};
 /*<HOFFREUNDE*/
+/*JANNEKE>*/
+/* ================= Ehfje und Janneke: a whole afternoon alone with her baby sister (Mama is close by). Guck-guck behind the sofa (pat),
+   glittering soap bubbles in the garden (pop) – the last one lands on Janneke's nose: Hatschi!; music with three upturned pots in the
+   kitchen (tapall) while Janneke bangs her spoon; an animal picture book on the sofa (tapall seq) – Boris and Socke answer; the
+   tickle monster (kitzeln); a lullaby in the pram (streicheln); in the evening Papa asks "Janneke, wer ist das?" (tapall seq on
+   Mama, Papa, Boris) – and Janneke says her very first word: "Fefe!" – Ehfje's name. Running gag: Janneke grabs Ehfje's plait.
+   All classes and helpers start with "jnk" (checked: unused before). Cast = LWL2.cast (living room, garden, sofa) or EINK2.cast
+   (kitchen, high chair) + tuiPram; sounds jnk… only play in this tale (jnkLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* an upturned pot, a drum for Janneke's band (viewBox 100×70): k = colour 0 red, 1 blue, 2 yellow */
+function jnkTopfSVG(k){ const [B,D,L]=[['#e8504a','#9a2a24','#ff8a7a'],['#4a8ae8','#1e4e9a','#8ab8ff'],['#f2c03a','#a8780e','#ffe08a']][k%3];
+  return `<svg viewBox="0 0 100 70" style="overflow:visible"><ellipse cx="50" cy="66" rx="44" ry="4" fill="rgba(0,0,0,.18)"/>
+  <path d="M8 62 L18 14 Q50 6 82 14 L92 62 Q50 70 8 62Z" fill="${B}" stroke="${D}" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="14" rx="32" ry="6" fill="${L}" stroke="${D}" stroke-width="2.6"/>
+  <path d="M26 22 Q22 40 20 56" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
+  <path d="M4 60 Q50 72 96 60" fill="none" stroke="${D}" stroke-width="4" stroke-linecap="round"/>
+  <path d="M8 40 Q-4 40 -2 30 M92 40 Q104 40 102 30" fill="none" stroke="${D}" stroke-width="4" stroke-linecap="round"/></svg>`; }
+/* the animal picture book, open (viewBox 240×120): pictures are emoji props on top of it */
+function jnkBuchSVG(){ return `<svg viewBox="0 0 240 120" style="overflow:visible"><ellipse cx="120" cy="116" rx="112" ry="5" fill="rgba(0,0,0,.16)"/>
+  <path d="M4 18 Q60 6 120 18 Q180 6 236 18 L236 108 Q180 96 120 110 Q60 96 4 108Z" fill="#7a4fd6" stroke="#3e2290" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M10 14 Q64 2 118 14 L118 104 Q64 92 10 102Z" fill="#fffaf0" stroke="#c8b89a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M230 14 Q176 2 122 14 L122 104 Q176 92 230 102Z" fill="#fffaf0" stroke="#c8b89a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="24" y="22" width="36" height="34" rx="6" fill="#d8f0c8" stroke="#8ab870" stroke-width="2"/>
+  <rect x="102" y="22" width="36" height="34" rx="6" fill="#ffe8c8" stroke="#d8a868" stroke-width="2" transform="translate(-2 0)"/>
+  <rect x="180" y="22" width="36" height="34" rx="6" fill="#e0e8ff" stroke="#8a9ad8" stroke-width="2"/>
+  <g stroke="#d8ccb4" stroke-width="2.4" stroke-linecap="round"><path d="M26 70 H62 M26 80 H56 M182 70 H216 M182 80 H210 M104 72 H116 M124 72 H136"/></g>
+  <path d="M120 16 V108" stroke="#c8b89a" stroke-width="2"/></svg>`; }
+
+/* ---------- sounds ---------- */
+const jnkLate=()=>!tale||!tale.t||tale.t.id!=='janneke'||!taleOn();
+function jnkTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||jnkLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function jnkNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||jnkLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+/* the three pots: bumm (low), klong (middle), pling (high) */
+function jnkKlong(k,x){ if(k===0){ jnkTone(x,130,60,380,.16,'sine'); jnkNoise(x,.06,500,200,160,'lowpass'); }
+  else if(k===1){ [392,587,881].forEach((f,i)=>jnkTone(x,f,f*.985,700-i*150,.06/(i+1),'triangle')); jnkNoise(x,.04,3000,2000,50,'bandpass'); }
+  else { [1047,1568,2093].forEach((f,i)=>jnkTone(x,f,f,900-i*200,.05/(i+1),'sine')); jnkNoise(x,.03,5000,4000,40,'highpass'); } }
+function jnkLoeffelTon(x){ jnkTone(x,700,500,90,.06,'triangle'); jnkNoise(x,.04,2600,1800,50,'bandpass'); }
+function jnkMuh(x){ jnkTone(x,150,120,900,.07,'sawtooth'); jnkTone(x,300,240,900,.02,'sine'); }
+function jnkMiau(x){ jnkTone(x,620,980,260,.04,'triangle'); jnkTone(x,980,560,420,.04,'triangle',.24); }
+function jnkPlopp(x){ jnkTone(x,900,240,140,.08,'sine'); }
+function jnkHatschi(x){ jnkNoise(x,.03,800,2400,380,'bandpass'); jnkNoise(x,.12,3000,900,260,'bandpass',.42); jnkTone(x,520,300,200,.03,'triangle',.42); }
+function jnkSchnapp(x){ jnkNoise(x,.07,1800,900,90,'bandpass'); jnkTone(x,260,180,80,.05,'square',.02); }
+
+/* ---------- things on the stage ---------- */
+Object.assign(SVGP,{JNKTOPF0:[()=>jnkTopfSVG(0),100/70],JNKTOPF1:[()=>jnkTopfSVG(1),100/70],JNKTOPF2:[()=>jnkTopfSVG(2),100/70],JNKBUCH:[jnkBuchSVG,2]});
+Object.assign(TSYL,{SOFA:TSYL.SOFA||'SO-FA',BLASE:TSYL.BLASE||'BLA-SE',TOPF:TSYL.TOPF||'TOPF',BUCH:TSYL.BUCH||'BUCH',LACHEN:TSYL.LACHEN||'LA-CHEN',LIED:TSYL.LIED||'LIED',SCHWESTER:TSYL.SCHWESTER||'SCHWES-TER'});
+Object.assign(SETS2,{
+  jnkwohn:{clean:1, sky:'#e8f4e4', lroom:'sonne'},
+  jnkabend:{clean:1, sky:'#e8f4e4', lroom:'abend'},
+  jnkkueche:{clean:1, sky:'#fff4dc', mroom:'kueche2'},
+  jnkgarten:{clean:1, sky:'linear-gradient(180deg,#78b4e8 0%,#b4d8f2 50%,#fff4dc 100%)', sun:[16,13], farp:[['CLD',38,20,7],['CLD',78,13,6]],
+    far:SETS2.famgarten.far, gnd:'linear-gradient(180deg,#8ccc6a 0%,#72b85c 48%,#4e9446 100%)',
+    act:[['haus','HEXHAUS',92,47,42]], mid:[['🌳',6,52,16]], fore:[['🌼',4,97,9],['🌷',97,98,9],['🦋',58,40,4]]}
+});
+
+/* ---------- helpers ---------- */
+/* Ehfje ducks behind the sofa (on) or pops up (off) */
+function jnkDuck(on,ms){ const E=TB&&TB.els.hexe; if(!E) return; const b=E.querySelector(':scope>.bb'); b.style.transition=`translate ${ms==null?.35:ms/1000}s cubic-bezier(.3,1.4,.5,1)`; b.style.translate=on?'0 52%':'0 0'; }
+/* Janneke reaches out with both hands */
+function jnkGreif(){ const J=TB&&TB.els.janneke; if(!J) return; const h=J.querySelector('.famjh'); if(h) try{ h.animate([{transform:'none'},{transform:'translateY(-14%)'},{transform:'translateY(-10%)'},{transform:'none'}],{duration:900,easing:'ease-out'}); }catch(e){} sqs(J); }
+/* the running gag: Janneke grabs Ehfje's plait – "Aua!" */
+function jnkZopf(text){ const E=TB&&TB.els.hexe; if(!E) return; jnkGreif(); const p=E.querySelector('.pig');
+  if(p) try{ p.animate([{translate:'0 0'},{translate:'6px 7px'},{translate:'-3px 4px'},{translate:'5px 6px'},{translate:'0 0'}],{duration:900,easing:'ease-in-out'}); }catch(e){}
+  mood('hexe','oh'); const [x,y]=relEl(E,[.62,.08]); bubble(text||'aua!',x,y,3.6,'#ffe8d8'); jnkTone(x,880,1320,120,.04,'triangle'); }
+/* Janneke laughs (face, giggle, hearts) */
+function jnkLach(n){ const J=TB&&TB.els.janneke; if(!J) return; mood('janneke','laugh'); sqs(J); famGiggle(ctr(J)[0],n||3); hearts(...relEl(J,[.5,0]),Math.min(3,n||2)); }
+/* a few soap bubbles float up from Ehfje's hand (just to look at) */
+function jnkBlasen(n){ const E=TB&&TB.els.hexe; if(!E) return; const u=vu(), [x,y]=relEl(E,[.9,.12]);
+  for(let i=0;i<(n||5);i++) bLater(()=>{ const B=el('div','tp2 pb2 jnkfb','<div class="bubble2"></div>'); B.style.fontSize=(3+Math.random()*4)+'vh'; TB.act.appendChild(B); putAt(B,x,y);
+    try{ const an=B.animate([{transform:'translate(0,0) scale(.3)',opacity:0},{transform:`translate(${(Math.random()*16+4)*u}px,${-(12+Math.random()*10)*u}px)`,opacity:1,offset:.3},{transform:`translate(${(Math.random()*30+10)*u}px,${-(34+Math.random()*20)*u}px)`,opacity:0}],{duration:2600+Math.random()*900,easing:'ease-out',fill:'forwards'}); an.onfinish=()=>B.remove(); }catch(e){ B.remove(); } },i*200); }
+/* scene 2: one last bubble sinks slowly onto Janneke's nose; jnkNasePlopp pops it */
+function jnkNasenBlase(){ const J=TB&&TB.els.janneke; if(!J) return; const u=vu(), [x,y]=relEl(J,[.52,.36]); const B=el('div','tp2 pb2 jnknb','<div class="bubble2"></div>'); B.style.fontSize='4.4vh'; TB.act.appendChild(B); TB.els.nb=B; putAt(B,x-u*10,y-u*30);
+  try{ B.animate([{transform:'none'},{transform:`translate(${u*6}px,${u*14}px)`,offset:.4},{transform:`translate(${u*-2}px,${u*22}px)`,offset:.7},{transform:`translate(${u*10}px,${u*30}px)`}],{duration:3200,easing:'ease-in-out',fill:'forwards'}); }catch(e){}
+  mood('janneke','oh'); }
+function jnkNasePlopp(){ const B=TB&&TB.els.nb, J=TB.els.janneke; if(!B||!J) return; const [x,y]=relEl(J,[.52,.36]); B.classList.add('popd'); bLater(()=>B.remove(),500); dingRing(x,y,vu()*6,'#dff6ff'); bubs(x,y,6,3); jnkPlopp(x); bubble('plopp!',x,y-vu()*4,3.4,'#e8fbff'); }
+function jnkHatschiAn(){ const J=TB&&TB.els.janneke; if(!J) return; const [x,y]=relEl(J,[.5,.3]); mood('janneke','oh'); try{ J.querySelector(':scope>.bb').animate([{transform:'none'},{transform:'scale(1.06,.94) translateY(-3%)'},{transform:'scale(.94,1.06)'},{transform:'none'}],{duration:500}); }catch(e){} jnkHatschi(x); bLater(()=>bubble('hatschi!',x,y-vu()*6,3.8,'#ffe0ea'),400); fxBurst(x,y,10,['rgba(220,248,255,.9)']); }
+/* Boris jumps after a bubble */
+function jnkBorisSprung(){ const B=TB&&TB.els.boris; if(!B) return; const [x,y]=relEl(B,[.7,.1]); try{ B.querySelector(':scope>.bb').animate([{transform:'none'},{transform:'translateY(-34%) rotate(-8deg)',offset:.45},{transform:'none'}],{duration:700,easing:'ease-out'}); }catch(e){} bLater(()=>{ jnkSchnapp(x); bubble('schnapp!',x,y-vu()*3,3.4,'#fff0d8'); },300); }
+/* Janneke bangs her spoon on the tray */
+function jnkKlopf(){ const L=TB&&TB.els.loeffel; if(!L) return; L.classList.remove('jnkhau'); void L.offsetWidth; L.classList.add('jnkhau'); jnkLoeffelTon(ctr(L)[0]); }
+/* the pots appear one after the other (scene 3) */
+function jnkToepfeDa(){ ['t1','t2','t3'].forEach((id,i)=>bLater(()=>{ const T=TB.els[id]; if(!T) return; T.style.transition='opacity .4s'; T.style.opacity=1; sqs(T); glitterBurst(...ctr(T),8,8); chime([523+i*130]); },i*320)); }
+/* a picture in the book "speaks" (scene 4) */
+const JNKTIER={b1:['muh!','#ffffff',jnkMuh],b2:['wuff!','#fff0d8',x=>famWoof(x)],b3:['miau!','#e8e0f8',jnkMiau]};
+function jnkTier(id){ const B=TB&&TB.els[id]; if(!B) return; const [t,c,f]=JNKTIER[id], [x,y]=ctr(B); wiggle(B); f(x); bubble(t,x,y-vu()*6,3.6,c); }
+/* little babble bubbles over Janneke */
+function jnkPlapper(t){ const J=TB&&TB.els.janneke; if(!J) return; const [x,y]=relEl(J,[.5,0]); sqs(J); bubble(t,x,y-vu()*2,3.6,'#ffe0ea'); famGiggle(x,2); mood('janneke','laugh'); }
+/* ---------- the tale ---------- */
+const JNK2={id:'janneke', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Janneke', vtitle:'Ehfje und Janneke', icon:'👶', kap:'zuhause',
+ cover:'linear-gradient(180deg,#ffd8e4 0%,#ffe8c8 45%,#c8ecb0 78%,#8ccc6a 100%)',
+ cast(sc){ const A=TB.act;
+  const B=SETS2[sc.set]; if(B.mroom){ const R=el('div','eikroom',malRoomSVG(B.mroom)); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  if(sc.jn==='stuhl') EINK2.cast.call(this,sc); else LWL2.cast.call(this,sc);
+  /* the pictures sit in the frames of the picture book (in % of the book, so they stay put on every screen) */
+  if(TB.els.buch) [['b1',17.5,33],['b2',49,33],['b3',82.5,33]].forEach(([id,x,y])=>{ const E=TB.els[id]; if(!E) return; E.style.left=x+'%'; E.style.top=y+'%'; E.style.fontSize='4.6vh'; TB.els.buch.appendChild(E); });
+  if(sc.pram) tuiPram(...sc.pram);
+  if(sc.loeffel&&TB.els.janneke){ const L=el('div','tp2 kid jnkloe','🥄'); L.style.cssText='left:88%;top:52%;font-size:3.6vh'; TB.els.janneke.querySelector(':scope>.bb').appendChild(L); TB.els.loeffel=L; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(/^t\d$/.test(id)){ sqs(b); jnkKlong(+id[1]-1,x); return true; }
+  if(/^b\d$/.test(id)){ jnkTier(id); return true; }
+  if(id==='buch'||id==='wagen'||id==='stuhl'){ sqs(b); chime([659,880]); return true; }
+  if(id==='loeffel'){ jnkKlopf(); return true; }
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the living room after Janneke's nap: Mama goes to hang up the washing ("Ich bin gleich nebenan"). Ehfje hides behind the sofa –
+    tap the sofa (pat) and she pops up: "Guck-guck!" Janneke squeals, grabs Ehfje's plait (the running gag). "Sie lacht bei dir am meisten." */
+ {set:'jnkwohn', dark:0, u:[7,84,12], ef:[30,61,26,'st'], hinter:['hexe'], mama:[52,58,24], jn:[73,84,13], boris:[94,91,14,'lie'],
+  p:[['sofa','MALSOFA',32,74,56],['matte','MALMATTE',73,91,30]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',jam:'smile',bom:'smile'},
+  enter(){ onPh('aufgewacht',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); });
+    talk('mama','Ehfje, magst du','fragte Mama'); talk('mama','Ich hänge','Au ja'); onPh('Ehfje, magst du',()=>{ mood('mama','happy'); famArm('mama','up'); });
+    onPh('Ich hänge',()=>famArm('mama','dn')); talk('hexe','Au ja','Sie duckte');
+    onPh('Au ja',()=>{ mood('hexe','laugh'); efArm('up'); zhsHin('mama',116,58,2200); });
+    onPh('Sie duckte',()=>{ efArm('dn'); jnkDuck(true); mood('janneke','oh'); }); },
+  ready(){ efReady(); jnkDuck(true,0); efArm('dn'); mood('janneke','oh'); mood('hexe','happy'); },
+  a:{t:'pat',id:'sofa',at:[.6,.32],n:3,wait:900,w:'SOFA'},
+  x:[['w1','Guck-guck!'],['w2','Guck-guck! Da bin ich!']],
+  h:'Tipp auf das Sofa, dann guckt Ehfje heraus!',
+  s:'Es war ein gemütlicher Nachmittag. Janneke war gerade aufgewacht und lag auf ihrer Krabbeldecke. Ehfje, magst du ein bisschen mit Janneke spielen? fragte Mama. Ich hänge nur schnell die Wäsche auf. Au ja! rief Ehfje. Sie duckte sich hinter das Sofa. Tipp auf das Sofa, dann spielt Ehfje Guck-guck!',
+  patStep(k){ jnkDuck(false); mood('hexe','laugh'); efArm('up'); const J=TB.els.janneke; sqs(J); mood('janneke',k<2?'happy':'laugh'); famGiggle(ctr(J)[0],1+k); hearts(...relEl(J,[.5,0]),k);
+    if(k<3) bLater(()=>{ if(TB&&!TB.done){ jnkDuck(true); efArm('dn'); mood('janneke','oh'); } },2300); },
+  done(){ jnkDuck(false); mood('hexe','laugh'); efArm('up'); jnkLach(4); },
+  d:[()=>{ onPh('quietschte',()=>jnkLach(5),'d1');
+       onPh('kam hinter',()=>{ const A=TB.act, E=TB.els.hexe; efArm('dn'); A.appendChild(E); A.appendChild(TB.els.janneke); zhsHin('hexe',57,66,1500); },'d1');
+       onPh('Da packte',()=>jnkZopf(),'d1'); talk('hexe','Aua','Na ja','d1'); onPh('Nicht ziehen',()=>{ mood('hexe','laugh'); jnkLach(3); },'d1'); },
+     'Janneke quietschte vor Freude. Ehfje kam hinter dem Sofa hervor und setzte sich zu ihr. Da packte Janneke Ehfjes Zopf. Aua! Nicht ziehen!',
+     ()=>{ onPh('guckte Mama',()=>{ zhsHin('mama',90,58,1600); mood('mama','happy'); },'d2'); talk('mama','Sie lacht','Ehfje wurde','d2');
+       onPh('Sie lacht',()=>famArm('mama','up'),'d2'); onPh('Ehfje wurde',()=>{ famArm('mama','dn'); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2');
+       talk('hexe','Klar',null,'d2'); onPh('Klar',()=>{ mood('hexe','laugh'); efArm('up'); },'d2'); onPh('große Schwester',()=>{ efArm('dn'); uniHop(); },'d2'); },
+     'Da guckte Mama zur Tür herein. Sie lacht bei dir mehr als bei allen anderen, sagte Mama. Ehfje wurde ganz stolz. Klar, ich bin ja auch ihre große Schwester!', 700]},
+
+ /* 2 – the garden: Janneke in her pram, Boris jumping around. Ehfje's little spell makes the soap bubbles glitter – pop them (pop).
+    Boris snaps at one and looks puzzled; the very last bubble sinks onto Janneke's nose: Plopp! Hatschi! */
+ {set:'jnkgarten', dark:0, u:[11,80,13], ef:[33,73,27,'st'], pram:[64,75,28], boris:[87,87,16],
+  st:{efm:'happy',efa:'dn',jam:'smile',bom:'happy'},
+  enter(){ onPh('in den Garten',()=>{ famWag(1); }); onPh('sprang um sie',()=>{ const B=TB.els.boris; sqs(B); famWoof(ctr(B)[0]); });
+    onPh('Kribbel, krabbel',()=>{ efArm('up'); mood('hexe','laugh'); efSpell(10); chime([988,1318]); }); onPh('glitzert fein',()=>jnkBlasen(6));
+    onPh('große Augen',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','oh'); jnkGreif(); }); },
+  ready(){ efReady(); efArm('up'); famWag(1); },
+  a:{t:'pop',n:5,src:'hexe',at:[.9,.12],top:14,max:3,every:1300,v:8,sz:8,spread:14,w:'BLASE'},
+  h:'Tipp schnell auf die Seifenblasen, bevor sie wegfliegen!',
+  s:'Danach gingen sie in den Garten. Janneke lag in ihrem Kinderwagen, und Boris sprang um sie herum. Ehfje hatte Seifenblasen. Sie pustete und rief: Kribbel, krabbel, Funkelschein – Seifenblasen, glitzert fein! Da flogen glitzernde Blasen durch die Luft. Janneke machte große Augen. Tipp die Seifenblasen an!',
+  popped(k){ const J=TB.els.janneke; mood('janneke',k<2?'happy':'laugh'); famGiggle(ctr(J)[0],2); if(k===2||k===4) jnkBorisSprung(); mood('hexe',k%2?'laugh':'happy'); },
+  done(){ jnkLach(4); efArm('dn'); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Boris sprang',()=>jnkBorisSprung(),'d1'); onPh('Weg war sie',()=>{ const B=TB.els.boris; mood('boris','oh'); wiggle(B); },'d1');
+       onPh('gluckste',()=>{ jnkLach(5); mood('boris','happy'); },'d1'); },
+     'Boris sprang hoch und schnappte nach einer Blase. Schnapp! Weg war sie. Boris guckte ganz verdutzt in die Luft. Und Janneke gluckste vor Lachen.',
+     ()=>{ onPh('Ganz zum Schluss',()=>{ efArm('up'); jnkNasenBlase(); },'d2'); onPh('Plopp',()=>jnkNasePlopp(),'d2'); onPh('Hatschi',()=>jnkHatschiAn(),'d2');
+       onPh('Und dann lachten',()=>{ jnkLach(5); mood('hexe','laugh'); efArm('dn'); },'d2'); },
+     'Ganz zum Schluss schwebte eine kleine Seifenblase herunter, genau auf Jannekes Nase. Plopp! Hatschi! machte Janneke. Und dann lachten beide, Ehfje und Janneke.', 800]},
+
+ /* 3 – the kitchen: Janneke in her high chair bangs her spoon – Ehfje turns three pots upside down: a band! Tap the pots (tapall).
+    Socke flees with flat ears; Janneke eats up all her Brei (nearly – a bit is on her nose) */
+ {set:'jnkkueche', dark:0, u:[94,73,12], ef:[48,64,22,'st'], mama:[16,57,22], jn:'stuhl', stuhl:[78,64,21], loeffel:1, sk:[30,89,7],
+  p:[['t1','JNKTOPF0',39,91,7.5],['t2','JNKTOPF1',51,92,9],['t3','JNKTOPF2',63,91,6.5]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',jam:'smile',skm:'smile'},
+  enter(){ ['t1','t2','t3'].forEach(id=>TB.els[id].style.opacity=0);
+    onPh('Hochstuhl',()=>{ sqs(TB.els.stuhl); mood('janneke','happy'); });
+    onPh('Bumm, bumm',()=>{ [0,1,2].forEach(i=>bLater(jnkKlopf,i*330)); bubble('bumm!',...relEl(TB.els.janneke,[.8,0]),3.4,'#ffe0ea'); mood('janneke','laugh'); });
+    onPh('eine Idee',()=>{ mood('hexe','oh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,0]),10,10); chime([1047,1319,1568]); });
+    onPh('drei Töpfe',()=>{ efArm('dn'); jnkToepfeDa(); }); talk('hexe','Wir machen','Tipp auf'); onPh('Wir machen',()=>{ mood('hexe','laugh'); efArm('up'); }); },
+  ready(){ efReady(); ['t1','t2','t3'].forEach(id=>TB.els[id].style.opacity=1); efArm('dn'); },
+  a:{t:'tapall',ids:['t1','t2','t3'],w:'TOPF'},
+  h:'Tipp auf jeden Topf, dann macht er Musik!',
+  s:'Dann gab es Brei. Mama setzte Janneke in ihren Hochstuhl. Janneke klopfte mit dem Löffel auf den Tisch. Bumm, bumm, bumm! Da hatte Ehfje eine Idee. Sie holte drei Töpfe aus dem Schrank und drehte sie um. Wir machen Musik! Tipp auf die Töpfe!',
+  item(id,b){ const k=+id[1]-1, [x,y]=ctr(b); jnkKlong(k,x); bubble(['bumm!','klong!','pling!'][k],x,y-vu()*7,3.6,'#fff6d8'); bLater(jnkKlopf,250); mood('janneke','laugh'); mood('hexe',k%2?'happy':'laugh');
+    if(k===1){ mood('socke','oh'); } },
+  done(){ jnkLach(4); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Bumm! Klong! Pling',()=>{ ['t1','t2','t3'].forEach((id,i)=>bLater(()=>{ const T=TB.els[id]; wiggle(T); jnkKlong(i,ctr(T)[0]); bLater(jnkKlopf,200); },i*450)); },'d1');
+       onPh('lauteste Musik',()=>{ mood('mama','laugh'); jnkLach(3); },'d1');
+       onPh('hielt sich',()=>{ const S=TB.els.socke; if(S){ mood('socke','oh'); bubble('miau!',...relEl(S,[.5,0]),3.2,'#e8e0f8'); } },'d1');
+       onPh('flitzte',()=>{ zhsHin('socke',-12,89,1100); },'d1'); },
+     'Bumm! Klong! Pling! Janneke klopfte mit ihrem Löffel im Takt. Das war die lauteste Musik der Welt. Socke hielt sich die Ohren zu und flitzte schnell aus der Küche.',
+     ()=>{ talk('mama','Was für ein Konzert','Und vor','d2'); onPh('Mama lachte',()=>{ mood('mama','laugh'); famArm('mama','up'); },'d2'); onPh('Und vor',()=>famArm('mama','dn'),'d2');
+       onPh('aufgegessen',()=>{ jnkLach(2); },'d2'); onPh('Na ja',()=>{ mood('hexe','oh'); },'d2');
+       onPh('an ihrer Nase',()=>{ const J=TB.els.janneke; const D=el('div','tp2 kid jnkbrei'); D.style.cssText='left:50%;top:34%;width:12%'; J.querySelector(':scope>.bb').appendChild(D); sqs(J); mood('hexe','laugh'); mood('janneke','laugh'); },'d2'); },
+     'Mama lachte. Was für ein Konzert! Und vor lauter Musik hat Janneke ihren ganzen Brei aufgegessen. Na ja, fast. Ein bisschen klebte noch an ihrer Nase.', 700]},
+
+ /* 4 – the sofa: the animal picture book. Tap the pictures in turn (tapall seq): the cow says muh, the dog wuff – Boris answers –, the cat
+    miau – Socke answers. Janneke points at the book: again! And again. And again. */
+ {set:'jnkwohn', dark:0, u:[93,84,11], ef:[24,63,26,'sitb'], jn:[42,66,11], boris:[86,90,15,'lie'], sk:[70,91,7],
+  p:[['sofa','MALSOFA',30,74,56],['buch','JNKBUCH',56,85,18],['b1','🐮',45.4,81,5.4],['b2','🐶',56,81,5.4],['b3','🐱',66.6,81,5.4]],
+  front:['buch'],
+  st:{efm:'happy',efa:'dn',jam:'smile',bom:'smile',skm:'smile'},
+  enter(){ onPh('Lieblingsbuch',()=>{ const B=TB.els.buch; sqs(B); glitterBurst(...ctr(B),10,12); chime([784,988]); mood('hexe','laugh'); });
+    onPh('aufs Sofa',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); }); onPh('lauter Tiere',()=>{ ['b1','b2','b3'].forEach((id,i)=>bLater(()=>wiggle(TB.els[id]),i*250)); mood('janneke','oh'); });
+    onPh('wie die Tiere',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['b1','b2','b3'],seq:1,w:'BUCH'},
+  h:'Tipp auf die Kuh, dann auf den Hund und dann auf die Katze!',
+  s:'Später holte Ehfje ihr Lieblingsbuch. Sie setzte sich mit Janneke aufs Sofa. In dem Buch waren lauter Tiere. Ehfje wollte Janneke zeigen, wie die Tiere machen. Tipp auf die Tiere im Buch!',
+  item(id){ jnkTier(id); const J=TB.els.janneke; sqs(J); famGiggle(ctr(J)[0],2); mood('janneke','laugh');
+    if(id==='b2'){ const B=TB.els.boris; bLater(()=>{ sqs(B); famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.75,0]),3.4,'#fff0d8'); famWag(1); },700); }
+    if(id==='b3'){ const S=TB.els.socke; bLater(()=>{ sqs(S); jnkMiau(ctr(S)[0]); bubble('miau!',...relEl(S,[.5,0]),3.2,'#e8e0f8'); },700); } },
+  done(){ mood('hexe','laugh'); jnkLach(3); },
+  d:[()=>{ onPh('Die Kuh',()=>jnkTier('b1'),'d1'); onPh('Der Hund',()=>jnkTier('b2'),'d1');
+       onPh('bellte Boris',()=>{ const B=TB.els.boris; sqs(B); famWoof(ctr(B)[0]); bubble('wuff, wuff!',...relEl(B,[.75,0]),3.4,'#fff0d8'); },'d1');
+       onPh('Und die Katze',()=>jnkTier('b3'),'d1'); onPh('antwortete Socke',()=>{ const S=TB.els.socke; sqs(S); jnkMiau(ctr(S)[0]); bubble('miau!',...relEl(S,[.5,0]),3.2,'#e8e0f8'); },'d1');
+       onPh('kicherte',()=>{ mood('hexe','laugh'); jnkLach(3); },'d1'); talk('hexe','Die Kuh macht','Der Hund','d1'); talk('hexe','Die machen',null,'d1'); },
+     'Die Kuh macht Muh, sagte Ehfje. Der Hund macht Wuff! Da bellte Boris: Wuff, wuff! Und die Katze macht Miau. Miau! antwortete Socke. Ehfje kicherte. Die machen ja alle mit!',
+     ()=>{ onPh('Da zeigte Janneke',()=>{ jnkGreif(); },'d2'); onPh('Gugu',()=>jnkPlapper('gugu!'),'d2'); onPh('Ehfje staunte',()=>{ mood('hexe','oh'); },'d2');
+       talk('hexe','Sie will','Also las','d2'); onPh('Sie will',()=>{ mood('hexe','laugh'); },'d2');
+       onPh('noch einmal. Und',()=>{ ['b1','b2','b3'].forEach((id,i)=>bLater(()=>jnkTier(id),i*300)); },'d2');
+       onPh('Und noch einmal. Und',()=>{ ['b1','b2','b3'].forEach((id,i)=>bLater(()=>wiggle(TB.els[id]),i*250)); jnkLach(2); },'d2'); },
+     'Da zeigte Janneke mit ihrer kleinen Hand auf das Buch. Gugu! Ehfje staunte. Sie will es noch mal hören! Also las Ehfje das Buch noch einmal. Und noch einmal. Und noch einmal.', 700]},
+
+ /* 5 – the play mat: here comes the tickle monster! Tickle Janneke (kitzeln) – her biggest laugh ever. She grabs the plait again, and
+    Boris rolls on his back: he wants to be tickled too */
+ {set:'jnkwohn', dark:0, u:[8,84,12], ef:[33,66,26,'st'], jn:[57,83,15], boris:[86,90,15,'lie'],
+  p:[['matte','MALMATTE',57,91,38]],
+  st:{efm:'happy',efa:'dn',jam:'smile',bom:'smile'},
+  enter(){ onPh('Krabbeldecke',()=>{ sqs(TB.els.janneke); mood('janneke','happy'); });
+    onPh('ließ ihre Finger',()=>{ efArm('fwd'); mood('hexe','laugh'); }); talk('hexe','Kribbel, krabbel','Janneke guckte');
+    onPh('Kitzelmonster',()=>{ efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,0]); bubble('🖐️',x,y-vu()*3,4,'#fff6d8'); });
+    onPh('ganz gespannt',()=>{ mood('janneke','oh'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('janneke','oh'); },
+  a:{t:'kitzeln',id:'janneke',n:5,pad:6,w:'LACHEN'},
+  h:'Wackel mit dem Finger ganz schnell über Janneke hin und her!',
+  s:'Dann legte Ehfje Janneke wieder auf die Krabbeldecke. Sie ließ ihre Finger auf Janneke zu krabbeln. Kribbel, krabbel, hier kommt das Kitzelmonster! Janneke guckte ganz gespannt. Kitzel Janneke am Bauch!',
+  giggle(k){ jnkLach(1+k); bubble(['hihi!','hihihi!','haha!','hahaha!','hihihi!'][Math.min(4,k-1)],...relEl(TB.els.janneke,[.5,-.1]),3.2+k*.2,'#ffe0ea'); mood('hexe',k%2?'laugh':'happy'); },
+  done(){ jnkLach(6); mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ onPh('lachte und lachte',()=>jnkLach(6),'d1'); onPh('noch nie',()=>{ hearts(...relEl(TB.els.janneke,[.5,0]),4); },'d1');
+       onPh('Und Ehfje musste',()=>{ mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],5); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{transform:'none'},{transform:'rotate(-4deg)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:600,iterations:2}); }catch(e){} },'d1'); },
+     'Janneke lachte und lachte. So doll hatte sie noch nie gelacht. Und Ehfje musste so lachen, dass ihr der Bauch wehtat.',
+     ()=>{ onPh('Da packte',()=>jnkZopf(),'d2'); onPh('Und Boris',()=>{ mood('hexe','laugh'); },'d2');
+       onPh('auf den Rücken',()=>{ const B=TB.els.boris; mood('boris','happy'); famWag(1); try{ B.querySelector(':scope>.bb').animate([{transform:'none'},{transform:'rotate(-12deg) translateY(-6%)'},{transform:'rotate(10deg)'},{transform:'rotate(-8deg)'},{transform:'none'}],{duration:1300}); }catch(e){} },'d2');
+       onPh('auch gekitzelt',()=>{ const B=TB.els.boris; bubble('wuff?',...relEl(B,[.75,0]),3.4,'#fff0d8'); famWoof(ctr(B)[0]); jnkLach(3); },'d2'); },
+     'Da packte Janneke schon wieder Ehfjes Zopf. Aua! Und Boris? Der legte sich auf den Rücken. Er wollte auch gekitzelt werden!', 700]},
+
+ /* 6 – late afternoon: Janneke is tired and whiny. Mama lays her in the pram; Ehfje sings and strokes her head (streicheln) until she
+    sleeps. Boris keeps watch. "Du bist eine ganz tolle große Schwester." */
+ {set:'jnkwohn', dark:.1, u:[93,84,11], ef:[31,66,26,'st'], pram:[56,73,30], mama:[82,58,24], boris:[11,91,14,'lie'],
+  st:{efm:'smile',efa:'dn',mam:'smile',maa:'dn',jam:'cry',bom:'smile'},
+  enter(){ onPh('rieb sich',()=>{ mood('janneke','sleepy'); sqs(TB.els.janneke); }); onPh('quengeln',()=>{ const J=TB.els.janneke; mood('janneke','cry'); bubble('ööhh!',...relEl(J,[.5,0]),3.2,'#ffe0ea'); mood('hexe','oh'); });
+    talk('mama','Magst du','fragte Mama'); onPh('Magst du',()=>{ famArm('mama','up'); }); onPh('fragte Mama',()=>famArm('mama','dn'));
+    onPh('sang ganz leise',()=>{ efArm('fwd'); mood('hexe','smile'); famLull(0,ctr(TB.els.janneke)[0]); }); },
+  ready(){ efReady(); efArm('fwd'); mood('janneke','cry'); },
+  a:{t:'streicheln',id:'janneke',n:4,w:'LIED'},
+  h:'Streich mit dem Finger ganz sanft über Jannekes Kopf!',
+  s:'Am späten Nachmittag wurde Janneke müde. Sie rieb sich die Augen und fing an zu quengeln. Mama legte sie in den Kinderwagen. Magst du ihr etwas vorsingen? fragte Mama. Ehfje sang ganz leise: Schlaf, kleine Janneke, schlaf ein. Streichel Janneke ganz sanft über den Kopf!',
+  stroked(k){ const J=TB.els.janneke; famLull(k,ctr(J)[0]); mood('janneke',['oh','smile','sleepy','sleepy'][k-1]||'sleepy'); },
+  done(){ const J=TB.els.janneke; mood('janneke','sleepy'); const [x,y]=relEl(J,[.7,0]); bubble('z z z',x,y,3.2,'#e8f0ff'); efArm('dn'); mood('hexe','happy'); },
+  d:[()=>{ onPh('Bald schlief',()=>{ const [x,y]=relEl(TB.els.janneke,[.7,0]); bubble('z z z',x,y,3.4,'#e8f0ff'); },'d1');
+       talk('hexe','Psst, Boris','flüsterte Ehfje','d1'); talk('hexe','Ganz leise','Boris legte','d1'); onPh('Psst',()=>{ mood('hexe','oh'); efArm('up'); },'d1');
+       onPh('Boris legte',()=>{ efArm('dn'); mood('hexe','happy'); zhsHin('boris',35,91,1600); },'d1'); onPh('passte auf',()=>{ hearts(...relEl(TB.els.boris,[.6,0]),2); },'d1'); },
+     'Janneke machte die Augen zu. Bald schlief sie tief und fest. Psst, Boris, flüsterte Ehfje. Ganz leise! Boris legte sich neben den Kinderwagen und passte auf.',
+     ()=>{ onPh('nahm Ehfje',()=>{ zhsHin('mama',22,58,1500,null,()=>{ famArm('mama','hug'); efArm('hug'); mood('hexe','happy'); }); },'d2');
+       talk('mama','Du bist','flüsterte Mama','d2'); onPh('tolle große',()=>{ mood('mama','happy'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2');
+       onPh('gähnte',()=>{ mood('hexe','sleepy'); },'d2'); },
+     'Mama nahm Ehfje in den Arm. Du bist eine ganz tolle große Schwester, flüsterte Mama. Ehfje kuschelte sich an Mama und gähnte ein kleines bisschen.', 700]},
+
+ /* 7 – the evening, Papa is home: "Janneke, wer ist das?" Tap Mama, Papa, Boris in turn (tapall seq) – Janneke babbles. "Und wer bin
+    ich?" – and Janneke says her very first word: "Fefe!" It is Ehfje's name. She grabs the plait one more time – today she may */
+ {set:'jnkabend', dark:.14, u:[93,84,11], ef:[22,66,26,'st'], mama:[40,59,24], papa:[70,58,26], jn:'papa', boris:[88,90,14,'lie'], sk:[7,90,7],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'happy',jam:'smile',bom:'smile',skm:'smile'},
+  enter(){ onPh('kam Papa',()=>{ const P=TB.els.papa; sqs(P); famArm('papa','up'); mood('hexe','laugh'); });
+    onPh('wieder wach',()=>{ famArm('papa','carry'); mood('janneke','happy'); sqs(TB.els.janneke); });
+    talk('papa','Na, was habt','fragte Papa'); talk('hexe','Guck-guck gespielt','erzählte Ehfje');
+    onPh('Seifenblasen gepustet',()=>{ jnkBlasen(4); }); onPh('Musik gemacht',()=>{ chime([523,659,784]); }); onPh('ganz viel gelacht',()=>jnkLach(3));
+    talk('papa','Janneke, wer','Tipp auf'); onPh('Janneke, wer',()=>{ mood('janneke','oh'); }); },
+  ready(){ efReady(); },
+  a:{t:'tapall',ids:['mama','papa','boris'],seq:1,w:'SCHWESTER'},
+  h:'Tipp zuerst auf Mama, dann auf Papa und dann auf Boris!',
+  s:'Am Abend kam Papa nach Hause. Janneke war wieder wach und guckte Papa an. Na, was habt ihr heute gemacht? fragte Papa. Guck-guck gespielt, Seifenblasen gepustet, Musik gemacht und ganz viel gelacht! erzählte Ehfje. Da fragte Papa: Janneke, wer ist das? Tipp auf Mama, Papa und Boris!',
+  item(id){ const E=TB.els[id]; mood(id,'happy'); if(id==='boris'){ famWoof(ctr(E)[0]); famWag(1); }
+    bLater(()=>jnkPlapper({mama:'mamam!',papa:'dada!',boris:'wawa!'}[id]),500); },
+  done(){ mood('mama','laugh'); mood('papa','laugh'); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Alle lachten',()=>{ ['mama','papa','hexe'].forEach(k=>mood(k,'laugh')); jnkLach(2); },'d1');
+       onPh('zeigte Ehfje',()=>{ zhsHin('hexe',56,66,1400,null,()=>efArm('up')); mood('hexe','happy'); },'d1'); talk('hexe','Und wer bin','Janneke guckte','d1');
+       onPh('ganz lange an',()=>{ mood('janneke','oh'); ['mama','papa','hexe'].forEach(k=>mood(k,'oh')); },'d1');
+       onPh('Und dann sagte sie',()=>bLater(()=>{ if(!TB||!TB.els.janneke) return; const J=TB.els.janneke, [x,y]=relEl(J,[.5,-.1]); bubble('Fefe!',x,y,4.4,'#ffe0ea'); sqs(J); mood('janneke','laugh'); glitterBurst(x,y,16,16); chime([784,988,1175]); },900),'d1'); },
+     'Alle lachten. Da zeigte Ehfje auf sich selbst. Und wer bin ich? Janneke guckte ihre große Schwester ganz lange an. Und dann sagte sie: Fefe!',
+     ()=>{ onPh('Fefe',()=>{ jnkPlapper('Fefe!'); jnkLach(4); },'d2'); talk('mama','Das ist ihr','rief Mama','d2'); talk('papa','Und es ist','sagte Papa','d2');
+       onPh('allererstes Wort',()=>{ mood('mama','laugh'); famArm('mama','up'); glitterBurst(innerWidth*.5,innerHeight*.35,18,24); },'d2');
+       onPh('dein Name',()=>{ famArm('mama','dn'); mood('papa','laugh'); mood('hexe','laugh'); efArm('up'); hearts(...relEl(TB.els.hexe,[.5,0]),4); },'d2'); },
+     'Alle waren ganz still. Fefe! sagte Janneke noch einmal und lachte. Das ist ihr allererstes Wort! rief Mama. Und es ist dein Name! sagte Papa.',
+     ()=>{ onPh('strahlte',()=>{ efArm('dn'); mood('hexe','laugh'); uniHop(); },'d3'); onPh('Da packte',()=>jnkZopf(),'d3'); talk('hexe','Aua','Und wenn','d3');
+       onPh('heute darfst',()=>{ mood('hexe','happy'); jnkLach(4); hearts(...relEl(TB.els.janneke,[.5,0]),3); },'d3');
+       onPh('noch heute',()=>{ glitterBurst(innerWidth*.5,innerHeight*.4,22,30); hearts(...relEl(TB.els.hexe,[.5,0]),3); jnkLach(5); },'d3'); },
+     'Ehfje strahlte über das ganze Gesicht. Da packte Janneke wieder ihren Zopf. Aua! Na gut, heute darfst du. Und wenn sie nicht eingeschlafen sind, dann spielen die zwei Schwestern noch heute Guck-guck.', 1800]}
+ ]};
+/*<JANNEKE*/
 
 
 
@@ -25257,7 +25552,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -25270,7 +25565,7 @@ const KAPITEL=[
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
- {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -25578,6 +25873,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 hfrhuhn hfrflip" style="left:58%;top:93%;width:13%">${hfrHuhnSVG(0)}</div>`+
     `<div class="tp2 bhfschw bhfferk" style="left:88%;top:91%;width:16%">${bhfSchweinSVG(1)}</div>`+
     [[30,10,3],[52,8,2.4],[90,14,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<HFRART*/
+  if(id==='janneke') return `<div class="jnkartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#ffd8e4 0%,#ffeccc 52%,#c8ecb0 78%,#8ccc6a 100%)"></div>`+
+    `<div class="tp2" style="left:58%;top:88%;width:66%">${malMatteSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:32%;top:66%;width:44%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr famjn" data-mood="laugh" style="left:66%;top:78%;width:26%"><div class="bb">${jannekeSVG()}</div></div>`+
+    [[54,30,7],[70,18,5],[82,36,6],[62,48,4],[88,14,4]].map(([x,y,z])=>`<div class="tp2 pb2" style="left:${x}%;top:${y}%;font-size:${z}vh"><div class="bubble2"></div></div>`).join('')+
+    [[22,12,3],[40,8,2.4],[90,52,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">♥</span>`).join('')+`</div>`+tw;/*<JNKART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -25867,6 +26168,8 @@ reg('b_nav_neu','Schau mal, unser Zauberbuch ist so dick geworden! Jetzt hat es 
 regTale2(BHF2);
 /* Ehfje und ihre Freunde auf dem Bauernhof: after the first farm tale, so the older lines keep their order in voice/clips.tsv */
 regTale2(HFR2);
+/* Ehfje und Janneke: after the second farm tale, so the older lines keep their order in voice/clips.tsv */
+regTale2(JNK2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
