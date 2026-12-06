@@ -2625,6 +2625,41 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .famp.bhfgeh>.bb{animation:bhfstep .36s ease-in-out infinite} .eef.bhfgeh>.bb{animation:bhfstep .32s ease-in-out infinite} @keyframes bhfstep{50%{transform:translateY(-2.5%)}}
 .bhfef,.bhfkk{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.25))} .bhfkk svg{display:block}
 /*<BHFCSS*/
+/*HFRCSS>*/
+.hfrflip>svg{scale:-1 1}
+.hfrhuhn>svg{animation:bhfatm 2.6s ease-in-out infinite;transform-origin:50% 90%} .hfrhuhn:nth-child(3n)>svg{animation-delay:-1.2s}
+.hfrhuhn .hfrhk{transform-box:view-box;transform-origin:54px 44px;transition:transform .2s} .hfrhuhn.pick .hfrhk{animation:hfrpk .45s ease-in-out infinite} @keyframes hfrpk{0%,100%{transform:none}50%{transform:rotate(58deg) translate(4px,6px)}}
+.hfrhuhn.lauf>svg{animation:hfrtrip .22s ease-in-out infinite} @keyframes hfrtrip{50%{transform:translateY(-6%) rotate(-3deg)}} .hfrhuhn.lauf .hfrhk{animation:none}
+.hfrhuhn.zappel>svg{animation:hfrzap .14s linear infinite} @keyframes hfrzap{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.hfrguck{clip-path:inset(-40% -10% 40% -10%)}
+.hfresel>svg{animation:bhfatm 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.hfresel .hfrek{transform-box:view-box;transform-origin:150px 64px;transition:transform .45s cubic-bezier(.3,.7,.4,1.3)}
+.hfresel .hfro1,.hfresel .hfro2{transform-box:view-box;transition:transform .4s} .hfresel .hfro1{transform-origin:156px 24px;animation:hfroh 4.4s ease-in-out infinite} .hfresel .hfro2{transform-origin:172px 22px;animation:hfroh 4.4s ease-in-out -1.7s infinite}
+@keyframes hfroh{0%,72%,100%{transform:none}80%{transform:rotate(-14deg)}90%{transform:rotate(6deg)}}
+.hfresel.ohr .hfro1,.hfresel.ohr .hfro2{animation:hfrow .3s ease-in-out 4} @keyframes hfrow{50%{transform:rotate(-18deg)}}
+.hfresel.spitz .hfro1{animation:none;transform:rotate(14deg) translateY(-4px)} .hfresel.spitz .hfro2{animation:none;transform:rotate(-8deg) translateY(-4px)}
+.hfresel.traurig .hfro1{animation:none;transform:rotate(-58deg)} .hfresel.traurig .hfro2{animation:none;transform:rotate(58deg)} .hfresel.traurig .hfrek{transform:rotate(12deg) translate(0,6px)}
+.hfresel .hfrsw{transform-box:view-box;transform-origin:44px 72px;animation:bhfsw 2.4s ease-in-out infinite}
+.hfresel .hfrez,.hfresel .hfrm1{display:none} .hfresel.zu .hfrez{display:inline} .hfresel.zu .hfreo{display:none}
+.hfresel.iah .hfrek{transform:rotate(-16deg)} .hfresel.iah .hfrm1{display:inline} .hfresel.iah .hfrm0{display:none} .hfresel.iah .hfro1{animation:none;transform:rotate(-30deg)} .hfresel.iah .hfro2{animation:none;transform:rotate(-24deg)}
+.hfresel.knabber .hfrek{transform:rotate(18deg) translate(4px,8px)} .hfresel.knabber .hfrm1{display:inline;animation:hfrkn .26s steps(2) infinite} .hfresel.knabber .hfrm0{display:none} @keyframes hfrkn{50%{opacity:0}}
+.hfresel.schnupper .hfrek{transform:rotate(22deg) translate(6px,10px)} .hfresel.stopp .hfrek{animation:hfrnein .5s ease-in-out 3} @keyframes hfrnein{0%,100%{transform:none}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.hfresel.lauf>svg{animation:hfrtrab .34s ease-in-out infinite} .hfresel.langsam.lauf>svg{animation-duration:.6s} @keyframes hfrtrab{50%{transform:translateY(-2.4%) rotate(1deg)}}
+.hfresel.schleich>svg{animation:hfrtrab .7s ease-in-out infinite} .hfresel.schuettel>svg{animation:hfrzap .12s linear infinite}
+.bhfkuh.trinkt .bhfkf{animation:hfrsaug .32s ease-in-out infinite} @keyframes hfrsaug{50%{transform:translate(-2px,3px) rotate(-3deg)}}
+.bhfkuh.zieh .bhfkf{animation:hfrzieh .3s ease-in-out infinite} @keyframes hfrzieh{50%{transform:translate(7px,0) rotate(5deg)}} .bhfkuh.wedel .bhfsw{animation-duration:.36s}
+.hfrfl .hfrmi{transform-box:view-box;transform-origin:80px 20px;transform:scaleX(var(--lv,1));transition:transform .3s} .hfrfl.zieh>svg{animation:hfrfz .3s ease-in-out infinite} @keyframes hfrfz{50%{transform:translateX(6%)}}
+.hfrfl{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.25))} .hfrfl.pressed>svg{transform:translateX(4%)}
+.pepc.hfrwackel>.bb{animation:hfrwk 1.2s ease-out} @keyframes hfrwk{0%{transform:none}20%{transform:rotate(-11deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}100%{transform:none}}
+.pepc.hfrnass>.bb svg{filter:saturate(.85) brightness(.95)}
+.pepc.hfrnass::before,.pepc.hfrnass::after{content:'💧';position:absolute;font-size:2.4vh;pointer-events:none;animation:hfrtropf 1.3s ease-in infinite}
+.pepc.hfrnass::before{left:26%;top:12%} .pepc.hfrnass::after{left:66%;top:20%;animation-delay:-.6s} @keyframes hfrtropf{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(5vh);opacity:0}}
+.hfrstroh>svg{transform-origin:50% 95%;transition:transform .4s} .hfrstroh.wack>svg{animation:hfrzap .15s linear 4} .hfrstroh.flach>svg{transform:scaleY(.55) scaleX(1.08)}
+.hfrferk.hops>svg{animation:hfrhp .25s ease-in-out infinite} @keyframes hfrhp{50%{transform:translateY(-14%)}} .hfrferk.lauf>svg{animation:hfrhp .2s ease-in-out infinite}
+.hfrsau.schnupper>svg{animation:hfrsn .3s ease-in-out infinite} @keyframes hfrsn{50%{transform:rotate(-2deg) translateX(1%)}}
+.hfrkar{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.25))} .hfrsch{filter:drop-shadow(0 .3vh .4vh rgba(0,0,0,.25))}
+.hfrbach,.hfrplatz{filter:none} .hfrbr{filter:drop-shadow(0 .6vh .6vh rgba(0,0,0,.25))}
+/*<HFRCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -24462,7 +24497,7 @@ function greteSVG(){ let s=mamaSVG(); [['#8a4a26','#e8b84a'],['#5a2e14','#a8782a
    <path d="M48 26 Q80 30 112 26 Q116 22 106 20 Q102 4 80 4 Q58 4 54 20 Q44 22 48 26Z" fill="#f2d27a" stroke="#b8902e" stroke-width="2.4" stroke-linejoin="round"/><path d="M55 19 Q80 23 105 19" fill="none" stroke="#e8443a" stroke-width="3.6"/><g class="blush">`); }
 
 /* ---------- sounds (stopped by bhfLate: only while this tale is on) ---------- */
-const bhfLate=()=>!tale||!tale.t||tale.t.id!=='bauernhof'||!taleOn();
+const bhfLate=()=>!tale||!tale.t||(tale.t.id!=='bauernhof'&&tale.t.id!=='hoffreunde')||!taleOn();
 function bhfTone(x,f0,f1,ms,v,type,dl,vib){ const ac=feeAC(); if(!ac||bhfLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
   o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.02); g.gain.exponentialRampToValueAtTime(.0008,t+ms/1000);
   if(vib){ const l=ac.createOscillator(), lg=ac.createGain(); l.frequency.value=vib[0]; lg.gain.value=vib[1]; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t+ms/1000+.05); }
@@ -24790,6 +24825,411 @@ const BHF2={id:'bauernhof', v2:true, eef:1, fam:1, dur:{}, title:'Eefje auf dem 
      'Danke, Grete! rief Ehfje. Und alle Tiere riefen: Muh! Mäh! Grunz! Kikeriki! Und wenn sie nicht eingeschlafen sind, dann muhen sie noch heute.', 1800]}
  ]};
 /*<BAUERNHOF*/
+/*HOFFREUNDE>*/
+/* ================= Ehfje und ihre Freunde auf dem Bauernhof: Ehfje, Peppio and Niklas spend a day on Grete's farm (the farm of
+   "Ehfje auf dem Bauernhof" – Grete knows Ehfje already). Feed the many hens (shake: grain falls from the finger, the hens come running);
+   hold the bottle for the smallest calf (hold); brush Rosi the dusty donkey (rub) – and little Fridolin nibbles Niklas' blond hair
+   (he thinks it is straw: the running gag); a carrot on the bridge helps Rosi across the stream (drag) – Fridolin splashes through it;
+   find the piglets hiding in the straw (tapall) – the fifth one has found Peppio; catch Henriette, the hen who never wants to go to bed
+   (catch) – she has laid an egg for Ehfje; say goodbye to Fridolin (streicheln). Learned on the way: hens have no teeth, a calf is a
+   cow baby and drinks milk from a bottle, donkeys roll in the sand and hear far with their long ears, donkeys are careful (not
+   stubborn), piglets are pig babies, pigs have a very fine nose.
+   All classes and helpers start with "hfr" (checked: unused before). Reuses the farm drawings and sounds of BAUERNHOF (bhf…);
+   bhfLate lets those sounds play in this tale too.
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* a hen standing (viewBox 80×80, facing right): k = colour (0 white, 1 brown, 2 black, 3 golden). .pick dips the head */
+function hfrHuhnSVG(k){ const [B,BS,W]=[['#fff8ee','#a89a8a','#eadfd0'],['#c8763a','#7a3e18','#a85a24'],['#3e3846','#18141c','#625a6c'],['#eab04a','#9a6a1a','#c88a2a']][k%4];
+  return `<svg viewBox="0 0 80 80" style="overflow:visible"><ellipse cx="38" cy="76" rx="22" ry="3" fill="rgba(0,0,0,.16)"/>
+  <g class="hfrbn" stroke="#e8a020" stroke-width="3" stroke-linecap="round"><path d="M32 58 V74 M44 58 V74"/><path d="M27 75 H36 M39 75 H49"/></g>
+  <path d="M20 44 Q4 32 8 18 Q16 28 22 31 Q14 20 20 10 Q26 24 30 34" fill="${W}" stroke="${BS}" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="38" cy="46" rx="22" ry="15" fill="${B}" stroke="${BS}" stroke-width="2.4"/>
+  <path d="M25 44 Q38 57 52 46" fill="none" stroke="${W}" stroke-width="3" stroke-linecap="round"/>
+  <g class="hfrhk"><path d="M50 43 Q47 22 58 18 Q68 18 68 28 Q68 38 60 45Z" fill="${B}" stroke="${BS}" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M54 18 Q54 10 58 12 Q61 6 64 12 Q68 11 66 19Z" fill="#e8283a" stroke="#8a1222" stroke-width="1.6" stroke-linejoin="round"/>
+   <path d="M66 32 Q68 39 63 39 Q61 35 64 32Z" fill="#e8283a"/><path d="M67 24 L76 27 L67 30Z" fill="#ffc83a" stroke="#a8761a" stroke-width="1.4" stroke-linejoin="round"/>
+   <circle cx="62" cy="24" r="3" fill="#fff"/><circle cx="62.4" cy="24" r="2" fill="#2a1a10"/><circle cx="63" cy="23.3" r=".7" fill="#fff"/></g></svg>`; }
+/* a donkey (viewBox 200×170, facing right): Rosi, or little Fridolin (klein: lighter, a fluffy tuft). Head .hfrek, ears .hfro1/.hfro2,
+   eyes open .hfreo / shut .hfrez, mouth shut .hfrm0 / open .hfrm1 (for I-aah and for nibbling) */
+function hfrEselSVG(klein){ const G=klein?'#b8a690':'#968676', S=klein?'#6a5846':'#4a3e34', L=klein?'#f4ecdf':'#e6ded2', M=klein?'#7a6650':'#3a302a', D=klein?'#a49078':'#82725f';
+  return `<svg viewBox="0 0 200 170" style="overflow:visible"><ellipse cx="98" cy="164" rx="72" ry="5" fill="rgba(0,0,0,.16)"/>
+  <g class="hfrsw"><path d="M44 78 Q26 92 28 118" fill="none" stroke="${S}" stroke-width="4.4" stroke-linecap="round"/><path d="M28 112 q-8 10 0 20 q8 -9 0 -20Z" fill="${M}"/></g>
+  <g fill="${D}" stroke="${S}" stroke-width="2.6"><rect x="58" y="100" width="15" height="52" rx="7"/><rect x="122" y="100" width="15" height="52" rx="7"/></g>
+  <g fill="${G}" stroke="${S}" stroke-width="2.6"><rect x="74" y="104" width="15" height="50" rx="7"/><rect x="138" y="104" width="15" height="50" rx="7"/></g>
+  <g fill="#3a302a"><rect x="57" y="147" width="17" height="8" rx="2.6"/><rect x="121" y="147" width="17" height="8" rx="2.6"/><rect x="73" y="149" width="17" height="8" rx="2.6"/><rect x="137" y="149" width="17" height="8" rx="2.6"/></g>
+  <ellipse cx="100" cy="88" rx="60" ry="36" fill="${G}" stroke="${S}" stroke-width="3"/><ellipse cx="104" cy="108" rx="40" ry="11" fill="${L}"/>
+  <path d="M86 56 Q102 51 118 56" fill="none" stroke="${M}" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+  <path d="M126 70 Q134 42 152 28 L172 40 Q158 58 154 96Z" fill="${G}" stroke="${S}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M132 62 l2 -8 4 6 3 -9 4 6 4 -9 4 6 4 -8 4 5" fill="none" stroke="${M}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="hfrek">
+   <g class="hfro1"><ellipse cx="155" cy="6" rx="6.4" ry="20" transform="rotate(-22 155 6)" fill="${G}" stroke="${S}" stroke-width="2.6"/><ellipse cx="155" cy="7" rx="2.8" ry="13" transform="rotate(-22 155 7)" fill="#f2b8c4"/><path d="M149 -12 l-3 -5" stroke="${M}" stroke-width="5" stroke-linecap="round" transform="rotate(-22 155 6)"/></g>
+   <g class="hfro2"><ellipse cx="173" cy="4" rx="6.4" ry="20" transform="rotate(12 173 4)" fill="${G}" stroke="${S}" stroke-width="2.6"/><ellipse cx="173" cy="5" rx="2.8" ry="13" transform="rotate(12 173 5)" fill="#f2b8c4"/></g>
+   <ellipse cx="166" cy="36" rx="20" ry="18" fill="${G}" stroke="${S}" stroke-width="3"/>
+   ${klein?`<path d="M152 24 q2 -12 9 -4 q3 -11 9 -2 q5 -9 8 2" fill="${M}" stroke="${S}" stroke-width="1.4" stroke-linejoin="round"/>`:`<path d="M154 22 q5 -6 10 -1 q5 -6 10 0" fill="none" stroke="${M}" stroke-width="4" stroke-linecap="round"/>`}
+   <path d="M160 40 Q186 34 192 52 Q194 68 178 68 Q162 68 158 54Z" fill="${L}" stroke="${S}" stroke-width="2.8" stroke-linejoin="round"/>
+   <ellipse cx="186" cy="50" rx="2.2" ry="3.4" fill="${S}"/>
+   <g class="hfreo"><ellipse cx="166" cy="32" rx="4" ry="4.8" fill="#1e1a20"/><circle cx="167.4" cy="30.4" r="1.5" fill="#fff"/></g>
+   <path class="hfrez" d="M161.5 33 q4.5 4 9 0" fill="none" stroke="#1e1a20" stroke-width="2.6" stroke-linecap="round"/>
+   <ellipse cx="172" cy="42" rx="4" ry="2.4" fill="#ff9ab0" opacity=".55"/>
+   <path class="hfrm0" d="M172 62 q7 3 14 -1" fill="none" stroke="${S}" stroke-width="2.4" stroke-linecap="round"/>
+   <g class="hfrm1"><path d="M168 60 Q178 78 190 60Z" fill="#6a2a3a" stroke="${S}" stroke-width="2" stroke-linejoin="round"/><path d="M172 61.5 H187" stroke="#fff" stroke-width="2.4"/><ellipse cx="179" cy="69" rx="5" ry="2.6" fill="#ff7a96"/></g></g></svg>`; }
+/* the calf's milk bottle (viewBox 110×40, teat on the right): the milk (.hfrmi) shrinks with --lv on the bottle */
+function hfrFlascheSVG(){ const id='hfb'+(++LANC); return `<svg viewBox="0 0 110 40" style="overflow:visible"><defs><clipPath id="${id}"><rect x="6" y="6" width="74" height="28" rx="11"/></clipPath></defs>
+  <rect x="6" y="6" width="74" height="28" rx="11" fill="rgba(220,240,255,.55)"/>
+  <g clip-path="url(#${id})"><rect class="hfrmi" x="6" y="4" width="76" height="32" fill="#fffdf6"/></g>
+  <rect x="6" y="6" width="74" height="28" rx="11" fill="none" stroke="#7a98b4" stroke-width="2.6"/>
+  <g stroke="#7a98b4" stroke-width="1.6" opacity=".7"><path d="M22 6 V13 M36 6 V13 M50 6 V13 M64 6 V13"/></g><path d="M12 12 H70" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+  <rect x="78" y="9" width="10" height="22" rx="2.6" fill="#4a9ade" stroke="#2a6a9e" stroke-width="2.2"/>
+  <path d="M88 13 Q106 12 108 20 Q106 28 88 27Z" fill="#ff9a5a" stroke="#c8602a" stroke-width="2.2" stroke-linejoin="round"/></svg>`; }
+/* a white calf hutch (viewBox 160×120) with its little fence */
+function hfrIgluSVG(){ return `<svg viewBox="0 0 160 120" style="overflow:visible"><ellipse cx="80" cy="114" rx="76" ry="5" fill="rgba(0,0,0,.16)"/>
+  <path d="M12 112 Q8 22 80 16 Q152 22 148 112Z" fill="#f6f8fa" stroke="#8a96a2" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M30 40 Q80 26 130 40 M20 70 Q80 56 140 70" fill="none" stroke="#d4dae0" stroke-width="3"/>
+  <path d="M54 112 V74 Q54 54 80 54 Q106 54 106 74 V112Z" fill="#3e3a44" stroke="#8a96a2" stroke-width="3"/>
+  <path d="M58 112 V100 Q80 92 102 100 V112Z" fill="#e8c060"/><path d="M62 104 l10 -3 M78 102 l10 2 M90 106 l8 -4" stroke="#b8902e" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="62" cy="30" rx="16" ry="6" fill="#fff" opacity=".8"/></svg>`; }
+/* a heap of straw (viewBox 120×70): .flach when the piglet has jumped out */
+function hfrStrohSVG(){ const r=seeded(611); let st=''; for(let i=0;i<22;i++){ const x=14+r()*92, y=30+r()*34, a=(r()-.5)*1.6; st+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} l${(Math.cos(a)*14).toFixed(0)} ${(Math.sin(a)*14).toFixed(0)}"/>`; }
+  return `<svg viewBox="0 0 120 70" style="overflow:visible"><ellipse cx="60" cy="66" rx="56" ry="4" fill="rgba(0,0,0,.15)"/>
+  <path d="M4 66 Q8 34 34 26 Q46 6 66 12 Q92 10 98 30 Q116 38 116 66Z" fill="#f0c85a" stroke="#a8782a" stroke-width="2.6" stroke-linejoin="round"/>
+  <g stroke="#c89a3a" stroke-width="2" stroke-linecap="round">${st}</g><g stroke="#ffe08a" stroke-width="2.2" stroke-linecap="round"><path d="M40 20 l-6 -8 M66 12 l2 -10 M92 22 l8 -6 M18 40 l-8 -4"/></g></svg>`; }
+/* the stream, from far away to the front (viewBox 200×260) */
+function hfrBachSVG(){ return `<svg viewBox="0 0 200 260" preserveAspectRatio="none" style="overflow:visible">
+  <path d="M86 0 Q74 60 64 120 Q46 200 8 260 H192 Q158 200 138 120 Q126 60 114 0Z" fill="#6ac0ee" stroke="#4a9ac8" stroke-width="2.4"/>
+  <path d="M96 10 Q92 40 90 60 M80 120 Q74 160 64 190 M118 140 Q126 180 140 220" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M58 230 q12 -6 24 0 q12 6 24 0 M110 200 q10 -5 20 0" fill="none" stroke="#bfe8ff" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#8a949e"><ellipse cx="60" cy="128" rx="7" ry="4"/><ellipse cx="146" cy="160" rx="8" ry="4.4"/><ellipse cx="30" cy="236" rx="9" ry="5"/></g></svg>`; }
+/* a little wooden bridge (viewBox 220×90): the carrot goes on its middle */
+function hfrBrueckeSVG(){ let pl=''; for(let i=0;i<11;i++){ const x=14+i*18.5, y=52-Math.sin(i/10*Math.PI)*22; pl+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} v14" stroke="#8a5424" stroke-width="2"/>`; }
+  return `<svg viewBox="0 0 220 90" style="overflow:visible"><path d="M6 60 Q110 14 214 60 L214 74 Q110 30 6 74Z" fill="#c8844a" stroke="#6a3a18" stroke-width="3.4" stroke-linejoin="round"/>${pl}
+  <g stroke="#6a3a18" stroke-width="3" stroke-linecap="round"><path d="M14 58 V30 M62 40 V12 M110 34 V6 M158 40 V12 M206 58 V30"/></g>
+  <path d="M14 30 Q110 -12 206 30" fill="none" stroke="#a8683a" stroke-width="5" stroke-linecap="round"/><path d="M14 30 Q110 -12 206 30" fill="none" stroke="#6a3a18" stroke-width="1.6" opacity=".6"/></svg>`; }
+/* the feeding place in the yard (viewBox 200×60): the grains show with --k (0..1) */
+function hfrPlatzSVG(){ const r=seeded(613); let g=''; for(let i=0;i<46;i++){ const a=r()*6.283, d=Math.sqrt(r()); g+=`<ellipse cx="${(100+Math.cos(a)*d*86).toFixed(1)}" cy="${(30+Math.sin(a)*d*22).toFixed(1)}" rx="2.4" ry="1.6" fill="${['#e8b84a','#c8902a','#f4d27a'][i%3]}" style="opacity:calc(var(--k,0)*3 - ${(i/46*2).toFixed(2)})"/>`; }
+  return `<svg viewBox="0 0 200 60" style="overflow:visible"><ellipse cx="100" cy="30" rx="96" ry="26" fill="#d8c08a" opacity=".75"/><ellipse cx="100" cy="30" rx="80" ry="19" fill="#e4cea0" opacity=".7"/>${g}</svg>`; }
+/* the hen house (viewBox 180×180): on stilts, a ramp, a dark door (.hfrtuer) at about (.5,.62) */
+function hfrHuehnerstallSVG(){ let pl=''; for(let i=0;i<7;i++) pl+=`<path d="M${30+i*20} 62 V128" stroke="#a86a3a" stroke-width="2.4"/>`;
+  return `<svg viewBox="0 0 180 180" style="overflow:visible"><ellipse cx="90" cy="174" rx="80" ry="6" fill="rgba(0,0,0,.18)"/>
+  <g stroke="#5a3418" stroke-width="3"><path d="M34 128 V172 M146 128 V172" stroke-width="7" stroke-linecap="round"/></g>
+  <rect x="22" y="58" width="136" height="72" fill="#d88a4a" stroke="#6a3a18" stroke-width="3.4"/>${pl}
+  <path d="M10 64 L90 14 L170 64Z" fill="#b8402e" stroke="#6a1e14" stroke-width="3.4" stroke-linejoin="round"/><path d="M30 52 L90 16 L150 52" fill="none" stroke="#d8604a" stroke-width="3" opacity=".7"/>
+  <circle cx="90" cy="42" r="9" fill="#ffe8a0" stroke="#6a3a18" stroke-width="2.4"/>
+  <path class="hfrtuer" d="M74 128 V94 Q74 82 90 82 Q106 82 106 94 V128Z" fill="#3a2a22" stroke="#6a3a18" stroke-width="3"/>
+  <path d="M76 128 L58 172 H76 L92 128Z" fill="#c8945a" stroke="#6a3a18" stroke-width="2.6" stroke-linejoin="round"/><path d="M70 140 h10 M66 150 h10 M62 160 h10" stroke="#6a3a18" stroke-width="2"/>
+  <g fill="#e8c060"><path d="M100 128 q8 -6 14 0Z M44 128 q6 -5 12 0Z"/></g></svg>`; }
+
+/* ---------- sounds (bhfTone/bhfNoise: only while one of the farm tales is on) ---------- */
+function hfrIahTon(x,dl){ [0,.62].forEach(d=>{ bhfTone(x,640,720,360,.06,'sawtooth',(dl||0)+d,[6,16]); bhfTone(x,320,250,480,.08,'sawtooth',(dl||0)+d+.34,[5,10]); }); }
+function hfrQuiek(x,dl,v){ bhfTone(x,1100,1900,170,.05*(v||1),'square',dl); bhfTone(x,1500,2300,150,.03*(v||1),'sine',(dl||0)+.05); }
+function hfrSchluck(x,n){ for(let i=0;i<(n||3);i++){ bhfTone(x,190,90,130,.09,'sine',i*.3); bhfNoise(x,.02,500,300,90,'bandpass',i*.3+.04); } }
+function hfrHuf(x,n){ for(let i=0;i<(n||3);i++){ bhfTone(x,420,260,90,.07,'triangle',i*.3); bhfNoise(x,.05,1800,900,70,'bandpass',i*.3); } }
+function hfrKorn(x){ bhfNoise(x,.025,5200,3600,140,'highpass',0,.2); }
+function hfrPick(x,n){ for(let i=0;i<(n||4);i++) bhfNoise(x,.04,2600,1800,40,'bandpass',i*.18+Math.random()*.05); }
+
+/* ---------- things on the stage ---------- */
+Object.assign(SVGP,{HFRHUHN0:[()=>hfrHuhnSVG(0),1],HFRHUHN1:[()=>hfrHuhnSVG(1),1],HFRHUHN2:[()=>hfrHuhnSVG(2),1],HFRHUHN3:[()=>hfrHuhnSVG(3),1],
+  HFRESEL:[()=>hfrEselSVG(0),200/170],HFRESELK:[()=>hfrEselSVG(1),200/170],HFRFLASCHE:[hfrFlascheSVG,110/40],HFRIGLU:[hfrIgluSVG,160/120],HFRSTROH:[hfrStrohSVG,120/70],
+  HFRBACH:[hfrBachSVG,200/260],HFRBRUECKE:[hfrBrueckeSVG,220/90],HFRPLATZ:[hfrPlatzSVG,200/60],HFRSTALL:[hfrHuehnerstallSVG,1]});
+Object.assign(TSYL,{KORN:TSYL.KORN||'KORN',KALB:TSYL.KALB||'KALB',ESEL:TSYL.ESEL||'E-SEL',KAROTTE:TSYL.KAROTTE||'KA-ROT-TE',FERKEL:TSYL.FERKEL||'FER-KEL',HUHN:TSYL.HUHN||'HUHN',FREUNDE:TSYL.FREUNDE||'FREUN-DE'});
+const HFRYARD='linear-gradient(180deg,#a8d878 0%,#c8b47a 40%,#b89a62 100%)';
+Object.assign(SETS2,{
+  hfrhof:{clean:1, sky:BHFSKY, sun:[88,12], farp:[['CLD',30,18,7],['CLD',62,12,6]], far:BHFFAR(961), gnd:HFRYARD,
+    mid:[['BHFSCHEUNE',14,44,30],['BHFHAUS',50,47,20]], fore:[['🌼',3,97,8],['🌾',97,97,12]]},
+  hfrkalb:{clean:1, sky:BHFSKY, sun:[14,12], farp:[['CLD',40,16,7],['CLD',76,22,6]], far:BHFFAR(971), gnd:BHFGND,
+    mid:[['HFRIGLU',30,55,13],['HFRIGLU',56,54,12],['HFRIGLU',82,55,13],['🌳',96,46,16]], fore:[['🌼',3,97,8],['🌸',97,98,8]]},
+  hfresel:{clean:1, sky:BHFSKY, sun:[50,10], farp:[['CLD',20,18,7],['CLD',78,14,6]], far:BHFFAR(981), gnd:'linear-gradient(180deg,#b8d884 0%,#d8c48e 40%,#ccae7c 100%)',
+    mid:[['BHFZAUN',22,57,9],['BHFZAUN',78,57,9],['🌳',50,46,17]], fore:[['🌾',3,97,12],['🌼',97,98,8]]},
+  hfrbach:{clean:1, sky:BHFSKY, sun:[80,12], farp:[['CLD',26,16,7]], far:BHFFAR(991), gnd:BHFGND,
+    mid:[['🌳',12,46,17],['🌳',88,46,15]], fore:[['🌼',3,97,8],['🌿',97,98,10]]},
+  hfrschwein:{clean:1, sky:BHFSKY, sun:[14,12], farp:[['CLD',60,16,7]], far:BHFFAR(1001), gnd:'linear-gradient(180deg,#b8cc6a 0%,#e0c46e 38%,#d8b062 100%)',
+    mid:[['BHFSCHEUNE',82,44,28],['BHFZAUN',22,57,9],['BHFZAUN',50,57,9]], fore:[['🌾',3,97,12],['🌾',97,97,12]]},
+  hfrhof2:{clean:1, sky:'linear-gradient(180deg,#6aaee8 0%,#a8d2f0 46%,#ffe6b4 100%)', sun:[70,18], farp:[['CLD',22,16,7]], far:BHFFAR(1011), gnd:HFRYARD,
+    mid:[['BHFSCHEUNE',16,44,28]], fore:[['🌼',3,97,8]]},
+  hfrabend:{clean:1, sky:'linear-gradient(180deg,#3e4aa0 0%,#8a6ab8 26%,#e888a0 50%,#ffb878 70%,#ffe0a8 100%)', sun:[30,57], stars:8,
+    far:sil(hills(1021,236,60,'#8aa070')+hills(1023,270,40,'#7a9060'),58), gnd:'linear-gradient(180deg,#a8b86a 0%,#8aa058 48%,#6a8648 100%)',
+    mid:[['BHFSCHEUNE',52,44,26],['BHFHAUS',12,47,18]], fore:[['🌾',3,97,12]]}
+});
+/* ---------- helpers ---------- */
+/* run fn every ms while this scene is on */
+function hfrEvery(ms,fn){ const run=tale.run, sc=TB.sc, iv=setInterval(()=>{ if(!okRun(run,sc)){ clearInterval(iv); return; } fn(); },ms); taleT.push(iv); }
+/* put point cf of element c onto point f of element p – from the layout values (not the screen box), so it is right during the fly-in too */
+function hfrAt(c,p,f,cf){ const A=TB.act, W=A.offsetWidth, H=A.offsetHeight; if(!c||!p||!W) return;
+  const px=parseFloat(p.style.left)/100*W+(f[0]-.5)*p.offsetWidth, py=parseFloat(p.style.top)/100*H+(f[1]-.5)*p.offsetHeight;
+  c.style.left=((px-((cf||[.5,.5])[0]-.5)*c.offsetWidth)/W*100).toFixed(2)+'%'; c.style.top=((py-((cf||[.5,.5])[1]-.5)*c.offsetHeight)/H*100).toFixed(2)+'%'; }
+/* an animal walks (or trots) somewhere, turning the right way: facing right is the drawing, .hfrflip mirrors it */
+function hfrLauf(id,x,y,ms,cb){ const E=TB.els[id]; if(!E) return; const x0=parseFloat(E.style.left); if(Math.abs(x-x0)>.5) E.classList.toggle('hfrflip',x<x0);
+  E.classList.add('lauf'); kiPath(E,[[x,y]],ms||1200,()=>{ E.classList.remove('lauf'); if(cb) cb(); }); }
+/* a donkey says I-aah: head up, mouth open, ears back */
+function hfrIah(id,big){ const E=TB.els[id]; if(!E) return; E.classList.remove('iah','zu'); void E.offsetWidth; E.classList.add('iah'); hfrIahTon(ctr(E)[0]); bLater(()=>E.classList.remove('iah'),1300);
+  const fl=E.classList.contains('hfrflip'); bhfSag(id,big?'I-AAH!':'i-aah!',[fl?.12:.88,-.02],big?4.6:3.8,'#f6eee2'); }
+/* hens peck about by themselves (and turn now and then) */
+function hfrPicken(ids){ hfrEvery(700,()=>{ const id=rnd(ids), H=TB.els[id]; if(!H||H.classList.contains('lauf')||H.dataset.weg) return;
+  if(Math.random()<.3) H.classList.toggle('hfrflip'); else { H.classList.add('pick'); bLater(()=>H.classList.remove('pick'),1000+Math.random()*800); } }); }
+/* a number over a hen (scene 1: Peppio counts) */
+function hfrZahl(id,n){ const H=TB.els[id]; if(!H) return; sqs(H); const [x,y]=relEl(H,[.5,0]); bubble(String(n),x,y-vu()*2,4.2,'#fff6c8'); chimeAt([[523,587,659,698,784,880,988,1047][Math.min(7,n-1)]],x); }
+/* scene 1: where the hens stand around the feeding place */
+const HFRSLOT=[[60,85],[70,90],[80,86],[64,95],[86,93],[54,91],[76,96],[90,85]];
+function hfrZumFutter(k){ const id='h'+(k+1), H=TB.els[id]; if(!H||H.dataset.da) return; H.dataset.da=1; const [x,y]=HFRSLOT[k];
+  hfrLauf(id,x,y,900+Math.random()*500,()=>{ H.classList.toggle('hfrflip',x>72); H.classList.add('pick'); hfrPick(ctr(H)[0],3); }); if(Math.random()<.6) bhfGack(ctr(H)[0]); }
+/* scene 2: the bottles sit at the calves' mouths (calves face left; k3 is mirrored and faces right) */
+function hfrFlaschen(){ const at=(f,k,fl)=>{ const F=TB.els[f], K=TB.els[k]; if(!F||!K) return; hfrAt(F,K,fl?[.79,.5]:[.21,.5],fl?[.04,.5]:[.96,.5]); };
+  at('fl1','k1'); at('fl2','k2'); at('fl3','k3',1); }
+function hfrNass(id){ const E=TB.els[id]; if(!E) return; E.classList.add('hfrnass'); sqs(E); }
+/* water splashes (scene 4) */
+function hfrSpritz(x,y,n){ const u=vu(); for(let i=0;i<(n||24);i++){ const a=-Math.PI*(.1+Math.random()*.8); fxAdd({k:'fall',x,y,vx:Math.cos(a)*(20+Math.random()*40)*u,vy:Math.sin(a)*(34+Math.random()*34)*u,g:80*u,yEnd:y+u*(2+Math.random()*12),life:1.4,s:1.2+Math.random()*1.2,ph:0,c:rnd(['rgba(120,200,250,.95)','rgba(200,236,255,.95)','rgba(255,255,255,.95)'])}); } }
+/* scene 5: a piglet jumps out of its straw heap and runs to Hilde */
+const HFRFERK={st1:['f1',[42,83]],st2:['f2',[50,87]],st3:['f3',[60,87]],st4:['f4',[67,83]]};
+function hfrFerkel(stid){ const S=TB.els[stid], [fid,[x,y]]=HFRFERK[stid], F=TB.els[fid]; if(!S||!F) return;
+  S.classList.add('flach'); bhfHeuFlug(...relEl(S,[.5,.3]),16); bhfRaschel(ctr(S)[0]);
+  putAt(F,...relEl(S,[.5,.45])); F.style.opacity=1; F.classList.add('hops'); hfrQuiek(ctr(S)[0]); bubble('quiek!',...relEl(S,[.5,0]),3.4,'#ffe0ea');
+  bLater(()=>{ F.classList.remove('hops'); hfrLauf(fid,x,y,1100,()=>{ F.classList.toggle('hfrflip',x<54); hearts(...relEl(F,[.5,0]),1); }); },700); }
+
+/* ---------- the tale ---------- */
+const HFR2={id:'hoffreunde', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und ihre Freunde auf dem Bauernhof', vtitle:'Ehfje und ihre Freunde auf dem Bauernhof', icon:'🫏', kap:'unterwegs',
+ cover:'linear-gradient(180deg,#5aaeee 0%,#9ad2f6 40%,#d8c48e 70%,#968676 100%)',
+ cast(sc){ const A=TB.act; BHF2.cast.call(this,sc);
+  (sc.kids||[]).forEach(([id,x,y,z])=>{ mtmKind(id,{peppio:peppioSVG,niklas:niklasSVG}[id],x,y,z); });
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); });
+  A.querySelectorAll(':scope>.tp2>svg').forEach(v=>v.style.display='block'); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='peppio'||id==='niklas'){ sqs(b); mtmHops(id,8); bubble(rnd(['hihi!','hallo!','juhu!']),x,y-u*12,3.2,'#fff0d8'); chimeAt([659,784],x); return true; }
+  if(id==='rosi'||id==='fridolin'){ sqs(b); hfrIah(id); return true; }
+  if(id==='henne'){ sqs(b); bubble('gack!',x,y-u*4,3.2,'#fffaf0'); bhfGack(x); return true; }
+  if(/^k\d$/.test(id)){ sqs(b); b.classList.add('muh'); bLater(()=>b.classList.remove('muh'),1000); bubble('muh!',x,y-u*7,3.4,'#ffffff'); bhfMuh(x,0,1); return true; }
+  if(id==='sau'){ sqs(b); bubble('grunz!',x,y-u*6,3.4,'#ffe0ea'); bhfGrunz(x); return true; }
+  if(/^f\d$/.test(id)){ sqs(b); bubble('quiek!',x,y-u*3,3,'#ffe0ea'); hfrQuiek(x); return true; }
+  if(/^st\d$/.test(id)){ sqs(b); bhfRaschel(x); return true; }
+  if(/^fl\d$/.test(id)||id==='platz'||id==='bruecke'||id==='bach'||id==='stall'||id==='zaun'||id==='karotte'){ sqs(b); chime([784]); return true; }
+  return BHF2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the yard full of hens: Grete gives Ehfje a bowl of grain – shake it out over the feeding place (shake), the hens come running
+    from everywhere, Peppio counts eight. Hens have no teeth. Then "I-aah!" from behind the fence: little Fridolin looks over it */
+ {set:'hfrhof', dark:0, u:[94,30,9], ef:[33,67,25,'st'], kids:[['peppio',17,68,23],['niklas',48,68,23]], grete:[64,58,22],
+  p:[['fridolin','HFRESELK',88,57,16,'hfresel hfrguck'],['zaun','BHFZAUN',86,61,8],['platz','HFRPLATZ',73,90,7,'hfrplatz'],
+     ['h1','HFRHUHN0',8,88,9.1,'hfrhuhn'],['h2','HFRHUHN1',24,93,9.6,'hfrhuhn hfrflip'],['h3','HFRHUHN3',42,88,8.8,'hfrhuhn'],['h4','HFRHUHN2',30,82,8.3,'hfrhuhn hfrflip'],
+     ['h5','HFRHUHN1',92,79,8.6,'hfrhuhn hfrflip'],['h6','HFRHUHN0',56,96,9.6,'hfrhuhn'],['h7','HFRHUHN3',4,78,8.1,'hfrhuhn'],['h8','HFRHUHN2',96,92,9.1,'hfrhuhn hfrflip']],
+  front:['platz','h1','h2','h3','h4','h5','h6','h7','h8'],
+  st:{efm:'happy',efa:'dn',grm:'smile',gra:'dn',peppioM:'happy',niklasM:'smile',eier:0,dreck:0},
+  enter(){ const F=TB.els.fridolin; F.style.opacity=0; F.style.translate='-50% -30%';
+    onPh('Peppio und Niklas',()=>{ mtmHops('peppio',10); bLater(()=>mtmHops('niklas',10),200); mood('hexe','laugh'); });
+    onPh('Bäuerin Grete',()=>{ famArm('grete','up'); mood('grete','happy'); }); onPh('dein Einhorn',()=>{ uniHop(); famArm('grete','dn'); });
+    onPh('liefen Hühner',()=>{ ['h1','h3','h5','h7'].forEach((id,i)=>bLater(()=>{ const H=TB.els[id]; sqs(H); H.classList.add('pick'); bLater(()=>H.classList.remove('pick'),900); },i*240)); });
+    onPh('Gack, gack',()=>{ bhfGack(innerWidth*.2); bhfGack(innerWidth*.8,.3); bhfSag('h2','gack!',[.6,0],3.2,'#fffaf0'); bLater(()=>bhfSag('h5','gack!',[.6,0],3.2,'#fffaf0'),400); });
+    talk('niklas','So viele','staunte Niklas'); onPh('So viele',()=>{ mood('niklas','oh'); pepArmSet('niklas','up'); }); onPh('staunte Niklas',()=>{ pepArmSet('niklas','dn'); mood('niklas','happy'); });
+    talk('grete','Die haben','Sie gab'); onPh('Die haben',()=>{ mood('grete','laugh'); }); onPh('Sie gab Ehfje',()=>{ const S=el('div','tp2 kid hfrsch','🥣'); S.style.cssText='left:80%;top:60%;font-size:5vh';
+      TB.els.hexe.querySelector('.bb').appendChild(S); TB.els.schuessel=S; efArm('fwd'); glitterBurst(...relEl(TB.els.hexe,[.8,.6]),10,10); chime([784,988]); });
+    onPh('Streu die Körner',()=>{ mood('hexe','happy'); const P=TB.els.platz; sqs(P); glitterBurst(...ctr(P),10,12); }); },
+  ready(){ efReady(); efArm('fwd'); if(!TB.els.schuessel){ const S=el('div','tp2 kid hfrsch','🥣'); S.style.cssText='left:80%;top:60%;font-size:5vh'; TB.els.hexe.querySelector('.bb').appendChild(S); TB.els.schuessel=S; }
+    TB.els.platz.style.setProperty('--k',0); TB.kt=0; hfrPicken(['h1','h2','h3','h4','h5','h6','h7','h8']); },
+  a:{t:'shake',id:'platz',n:12,up:30,pcs:['rgba(240,200,90,.98)','rgba(214,160,60,.98)','rgba(255,230,150,.98)'],w:'KORN'},
+  h:'Wackel mit dem Finger hin und her über dem Futterplatz, dann fallen die Körner!',
+  s:'Heute fuhren Ehfje, Peppio und Niklas zusammen auf den Bauernhof von Bäuerin Grete. Und dein Einhorn kam natürlich auch mit. Überall auf dem Hof liefen Hühner herum. Gack, gack, gack! So viele Hühner! staunte Niklas. Die haben Hunger, sagte Grete. Sie gab Ehfje eine Schüssel mit Körnern. Streu die Körner für die Hühner!',
+  shaking(p){ TB.els.platz.style.setProperty('--k',p.toFixed(3)); const t=now(); if(t-(TB.kt||0)>220){ TB.kt=t; hfrKorn(ctr(TB.els.platz)[0]); }
+    for(let k=0;k<8;k++) if(p>.08+k*.1) hfrZumFutter(k); if(p>.4) mood('hexe','laugh'); },
+  done(){ TB.els.platz.style.setProperty('--k',1); for(let k=0;k<8;k++) hfrZumFutter(k); mood('hexe','laugh'); efArm('dn'); const S=TB.els.schuessel; if(S) S.style.opacity=0; },
+  d:[()=>{ onPh('Von überall',()=>{ for(let k=0;k<8;k++) hfrZumFutter(k); },'d1'); onPh('Pick, pick',()=>{ hfrPick(innerWidth*.74,8); },'d1');
+       onPh('Peppio zählte',()=>{ pepArmSet('peppio','point'); mood('peppio','proud'); },'d1'); talk('peppio','Eins,','Hühner haben','d1');
+       ['Eins','zwei','drei','vier','fünf','sechs','sieben','acht'].forEach((w,k)=>onPh(w,()=>hfrZahl(['h6','h1','h2','h4','h8','h3','h7','h5'][k],k+1),'d1'));
+       onPh('Hühner haben',()=>{ pepArmSet('peppio','dn'); mood('peppio','happy'); mood('hexe','oh'); },'d1'); talk('grete','Hühner haben',null,'d1');
+       onPh('keine Zähne',()=>{ mood('niklas','oh'); famArm('grete','up'); },'d1'); onPh('mit dem Schnabel',()=>{ famArm('grete','dn'); mood('hexe','laugh'); mood('niklas','happy'); },'d1'); },
+     'Von überall kamen die Hühner angerannt. Pick, pick, pick! Peppio zählte: Eins, zwei, drei, vier, fünf, sechs, sieben, acht Hühner! Hühner haben keine Zähne, sagte Grete. Sie picken die Körner mit dem Schnabel auf.',
+     ()=>{ onPh('ganz laut',()=>{ const F=TB.els.fridolin; F.style.transition='opacity .4s, translate .6s cubic-bezier(.3,1.4,.5,1)'; F.style.opacity=1; F.style.translate='-50% -50%'; },'d2');
+       onPh('I-aah',()=>{ hfrIah('fridolin',1); ['hexe','peppio','niklas'].forEach(k=>mood(k,'oh')); ['h1','h5','h8'].forEach(id=>sqs(TB.els[id])); },'d2');
+       onPh('Ein kleiner Esel',()=>{ sqs(TB.els.fridolin); mood('hexe','laugh'); mood('peppio','happy'); },'d2');
+       talk('grete','Das ist Fridolin','lachte Grete','d2'); talk('grete','Den besuchen',null,'d2'); onPh('Das ist Fridolin',()=>{ famArm('grete','up'); mood('grete','laugh'); },'d2');
+       onPh('Den besuchen',()=>{ famArm('grete','dn'); mood('niklas','happy'); mtmHops('niklas',10); bLater(()=>mtmHops('peppio',10),220); },'d2'); },
+     'Da rief es hinter dem Zaun ganz laut: I-aah! Ein kleiner Esel guckte über den Zaun. Das ist Fridolin, lachte Grete. Den besuchen wir nachher.', 700]},
+
+ /* 2 – the calf hutches: a calf is a cow baby and drinks milk from a bottle. Hold the bottle for the smallest calf (hold) – the milk
+    goes down, the calf wags its tail. Peppio's calf pulls so hard he nearly falls over, Niklas' calf licks his hand */
+ {set:'hfrkalb', dark:0, u:[94,24,9], ef:[21,67,24,'st'], kids:[['peppio',52,68,22],['niklas',92,67,22]], grete:[6,59,21],
+  p:[['k1','BHFKALB',37,75,13,'bhfkuh bhfkalb'],['k2','BHFKALB',67,76,12,'bhfkuh bhfkalb'],['k3','BHFKALB',79,77,11,'bhfkuh bhfkalb hfrflip'],
+     ['fl1','HFRFLASCHE',30,74,4.2,'hfrfl'],['fl2','HFRFLASCHE',60,75,3.8,'hfrfl'],['fl3','HFRFLASCHE',86,76,3.6,'hfrfl hfrflip']],
+  front:['k1','k2','k3','fl1','fl2','fl3'],
+  st:{efm:'happy',efa:'dn',grm:'smile',gra:'dn',peppioM:'smile',niklasM:'happy'},
+  enter(){ ['fl1','fl2','fl3'].forEach(f=>{ TB.els[f].style.opacity=0; TB.els[f].style.setProperty('--lv',1); }); hfrFlaschen();
+    onPh('kleine weiße Hütten',()=>{ mood('hexe','oh'); }); onPh('wohnten die Kälbchen',()=>{ ['k1','k2','k3'].forEach((k,i)=>bLater(()=>{ const K=TB.els[k]; sqs(K); K.classList.add('muh'); bhfMuh(ctr(K)[0],0,1); bLater(()=>K.classList.remove('muh'),900); },i*380)); mood('hexe','laugh'); });
+    talk('grete','Ein Kälbchen ist','Jedes Kind'); onPh('Ein Kälbchen ist',()=>{ famArm('grete','up'); mood('grete','happy'); }); onPh('genau wie Babys',()=>{ famArm('grete','dn'); mood('peppio','happy'); });
+    onPh('Jedes Kind bekam',()=>{ hfrFlaschen(); ['fl1','fl2','fl3'].forEach((f,i)=>bLater(()=>{ const F=TB.els[f]; F.style.transition='opacity .4s'; F.style.opacity=1; sqs(F); glitterBurst(...ctr(F),8,8); chime([784+i*100]); },i*300)); pepArmSet('peppio','point'); pepArmSet('niklas','point'); });
+    onPh('Das kleinste',()=>{ const K=TB.els.k1; sqs(K); bhfMuh(ctr(K)[0],0,1); bhfSag('k1','muh?',[.2,0],3.4,'#ffffff'); efArm('fwd'); }); onPh('Halt die Flasche',()=>mood('hexe','happy')); },
+  ready(){ efReady(); efArm('fwd'); hfrFlaschen(); ['fl1','fl2','fl3'].forEach(f=>TB.els[f].style.opacity=1); let sl=0;
+    g2loop(dt=>{ const K=TB.els.k1, F=TB.els.fl1, on=(TB.holding||TB.autoHold)&&!TB.done; K.classList.toggle('trinkt',on); F.style.setProperty('--lv',(1-(TB.hp||0)*.9).toFixed(3));
+      if(on){ sl+=dt; if(sl>.7){ sl=0; hfrSchluck(ctr(K)[0],1); } } }); },
+  a:{t:'hold',id:'fl1',ms:2600,grow:.02,pc:'rgba(255,255,255,.9)',w:'KALB'},
+  h:'Drück lange auf die Flasche und halt sie fest!',
+  s:'Hinter der Scheune standen kleine weiße Hütten. Darin wohnten die Kälbchen. Ein Kälbchen ist ein Kuhbaby, sagte Grete. Und Kälbchen trinken Milch aus der Flasche, genau wie Babys. Jedes Kind bekam eine Flasche. Das kleinste Kälbchen wollte bei Ehfje trinken. Halt die Flasche gut fest!',
+  done(){ const K=TB.els.k1; K.classList.remove('trinkt'); TB.els.fl1.style.setProperty('--lv',.08); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Schluck, schluck',()=>{ const K=TB.els.k1; K.classList.add('trinkt'); hfrSchluck(ctr(K)[0],3); },'d1');
+       onPh('ganze Flasche leer',()=>{ const K=TB.els.k1, F=TB.els.fl1; F.style.setProperty('--lv',0); K.classList.remove('trinkt'); glitterBurst(...ctr(F),12,10); chime([784,988,1175]); },'d1');
+       onPh('vor lauter Freude',()=>{ const K=TB.els.k1; K.classList.add('wedel'); hearts(...relEl(K,[.5,.1]),3); mood('hexe','laugh'); efArm('up'); },'d1'); },
+     'Schluck, schluck, schluck! Das Kälbchen trank die ganze Flasche leer. Und vor lauter Freude wackelte es mit dem Schwanz.',
+     ()=>{ onPh('zog so fest',()=>{ efArm('dn'); const K=TB.els.k2, F=TB.els.fl2; K.classList.add('trinkt','zieh'); F.classList.add('zieh'); mood('peppio','oh'); },'d2');
+       onPh('fast umgefallen',()=>{ const P=TB.els.peppio; P.classList.add('hfrwackel'); bLater(()=>P.classList.remove('hfrwackel'),1300); },'d2');
+       onPh('Hoppla',()=>{ bhfSag('peppio','hoppla!',[.5,0],3.6,'#fff0d8'); mood('peppio','happy'); ['k2','fl2'].forEach(k=>TB.els[k].classList.remove('zieh')); },'d2');
+       onPh('schleckte ihm',()=>{ const K=TB.els.k3; K.classList.add('leck'); bhfSchmatz(ctr(K)[0]); bLater(()=>K.classList.remove('leck'),1300); mood('niklas','oh'); },'d2');
+       talk('niklas','Das kitzelt','kicherte Niklas','d2'); onPh('kicherte Niklas',()=>{ mood('niklas','happy'); famGiggle(ctr(TB.els.niklas)[0],4); mood('hexe','laugh'); mood('peppio','happy'); },'d2'); },
+     'Peppios Kälbchen zog so fest an der Flasche, dass Peppio fast umgefallen wäre. Hoppla! Und Niklas Kälbchen schleckte ihm über die Hand. Das kitzelt! kicherte Niklas.', 700]},
+
+ /* 3 – the donkeys: Rosi rolled in the sand and is all dusty – brush her clean (rub). She shines, pricks her long ears: I-aah!
+    And little Fridolin sneaks up to Niklas and nibbles his blond hair – he thinks it is straw */
+ {set:'hfresel', dark:0, u:[90,26,9], ef:[22,67,24,'st'], kids:[['peppio',36,68,21],['niklas',77,67,22]], grete:[7,59,21],
+  p:[['rosi','HFRESEL',56,70,22,'hfresel'],['fridolin','HFRESELK',92,76,16,'hfresel hfrflip']],
+  front:['fridolin'],
+  st:{efm:'happy',efa:'dn',grm:'smile',gra:'dn',peppioM:'happy',niklasM:'smile'},
+  enter(){ onPh('zu den Eseln',()=>{ mood('hexe','laugh'); mtmHops('peppio',8); });
+    onPh('Da waren Rosi',()=>{ const R=TB.els.rosi; sqs(R); R.classList.add('ohr'); bLater(()=>R.classList.remove('ohr'),1200); });
+    onPh('und Fridolin',()=>{ const F=TB.els.fridolin; sqs(F); hearts(...relEl(F,[.3,.1]),2); });
+    onPh('ganz staubig',()=>{ const [x,y]=relEl(TB.els.rosi,[.5,.4]); for(let i=0;i<10;i++) fxAdd({k:'dust',x:x+(Math.random()-.5)*vu()*20,y,vx:(Math.random()-.5)*20*vu(),vy:-(5+Math.random()*10)*vu(),s:.9+Math.random(),life:1.4,c:'rgba(200,180,150,.6)'}); mood('niklas','oh'); });
+    talk('grete','Esel wälzen','Bürste Rosi'); onPh('Esel wälzen',()=>{ famArm('grete','up'); mood('grete','happy'); }); onPh('Danach mögen',()=>famArm('grete','dn'));
+    onPh('Bürste Rosi',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); TB.rq=0; },
+  a:{t:'rub',id:'rosi',w:'ESEL'},
+  h:'Reib mit dem Finger über Rosi, bis der Staub weg ist!',
+  s:'Dann ging es endlich zu den Eseln. Da waren Rosi, die Eselmama, und Fridolin, ihr kleines Eselkind. Rosi hatte sich im Sand gewälzt und war ganz staubig. Esel wälzen sich gern im Sand, sagte Grete. Danach mögen sie es, wenn man ihnen das Fell bürstet. Bürste Rosi sauber!',
+  rubStep(cl){ const R=TB.els.rosi; if(cl>.25) R.classList.add('zu'); if(cl>.25&&!TB.rq){ TB.rq=1; bhfSag('rosi','hmmm!',[.88,.05],3.4,'#f6eee2'); } mood('hexe',cl>.4?'laugh':'happy'); },
+  done(){ const R=TB.els.rosi; R.classList.remove('zu'); mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ onPh('glänzte',()=>{ const R=TB.els.rosi; glitterBurst(...relEl(R,[.5,.45]),18,18); chime([988,1318,1568]); },'d1');
+       onPh('spitzte',()=>{ const R=TB.els.rosi; R.classList.add('spitz'); },'d1'); onPh('I-aah',()=>{ hfrIah('rosi',1); ['peppio','niklas'].forEach(k=>mood(k,'oh')); },'d1');
+       talk('grete','Mit den langen','sagte Grete','d1'); onPh('Mit den langen',()=>{ famArm('grete','up'); TB.els.rosi.classList.remove('spitz'); ['peppio','niklas'].forEach(k=>mood(k,'happy')); },'d1');
+       onPh('ganz weit hören',()=>{ const R=TB.els.rosi; R.classList.add('ohr'); bLater(()=>R.classList.remove('ohr'),1400); famArm('grete','dn'); },'d1'); },
+     'Jetzt glänzte Rosis Fell. Sie spitzte ihre langen Ohren und rief: I-aah! Mit den langen Ohren können Esel ganz weit hören, sagte Grete.',
+     ()=>{ onPh('schlich sich',()=>{ const F=TB.els.fridolin, N=TB.els.niklas, A=TB.act, W=A.offsetWidth; const tx=parseFloat(N.style.left)+(N.offsetWidth*.12+F.offsetWidth*.42)/W*100, ty=parseFloat(N.style.top)+(N.offsetHeight*.5-F.offsetHeight*.47-vu()*1.2)/A.offsetHeight*100; A.insertBefore(F,N);
+         F.classList.add('schleich'); hfrLauf('fridolin',tx,ty,2200,()=>{ F.classList.remove('schleich'); F.classList.add('hfrflip'); }); },'d2');
+       onPh('knabberte',()=>{ const F=TB.els.fridolin; F.classList.add('knabber'); bhfMampf(ctr(F)[0]); mood('niklas','oh'); },'d2');
+       talk('niklas','He!','Fridolin denkt','d2'); onPh('He!',()=>{ pepArmSet('niklas','up'); sqs(TB.els.niklas); },'d2'); onPh('kein Heu',()=>{ mood('hexe','laugh'); },'d2');
+       talk('peppio','Fridolin denkt','lachte Peppio','d2'); onPh('Fridolin denkt',()=>{ mood('peppio','happy'); pepArmSet('peppio','point'); TB.els.fridolin.classList.remove('knabber'); },'d2');
+       onPh('lachte Peppio',()=>{ pepArmSet('niklas','dn'); pepArmSet('peppio','dn'); mood('niklas','happy'); famGiggle(innerWidth*.4,5); hfrIah('fridolin'); },'d2'); },
+     'Und Fridolin? Der schlich sich von hinten an Niklas heran. Und dann knabberte er an Niklas blonden Haaren! He! rief Niklas. Das ist doch kein Heu! Fridolin denkt, deine Haare sind Stroh! lachte Peppio.', 700]},
+
+ /* 4 – the little bridge: Rosi stops and will not go on. Donkeys are not stubborn, they are careful. Put the carrot on the bridge (drag)
+    – she steps across, klapp, klapp. Fridolin simply jumps through the stream and splashes Niklas and Peppio */
+ {set:'hfrbach', dark:0, u:[60,24,9], ef:[14,67,23,'st'], kids:[['niklas',27,67,22],['peppio',85,67,21]], grete:[95,59,20],
+  p:[['bach','HFRBACH',62,87,28,'hfrbach'],['bruecke','HFRBRUECKE',62,81,10,'hfrbr'],['rosi','HFRESEL',41,71,20,'hfresel'],['fridolin','HFRESELK',5,78,14,'hfresel'],['karotte','🥕',19,87,6,'hfrkar']],
+  front:['karotte'],
+  st:{efm:'happy',efa:'dn',grm:'smile',gra:'dn',peppioM:'smile',niklasM:'smile'},
+  enter(){ const R=TB.els.rosi;
+    onPh('spazieren',()=>{ ['rosi','fridolin'].forEach(id=>{ const E=TB.els[id]; E.classList.add('lauf'); bLater(()=>E.classList.remove('lauf'),1400); }); hfrHuf(ctr(R)[0],4); });
+    onPh('blieb Rosi einfach stehen',()=>{ R.classList.add('stopp'); mood('niklas','oh'); }); onPh('wollte nicht weiter',()=>{ bhfSag('rosi','nö!',[.88,0],3.6,'#f6eee2'); mood('hexe','oh'); });
+    talk('grete','Esel sind nicht','Leg die'); onPh('Esel sind nicht',()=>{ famArm('grete','up'); mood('grete','happy'); R.classList.remove('stopp'); });
+    onPh('Mit einer Karotte',()=>{ famArm('grete','dn'); const K=TB.els.karotte; sqs(K); glitterBurst(...ctr(K),10,10); }); onPh('Leg die Karotte',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'drag',ids:['karotte'],to:'bruecke',w:'KAROTTE'},
+  h:'Zieh die Karotte auf die Brücke!',
+  s:'Danach gingen die Kinder mit Rosi spazieren. Aber an der kleinen Brücke blieb Rosi einfach stehen. Sie wollte nicht weiter. Esel sind nicht stur, sagte Grete. Sie sind nur vorsichtig. Rosi will erst wissen, ob die Brücke sicher ist. Mit einer Karotte traut sie sich bestimmt. Leg die Karotte auf die Brücke!',
+  item(){ const R=TB.els.rosi; sqs(R); R.classList.add('ohr'); bLater(()=>R.classList.remove('ohr'),1200); mood('hexe','laugh'); },
+  done(){ mood('hexe','happy'); },
+  d:[()=>{ onPh('schnupperte',()=>{ const R=TB.els.rosi; R.classList.add('schnupper'); bhfSag('rosi','schnupper…',[.9,.05],3.2,'#f6eee2'); },'d1');
+       onPh('ganz vorsichtig',()=>{ const R=TB.els.rosi; R.classList.remove('schnupper'); R.classList.add('langsam'); hfrLauf('rosi',56,68,2400); },'d1');
+       onPh('Klapp, klapp',()=>{ hfrHuf(ctr(TB.els.rosi)[0],5); },'d1');
+       onPh('Schon war sie drüben',()=>{ const R=TB.els.rosi; hfrLauf('rosi',68,71,1600,()=>{ R.classList.remove('langsam'); hearts(...relEl(R,[.8,.05]),2); }); mood('hexe','laugh'); efArm('up'); },'d1');
+       onPh('mampf',()=>{ const K=TB.els.karotte; K.style.transition='opacity .4s, scale .4s'; K.style.opacity=0; K.style.scale=.4; bhfMampf(ctr(TB.els.rosi)[0]); },'d1'); },
+     'Rosi schnupperte. Dann setzte sie ganz vorsichtig einen Huf auf die Brücke. Klapp, klapp, klapp! Schon war sie drüben. Und mampf, die Karotte war weg!',
+     ()=>{ onPh('Und Fridolin',()=>{ efArm('dn'); const F=TB.els.fridolin; sqs(F); },'d2');
+       onPh('hüpfte einfach',()=>{ const F=TB.els.fridolin; F.classList.remove('hfrflip'); hfrLauf('fridolin',36,84,900,()=>famHop(F,58,90,800,12)); },'d2');
+       onPh('Platsch',()=>{ const [x,y]=relEl(TB.els.bach,[.5,.62]); bhfPlatsch(x); hfrSpritz(x,y,34); },'d2');
+       onPh('auf Niklas',()=>{ hfrNass('niklas'); mood('niklas','oh'); },'d2'); onPh('auf Peppio',()=>{ hfrNass('peppio'); mood('peppio','oh'); },'d2');
+       onPh('ganz nass',()=>{ const F=TB.els.fridolin; famHop(F,72,82,800,12,()=>{ F.classList.add('schuettel'); bLater(()=>F.classList.remove('schuettel'),900); hfrSpritz(...ctr(F),10); }); },'d2');
+       onPh('Ehfje kicherte',()=>{ mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],4); mood('peppio','happy'); mood('niklas','happy'); },'d2'); },
+     'Und Fridolin? Der hüpfte einfach mitten durch den Bach. Platsch! Das Wasser spritzte hoch, auf Niklas und auf Peppio. Jetzt waren beide ganz nass. Ehfje kicherte.', 700]},
+
+ /* 5 – the pigs: big Hilde, but where are her piglets? Piglets are pig babies and love to hide in the straw – tap the straw heaps
+    (tapall), out jumps a piglet each time, quiek! Niklas counts: one is missing – it has curled up between Peppio's feet */
+ {set:'hfrschwein', dark:0, u:[34,24,9], ef:[30,66,23,'st'], kids:[['peppio',12,67,22],['niklas',77,67,22]], grete:[92,59,20],
+  p:[['sau','BHFSCHWEIN',54,72,21,'bhfschw hfrsau'],
+     ['f1','BHFSCHWEIN',30,88,9.0,'bhfschw bhfferk hfrferk'],['f2','BHFSCHWEIN',44,92,9.0,'bhfschw bhfferk hfrferk'],['f3','BHFSCHWEIN',66,92,9.0,'bhfschw bhfferk hfrferk'],['f4','BHFSCHWEIN',84,88,9.0,'bhfschw bhfferk hfrferk'],
+     ['f5','BHFSCHWEIN',17,84,8.1,'bhfschw bhfferk hfrferk'],
+     ['st1','HFRSTROH',30,89,10.8,'hfrstroh'],['st2','HFRSTROH',45,93,11.3,'hfrstroh'],['st3','HFRSTROH',66,93,11.3,'hfrstroh'],['st4','HFRSTROH',84,89,10.8,'hfrstroh']],
+  front:['f1','f2','f3','f4','f5','st1','st2','st3','st4'],
+  st:{efm:'happy',efa:'dn',grm:'smile',gra:'dn',peppioM:'smile',niklasM:'smile'},
+  enter(){ ['f1','f2','f3','f4','f5'].forEach(f=>TB.els[f].style.opacity=0);
+    onPh('und grunzte',()=>{ const S=TB.els.sau; sqs(S); bhfGrunz(ctr(S)[0]); bhfSag('sau','grunz!',[.8,.05],3.6,'#ffe0ea'); });
+    onPh('wo waren ihre Ferkel',()=>{ mood('hexe','oh'); mood('peppio','oh'); mood('niklas','oh'); });
+    talk('grete','Ferkel sind','Hilde hob'); onPh('Ferkel sind',()=>{ famArm('grete','up'); mood('grete','happy'); }); onPh('Verstecken im Stroh',()=>{ famArm('grete','dn'); ['st1','st2','st3','st4'].forEach((s,i)=>bLater(()=>{ const S=TB.els[s]; S.classList.add('wack'); bhfRaschel(ctr(S)[0]); bLater(()=>S.classList.remove('wack'),600); },i*300)); mood('hexe','laugh'); });
+    onPh('Hilde hob',()=>{ const S=TB.els.sau; S.classList.add('schnupper'); bLater(()=>S.classList.remove('schnupper'),2400); }); onPh('ganz feine Nase',()=>{ mood('niklas','happy'); });
+    onPh('Finde die Ferkel',()=>{ mood('hexe','happy'); mood('peppio','happy'); }); },
+  ready(){ efReady(); hfrEvery(2600,()=>{ const s=rnd(TB.left||[]), S=s&&TB.els[s]; if(!S) return; S.classList.add('wack'); bLater(()=>S.classList.remove('wack'),600); }); },
+  a:{t:'tapall',ids:['st1','st2','st3','st4'],w:'FERKEL'},
+  h:'Tipp auf jeden Strohhaufen!',
+  s:'Im Schweinestall lag Hilde, die große Schweinemama, und grunzte. Aber wo waren ihre Ferkel? Ferkel sind Schweinebabys, sagte Grete. Und sie spielen am liebsten Verstecken im Stroh. Hilde hob ihre Nase und schnupperte. Schweine haben eine ganz feine Nase. Finde die Ferkel! Tipp auf die Strohhaufen!',
+  item(id){ hfrFerkel(id); mood('hexe','laugh'); },
+  done(){ mood('hexe','laugh'); const S=TB.els.sau; S.classList.add('gluck'); },
+  d:[()=>{ onPh('Quiek, quiek',()=>{ ['f1','f2','f3','f4'].forEach((f,i)=>bLater(()=>{ const F=TB.els[f]; sqs(F); hfrQuiek(ctr(F)[0]); },i*260)); },'d1');
+       onPh('kuschelten sich',()=>{ const S=TB.els.sau; hearts(...relEl(S,[.6,.1]),4); bhfGrunz(ctr(S)[0]); },'d1');
+       talk('niklas','Aber Moment','Eins fehlt noch','d1'); talk('niklas','Eins fehlt noch',null,'d1'); onPh('Aber Moment',()=>{ mood('niklas','worry'); pepArmSet('niklas','up'); },'d1');
+       onPh('Eins fehlt noch',()=>{ mood('hexe','oh'); mood('peppio','oh'); pepArmSet('niklas','dn'); },'d1'); },
+     'Vier kleine Ferkel! Quiek, quiek! Sie liefen zu ihrer Mama und kuschelten sich an sie. Aber Moment mal, sagte Niklas. Hilde hat doch fünf Ferkel! Eins fehlt noch!',
+     ()=>{ onPh('ganz leise',()=>{ hfrQuiek(ctr(TB.els.peppio)[0],0,.5); bhfSag('peppio','quiek?',[.5,.85],3,'#ffe0ea'); },'d2');
+       onPh('zwischen Peppios Füße',()=>{ const F=TB.els.f5; F.style.transition='opacity .4s'; F.style.opacity=1; sqs(F); hfrQuiek(ctr(F)[0]); glitterBurst(...ctr(F),12,10); mood('peppio','oh'); },'d2');
+       onPh('Peppio lachte',()=>{ mood('peppio','happy'); mood('hexe','laugh'); mood('niklas','happy'); famGiggle(innerWidth*.12,4); hearts(...relEl(TB.els.f5,[.5,0]),2); },'d2');
+       talk('peppio','Ich hab gar',null,'d2'); onPh('Ich hab gar',()=>{ pepArmSet('peppio','up'); },'d2'); onPh('eins gefunden',()=>{ mood('peppio','proud'); pepArmSet('peppio','dn'); },'d2'); },
+     'Da quiekte es ganz leise, direkt hinter Peppio. Das fünfte Ferkel hatte sich zwischen Peppios Füße gekuschelt. Peppio lachte. Ich hab gar nicht gesucht, und trotzdem hab ich eins gefunden!', 700]},
+
+ /* 6 – afternoon: seven hens walk into the hen house, but Henriette runs round and round – she never wants to go to bed. Catch her
+    (catch); in Ehfje's arms she calms down, and in the nest lies an egg: for Ehfje */
+ {set:'hfrhof2', dark:0, u:[44,24,9], ef:[25,67,24,'st'], kids:[['peppio',52,67,22],['niklas',65,67,22]], grete:[8,59,21],
+  p:[['stall','HFRSTALL',86,58,30,'hfrstall'],
+     ['h1','HFRHUHN0',36,84,8.3,'hfrhuhn'],['h2','HFRHUHN1',48,90,8.6,'hfrhuhn'],['h3','HFRHUHN2',60,84,8.1,'hfrhuhn'],['h4','HFRHUHN3',72,92,8.6,'hfrhuhn'],
+     ['h5','HFRHUHN1',40,94,8.8,'hfrhuhn'],['h6','HFRHUHN0',76,82,7.8,'hfrhuhn'],['h7','HFRHUHN2',62,95,8.6,'hfrhuhn'],['henne','HFRHUHN1',12,88,10,'hfrhuhn hfrhenne']],
+  front:['h1','h2','h3','h4','h5','h6','h7','henne'],
+  st:{efm:'happy',efa:'dn',grm:'smile',gra:'dn',peppioM:'smile',niklasM:'smile'},
+  enter(){ const run=[[12,88],[30,82],[50,90],[70,84],[88,90],[60,95],[34,93]]; let i=0; TB.hRun=true;
+    hfrEvery(1000,()=>{ if(!TB.hRun) return; i=(i+1)%run.length; const [x,y]=run[i]; hfrLauf('henne',x,y,950); if(Math.random()<.4) bhfGack(ctr(TB.els.henne)[0]); });
+    onPh('liefen brav hinein',()=>{ ['h1','h2','h3','h4','h5','h6','h7'].forEach((id,k)=>bLater(()=>{ const H=TB.els[id], S=TB.els.stall; H.dataset.weg=1; hfrLauf(id,82,80,1300,()=>{ hfrLauf(id,85,70,600,()=>{ H.style.transition='opacity .3s'; H.style.opacity=0; }); }); },k*420)); bhfGack(innerWidth*.8,.3); });
+    onPh('immer im Kreis',()=>{ mood('hexe','oh'); }); talk('grete','Das ist Henriette','seufzte Grete'); talk('grete','Die will',null);
+    onPh('seufzte Grete',()=>{ mood('grete','oh'); }); onPh('Die will nie',()=>{ mood('grete','smile'); mood('hexe','laugh'); });
+    onPh('rannten hinterher',()=>{ ['peppio','niklas'].forEach((id,k)=>{ const K=TB.els[id], x0=parseFloat(K.style.left); mood(id,'worry'); kiPath(K,[[x0-14,70],[x0-6,68],[x0,67]],2600); }); });
+    onPh('viel zu schnell',()=>{ mood('peppio','oh'); mood('niklas','oh'); }); onPh('Fang Henriette',()=>mood('hexe','happy')); },
+  ready(){ efReady(); TB.hRun=false; ['h1','h2','h3','h4','h5','h6','h7'].forEach(id=>{ const H=TB.els[id]; H.dataset.weg=1; H.style.opacity=0; }); const E=TB.els.henne; E.getAnimations().forEach(q=>q.cancel()); E.classList.add('lauf');
+    let lx=null; g2loop(()=>{ const x=parseFloat(E.style.left); if(lx!=null&&Math.abs(x-lx)>.05) E.classList.toggle('hfrflip',x<lx); lx=x; }); },
+  a:{t:'catch',id:'henne',path:[[12,88],[30,82],[50,90],[70,84],[86,90]],spd:.55,roll:.001,w:'HUHN'},
+  h:'Tipp auf Henriette, wenn sie vorbeiläuft!',
+  s:'Am Nachmittag sollten alle Hühner zurück in den Hühnerstall. Sieben Hühner liefen brav hinein. Aber eins rannte immer im Kreis herum. Das ist Henriette, seufzte Grete. Die will nie ins Bett. Peppio und Niklas rannten hinterher. Aber Henriette war viel zu schnell. Fang Henriette! Tipp sie an, wenn sie vorbeiläuft!',
+  item(id,E){ E.classList.remove('lauf'); bhfGack(ctr(E)[0]); mood('hexe','laugh'); },
+  done(){ const E=TB.els.henne, X=TB.els.hexe; E.classList.remove('lauf'); E.style.rotate='0deg'; if(E.parentNode!==TB.act) return;
+    const [x,y]=wpos(...relEl(X,[.6,.55])); kiPath(E,[[(parseFloat(E.style.left)+x)/2,y-10],[x,y]],700,()=>{ E.classList.remove('hfrflip'); E.style.cssText='left:66%;top:58%;width:52%'; E.classList.add('kid'); X.querySelector('.bb').appendChild(E); efArm('hug'); }); },
+  d:[()=>{ talk('hexe','Hab dich','rief Ehfje','d1'); onPh('Hab dich',()=>{ mood('hexe','laugh'); efArm('hug'); },'d1');
+       onPh('gackerte noch',()=>{ const E=TB.els.henne; E.classList.add('zappel'); bhfGack(ctr(E)[0]); bLater(()=>E.classList.remove('zappel'),1100); },'d1');
+       onPh('kuschelte sich',()=>{ const E=TB.els.henne; hearts(...relEl(E,[.5,0]),3); mood('hexe','happy'); mood('grete','happy'); mood('peppio','happy'); mood('niklas','happy'); },'d1'); },
+     'Hab dich! rief Ehfje und hielt Henriette ganz sanft fest. Henriette gackerte noch ein bisschen. Dann kuschelte sie sich in Ehfjes Arme.',
+     ()=>{ onPh('brachte Henriette',()=>{ const X=TB.els.hexe; bhfGeh('hexe',78,69,2200,()=>{ const E=TB.els.henne; if(E){ E.style.transition='opacity .4s'; E.style.opacity=0; } efArm('dn'); }); },'d2');
+       onPh('Ein Ei!',()=>{ const S=TB.els.stall, [x0,y0]=wpos(...relEl(S,[.5,.62])), X=TB.els.hexe, [x1,y1]=wpos(...relEl(X,[.75,.58])), E=el('div','tp2 bhfef',eikEiSVG()); E.style.cssText=`left:${x0}%;top:${y0}%;width:3.4vh`; TB.act.appendChild(E); TB.els.ei=E;
+         glitterBurst(...relEl(S,[.5,.62]),14,12); chime([988,1318,1568]); kiPath(E,[[(x0+x1)/2,Math.min(y0,y1)-12],[x1,y1]],900,()=>{ bhfPlopp(ctr(E)[0]); efArm('fwd'); mood('hexe','laugh'); }); },'d2');
+       talk('grete','Das darfst','sagte Grete','d2'); talk('grete','Das hat Henriette',null,'d2'); onPh('Das darfst',()=>{ famArm('grete','up'); mood('grete','happy'); },'d2');
+       onPh('für dich gelegt',()=>{ famArm('grete','dn'); hearts(...relEl(TB.els.hexe,[.5,.2]),3); bhfGack(innerWidth*.86); bubble('gack!',...relEl(TB.els.stall,[.5,.5]),3.4,'#fffaf0'); },'d2'); },
+     'Ehfje brachte Henriette in den Stall. Und was lag da im Nest? Ein Ei! Das darfst du mitnehmen, sagte Grete. Das hat Henriette heute Morgen für dich gelegt.', 700]},
+
+ /* 7 – evening, Papa comes to fetch the children; Fridolin stands at the fence and looks sad. Stroke him goodbye (streicheln).
+    "Wir kommen wieder, versprochen!" – Niklas will bring real hay. All the animals call goodbye: Gack! Muh! Grunz! I-aah! */
+ {set:'hfrabend', dark:.12, u:[44,26,8], ef:[36,67,24,'st'], kids:[['niklas',8,67,22],['peppio',21,68,22]], papa:[91,58,24],
+  p:[['rosi','HFRESEL',75,69,21,'hfresel'],['fridolin','HFRESELK',56,73,18,'hfresel traurig'],['zaun','BHFZAUN',62,82,8,'hfrzaun'],
+     ['h1','HFRHUHN3',46,92,7.8,'hfrhuhn'],['h2','HFRHUHN0',82,93,8.1,'hfrhuhn hfrflip']],
+  front:['zaun','h1','h2'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',peppioM:'smile',niklasM:'smile'},
+  enter(){ onPh('kam Papa',()=>{ const P=TB.els.papa; sqs(P); famArm('papa','up'); mood('papa','happy'); mood('hexe','laugh'); });
+    onPh('die Kinder abzuholen',()=>famArm('papa','dn'));
+    onPh('schaute ganz traurig',()=>{ const F=TB.els.fridolin; sqs(F); mood('hexe','oh'); mood('niklas','oh'); mood('peppio','oh'); });
+    onPh('neuen Freunde',()=>{ hearts(...relEl(TB.els.fridolin,[.8,0]),1); }); onPh('Streichel Fridolin',()=>{ mood('hexe','smile'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); hfrPicken(['h1','h2']); },
+  a:{t:'streicheln',id:'fridolin',n:4,w:'FREUNDE'},
+  h:'Streich Fridolin mit dem Finger über den Rücken!',
+  s:'Am Abend kam Papa, um die Kinder abzuholen. Aber am Zaun stand Fridolin und schaute ganz traurig. Er wollte nicht, dass seine neuen Freunde gehen. Streichel Fridolin zum Abschied!',
+  stroked(k){ const F=TB.els.fridolin; if(k>=2) F.classList.remove('traurig'); if(k>=3) F.classList.add('zu'); bhfSag('fridolin',['hm?','hmm!','mmmh!','mmmh!'][k-1],[.85,0],3.2,'#f6eee2'); mood('hexe',k%2?'happy':'laugh'); },
+  done(){ const F=TB.els.fridolin; F.classList.remove('traurig'); F.classList.add('zu'); mood('hexe','happy'); efArm('dn'); },
+  d:[()=>{ onPh('brummte ganz zufrieden',()=>{ const F=TB.els.fridolin; hearts(...relEl(F,[.8,0]),3); bhfTone(ctr(F)[0],140,120,700,.05,'sawtooth',0,[5,6]); },'d1');
+       talk('hexe','Wir kommen','sagte Ehfje','d1'); onPh('Wir kommen',()=>{ efArm('up'); mood('hexe','laugh'); TB.els.fridolin.classList.remove('zu'); },'d1'); onPh('sagte Ehfje',()=>efArm('dn'),'d1');
+       talk('niklas','Und ich bringe','sagte Niklas','d1'); talk('niklas','Damit du',null,'d1'); onPh('Und ich bringe',()=>{ mood('niklas','happy'); pepArmSet('niklas','point'); },'d1');
+       onPh('in Ruhe',()=>{ pepArmSet('niklas','dn'); ['hexe','peppio','papa'].forEach(k=>mood(k,'laugh')); mood('peppio','happy'); famGiggle(innerWidth*.3,5); },'d1'); },
+     'Fridolin schloss die Augen und brummte ganz zufrieden. Wir kommen wieder, versprochen! sagte Ehfje. Und ich bringe dir dann richtiges Heu mit, sagte Niklas. Damit du meine Haare in Ruhe lässt!',
+     ()=>{ onPh('nach Hause',()=>{ ['hexe','peppio','niklas'].forEach(k=>{ const E=TB.els[k]; if(E){ E.dataset.arm='up'; } }); mood('papa','happy'); },'d2');
+       onPh('Gack!',()=>{ bhfGack(innerWidth*.5); bhfSag('h1','gack!',[.6,0],3.4,'#fffaf0'); },'d2');
+       onPh('Muh!',()=>{ bhfMuh(innerWidth*.9,0,1); bubble('muh!',innerWidth*.62,innerHeight*.36,3.6,'#ffffff'); },'d2');
+       onPh('Grunz!',()=>{ bhfGrunz(innerWidth*.3); bubble('grunz!',innerWidth*.3,innerHeight*.4,3.4,'#ffe0ea'); },'d2');
+       onPh('I-aah!',()=>{ hfrIah('fridolin',1); bLater(()=>hfrIah('rosi'),300); },'d2');
+       onPh('noch heute',()=>{ glitterBurst(innerWidth*.5,innerHeight*.4,20,30); hearts(...relEl(TB.els.fridolin,[.5,0]),4); bLater(()=>hfrIah('fridolin',1),900); },'d2'); },
+     'Dann fuhren sie nach Hause. Und alle Tiere riefen: Gack! Muh! Grunz! I-aah! Und wenn Fridolin nicht eingeschlafen ist, dann ruft er noch heute: I-aah!', 1800]}
+ ]};
+/*<HOFFREUNDE*/
 
 
 
@@ -24817,7 +25257,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -24829,7 +25269,7 @@ const KAPITEL=[
  {id:'start',     n:'Lesen und Advent',       emo:'✨', c:'#2e4196', rep:'lesen',     ids:['lesen','advent']},
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren']},
- {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof']},
+ {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','nikolaus']}];
@@ -25128,6 +25568,16 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 bhfhahn wach" style="left:10%;top:30%;width:16%">${bhfHahnSVG()}</div>`+
     `<div class="tp2" style="left:46%;top:88%;width:12%">${kuekenSVG()}</div>`+
     [[30,10,3],[52,8,2.4],[90,14,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<BHFART*/
+  if(id==='hoffreunde') return `<div class="hfrartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#5aaeee 0%,#9ad2f6 44%,#fff2cc 70%)"></div><div style="position:absolute;left:-10%;right:-10%;bottom:-6%;height:34%;border-radius:50% 50% 0 0/30% 30% 0 0;background:linear-gradient(180deg,#b8d884,#8ab65e)"></div>`+
+    `<div class="tp2" style="left:80%;top:44%;width:40%">${bhfScheuneSVG()}</div>`+
+    `<div class="tp2 hfresel" style="left:70%;top:72%;width:44%">${hfrEselSVG(1)}</div>`+
+    `<div class="tp2 chr pepc pepn" data-mood="happy" data-arm="up" style="left:46%;top:70%;width:32%"><div class="bb">${niklasSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:28%;top:70%;width:38%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr pepc pepp" data-mood="happy" data-arm="up" style="left:10%;top:72%;width:32%"><div class="bb">${peppioSVG()}</div></div>`+
+    `<div class="tp2 hfrhuhn" style="left:18%;top:92%;width:14%">${hfrHuhnSVG(1)}</div>`+
+    `<div class="tp2 hfrhuhn hfrflip" style="left:58%;top:93%;width:13%">${hfrHuhnSVG(0)}</div>`+
+    `<div class="tp2 bhfschw bhfferk" style="left:88%;top:91%;width:16%">${bhfSchweinSVG(1)}</div>`+
+    [[30,10,3],[52,8,2.4],[90,14,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<HFRART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -25415,6 +25865,8 @@ reg('b_lz_hier','So! Jetzt liegt dein Lesezeichen hier. Dann finden wir diese Se
 reg('b_nav_neu','Schau mal, unser Zauberbuch ist so dick geworden! Jetzt hat es ein Inhaltsverzeichnis, und am Rand kleben bunte Fähnchen, eins für jedes Kapitel. Und oben guckt ein Lesezeichen heraus. Tippe darauf, dann blättere ich zu seiner Geschichte!',null,'Märchen');
 /* Ehfje auf dem Bauernhof: after the book navigation, so the older lines keep their order in voice/clips.tsv */
 regTale2(BHF2);
+/* Ehfje und ihre Freunde auf dem Bauernhof: after the first farm tale, so the older lines keep their order in voice/clips.tsv */
+regTale2(HFR2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
