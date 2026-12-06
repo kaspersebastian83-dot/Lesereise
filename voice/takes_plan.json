@@ -5150,6 +5150,29 @@
      "say": "Schwein"
     }
    ]
+  },
+  {
+   "id": "w_x078_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Korn. Kalb. Ferkel. Freunde.",
+   "items": [
+    {
+     "key": "wort_korn",
+     "say": "Korn"
+    },
+    {
+     "key": "wort_kalb",
+     "say": "Kalb"
+    },
+    {
+     "key": "wort_ferkel",
+     "say": "Ferkel"
+    },
+    {
+     "key": "wort_freunde",
+     "say": "Freunde"
+    }
+   ]
   }
  ]
 }
