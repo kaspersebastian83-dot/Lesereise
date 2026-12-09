@@ -5184,6 +5184,17 @@
      "say": "Schwester"
     }
    ]
+  },
+  {
+   "id": "w_x080_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Säge.",
+   "items": [
+    {
+     "key": "wort_saege",
+     "say": "Säge"
+    }
+   ]
   }
  ]
 }
