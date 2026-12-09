@@ -2666,6 +2666,20 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .jnkfb,.jnknb{pointer-events:none}
 .jnkartx .famjn .famjh{transform:translateY(-12%)}
 /*<JNKCSS*/
+/*WBMCSS>*/
+.tp2.wbmbm{filter:drop-shadow(0 1vh 1vh rgba(0,0,0,.25))} .wbmbm>svg{display:block;width:100%;transform-origin:50% 97%}
+.wbmbm .wbmsn{display:none} .wbmbm.snowy .wbmsn{display:inline} .wbmbm .wbmst{display:none} .wbmbm.drin .wbmst{display:inline}
+.wbmbm .wbmtip{transform-origin:100px 46px;transform-box:view-box;transition:rotate .6s cubic-bezier(.3,1.5,.5,1)} .wbmbm.krumm .wbmtip{rotate:-84deg}
+.wbmdecke{position:absolute;left:-5%;right:-5%;top:0;height:7%;z-index:6;pointer-events:none;background:linear-gradient(180deg,#f6eedf 0%,#e8dac2 100%);border-bottom:.6vh solid #c4a882;box-shadow:0 .4vh 1vh rgba(90,60,30,.2)}
+.wbmbm .lit{opacity:0;transition:opacity .5s} .wbmbm .lit.an,.wbmbm.lights .lit{opacity:1;animation:wbmblink 2.4s ease-in-out infinite} .wbmbm .lit.g1{animation-delay:-.8s} .wbmbm .lit.g2{animation-delay:-1.6s}
+@keyframes wbmblink{50%{opacity:.55}}
+.wbmbm .tstar{opacity:0;transition:opacity .6s} .wbmbm.star .tstar{opacity:1}
+.wbmbm.snowy{filter:drop-shadow(0 .8vh .8vh rgba(60,90,140,.25))} .tp2.wbmgr{filter:none}
+.tp2.wbmsg,.tp2.wbmsd{filter:drop-shadow(0 .5vh .6vh rgba(40,60,100,.25))} .wbmsg svg,.wbmsd svg{display:block;width:100%;overflow:visible}
+.wbmsp{pointer-events:none}
+.tp2.wbmstn{z-index:8;filter:drop-shadow(0 0 1.4vh rgba(255,230,140,.9))}
+.wbmartx .wbmbm .lit{opacity:1}
+/*<WBMCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -25525,6 +25539,310 @@ const JNK2={id:'janneke', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Jannek
      'Ehfje strahlte über das ganze Gesicht. Da packte Janneke wieder ihren Zopf. Aua! Na gut, heute darfst du. Und wenn sie nicht eingeschlafen sind, dann spielen die zwei Schwestern noch heute Guck-guck.', 1800]}
  ]};
 /*<JANNEKE*/
+/*WEIHBAUM>*/
+/* ================= Ehfje und der Weihronte-Baum: the family fetches its Christmas tree. On the old wooden sledge to the fir farm
+   (sleigh), choose the tree – too small, too big, just right (tapall seq), saw it with Papa (wbmsaegen = kitzeln with a saw) – the
+   snow lands on Papa's head again; at home the tree is too big for the room, her spell makes it tiny, tapping makes it grow until it
+   fits (pat); baubles (hang), the star on top from her broom (drag), and in the evening the lights on three (pat). Running gags: Ehfje
+   says "Weihronte"; too small, too big, just right. All classes and helpers start with "wbm" (checked: unused before). Cast = SNW2.cast
+   outside (winter clothes, the sledge) or LWL2.cast in the living room; sounds wbm… only play in this tale (wbmLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the family's big fir (viewBox 200×300, the tip at 100,6). .snowy = snow on the branches (outside), .drin = in the red tree stand
+   (inside), .krumm = the tip bent against the ceiling, .lights = all bulbs on (bulbs .lit also one by one), .star = the star on top */
+const WBMHOOK=[[.36,.36],[.63,.4],[.28,.55],[.52,.52],[.73,.6],[.4,.7],[.62,.76],[.24,.77]];
+function wbmBaumSVG(){ const id='wbmb'+(++LANC);
+  const lit=[[92,52],[110,60],[84,84],[104,92],[122,88],[74,118],[96,124],[118,120],[136,128],[64,158],[86,164],[108,160],[130,166],[150,170],[54,204],[78,212],[102,206],[126,214],[148,208],[40,240],[66,246],[92,240],[118,248],[144,242],[166,238]]
+    .map(([x,y],i)=>`<circle class="lit g${i%3}" cx="${x}" cy="${y}" r="4.4" fill="${['#ffe27a','#ff8aa8','#a8e0ff','#fff','#ffb84a'][i%5]}"/>`).join('');
+  const sn=`<g class="wbmsn" fill="#f6faff" stroke="#c4d8ee" stroke-width="2" stroke-linejoin="round">
+    <path d="M86 46 Q100 38 114 46 Q108 52 100 49 Q92 52 86 46Z"/><path d="M68 70 Q84 60 100 66 Q116 60 132 70 Q116 78 100 72 Q84 78 68 70Z"/>
+    <path d="M50 130 Q74 118 100 124 Q126 118 150 130 Q126 140 100 132 Q74 140 50 130Z"/><path d="M30 196 Q64 182 100 190 Q136 182 170 196 Q136 206 100 198 Q64 206 30 196Z"/>
+    <path d="M14 256 Q56 242 100 250 Q144 242 186 256 Q144 266 100 258 Q56 266 14 256Z"/></g>`;
+  return `<svg viewBox="0 0 200 300" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e9a56"/><stop offset="1" stop-color="#1e6a3a"/></linearGradient></defs>
+  <ellipse cx="100" cy="294" rx="70" ry="6" fill="rgba(0,0,0,.2)"/>
+  <rect x="90" y="250" width="20" height="40" rx="3" fill="#6a4228" stroke="#3e2414" stroke-width="2.4"/>
+  <g class="wbmst"><path d="M66 272 H134 L126 296 H74Z" fill="#c8303a" stroke="#6a1420" stroke-width="3" stroke-linejoin="round"/><path d="M62 266 H138 V276 H62Z" fill="#e2464e" stroke="#6a1420" stroke-width="3" stroke-linejoin="round"/><path d="M74 282 H126" stroke="#ffd25a" stroke-width="3"/></g>
+  <path d="M86 42 L114 42 L132 70 L116 68 L150 130 L130 128 L170 196 L146 194 L186 256 L14 256 L54 194 L30 196 L70 128 L50 130 L84 68 L68 70Z" fill="url(#${id})" stroke="#14402a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 48 L116 66 L100 62 L84 66Z M100 76 L128 122 L100 114 L72 122Z M100 136 L148 188 L100 180 L52 188Z M100 200 L164 250 L100 244 L36 250Z" fill="#6ac47a" opacity=".35"/>
+  <g class="wbmtip"><path d="M100 6 L120 46 L80 46Z" fill="#3e9a56" stroke="#14402a" stroke-width="3" stroke-linejoin="round"/><path d="M86 46 Q100 38 114 46 Q108 52 100 49 Q92 52 86 46Z" class="wbmsn" fill="#f6faff" stroke="#c4d8ee" stroke-width="2"/><path d="M100 8 Q108 10 112 18 Q102 16 96 12Z" class="wbmsn" fill="#f6faff"/></g>
+  ${sn}${lit}<g class="tstar" transform="translate(100 4)">${wrtStarPath(17,'#ffe27a','#d89a20')}</g></svg>`; }
+
+/* the bow saw (viewBox 120×56) */
+function wbmSaegeSVG(){ return `<svg viewBox="0 0 120 56" style="overflow:visible"><path d="M8 44 Q60 -14 112 44" fill="none" stroke="#e8344a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M8 44 Q60 -14 112 44" fill="none" stroke="#ff7a8a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M6 42 H114 V50 H6Z" fill="#cfd6e0" stroke="#6a7484" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M8 50 ${Array.from({length:18},(_,i)=>`L${11+i*6} 55 L${14+i*6} 50`).join(' ')}" fill="#cfd6e0" stroke="#6a7484" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="-6" y="34" width="20" height="16" rx="6" fill="#7a4a24" stroke="#3e2414" stroke-width="2.4"/></svg>`; }
+
+/* the sign at the fir farm (viewBox 140×150) */
+function wbmSchildSVG(){ return `<svg viewBox="0 0 140 150" style="overflow:visible"><ellipse cx="70" cy="146" rx="40" ry="5" fill="rgba(80,110,160,.2)"/>
+  <rect x="62" y="40" width="16" height="108" rx="3" fill="#8a5a32" stroke="#4a2e14" stroke-width="3"/>
+  <path d="M6 14 H134 V70 H6Z" fill="#c88a4a" stroke="#5a3418" stroke-width="3.4" stroke-linejoin="round"/><path d="M12 30 H128 M12 50 H128" stroke="#a86a32" stroke-width="2"/>
+  <path d="M4 14 Q20 2 40 10 Q60 0 80 9 Q104 0 136 14 Q120 20 100 16 Q70 22 40 17 Q20 22 4 14Z" fill="#f6faff" stroke="#c4d8ee" stroke-width="2"/>
+  <text x="70" y="52" text-anchor="middle" font-family="Trebuchet MS,Arial,sans-serif" font-weight="bold" font-size="19" fill="#fff6e0" stroke="#5a3418" stroke-width=".8">TANNENHOF</text>
+  <g transform="translate(70 92)"><path d="M0 -14 L12 6 L-12 6Z M0 -4 L16 18 L-16 18Z" fill="#2e7a4a" stroke="#14402a" stroke-width="2"/></g></svg>`; }
+
+Object.assign(SVGP,{WBMBAUM:[wbmBaumSVG,200/300],WBMSAEGE:[wbmSaegeSVG,120/56],WBMSCHILD:[wbmSchildSVG,140/150]});
+Object.assign(TSYL,{SCHLITTEN:TSYL.SCHLITTEN||'SCHLIT-TEN',TANNE:TSYL.TANNE||'TAN-NE','SÄGE':TSYL['SÄGE']||'SÄ-GE',BAUM:TSYL.BAUM||'BAUM',KUGEL:TSYL.KUGEL||'KU-GEL',STERN:TSYL.STERN||'STERN',LICHT:TSYL.LICHT||'LICHT'});
+
+/* ---------- the sets: the snowy way, the fir farm, the living room by day and in the evening ---------- */
+Object.assign(SETS2,{
+  wbmweg:{clean:1, sky:'linear-gradient(180deg,#9ab8e0 0%,#c4d6f0 44%,#eef2fa 100%)', farp:[['CLDG',22,16,8],['CLD',58,12,7],['CLDG',86,20,6]],
+    far:sil(hills(7101,236,70,'#dfe8f6')+pines(7103,30,84,'#6a8aa0',96)+hills(7107,292,40,'#eef3fb'),58), gnd:'linear-gradient(180deg,#ffffff 0%,#eef4fc 45%,#d2e2f4 100%)',
+    act:[], mid:[['SPINE',4,50,20],['SPINE',12,54,13],['SPINE',94,52,18]], fore:[['SMOUND',4,99,12]]},
+  wbmhof:{clean:1, sky:'linear-gradient(180deg,#8ab0e2 0%,#bcd2f0 46%,#f2f4fa 100%)', farp:[['CLD',30,14,7],['CLDG',72,18,6]],
+    far:sil(hills(7111,232,64,'#d6e2f4')+pines(7113,46,92,'#5a7e94',100)+pines(7117,30,70,'#7a98ac',90),56), gnd:'linear-gradient(180deg,#f4f8fd 0%,#e2ecf8 50%,#c8daf0 100%)',
+    act:[], mid:[['SPINE',3,48,22],['SPINE',96,47,24],['SPINE',88,51,15]], fore:[]},
+  wbmwohn:{clean:1, sky:'#e8f4e4', lroom:'sonne'},
+  wbmabend:{clean:1, sky:'#e8f4e4', lroom:'abend'}
+});
+
+/* ---------- sounds: the saw, a creak, the bell of the sledge, the tree growing ---------- */
+const wbmLate=()=>!tale||!tale.t||tale.t.id!=='weihbaum'||!taleOn();
+function wbmTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||wbmLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function wbmNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||wbmLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.4; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+let wbmSgD=1; function wbmSaegTon(x){ wbmSgD=-wbmSgD; wbmNoise(x,.08,wbmSgD>0?2200:3400,wbmSgD>0?3400:2200,230,'bandpass'); }
+function wbmKnarr(x){ wbmTone(x,160,90,900,.05,'sawtooth'); wbmNoise(x,.04,600,300,800,'lowpass'); }
+function wbmGlocke(x,n){ for(let i=0;i<(n||3);i++) wbmTone(x,[2093,2637,2349][i%3],[2093,2637,2349][i%3],500,.03,'sine',i*.12); }
+function wbmWachs(x,k){ wbmTone(x,300+k*120,700+k*200,420,.05,'triangle'); wbmTone(x,600+k*200,1300+k*300,420,.02,'sine',.05); }
+function wbmPlumps(x){ wbmNoise(x,.16,900,180,520,'lowpass'); wbmTone(x,170,70,260,.12,'triangle'); }
+function wbmPuff(x){ wbmNoise(x,.12,1600,500,260,'bandpass'); }
+function wbmDeckel(x){ wbmTone(x,180,90,260,.1,'triangle'); wbmNoise(x,.05,900,300,200,'lowpass'); }
+function wbmSchrumpf(x){ wbmTone(x,1400,180,800,.06,'triangle'); }
+
+/* ---------- helpers ---------- */
+/* the tree's size: the svg scales from its foot (1 = fits the room) */
+function wbmSize(s,ms){ const T=TB&&TB.els.baum, S=T&&T.querySelector('svg'); if(!S) return; S.style.transition=`scale ${ms||900}ms cubic-bezier(.3,1.4,.5,1)`; S.style.scale=s; TST.bsz=s; }
+/* the baubles already on the tree (from scene 5 on) */
+function wbmHung(T){ (TST.bk||[]).forEach(([e,f],i)=>{ const b=prop(e,f[0]*100,f[1]*100,4.2,'tp2 kgl hung kid'); b.style.animationDelay=(-i*.6)+'s'; T.appendChild(b); TB.els['hk'+i]=b; }); }
+/* bulbs of group g (0, 1, 2) light up, one after the other */
+function wbmLichter(g){ const T=TB&&TB.els.baum; if(!T) return; [...T.querySelectorAll('.lit.g'+g)].forEach((c,i)=>bLater(()=>{ c.classList.add('an'); const [x,y]=ctr(c); glitterBurst(x,y,4,4); if(i%2===0) chimeAt([1175+(i%4)*196],x); },i*90)); }
+/* the light of the tree in the dark room */
+function wbmGlow(k){ const T=TB&&TB.els.baum; if(!T) return; if(TB.wbmL){ TB.wbmL.rT=34*k; TB.wbmL.kT=.85*k; } else TB.wbmL=light({el:T,oy:.5,r0:4,rT:34*k,k0:.1,kT:.85*k,warm:.5,flick:1});
+  if(k>.9&&!TB.wbmS) TB.wbmS=light({el:T,oy:.02,r0:2,rT:16,k0:.2,kT:.9,warm:1}); }
+/* the tree falls over to the right (scene 3) */
+function wbmFall(cb){ const T=TB.els.baum; if(!T) return; T.style.transformOrigin='50% 96%'; wbmKnarr(ctr(T)[0]);
+  try{ const a=T.animate([{transform:'rotate(0)'},{transform:'rotate(6deg)',offset:.35},{transform:'rotate(84deg)'}],{duration:1900,easing:'cubic-bezier(.55,0,.9,.6)',fill:'forwards'}); a.onfinish=()=>{ if(cb) cb(); }; }catch(e){ if(cb) cb(); } }
+
+/* ---------- the new gesture: wbmsaegen (saw) = kitzeln, but the saw goes back and forth: "ritsch! ratsch!", sawdust, sound. a:{id (the
+   saw), n, pad}; hook giggle(k, p) like kitzeln ---------- */
+G2.wbmsaegen=Object.assign(Object.create(G2.kitzeln),{
+  spark(x,y){ const u=vu(); fxAdd({k:'dust',x:x+(Math.random()-.5)*u*3,y:y+u*2,vx:(Math.random()-.5)*16*u,vy:-(2+Math.random()*6)*u,s:.6+Math.random()*.6,life:.9,c:'rgba(232,196,140,.85)'}); },
+  tick(x,y){ const s=TB.kz; if(s.fin) return; s.c++; const T=TB.els[TB.a.id], u=vu(); wbmSaegTon(x);
+    try{ T.animate([{transform:'none'},{transform:`translateX(${(s.c%2?1:-1)*u*2.4}px)`},{transform:'none'}],{duration:220}); }catch(e){}
+    if(s.c%3===0) this.giggle(x,y); },
+  giggle(x,y){ const s=TB.kz, n=TB.a.n||5; if(s.fin) return; s.k++; const T=TB.els[TB.a.id], [cx,cy]=relEl(T,[.5,0]), u=vu();
+    bubble(s.k%2?'ritsch!':'ratsch!',cx+(Math.random()-.5)*u*8,cy-u*3,3.4+s.k*.2,'#fff2d8'); for(let i=0;i<6;i++) this.spark(cx,cy+u*3); poke2();
+    if(TB.sc.giggle) TB.sc.giggle(s.k,s.k/n);
+    if(s.k>=n){ s.fin=true; const [px,py]=ctr(T); glitterBurst(px,py,18,16); bLater(()=>done2(),700); } }
+});
+/* ---------- the tale ---------- */
+const WBM2={id:'weihbaum', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Weihronte-Baum', vtitle:'Ehfje und der Weihronte-Baum', icon:'🌲', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#2a3a7a 0%,#5a7ac0 38%,#c8dcf4 70%,#ffffff 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(SETS2[sc.set].lroom){ LWL2.cast.call(this,sc); snwDress(); } else SNW2.cast.call(this,sc);
+  const T=TB.els.baum; if(T&&T.classList.contains('wbmbm')){ wbmHung(T); if(TST.bs) T.classList.add('star');
+    const S=T.querySelector('svg'); if(sc.bsz!=null){ S.style.scale=sc.bsz; TST.bsz=sc.bsz; }
+    const P=el('div','tp2 kid wbmsp'); P.style.cssText='left:50%;top:3%;width:8%;height:6%'; T.appendChild(P); TB.els.spitze=P; }
+  if(sc.saege){ const [x,y,z]=sc.saege, G=prop('WBMSAEGE',x,y,z,'tp2 wbmsg'); A.appendChild(G); TB.els.saege=G; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='baum'||/^t\d$/.test(id)){ wiggle(b); if(b.classList.contains('snowy')||/^t\d$/.test(id)) snwFlocken(x,y-u*6,10); else glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(id==='schild'){ sqs(b); wbmGlocke(x,2); return true; }
+  if(id==='saege'){ sqs(b); wbmSaegTon(x); return true; }
+  if(/^hk\d$/.test(id)||/^kugel\d$/.test(id)||id==='stern'){ sqs(b); chime([1568+Math.random()*400]); return true; }
+  if(id==='kiste'){ sqs(b); wbmDeckel(x); glitterBurst(x,y-u*4,8,8); return true; }
+  if(SETS2[TB.sc.set].lroom) return LWL2.react(id,b,x,y);
+  return SNW2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the snowy way to the fir farm: Papa has the old wooden sledge out, Ehfje and Boris sit on it. "Heute holen wir unseren
+    Weihnachtsbaum!" – "Unseren Weihronte-Baum!" Drive the sledge along the way (sleigh) – the bells ring, Papa waits at the sign */
+ {set:'wbmweg', dark:0, u:[9,30,12], papa:[90,62,22], ef:[30,-10,92,'sitb','schlitten'], bsl:[72,16,50], fx:{snow:.3},
+  p:[['schlitten','SNWSCHLITTEN',16,84,20,'snwsl'],['schild','WBMSCHILD',78,66,22,'wbmsd']],
+  st:{efm:'happy',efa:'fwd',pam:'happy',paa:'dn',bom:'happy',tw:'m s b',weiss:0,pj:0,bk:[],bs:0,bsz:1},
+  enter(){ uniFly(true);
+    onPh('Holzschlitten',()=>{ const S=TB.els.schlitten; sqs(S); glitterBurst(...ctr(S),10,10); wbmGlocke(ctr(S)[0],3); });
+    talk('papa','Heute holen','sagte Papa'); onPh('Heute holen',()=>{ famArm('papa','up'); mood('papa','happy'); });
+    talk('hexe','Unseren Weihronte','rief Ehfje'); onPh('Unseren Weihronte',()=>{ famArm('papa','dn'); mood('hexe','laugh'); efArm('up'); uniHop(); });
+    onPh('mit Boris',()=>{ const B=TB.els.boris; sqs(B); famWag(1); bubble('wuff!',...relEl(B,[.8,.1]),3,'#fff0d8'); efArm('fwd'); });
+    onPh('Fahr den',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); famArm('papa','dn'); },
+  a:{t:'sleigh',id:'schlitten',path:[[16,84],[29,83],[42,85],[54,84],[64,84]],w:'SCHLITTEN'},
+  h:'Leg den Finger auf den Schlitten und fahr ihn den Weg entlang!',
+  s:'Heute war ein ganz besonderer Tag. Papa holte den alten Holzschlitten aus dem Schuppen. Heute holen wir unseren Weihnachtsbaum! sagte Papa. Unseren Weihronte-Baum! rief Ehfje. Sie setzte sich mit Boris auf den Schlitten. Fahr den Schlitten durch den Schnee zum Tannenhof!',
+  sledding(p,x,y){ const u=vu(); if(Math.random()<.05) wbmGlocke(x,1); if(Math.random()<.5) fxAdd({k:'fall',x:x-u*9,y:y+u*3,vx:-(10+Math.random()*24)*u,vy:-(4+Math.random()*8)*u,g:70*u,yEnd:y+u*4,life:.8,s:.7+Math.random()*.5,ph:Math.random()*6,c:'rgba(255,255,255,.95)'});
+    if(p>.3&&!TB.w1){ TB.w1=1; mood('hexe','laugh'); bubble('hui!',x,y-u*16,3.6,'#eef6ff'); }
+    if(p>.7&&!TB.w2){ TB.w2=1; efArm('up'); famWag(1); bubble('wuff!',x+u*6,y-u*12,3.2,'#fff0d8'); mood('papa','laugh'); famArm('papa','up'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); famArm('papa','dn'); },
+  d:[()=>{ onPh('Bimmel',()=>{ wbmGlocke(ctr(TB.els.schlitten)[0],5); },'d1');
+       onPh('Tannenhof',()=>{ const S=TB.els.schild; sqs(S); glitterBurst(...relEl(S,[.5,.25]),14,14); },'d1');
+       onPh('ganz viele Tannen',()=>{ mood('hexe','oh'); efArm('dn'); },'d1');
+       talk('papa','Hier sind','rief Papa','d1'); onPh('Hier sind',()=>{ famArm('papa','up'); mood('papa','laugh'); },'d1'); onPh('winkte',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); },'d1'); },
+     'Bimmel, bimmel! Bald waren sie am Tannenhof. Da standen ganz viele Tannen im Schnee, große und kleine, dicke und dünne. Hier sind wir richtig! rief Papa und winkte.', 700]},
+
+ /* 2 – the fir farm: which one? Tap the little one ("zu klein!" – Boris is bigger), the huge one ("viel zu groß!") and the middle one:
+    "genau richtig!" (tapall seq, w-lines). "Das ist unser Weihronte-Baum!" – "Unser Weihnachtsbaum." – "Sag ich doch: Weihronte!" */
+ {set:'wbmhof', dark:0, u:[6,28,11], ef:[12,70,25,'st'], papa:[92,60,23], boris:[34,86,15], fx:{snow:.25},
+  p:[['t2','SNWTANNE',52,30,96,'snwtn wbmgr'],['t1','SNWTANNE',25,85,15,'snwtn'],['baum','WBMBAUM',75,59,56,'wbmbm snowy']], front:['boris'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'m s b'},
+  enter(){ onPh('aussuchen',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,.1]),8,8); });
+    onPh('der richtige',()=>{ efArm('fwd'); mood('hexe','oh'); ['t1','t2','baum'].forEach((id,i)=>bLater(()=>wiggle(TB.els[id]),i*300)); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['t1','t2','baum'],seq:1,w:'TANNE'},
+  x:[['w1','Die ist zu klein!'],['w2','Die ist viel zu groß!'],['w3','Die ist genau richtig!']],
+  h:'Tipp zuerst auf die kleine Tanne, dann auf die große und dann auf die mittlere!',
+  s:'Jetzt durfte Ehfje den Baum aussuchen. Aber welcher ist der richtige? Tipp auf die Tannen!',
+  item(id,b){ const k=['t1','t2','baum'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1))); const [x,y]=ctr(b), u=vu();
+    if(k===0){ mood('hexe','oh'); efArm('dn'); const B=TB.els.boris; bLater(()=>{ sqs(B); famWag(1); bubble('wuff?',...relEl(B,[.8,.05]),3.2,'#fff0d8'); },500); }
+    if(k===1){ mood('hexe','oh'); efArm('up'); snwFlocken(x,y-u*10,24); wbmPuff(x); }
+    if(k===2){ mood('hexe','laugh'); efArm('up'); glitterBurst(x,y,20,20); mood('papa','happy'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('schnupperte',()=>{ const B=TB.els.boris; famHop(B,30,86,600,8); famWag(1); },'d1');
+       onPh('kleiner als er',()=>{ mood('hexe','laugh'); const B=TB.els.boris; bubble('wuff!',...relEl(B,[.8,.05]),3.2,'#fff0d8'); famWoof(ctr(B)[0]); },'d1');
+       onPh('so hoch',()=>{ const T=TB.els.t2; wiggle(T); snwFlocken(...relEl(T,[.5,.2]),20); efArm('up'); mood('hexe','oh'); },'d1');
+       onPh('gar nicht sehen',()=>{ mood('papa','laugh'); },'d1'); },
+     'Boris schnupperte an der kleinen Tanne. Die war ja kleiner als er! Und die große Tanne war so hoch, dass Ehfje die Spitze gar nicht sehen konnte.',
+     ()=>{ onPh('dritte Tanne',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.4]),20,24); chime([988,1175,1568]); mood('hexe','happy'); efArm('dn'); },'d2');
+       talk('hexe','Das ist unser','rief Ehfje','d2'); onPh('Das ist unser',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); },'d2');
+       onPh('Papa lachte',()=>{ mood('papa','laugh'); },'d2'); talk('papa','Unser Weihnachtsbaum','Sag ich doch','d2'); talk('hexe','Sag ich doch',null,'d2');
+       onPh('Sag ich doch',()=>{ mood('hexe','happy'); efArm('up'); },'d2'); onPh('Weihronte!',()=>{ mood('papa','laugh'); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d2'); },
+     'Aber die dritte Tanne war genau richtig. Nicht zu klein und nicht zu groß. Das ist unser Weihronte-Baum! rief Ehfje. Papa lachte. Unser Weihnachtsbaum. Sag ich doch, sagte Ehfje: Weihronte!', 700]},
+
+ /* 3 – the saw: Papa kneels at the trunk, Ehfje helps – back and forth (wbmsaegen). "Achtung, der Baum fällt!" – it tips over softly
+    into the snow, and all its snow lands on Papa's head ("Schon wieder!"). Then the tree goes on the sledge */
+ {set:'wbmhof', dark:0, u:[6,28,11], ef:[16,70,25,'st'], papa:[40,62,23], boris:[6,88,14,'lie'], saege:[54,84,7], fx:{snow:.2},
+  p:[['baum','WBMBAUM',54,59,56,'wbmbm snowy']], front:['papa'],
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',bom:'smile',tw:'m s b'},
+  enter(){ onPh('eine Säge',()=>{ const G=TB.els.saege; sqs(G); glitterBurst(...ctr(G),10,10); famArm('papa','hold'); chime([784,988]); });
+    talk('hexe','Ich helfe','sagte Ehfje'); onPh('Ich helfe',()=>{ mood('hexe','laugh'); efArm('up'); famArm('papa','dn'); });
+    onPh('hin und her, hin',()=>{ const G=TB.els.saege; try{ G.animate([{transform:'none'},{transform:'translateX(2vh)'},{transform:'translateX(-2vh)'},{transform:'none'}],{duration:900}); }catch(e){} efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); famArm('papa','dn'); },
+  a:{t:'wbmsaegen',id:'saege',n:5,pad:9,w:'SÄGE'},
+  h:'Wisch mit dem Finger schnell hin und her über die Säge!',
+  s:'Papa holte eine Säge heraus. Ich helfe dir, Papa! sagte Ehfje. Die Säge muss hin und her, hin und her. Fahr mit dem Finger schnell über die Säge hin und her!',
+  giggle(k){ const T=TB.els.baum; wiggle(T); if(k%2) snwFlocken(...relEl(T,[.5,.3]),8); mood('hexe',k%2?'laugh':'happy'); if(k===3){ mood('papa','laugh'); } },
+  done(){ mood('hexe','oh'); const G=TB.els.saege; G.style.transition='opacity .4s'; G.style.opacity=0; },
+  d:[()=>{ onPh('Ritsch, ratsch',()=>{ const G=TB.els.saege; for(let i=0;i<4;i++) bLater(()=>wbmSaegTon(ctr(G)[0]),i*240); },'d1');
+       talk('papa','Achtung','rief Papa','d1'); onPh('Achtung',()=>{ famArm('papa','up'); mood('papa','oh'); efArm('up'); },'d1');
+       onPh('kippte die Tanne',()=>{ wbmFall(()=>{ const T=TB.els.baum, [x,y]=relEl(T,[.5,.3]); wbmPlumps(x); snwFlocken(x,y,40); fxBurst(x,y,24,['rgba(255,255,255,.95)']); }); },'d1');
+       onPh('Plumps',()=>{ mood('hexe','laugh'); famArm('papa','dn'); },'d1'); },
+     'Ritsch, ratsch, ritsch, ratsch! Achtung, rief Papa, der Baum fällt! Langsam kippte die Tanne um und landete weich im Schnee. Plumps!',
+     ()=>{ onPh('rieselte',()=>{ const P=TB.els.papa; const [x,y]=relEl(P,[.5,0]); snwFlocken(x,y-vu()*6,20); bLater(()=>{ snwKappe('papa'); sqs(P); P.classList.add('shiver'); bLater(()=>P.classList.remove('shiver'),1300); },300); mood('papa','oh'); },'d2');
+       talk('papa','Schon wieder','rief Papa','d2'); onPh('Schon wieder',()=>{ famArm('papa','hug'); },'d2');
+       onPh('kicherte',()=>{ mood('hexe','laugh'); famArm('papa','dn'); mood('papa','laugh'); const B=TB.els.boris; famWag(1); famWoof(ctr(B)[0]); },'d2');
+       onPh('nach Hause',()=>{ snwKappeWeg('papa'); uniHop(); efArm('up'); },'d2'); },
+     'Dabei rieselte der ganze Schnee von den Zweigen, mitten auf Papas Kopf. Schon wieder! rief Papa. Ehfje kicherte. Dann banden sie den Baum auf den Schlitten und fuhren nach Hause.', 700]},
+
+ /* 4 – the living room: the tree is too big, its tip is bent against the ceiling. Her spell makes it tiny – so tiny Socke can jump over
+    it. Tap the tree (pat): it grows a bit, a bit more – "Stopp! Genau richtig!" */
+ {set:'wbmwohn', dark:0, u:[7,84,12], ef:[26,72,26,'st'], papa:[88,61,25], sk:[44,89,8],
+  p:[['baum','WBMBAUM',64,57,62,'wbmbm drin krumm']], bsz:1.58,
+  st:{efm:'oh',efa:'dn',pam:'smile',paa:'dn',skm:'smile',tw:''},
+  enter(){ const D=el('div','wbmdecke'); TB.act.appendChild(D); TB.els.decke=D;
+    onPh('ins Wohnzimmer',()=>{ const T=TB.els.baum; wiggle(T); mood('papa','happy'); });
+    onPh('Aber oh nein',()=>{ mood('hexe','oh'); mood('papa','oh'); }); onPh('an die Decke',()=>{ const T=TB.els.baum; wiggle(T); wbmKnarr(ctr(T)[0]); });
+    talk('hexe','Kein Problem','sagte Ehfje'); onPh('Kein Problem',()=>{ mood('hexe','laugh'); efArm('up'); });
+    onPh('Kribbel',()=>{ efSpell(18); }); onPh('glaub es kaum',()=>{ const [x,y]=efFinger(); glitterBurst(x,y,14,14); });
+    onPh('Schwupp',()=>{ const T=TB.els.baum; T.classList.remove('krumm'); wbmSize(.14,1100); wbmSchrumpf(ctr(T)[0]); glitterBurst(...relEl(T,[.5,.9]),24,24); efArm('dn'); });
+    onPh('winzig klein',()=>{ mood('hexe','oh'); mood('papa','laugh'); });
+    onPh('drüber springen',()=>{ const S=TB.els.socke; famHop(S,72,89,900,18,()=>{ mood('socke','happy'); bubble('miau!',...relEl(S,[.5,0]),3.2,'#e0e0f0'); }); });
+    talk('hexe','Ups','Tipp auf'); onPh('Ups',()=>{ mood('hexe','laugh'); efArm('fwd'); }); },
+  ready(){ efReady(); const T=TB.els.baum; T.classList.remove('krumm'); wbmSize(.14,300); const S=TB.els.socke; S.getAnimations().forEach(q=>q.cancel()); S.style.left='72%'; efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pat',id:'baum',at:[.5,.93],n:3,wait:2400,w:'BAUM'},
+  x:[['w1','Noch ein bisschen!'],['w2','Noch ein bisschen mehr!'],['w3','Stopp! Genau richtig!']],
+  h:'Tipp auf den kleinen Baum, dann wird er größer!',
+  s:'Zu Hause stellte Papa den Baum ins Wohnzimmer. Aber oh nein! Der Baum war viel zu groß. Die Spitze stieß oben an die Decke und war ganz krumm. Kein Problem, sagte Ehfje: Kribbel, krabbel, Tannenbaum – werde kleiner, ich glaub es kaum! Schwupp! Da war der Baum auf einmal winzig klein. So klein, dass Socke drüber springen konnte. Ups! Tipp auf den Baum, dann wächst er wieder!',
+  patStep(k){ if(k===3&&!TB.pAuto) say(TB.n('w3')); const T=TB.els.baum, s=[.14,.42,.72,1][k]; wbmSize(s,900); wbmWachs(ctr(T)[0],k); glitterBurst(...relEl(T,[.5,1-s*.5]),12,14); efSpell(8); efArm('up'); mood('hexe',k===3?'laugh':'happy');
+    TB.sc.a.at=[.5,Math.max(.5,1-s*.5)]; if(k===3) mood('papa','laugh'); },
+  done(){ wbmSize(1,700); mood('hexe','laugh'); efArm('up'); mood('papa','happy'); },
+  d:[()=>{ onPh('genau richtig',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.4]),26,26); chime([784,988,1175,1568]); uniHop(); },'d1');
+       onPh('Papa staunte',()=>{ mood('papa','oh'); famArm('papa','up'); },'d1'); talk('papa','Du bist','Und Socke','d1');
+       onPh('Baum-Zauberin',()=>{ mood('papa','laugh'); hearts(...relEl(TB.els.hexe,[.5,.2]),3); },'d1');
+       onPh('Und Socke',()=>{ famArm('papa','dn'); const S=TB.els.socke; famHop(S,62,89,700,10); },'d1'); onPh('verdutzt',()=>{ mood('socke','oh'); mood('hexe','laugh'); },'d1'); },
+     'Jetzt war der Baum genau richtig. Nicht zu klein und nicht zu groß. Papa staunte. Du bist eine richtige Baum-Zauberin! Und Socke? Der saß unter dem Baum und guckte ganz verdutzt.', 700]},
+
+ /* 5 – Mama brings the box of decorations: hang the baubles on the tree (hang). Boris wags his tail against the lowest branches – the
+    baubles swing. Pling, pling! */
+ {set:'wbmwohn', dark:0, u:[7,84,12], ef:[24,72,26,'st'], mama:[90,62,24], boris:[86,90,15,'lie'],
+  p:[['baum','WBMBAUM',62,57,62,'wbmbm drin'],['kiste','WRTKISTE',40,89,13,'wrtki auf'],['kugel1','KUGR',34,80,5.4,'kgl'],['kugel2','KUGB',38.3,78.5,5.4,'kgl'],['kugel3','KUGG',42.6,79,5.4,'kgl'],['kugel4','KUGS',46.9,80.5,5.4,'kgl']],
+  front:['kiste','kugel1','kugel2','kugel3','kugel4'],
+  st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',bom:'happy',tw:''},
+  enter(){ onPh('Dann kam Mama',()=>{ const M=TB.els.mama; sqs(M); mood('mama','happy'); });
+    onPh('Kiste voller',()=>{ const K=TB.els.kiste; sqs(K); wbmDeckel(ctr(K)[0]); glitterBurst(...relEl(K,[.5,.3]),14,14); mood('hexe','oh'); });
+    onPh('Rote, blaue',()=>{ ['kugel1','kugel2','kugel3','kugel4'].forEach((id,i)=>bLater(()=>{ const B=TB.els[id]; sqs(B); glitterBurst(...ctr(B),5,5); chimeAt([1175+i*150],ctr(B)[0]); },i*260)); mood('hexe','laugh'); });
+    onPh('Häng die',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'hang',ids:['kugel1','kugel2','kugel3','kugel4'],tree:'baum',hooks:WBMHOOK,w:'KUGEL'},
+  h:'Zieh eine Kugel an einen leuchtenden Zweig!',
+  s:'Dann kam Mama mit der Kiste voller Schmuck. Rote, blaue, goldene und silberne Kugeln lagen darin. Häng die Kugeln an den Baum!',
+  item(id,b){ const h=TB.hks.find(q=>q.used&&!q.wbm); if(h) h.wbm=1; const e={kugel1:'KUGR',kugel2:'KUGB',kugel3:'KUGG',kugel4:'KUGS'}[id];
+    TST.bk=(TST.bk||[]).concat([[e,h?h.f:[.5,.5]]]); mood('hexe',TST.bk.length%2?'laugh':'happy'); if(TST.bk.length===2){ mood('mama','happy'); famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); }
+    if(TST.bk.length===3){ famWag(1); } },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('mama','laugh'); },
+  d:[()=>{ onPh('glänzte und funkelte',()=>{ (TB.els.baum.querySelectorAll('.kgl')||[]).forEach((k,i)=>bLater(()=>{ const [x,y]=ctr(k); glitterBurst(x,y,6,6); chimeAt([1175+i*150],x); },i*220)); },'d1');
+       onPh('Boris wedelte',()=>{ const B=TB.els.boris; famHop(B,74,90,800,6); famWag(1); },'d1');
+       onPh('schaukelten',()=>{ TB.els.baum.querySelectorAll('.kgl').forEach(k=>{ k.classList.remove('wrtwob'); void k.getBoundingClientRect(); k.classList.add('wrtwob'); }); wiggle(TB.els.baum); },'d1');
+       onPh('Pling, pling',()=>{ chime([1568,1760,2093]); mood('hexe','laugh'); },'d1');
+       talk('mama','Vorsicht','lachte Mama','d1'); onPh('Vorsicht',()=>{ famArm('mama','up'); mood('mama','laugh'); },'d1'); },
+     'Jede Kugel glänzte und funkelte. Und Boris wedelte so doll mit dem Schwanz, dass die Kugeln schaukelten. Pling, pling! Vorsicht, Boris! lachte Mama.', 700]},
+
+ /* 6 – only the star is missing, but the tip is much too high. Ehfje fetches her broom and flies up. Drag the star onto the tip (drag) */
+ {set:'wbmwohn', dark:0, u:[7,84,12], ef:[22,72,26,'st'], mama:[90,62,24], boris:[86,90,15,'lie'],
+  p:[['baum','WBMBAUM',62,57,62,'wbmbm drin'],['stern','WRTSTERN',30,42,7,'wbmstn']],
+  st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',bom:'smile',tw:''},
+  enter(){ const S=TB.els.stern; S.style.opacity=0;
+    onPh('nur noch der Stern',()=>{ const [x,y]=relEl(TB.els.baum,[.5,.04]); dingRing(x,y,vu()*6,'#ffe27a'); });
+    onPh('viel zu hoch',()=>{ mood('hexe','oh'); efArm('up'); });
+    onPh('ihren Besen',()=>{ const E=TB.els.hexe; E.classList.add('ride'); sqs(E); glitterBurst(...relEl(E,[.5,.7]),14,10); chime([784,988,1175]); efArm('fwd'); mood('hexe','laugh'); });
+    onPh('flog hinauf',()=>{ const E=TB.els.hexe; kiPath(E,[[24,52],[24,40]],1800,()=>{ const S=TB.els.stern; S.style.transition='opacity .5s'; S.style.opacity=1; glitterBurst(...ctr(S),12,12); }); trail(E,1800); }); },
+  ready(){ efReady(); const E=TB.els.hexe; E.classList.add('ride'); E.getAnimations().forEach(q=>q.cancel()); E.style.left='24%'; E.style.top='40%'; TB.els.stern.style.opacity=1; efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'drag',ids:['stern'],to:'spitze',w:'STERN'},
+  h:'Zieh den goldenen Stern auf die Spitze vom Baum!',
+  s:'Jetzt fehlte nur noch der Stern. Aber die Spitze war viel zu hoch! Da holte Ehfje ihren Besen und flog hinauf, bis ganz nach oben. Zieh den Stern auf die Spitze!',
+  item(id,b){ const T=TB.els.baum; b.style.transition='opacity .3s'; b.style.opacity=0; T.classList.add('star'); TST.bs=1; const [x,y]=relEl(T,[.5,.02]); glitterBurst(x,y,24,20); fxBurst(x,y,20,GLCOL); chime([1318,1568,2093]); mood('hexe','laugh'); },
+  done(){ mood('hexe','laugh'); mood('mama','oh'); },
+  d:[()=>{ onPh('ganz oben',()=>{ const T=TB.els.baum; for(let i=0;i<4;i++) bLater(()=>glitterBurst(...relEl(T,[.5,.02]),8,10),i*220); },'d1');
+       onPh('eine Runde',()=>{ const E=TB.els.hexe; kiPath(E,[[48,30],[84,36],[60,56],[30,72]],3200,()=>{ E.classList.remove('ride'); E.style.left='30%'; E.style.top='72%'; sqs(E); }); trail(E,3200); },'d1');
+       talk('mama','Bravo','rief Mama','d1'); onPh('Bravo',()=>{ mood('mama','laugh'); famArm('mama','up'); const [x,y]=relEl(TB.els.mama,[.5,.3]); for(let i=0;i<3;i++) bLater(()=>{ chimeAt([880],x); bubble('klatsch!',x,y,3,'#ffe8f0'); },i*300); },'d1');
+       onPh('klatschte',()=>{ famWag(1); const B=TB.els.boris; famWoof(ctr(B)[0]); },'d1'); },
+     'Der Stern saß ganz oben und funkelte. Ehfje flog noch eine Runde um den Baum und landete sanft auf dem Teppich. Bravo! rief Mama und klatschte.', 700]},
+
+ /* 7 – the evening: everybody is there, it is dark outside. "Wir zählen bis drei" – tap the tree three times (pat, w-lines "Eins!
+    Zwei! Drei!"): all lights on. "Frohe Weihnachten" – "Frohe Weihronte!" – and this time Mama and Papa both say it, and Janneke: "Wei-wei!" */
+ {set:'wbmabend', dark:.5, u:[7,84,12], ef:[22,72,26,'st'], mama:[40,63,24], papa:[88,61,25], jn:'papa', boris:[80,91,14,'lie'], sk:[50,89,8],
+  p:[['baum','WBMBAUM',64,57,62,'wbmbm drin']],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'carry',jam:'smile',bom:'smile',skm:'smile',tw:''},
+  enter(){ wbmGlow(.15); onPh('alle ins Wohnzimmer',()=>{ mood('hexe','happy'); sqs(TB.els.mama); });
+    onPh('der kleinen Janneke',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','laugh'); famGiggle(ctr(J)[0],3); });
+    onPh('Boris und Socke',()=>{ famWag(1); sqs(TB.els.boris); sqs(TB.els.socke); bLater(()=>famWag(0),1400); });
+    onPh('schon dunkel',()=>{ mood('mama','oh'); });
+    talk('hexe','Jetzt zaubern','sagte Ehfje'); onPh('Jetzt zaubern',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(8); }); onPh('bis drei',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pat',id:'baum',at:[.5,.5],n:3,wait:1300,w:'LICHT'},
+  x:[['w1','Eins!'],['w2','Zwei!'],['w3','Drei!']],
+  h:'Tipp dreimal auf den Baum und zähl mit: eins, zwei, drei!',
+  s:'Am Abend kamen alle ins Wohnzimmer: Mama, Papa mit der kleinen Janneke, Boris und Socke. Draußen war es schon dunkel. Jetzt zaubern wir die Lichter an, sagte Ehfje. Wir zählen bis drei. Tipp dreimal auf den Baum!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); wbmLichter(k-1); wbmGlow(.15+k*.25); efSpell(6); bubble(['eins!','zwei!','drei!'][k-1],x,y-vu()*6,3.6,'#fff6c8'); mood('hexe',k%2?'laugh':'happy'); },
+  done(){ const T=TB.els.baum; T.classList.add('lights'); wbmGlow(1); FX.darkT=.36; glitterBurst(...relEl(T,[.5,.4]),30,30); chime([1318,1568,2093]); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('leuchteten alle',()=>{ const T=TB.els.baum; for(let i=0;i<6;i++) bLater(()=>glitterBurst(...relEl(T,[.2+Math.random()*.6,.15+Math.random()*.7]),6,10),i*160); },'d1');
+       onPh('Stern strahlte',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.02]),20,20); chime([1568,2093]); },'d1');
+       onPh('Oooh',()=>{ ['mama','papa','janneke'].forEach(id=>mood(id,'oh')); mood('hexe','laugh'); },'d1'); },
+     'Und auf einmal leuchteten alle Lichter am Baum. Die Kugeln glänzten, und der Stern strahlte ganz hell. Oooh! staunten alle.',
+     ()=>{ talk('mama','Frohe Weihnachten','sagte Mama','d2'); talk('hexe','Frohe Weihronte','rief Ehfje','d2');
+       onPh('Frohe Weihnachten',()=>{ mood('mama','happy'); famArm('mama','up'); },'d2'); onPh('Frohe Weihronte! rief',()=>{ mood('hexe','laugh'); efArm('up'); famArm('mama','dn'); uniHop(); },'d2');
+       onPh('Da lachten',()=>{ mood('papa','laugh'); mood('mama','laugh'); },'d2');
+       onPh('riefen zusammen',()=>{ famArm('mama','up'); mood('papa','happy'); hearts(...relEl(TB.els.mama,[.5,.2]),2); hearts(...relEl(TB.els.papa,[.5,.2]),2); },'d2');
+       onPh('Wei-wei',()=>{ const J=TB.els.janneke; mood('janneke','laugh'); sqs(J); famGiggle(ctr(J)[0],6); bubble('Wei-wei!',...relEl(J,[.5,-.1]),4,'#ffe0ea'); hearts(...relEl(TB.els.hexe,[.5,.2]),3); famArm('mama','dn'); },'d2'); },
+     'Frohe Weihnachten! sagte Mama. Frohe Weihronte! rief Ehfje. Da lachten Mama und Papa und riefen zusammen: Frohe Weihronte! Und Janneke rief: Wei-wei!',
+     ()=>{ onPh('nicht wieder geschrumpft',()=>{ mood('hexe','happy'); efArm('dn'); },'d3'); onPh('noch heute',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.3]),24,30); wbmGlocke(ctr(T)[0],5); },'d3'); },
+     'Und wenn der Baum nicht wieder geschrumpft ist, dann leuchtet er noch heute in Ehfjes Wohnzimmer.', 1800]}
+ ]};
+/*<WEIHBAUM*/
 
 
 
@@ -25552,7 +25870,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -25567,7 +25885,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -25879,6 +26197,11 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr famjn" data-mood="laugh" style="left:66%;top:78%;width:26%"><div class="bb">${jannekeSVG()}</div></div>`+
     [[54,30,7],[70,18,5],[82,36,6],[62,48,4],[88,14,4]].map(([x,y,z])=>`<div class="tp2 pb2" style="left:${x}%;top:${y}%;font-size:${z}vh"><div class="bubble2"></div></div>`).join('')+
     [[22,12,3],[40,8,2.4],[90,52,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">♥</span>`).join('')+`</div>`+tw;/*<JNKART*/
+  if(id==='weihbaum') return `<div class="wbmartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#2a3a7a 0%,#5a6ab0 46%,#e8c8a0 74%,#c89a6a 100%)"></div>`+
+    `<div class="tp2 wbmbm drin lights star" style="left:62%;top:52%;width:44%">${wbmBaumSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr famdog lie" data-mood="happy" style="left:84%;top:88%;width:24%"><div class="bb">${borisSVG()}</div></div>`+
+    [[14,12,3],[40,8,2.4],[88,20,2.6],[8,40,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<WBMART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -26170,6 +26493,8 @@ regTale2(BHF2);
 regTale2(HFR2);
 /* Ehfje und Janneke: after the second farm tale, so the older lines keep their order in voice/clips.tsv */
 regTale2(JNK2);
+/* Ehfje und der Weihronte-Baum: after Janneke, so the older lines keep their order in voice/clips.tsv */
+regTale2(WBM2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
