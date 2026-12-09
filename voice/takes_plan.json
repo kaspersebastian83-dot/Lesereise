@@ -5195,6 +5195,21 @@
      "say": "Säge"
     }
    ]
+  },
+  {
+   "id": "w_x081_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Passwort. Flieger.",
+   "items": [
+    {
+     "key": "wort_passwort",
+     "say": "Passwort"
+    },
+    {
+     "key": "wort_flieger",
+     "say": "Flieger"
+    }
+   ]
   }
  ]
 }

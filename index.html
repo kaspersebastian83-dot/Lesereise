@@ -2680,6 +2680,20 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.wbmstn{z-index:8;filter:drop-shadow(0 0 1.4vh rgba(255,230,140,.9))}
 .wbmartx .wbmbm .lit{opacity:1}
 /*<WBMCSS*/
+/*BHSCSS>*/
+.tp2.bhsbaum{filter:drop-shadow(0 1vh 1.4vh rgba(0,40,0,.25))} .bhsbaum>svg,.bhsspr>svg,.bhsast>svg,.bhsrolle>svg,.bhsfl>svg,.bhsrohr>svg,.bhslat>svg{display:block;width:100%;overflow:visible}
+.tp2.bhsspr{filter:none}
+.bhslb{position:absolute;left:50%;top:30%;width:22%;height:63.5%;overflow:hidden;pointer-events:none}
+.bhslb>.famp{translate:-50% -50%}
+.bhskb{position:absolute;left:calc(86% + 2vh);top:51%;width:14vh;height:49%;translate:-50% 0;overflow:hidden;pointer-events:none}
+.tp2.bhskorb{left:50%;top:118%;width:13vh} .bhskorb>svg,.bhskorb2>svg{display:block;width:100%;overflow:visible}
+.tp2.bhskorb2{width:13vh} .bhskorb2>svg>path:first-child{display:none} .bhskorb2.leer .bhskk{display:none}
+.tp2.bhsrohr{rotate:-20deg} .tp2.bhsfern{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.2))}
+.bhslat .bhsfl{opacity:0} .bhslat.an .bhsfl{opacity:1;animation:bhsflack 1.2s ease-in-out infinite;transform-origin:30px 62px;transform-box:view-box} .bhslat.an .bhsglas{fill:#ffe9a0}
+@keyframes bhsflack{50%{transform:scale(1.15,.9)}}
+.tp2.bhsast{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.25))}
+.bhsartx .bhsbaum{filter:none}
+/*<BHSCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -25843,6 +25857,384 @@ const WBM2={id:'weihbaum', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der W
      'Und wenn der Baum nicht wieder geschrumpft ist, dann leuchtet er noch heute in Ehfjes Wohnzimmer.', 1800]}
  ]};
 /*<WEIHBAUM*/
+/*BAUMHAUS>*/
+/* ================= Ehfje und Papa im Baumhaus: a Saturday in the garden. Up the rope ladder rung by rung (tapall seq), the password at
+   the hatch – Papa guesses wrong twice, then right: "Ehfje ist die Allerbeste!" (pat); Papa bumps his head on the thick branch (running
+   gag: Bonk! Aua!); "Ich sehe was, was du nicht siehst" through the telescope (tapall seq), a paper plane with a message down to Mama
+   (flick), the basket on the rope comes up with biscuits – and Socke (pull), at dusk her spell lights the lantern (hold), at night Papa
+   falls asleep over his own story and she tickles him awake (kitzeln); Mama knows the password too. All classes and helpers start with
+   "bhs" (checked: unused before). Cast = FAM2.cast (Papa, Mama, Boris, Socke); Papa in the hatch sits in a clip box (bhsLuke). Sounds
+   bhs… only play in this tale (bhsLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the big tree with the treehouse, seen from the garden (viewBox 400×600): platform at y 300, the hatch with the rope ladder on the left
+   (rungs = separate props BHSSPR at BHSSPRPOS), the house with door, round window, red roof and a yellow flag */
+const BHSSPRPOS=[[86,546],[86,500],[86,454],[86,408],[86,362]];
+function bhsBaumSVG(spr){
+  const blob=(x,y,r,c,s)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${s}" stroke-width="4"/>`;
+  const back=[[70,150,78],[200,92,104],[330,150,78],[120,60,62],[290,64,60],[40,236,52],[360,236,56],[200,200,90]].map(([x,y,r])=>blob(x,y,r,'#3f9246','#1f5a2c')).join('');
+  const hi=[[96,128,30],[196,66,40],[318,120,28],[54,220,20],[360,214,22]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#6cc06a" opacity=".45"/>`).join('');
+  const boards=[176,196,216,236,256,276].map(y=>`<path d="M142 ${y} H328" stroke="#b8763e" stroke-width="2"/>`).join('');
+  const planks=[70,100,130,160,190,220,250,280,310,340].map(x=>`<path d="M${x} 300 V320" stroke="#8a5a2a" stroke-width="2"/>`).join('');
+  return `<svg viewBox="0 0 400 600" style="overflow:visible">
+  <ellipse cx="200" cy="592" rx="150" ry="10" fill="rgba(30,70,20,.25)"/>
+  ${back}${hi}
+  <path d="M146 600 Q172 572 174 520 L178 330 L182 210 L218 210 L222 330 L226 520 Q228 572 256 600Z" fill="#8a5a32" stroke="#4a2e14" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M188 560 Q192 500 190 440 M212 520 Q208 470 212 400 M196 380 Q200 340 196 300" stroke="#5e3a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M182 420 L80 322 M218 420 L330 322" stroke="#7a4a24" stroke-width="12" stroke-linecap="round"/>
+  <path d="M182 420 L80 322 M218 420 L330 322" stroke="#9a6a3a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="40" y="300" width="314" height="20" rx="3" fill="#c88a4a" stroke="#5a3418" stroke-width="4"/>${planks}
+  <rect x="62" y="301" width="48" height="8" fill="#3a2010"/>
+  <path d="M136 300 V152 H334 V300Z" fill="#e2a462" stroke="#5a3418" stroke-width="4" stroke-linejoin="round"/>${boards}
+  <path d="M244 300 V232 Q268 208 292 232 V300Z" fill="#4a2a14" stroke="#5a3418" stroke-width="4"/>
+  <circle cx="282" cy="268" r="4" fill="#ffd25a"/>
+  <circle cx="186" cy="222" r="26" fill="#bfe6ff" stroke="#5a3418" stroke-width="5"/><path d="M186 196 V248 M160 222 H212" stroke="#5a3418" stroke-width="4"/>
+  <path d="M120 160 L236 86 L350 160Z" fill="#d8504a" stroke="#7a2020" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 142 L236 88 M186 154 L236 94 M290 154 L240 94 M322 142 L240 90" stroke="#b03a36" stroke-width="2.5"/>
+  <path d="M236 88 V32" stroke="#5a3418" stroke-width="4" stroke-linecap="round"/><path d="M238 34 Q262 38 280 46 Q262 52 238 58Z" fill="#ffd25a" stroke="#a87a10" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M40 300 V268 M40 270 H130 M74 300 V270" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/>
+  <path d="M344 300 V268 H336" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/>
+  <path d="M66 320 Q60 450 68 586 M106 320 Q112 450 104 586" stroke="#c8a46a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M66 320 Q60 450 68 586 M106 320 Q112 450 104 586" stroke="#8a6a3a" stroke-width="1.6" fill="none" stroke-dasharray="4 5"/>
+  ${spr?BHSSPRPOS.map(([x,y])=>`<g transform="translate(${x-30} ${y-8})">${bhsSprSVG().replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join(''):''}
+  ${[[14,262,24],[384,262,22],[130,300,18]].map(([x,y,r])=>blob(x,y,r,'#4fa452','#1f5a2c')).join('')}
+  </svg>`; }
+
+/* one rung of the rope ladder (viewBox 60×16) */
+function bhsSprSVG(){ return `<svg viewBox="0 0 60 16" style="overflow:visible"><rect x="2" y="3" width="56" height="10" rx="4" fill="#d89a5a" stroke="#5a3418" stroke-width="2.6"/><path d="M8 7 H52" stroke="#f2c08a" stroke-width="2" stroke-linecap="round"/></svg>`; }
+
+/* the deck of the treehouse, close up (viewBox 1000×600, stretched): house wall with door and window on the left, the deck with the
+   railing, the hatch in the floor, leaves all around; on the right the deck ends – open air, far below the garden.
+   m: 'tag' | 'abend' | 'nacht' */
+function bhsObenSVG(m){ const id='bhso'+(++LANC);
+  const sky={tag:['#7cc0f0','#bfe2f8','#fff2cc'],abend:['#5a5aa8','#e09a8a','#ffd49a'],nacht:['#0e1238','#1e2458','#34306a']}[m];
+  const lf={tag:['#3f9246','#5fae5a','#1f5a2c'],abend:['#2f6a40','#4a8a50','#173c22'],nacht:['#173826','#22482e','#0c2014']}[m];
+  const wood={tag:['#e2a462','#c88a4a','#b8763e','#5a3418'],abend:['#c88a5a','#a8744a','#9a6036','#4a2a14'],nacht:['#6a5a6a','#5a4a5a','#4a3c4a','#241a24']}[m];
+  const stars=m==='nacht'?Array.from({length:26},(_,i)=>{ const r=seeded(4400+i); return `<circle cx="${360+r()*640}" cy="${110+r()*220}" r="${1.2+r()*2}" fill="#fff8d0" opacity="${.5+r()*.5}"/>`; }).join(''):'';
+  const blobs=(arr,c,s)=>arr.map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.8}" fill="${c}" stroke="${s}" stroke-width="5"/>`).join('');
+  const top=[[60,30,110],[220,10,120],[400,40,100],[560,0,120],[720,36,110],[880,10,130],[1000,90,120],[990,250,90],[960,420,80]];
+  const top2=[[140,70,60],[480,90,64],[640,70,56],[820,96,70],[930,180,60]];
+  const planks=[490,516,546,582].map(y=>`<path d="M0 ${y} H770" stroke="${wood[3]}" stroke-width="3" opacity=".5"/>`).join('');
+  const joints=[[120,470,490],[420,490,516],[260,516,546],[620,516,546],[160,546,582],[520,546,582],[360,582,600],[700,582,600]].map(([x,a,b])=>`<path d="M${x} ${a} V${b}" stroke="${wood[3]}" stroke-width="2.4" opacity=".45"/>`).join('');
+  const boards=[110,160,210,260,310,360,410].map(y=>`<path d="M0 ${y} H340" stroke="${wood[2]}" stroke-width="3"/>`).join('');
+  const posts=[360,480,600,720].map(x=>`<rect x="${x-9}" y="318" width="18" height="156" rx="3" fill="${wood[1]}" stroke="${wood[3]}" stroke-width="4"/>`).join('');
+  return `<svg viewBox="0 0 1000 600" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset=".55" stop-color="${sky[1]}"/><stop offset="1" stop-color="${sky[2]}"/></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#${id})"/>${stars}
+  ${m==='nacht'?`<circle cx="690" cy="170" r="34" fill="#fff4c0"/><circle cx="706" cy="160" r="30" fill="${sky[1]}"/>`:''}
+  <path d="M760 600 L760 470 Q820 440 880 452 Q940 440 1000 456 V600Z" fill="${m==='tag'?'#8cc676':m==='abend'?'#5a8a5a':'#1e3a2a'}"/>
+  ${blobs(top,lf[0],lf[2])}${blobs(top2,lf[1],lf[2])}
+  <path d="M0 40 H350 V470 H0Z" fill="${wood[0]}" stroke="${wood[3]}" stroke-width="5"/>${boards}
+  <path d="M210 470 V300 Q260 248 310 300 V470Z" fill="${m==='tag'?'#4a2a14':'#2a160a'}" stroke="${wood[3]}" stroke-width="5"/>
+  <rect x="44" y="156" width="110" height="96" rx="8" fill="${m==='tag'?'#bfe6ff':m==='abend'?'#f2b48a':'#2a3a6a'}" stroke="${wood[3]}" stroke-width="7"/><path d="M99 156 V252 M44 204 H154" stroke="${wood[3]}" stroke-width="6"/>
+  <path d="M-10 0 H420 L380 56 H-10Z" fill="${m==='nacht'?'#6a2a30':'#d8504a'}" stroke="${m==='nacht'?'#3a1018':'#7a2020'}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M30 0 L10 56 M100 0 L80 56 M170 0 L150 56 M240 0 L220 56 M310 0 L290 56 M380 0 L360 56" stroke="${m==='nacht'?'#4a1a20':'#b03a36'}" stroke-width="3"/>
+  ${posts}<rect x="340" y="314" width="440" height="22" rx="6" fill="${wood[0]}" stroke="${wood[3]}" stroke-width="4"/><rect x="340" y="392" width="420" height="14" rx="5" fill="${wood[1]}" stroke="${wood[3]}" stroke-width="3"/>
+  <path d="M0 470 H770 L780 600 H0Z" fill="${wood[1]}" stroke="${wood[3]}" stroke-width="5" stroke-linejoin="round"/>${planks}${joints}
+  <path d="M770 470 L780 600" stroke="${wood[3]}" stroke-width="8"/>
+  <path d="M528 470 L536 402 L676 402 L684 470Z" fill="${wood[0]}" stroke="${wood[3]}" stroke-width="4" stroke-linejoin="round"/><path d="M560 404 L556 470 M606 404 L606 470 M652 404 L656 470" stroke="${wood[2]}" stroke-width="2.5"/>
+  <path d="M520 500 L690 500 L700 560 L510 560Z" fill="#1e1008" stroke="${wood[3]}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M528 506 L682 506 L688 530 L522 530Z" fill="#3a2010" opacity=".7"/>
+  </svg>`; }
+
+/* the thick branch over the hatch (viewBox 300×90): Papa bumps his head on it; the pulley hangs from it */
+function bhsAstSVG(){ return `<svg viewBox="0 0 300 90" style="overflow:visible"><path d="M300 10 Q200 18 120 40 Q60 56 8 70 Q2 76 10 80 Q70 74 130 60 Q210 44 300 44Z" fill="#7a4a24" stroke="#3e2414" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M280 22 Q200 30 140 46 M220 36 Q180 42 150 50" stroke="#5a341a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M60 60 Q50 40 66 30 Q74 46 60 60Z M30 70 Q14 58 22 44 Q36 56 30 70Z" fill="#5fae5a" stroke="#1f5a2c" stroke-width="2.4"/></svg>`; }
+
+/* the pulley (viewBox 60×80) */
+function bhsRolleSVG(){ return `<svg viewBox="0 0 60 80" style="overflow:visible"><path d="M30 0 V18" stroke="#5a5a64" stroke-width="5"/><path d="M14 22 H46 V30 H14Z" fill="#8a8a96" stroke="#3a3a44" stroke-width="3"/>
+  <circle cx="30" cy="44" r="18" fill="#c8a46a" stroke="#5a3418" stroke-width="4"/><circle cx="30" cy="44" r="5" fill="#5a3418"/><path d="M12 44 V80 M48 44 V80" stroke="#c8a46a" stroke-width="3.4"/></svg>`; }
+
+/* the basket on its rope (viewBox 100×100; the rope goes far up, the box around it cuts it at the pulley). .voll = biscuits inside */
+function bhsKorbSVG(){ return `<svg viewBox="0 0 100 100" style="overflow:visible"><path d="M50 -900 V20" stroke="#c8a46a" stroke-width="3.4"/><path d="M50 20 L18 46 M50 20 L82 46" stroke="#c8a46a" stroke-width="3"/>
+  <path d="M10 44 H90 L80 96 H20Z" fill="#d8a050" stroke="#6a4218" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M14 58 H86 M17 72 H83 M19 86 H81 M30 44 L34 96 M50 44 V96 M70 44 L66 96" stroke="#a8742e" stroke-width="2.6"/>
+  <g class="bhskk"><circle cx="34" cy="40" r="10" fill="#e8b46a" stroke="#8a5a24" stroke-width="2.4"/><circle cx="31" cy="38" r="1.8" fill="#5a3418"/><circle cx="37" cy="42" r="1.8" fill="#5a3418"/>
+   <circle cx="56" cy="38" r="10" fill="#d89a4a" stroke="#8a5a24" stroke-width="2.4"/><circle cx="53" cy="36" r="1.8" fill="#5a3418"/><circle cx="59" cy="40" r="1.8" fill="#5a3418"/>
+   <rect x="66" y="22" width="14" height="24" rx="4" fill="#ffd25a" stroke="#a87a10" stroke-width="2.4"/><rect x="66" y="30" width="14" height="8" fill="#ff8a4a"/></g></svg>`; }
+
+/* the paper plane (viewBox 100×60) */
+function bhsFliegerSVG(){ return `<svg viewBox="0 0 100 60" style="overflow:visible"><path d="M4 30 L96 8 L40 40Z" fill="#ffffff" stroke="#6a7a9a" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M40 40 L96 8 L52 54Z" fill="#e2ecf8" stroke="#6a7a9a" stroke-width="2.6" stroke-linejoin="round"/><path d="M40 40 L46 50" stroke="#6a7a9a" stroke-width="2"/>
+  <path d="M22 30 Q30 27 36 29 M26 34 Q32 32 38 33" stroke="#e8344a" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>`; }
+
+/* the telescope (viewBox 100×40) */
+function bhsRohrSVG(){ return `<svg viewBox="0 0 100 40" style="overflow:visible"><path d="M4 14 H40 V28 H4Z" fill="#c8303a" stroke="#5a1418" stroke-width="2.6"/><path d="M38 11 H72 V31 H38Z" fill="#e8b440" stroke="#7a5a10" stroke-width="2.6"/>
+  <path d="M70 7 H96 V35 H70Z" fill="#c8303a" stroke="#5a1418" stroke-width="2.6"/><ellipse cx="96" cy="21" rx="3" ry="13" fill="#bfe6ff" stroke="#5a1418" stroke-width="2"/></svg>`; }
+
+/* the lantern at the door (viewBox 60×100); .an = lit */
+function bhsLaterneSVG(){ return `<svg viewBox="0 0 60 100" style="overflow:visible"><path d="M30 0 V14" stroke="#3a3a44" stroke-width="3"/><path d="M18 14 H42 L46 24 H14Z" fill="#3a3a44"/>
+  <path d="M16 24 H44 V78 H16Z" fill="#3a3a44"/><path d="M20 28 H40 V74 H20Z" class="bhsglas" fill="#5a6a7a"/><path d="M30 50 Q26 58 30 64 Q34 58 30 50Z" class="bhsfl" fill="#ffd25a"/>
+  <path d="M12 78 H48 V86 H12Z" fill="#3a3a44"/><path d="M30 28 V74 M20 51 H40" stroke="#3a3a44" stroke-width="2"/></svg>`; }
+
+Object.assign(SVGP,{BHSBAUM:[bhsBaumSVG,400/600],BHSSPR:[bhsSprSVG,60/16],BHSAST:[bhsAstSVG,300/90],BHSROLLE:[bhsRolleSVG,60/80],BHSFLIEGER:[bhsFliegerSVG,100/60],BHSROHR:[bhsRohrSVG,100/40],BHSLATERNE:[bhsLaterneSVG,60/100]});
+Object.assign(TSYL,{LEITER:TSYL.LEITER||'LEI-TER',PASSWORT:TSYL.PASSWORT||'PASS-WORT',FERNROHR:TSYL.FERNROHR||'FERN-ROHR',FLIEGER:TSYL.FLIEGER||'FLIE-GER',KORB:TSYL.KORB||'KORB',LATERNE:TSYL.LATERNE||'LA-TER-NE',PAPA:TSYL.PAPA||'PA-PA'});
+
+/* ---------- the sets: the garden with the tree, the deck by day, at dusk, at night ---------- */
+Object.assign(SETS2,{
+  bhsgarten:{clean:1, sky:'linear-gradient(180deg,#6ab4ee 0%,#a8d8f6 48%,#fff0c8 100%)', sun:[10,12], farp:[['CLD',30,16,7],['CLD',90,10,6]],
+    far:SETS2.famgarten.far, gnd:'linear-gradient(180deg,#9ad874 0%,#72ba5c 48%,#4e9646 100%)',
+    act:[['haus','HEXHAUS',14,50,40]], mid:[], fore:[['🌼',4,97,9],['🌷',97,98,9],['🦋',34,34,4]]},
+  bhsoben:{clean:1, sky:'#bfe2f8', bhs:'tag'},
+  bhsabend:{clean:1, sky:'#e09a8a', bhs:'abend'},
+  bhsnacht:{clean:1, sky:'#1e2458', bhs:'nacht'}
+});
+
+/* ---------- sounds: rung, bonk, the paper plane, the pulley, the lantern, snoring ---------- */
+const bhsLate=()=>!tale||!tale.t||tale.t.id!=='baumhaus'||!taleOn();
+function bhsTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||bhsLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function bhsNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||bhsLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.4; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function bhsTapp(x,k){ bhsTone(x,320+k*70,260+k*60,120,.08,'triangle'); bhsNoise(x,.03,900,500,90,'lowpass'); }
+function bhsBonk(x){ bhsTone(x,220,90,300,.16,'triangle'); bhsNoise(x,.1,700,200,220,'lowpass'); bhsTone(x,1400,1700,500,.03,'sine',.25); bhsTone(x,1700,1400,500,.03,'sine',.45); }
+function bhsWusch(x){ bhsNoise(x,.07,1200,3200,600,'bandpass'); }
+function bhsQuietsch(x,k){ bhsTone(x,700+k*90,900+k*120,260,.03,'square'); bhsNoise(x,.04,1800,1200,240,'bandpass'); }
+function bhsSchnarch(x){ bhsNoise(x,.07,220,160,900,'lowpass'); bhsTone(x,90,70,900,.05,'sawtooth'); }
+function bhsKlapp(x){ bhsTone(x,200,120,140,.1,'triangle'); bhsNoise(x,.05,800,300,120,'lowpass'); }
+
+/* ---------- helpers ---------- */
+/* the backdrop of the deck sets */
+function bhsRoom(m){ const R=el('div','eikroom bhsroom',bhsObenSVG(m)); TB.act.insertBefore(R,TB.act.firstChild); TB.els.room=R; }
+/* where a point of the tree (in its 400×600 drawing) is on the stage, in % */
+function bhsAt(x,y){ return eikAt(TB.els.baum,x/400,y/600).map(v=>+v.toFixed(2)); }
+/* from the feet to the middle of a character, in % of the stage height */
+function bhsFeet(E){ return E.offsetHeight*.44/TB.W.offsetHeight*100; }
+/* Papa (or Mama) in the hatch: a box that cuts them off at the floor. up = how far out (0 = hidden, 1 = head and shoulders) */
+function bhsLuke(id,up,ms){ const E=TB.els[id]; if(!E) return; const b=E.querySelector(':scope>.bb'); b.style.transition=ms===0?'none':`translate ${(ms||700)/1000}s cubic-bezier(.3,1.3,.5,1)`; b.style.translate=`0 ${((1-up)*62).toFixed(1)}%`; }
+/* the bump on the branch: Papa comes up, bonk, stars, "aua!" */
+function bhsBonkAn(id){ const P=TB.els[id], A=TB.els.ast; if(!P) return; const [x,y]=relEl(P,[.5,.04]), u=vu(); bhsBonk(x); sqs(P); if(A) wiggle(A);
+  dingRing(x,y,u*10,'#ffe27a'); for(let i=0;i<5;i++) bLater(()=>fxAdd({k:'spark',x:x+Math.cos(i*1.26)*u*4,y:y-u*2+Math.sin(i*1.26)*u*1.4,vx:Math.cos(i*1.26)*10*u,vy:-6*u,life:.8,s:1.2,c:'rgba(255,226,122,.95)'}),i*60);
+  bubble('bonk!',x+u*6,y-u*2,4,'#fff6c8'); mood(id,'oh'); }
+/* Socke jumps out of the basket */
+function bhsSockeRaus(){ const S=TB.els.socke, K=TB.els.korb; if(!S) return; S.style.opacity=1; sqs(S); mood('socke','happy'); famHop(S,62,86,800,14,()=>{ bubble('miau!',...relEl(S,[.5,0]),3.4,'#e0e0f0'); chime([784,659]); }); }
+/* fireflies around the lantern (scene 6, 7) */
+function bhsGluehw(n){ const L=TB.els.laterne; if(!L) return; const [lx,ly]=ctr(L), u=vu();
+  for(let i=0;i<(n||8);i++) bLater(()=>{ const x=lx+(Math.random()-.3)*u*50, y=ly+(Math.random()-.4)*u*30; fxAdd({k:'warm',x,y,vx:(Math.random()-.5)*6*u,vy:-(1+Math.random()*3)*u,ph:Math.random()*6,s:1+Math.random(),life:3+Math.random()*2,c:'rgba(220,255,120,.95)'}); },i*140); }
+/* the lantern on (scene 6 at the end, scene 7 from the start) */
+function bhsLicht(on){ const L=TB.els.laterne; if(!L) return; L.classList.toggle('an',!!on); if(on&&!TB.bhsL) TB.bhsL=light({el:L,oy:.55,r0:4,rT:30,k0:.4,kT:1,warm:1,flick:1}); }
+/* Zzz over sleeping Papa */
+function bhsZzz(){ const P=TB.els.papa; if(!P) return; const [x,y]=relEl(P,[.62,.05]); bubble('chrrr…',x,y,3.4,'#e8e0ff'); bhsSchnarch(x); }
+/* Papa (or Mama) comes all the way out of the hatch: up in the box until the feet stand on the floor, then onto the stage */
+function bhsRaus(id,ms,cb){ const E=TB.els[id], L=TB.lbx; if(!E||!L) return; bhsLuke(id,1,0); E.style.transition=`top ${(ms||900)/1000}s cubic-bezier(.4,0,.4,1.2)`;
+  const H=E.offsetHeight/L.offsetHeight*100; E.style.top=(100-H*.5).toFixed(1)+'%'; mood(id,'happy');
+  bLater(()=>{ if(!E.isConnected) return; const [x,y]=ctr(E); E.style.transition='none'; TB.act.appendChild(E); E.classList.remove('kid'); putAt(E,x,y); if(TB.els.ast) TB.act.appendChild(TB.els.ast); if(cb) cb(); },(ms||900)+30); }
+/* Papa sits down cross-legged at x/y (in % of the stage) */
+function bhsSitz(x,y,ms){ const P=TB.els.papa; if(!P) return; P.classList.add('snwduck'); kiPath(P,[[x,y-3],[x,y]],ms||1200,()=>{ P.classList.remove('snwduck'); P.classList.add('splcross'); sqs(P); }); }
+
+/* ---------- the tale ---------- */
+const BHS2={id:'baumhaus', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Papa im Baumhaus', vtitle:'Ehfje und Papa im Baumhaus', icon:'🌳', kap:'zuhause',
+ cover:'linear-gradient(180deg,#6ab4ee 0%,#a8d8f6 40%,#8ccc6a 72%,#4e9646 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st); const B=SETS2[sc.set];
+  if(B.bhs) bhsRoom(B.bhs);
+  FAM2.cast.call(this,Object.assign({},sc,{papa:sc.luke==='papa'?null:sc.papa,front:null}));
+  const P=TB.els.papa; if(P&&sc.pasit) P.classList.add('splcross');
+  if(B.bhs){ const G=prop('BHSAST',75,47,16,'tp2 bhsast'); A.appendChild(G); TB.els.ast=G; }
+  if(sc.lat){ const [x,y,z]=sc.lat, L=prop('BHSLATERNE',x,y,z,'tp2 bhslat'); A.insertBefore(L,TB.els.hexe||null); TB.els.laterne=L; if(TST.lat) bhsLicht(1); }
+  if(sc.luke){ const id=sc.luke, L=el('div','bhslb'); A.appendChild(L); TB.els.lb=L; TB.lbx=L;
+    const E=TB.mk(id,'famp '+(id==='papa'?'fampa':'famma'),id==='papa'?papaSVG():mamaSVG(),50,109,27,'lb'); delete TB.els.lb; E.dataset.mood=(id==='papa'?TST.pam:TST.mam)||'smile'; E.dataset.arm='dn'; bhsLuke(id,0,0); }
+  if(sc.korb){ const K=el('div','bhskb'), C=el('div','tp2 bhskorb',bhsKorbSVG()); K.appendChild(C); A.appendChild(K); TB.els.kb=K; TB.els.korb=C; }
+  if(TB.els.socke&&sc.skHide) TB.els.socke.style.opacity=0;
+  if(TB.els.socke&&!sc.skHide) A.appendChild(TB.els.socke);
+  if(TB.els.ast) A.appendChild(TB.els.ast);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='baum'){ wiggle(b); glitterBurst(x,y,10,10); chime([784,988]); return true; }
+  if(/^r\d$/.test(id)){ sqs(b); bhsTapp(x,+id[1]); return true; }
+  if(id==='ast'){ wiggle(b); bhsKlapp(x); fxAdd({k:'leaf',e:'🍃',x,y,vx:-10*u,vy:8*u,rot:0,vr:2,s:3,ph:0,life:2}); return true; }
+  if(id==='laterne'){ sqs(b); chime([1175,1568]); return true; }
+  if(id==='korb'||id==='korb2'||id==='rolle'){ sqs(b); bhsQuietsch(x,1); return true; }
+  if(['rohr','flieger','ballon','flugz','eichh'].includes(id)){ sqs(b); chime([988,1318]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the garden on a Saturday: the big tree with the treehouse. "Komm, wir gehen ins Baumhaus!" Climb the rope ladder rung by rung
+    (tapall seq); at the top she crawls through the hatch and waves to Papa */
+ {set:'bhsgarten', dark:0, u:[8,84,12], ef:[44,85,20,'st'], papa:[87,74,24], boris:[28,89,15,'lie'], fx:{flies:3},
+  p:[['baum','BHSBAUM',64,47,100,'bhsbaum'],...BHSSPRPOS.map(([x,y],i)=>['r'+(i+1),'BHSSPR',(x/4).toFixed(2),(y/6).toFixed(2),2.7,'bhsspr','baum'])],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',skm:'smile',lat:0},
+  enter(){ const E=TB.els.hexe, [lx]=bhsAt(86,560); E.style.left=(lx-6)+'%';
+    onPh('Baumhaus',()=>{ const T=TB.els.baum, [x,y]=bhsAt(236,200); glitterBurst(...wpx(x,y),14,18); chime([784,988,1175]); mood('hexe','oh'); });
+    talk('papa','Komm','sagte Papa'); onPh('Komm',()=>{ famArm('papa','up'); mood('papa','happy'); });
+    talk('hexe','Au ja','rief Ehfje'); onPh('Au ja',()=>{ famArm('papa','dn'); mood('hexe','laugh'); efArm('up'); uniHop(); famWag(1); });
+    onPh('Kletter',()=>{ efArm('dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); const E=TB.els.hexe, [lx]=bhsAt(86,560); E.getAnimations().forEach(q=>q.cancel()); E.style.left=(lx-6)+'%'; efArm('dn'); mood('hexe','happy'); famArm('papa','dn'); },
+  a:{t:'tapall',ids:['r1','r2','r3','r4','r5'],seq:1,w:'LEITER'},
+  h:'Tipp auf die Sprossen, eine nach der anderen, von unten nach oben!',
+  s:'Es war ein sonniger Samstag. Ehfje und Papa spielten im Garten. Hinten im großen Baum gab es ein Baumhaus. Komm, sagte Papa, wir gehen ins Baumhaus! Au ja! rief Ehfje und lief zur Strickleiter. Kletter mit ihr die Leiter hoch! Tipp auf die Sprossen, eine nach der anderen.',
+  item(id){ const k=+id.slice(1), E=TB.els.hexe, [x,y]=bhsAt(...BHSSPRPOS[k-1]), f=bhsFeet(E); efArm(k%2?'up':'dn'); kiPath(E,[[x-.5,y-f-2],[x-.5,y-f]],420); bhsTapp(ctr(E)[0],k);
+    if(k===3){ mood('hexe','laugh'); const B=TB.els.boris; sqs(B); famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.8,.1]),3.2,'#fff0d8'); } },
+  done(){ const E=TB.els.hexe, [x,y]=bhsAt(108,300), f=bhsFeet(E); efArm('up'); kiPath(E,[[x-2,y-f-6],[x,y-f]],800,()=>{ sqs(E); }); mood('hexe','laugh'); },
+  d:[()=>{ onPh('krabbelte',()=>{ const E=TB.els.hexe; glitterBurst(...relEl(E,[.5,.3]),12,12); },'d1');
+       onPh('winkte',()=>{ efArm('up'); mood('hexe','laugh'); uniHop(); const [x,y]=relEl(TB.els.hexe,[.9,.05]); bubble('huhu!',x,y,3.6,'#e8d8ff'); },'d1');
+       talk('hexe','Ich bin schon',null,'d1'); onPh('Jetzt du',()=>{ efArm('fwd'); mood('papa','laugh'); famArm('papa','up'); },'d1'); },
+     'Oben angekommen, krabbelte Ehfje durch die Luke. Dann winkte sie Papa von oben zu. Ich bin schon oben! Jetzt du, Papa!', 700]},
+
+ /* 2 – up on the deck: Papa's head comes through the hatch. "Halt! Wer rein will, muss das Passwort sagen!" Tap Papa (pat): he guesses
+    "Würstchen?" – no, "Gummibärchen?" – no, "Ehfje ist die Allerbeste!" – yes. He climbs out, stands up: Bonk! on the branch. Aua! */
+ {set:'bhsoben', dark:0, u:[6,84,11], ef:[30,74,30,'st'], luke:'papa',
+  st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn'},
+  enter(){ onPh('wunderschön',()=>{ mood('hexe','laugh'); efArm('up'); fxAdd({k:'leaf',e:'🍃',x:innerWidth*.6,y:innerHeight*.1,vx:-12*vu(),vy:9*vu(),rot:0,vr:2,s:3,ph:0,life:4}); });
+    onPh('Papas Kopf',()=>{ bhsLuke('papa',1,900); bhsKlapp(ctr(TB.lbx)[0]); efArm('dn'); mood('hexe','oh'); });
+    talk('hexe','Halt','Tipp auf'); onPh('Halt',()=>{ efArm('fwd'); mood('hexe','grin'); mood('papa','oh'); }); onPh('Passwort sagen',()=>{ mood('papa','smile'); }); },
+  ready(){ efReady(); bhsLuke('papa',1,0); efArm('fwd'); mood('hexe','grin'); },
+  a:{t:'pat',id:'papa',at:[.5,.12],n:3,wait:2600,w:'PASSWORT'},
+  x:[['w1','Ist es vielleicht: Würstchen?'],['w2','Dann vielleicht: Gummibärchen?'],['w3','Ich weiß es! Ehfje ist die Allerbeste!']],
+  h:'Tipp auf Papas Kopf, dann rät er das Passwort!',
+  s:'Oben im Baumhaus war es wunderschön. Überall waren grüne Blätter. Da guckte Papas Kopf durch die Luke. Halt! rief Ehfje. Das ist mein Baumhaus. Wer rein will, muss das Passwort sagen! Tipp auf Papa, dann rät er das Passwort!',
+  patStep(k){ const P=TB.els.papa, E=TB.els.hexe, [ex,ey]=relEl(E,[.7,.05]), u=vu(); famArm('papa',k===3?'up':'dn'); mood('papa',k===3?'laugh':'smile');
+    if(k===3){ if(!TB.pAuto) say(TB.n('w3')); bLater(()=>{ mood('hexe','laugh'); efArm('up'); bubble('Richtig!',ex,ey,4,'#e8d8ff'); hearts(...relEl(P,[.5,.1]),3); chime([784,988,1175,1568]); },1900); return; }
+    bLater(()=>{ mood('hexe','laugh'); efArm('fwd'); bubble('Nein!',ex,ey,3.8,'#e8d8ff'); try{ E.querySelector(':scope>.bb').animate([{rotate:'0deg'},{rotate:'-6deg'},{rotate:'6deg'},{rotate:'0deg'}],{duration:600}); }catch(e){} },1600+k*200); },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Richtig','rief Ehfje','d1'); onPh('Richtig',()=>{ uniHop(); efArm('up'); },'d1');
+       onPh('kletterte',()=>{ efArm('dn'); bhsRaus('papa',1200); },'d1');
+       onPh('Bonk',()=>{ bhsBonkAn('papa'); TB.els.papa.classList.add('snwduck'); famArm('papa','hug'); },'d1');
+       talk('papa','Aua','rief Papa','d1'); onPh('Aua',()=>{ mood('hexe','oh'); },'d1'); },
+     'Richtig! rief Ehfje. Papa kletterte durch die Luke und stand auf. Bonk! Er stieß mit dem Kopf an den dicken Ast. Aua! rief Papa.',
+     ()=>{ onPh('kicherte',()=>{ mood('hexe','laugh'); famArm('papa','dn'); mood('papa','smile'); },'d2');
+       talk('hexe','Das Baumhaus','Da setzte','d2'); onPh('für Kinder',()=>{ efArm('up'); },'d2');
+       onPh('Da setzte',()=>{ efArm('dn'); bhsSitz(46,75); mood('papa','laugh'); },'d2'); },
+     'Ehfje kicherte. Das Baumhaus ist eben für Kinder gemacht, Papa! Da setzte sich Papa lieber auf den Boden.', 800]},
+
+ /* 3 – the telescope: "Ahoi, Kapitänin Ehfje!" – "Ich sehe was, was du nicht siehst": the red balloon, the aeroplane, the squirrel
+    (tapall seq, w-lines). The squirrel runs along the branch right over Papa – he ducks just in time: "Diesmal kein Bonk!" */
+ {set:'bhsoben', dark:0, u:[6,84,11], ef:[24,74,30,'st'], papa:[46,75,27], pasit:1,
+  p:[['rohr','BHSROHR',31,63,4,'bhsrohr'],['ballon','🎈',64,30,9,'bhsfern'],['flugz','✈️',44,24,7,'bhsfern'],['eichh','🐿️',84,39,8,'bhsfern']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn'},
+  enter(){ const R=TB.els.rohr; R.style.opacity=0;
+    onPh('Fernrohr aus',()=>{ R.style.transition='opacity .5s'; R.style.opacity=1; sqs(R); glitterBurst(...ctr(R),10,10); chime([988,1318]); famArm('papa','up'); });
+    talk('papa','Ahoi','Ehfje guckte'); onPh('Ahoi',()=>{ mood('papa','laugh'); });
+    onPh('Ehfje guckte',()=>{ famArm('papa','dn'); efArm('up'); mood('hexe','oh'); });
+    talk('hexe','Wir spielen','sagte sie'); talk('hexe','Und das ist rot','Tipp auf'); onPh('ist rot',()=>{ mood('hexe','grin'); mood('papa','oh'); }); },
+  ready(){ efReady(); const R=TB.els.rohr; R.style.opacity=1; efArm('up'); mood('hexe','grin'); },
+  a:{t:'tapall',ids:['ballon','flugz','eichh'],seq:1,w:'FERNROHR'},
+  x:[['w1','Der rote Luftballon! Und jetzt: Ich sehe was, das fliegt ganz hoch am Himmel!'],['w2','Das Flugzeug! Und jetzt: Ich sehe was, das hat einen buschigen Schwanz!'],['w3','Das Eichhörnchen!']],
+  h:'Tipp zuerst auf den roten Luftballon, dann auf das Flugzeug und dann auf das Eichhörnchen!',
+  s:'Papa holte ein Fernrohr aus der Kiste. Ahoi, Kapitänin Ehfje! Was siehst du? Ehfje guckte durch das Fernrohr. Wir spielen: Ich sehe was, was du nicht siehst, sagte sie. Und das ist rot! Tipp auf das rote Ding!',
+  item(id,b){ const k=['ballon','flugz','eichh'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1))); const [x,y]=ctr(b), u=vu(); mood('papa',k===1?'oh':'laugh'); mood('hexe',k%2?'happy':'laugh');
+    if(k===0){ try{ b.animate([{translate:'0 0'},{translate:'0 -2vh'},{translate:'0 0'}],{duration:1200,easing:'ease-in-out'}); }catch(e){} }
+    if(k===1){ try{ b.animate([{translate:'0 0'},{translate:'14vh -3vh'}],{duration:2600,easing:'ease-in-out',fill:'forwards'}); }catch(e){} bhsWusch(x); }
+    if(k===2){ bubble('kicher!',x,y-u*5,3.2,'#ffe8c8'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('flitzte',()=>{ const S=TB.els.eichh; kiPath(S,[[72,45],[60,50],[50,40]],1700); },'d1');
+       onPh('direkt über',()=>{ mood('papa','oh'); },'d1');
+       onPh('duckte sich',()=>{ const P=TB.els.papa; P.classList.add('snwduck'); bhsWusch(ctr(P)[0]); bLater(()=>P.classList.remove('snwduck'),1400); },'d1');
+       talk('papa','Diesmal','sagte Papa','d1'); onPh('Diesmal',()=>{ mood('papa','laugh'); famArm('papa','up'); },'d1'); onPh('stolz',()=>{ famArm('papa','dn'); mood('hexe','laugh'); hearts(...relEl(TB.els.papa,[.5,.1]),2); },'d1'); },
+     'Da flitzte das Eichhörnchen den Ast entlang, direkt über Papas Kopf. Hui! Papa duckte sich ganz schnell. Diesmal kein Bonk! sagte Papa stolz.', 700]},
+
+ /* 4 – hungry pirates: Papa's tummy rumbles. Ehfje writes "Liebe Mama, die Piraten haben Hunger!" and folds a paper plane – flick it
+    over the railing (flick); down in the garden Mama calls "Ahoi, ihr Piraten!" */
+ {set:'bhsoben', dark:0, u:[6,84,11], ef:[30,74,30,'st'], papa:[46,75,27], pasit:1,
+  p:[['flieger','BHSFLIEGER',38,67,6,'bhsfl']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn'},
+  enter(){ const F=TB.els.flieger; F.style.opacity=0;
+    onPh('knurrte',()=>{ const P=TB.els.papa, [x,y]=relEl(P,[.5,.6]); bubble('grrr!',x,y,3.4,'#ffe8c8'); bhsTone(x,90,70,500,.08,'sawtooth'); mood('papa','oh'); famArm('papa','hug'); });
+    talk('papa','Ich habe Hunger','sagte Papa'); onPh('Ich habe Hunger',()=>{ famArm('papa','dn'); mood('papa','smile'); });
+    onPh('eine Idee',()=>{ mood('hexe','oh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,0]),10,10); chime([1047,1319,1568]); });
+    onPh('malte',()=>{ efArm('fwd'); mood('hexe','happy'); }); onPh('faltete',()=>{ const F=TB.els.flieger; F.style.transition='opacity .4s'; F.style.opacity=1; sqs(F); glitterBurst(...ctr(F),8,8); bhsKlapp(ctr(F)[0]); }); },
+  ready(){ efReady(); TB.els.flieger.style.opacity=1; efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'flick',id:'flieger',n:1,wait:1600,w:'FLIEGER'},
+  h:'Leg den Finger auf den Flieger und wisch schnell nach oben!',
+  s:'Nach dem Spielen knurrte Papas Bauch. Grrr! Ich habe Hunger, sagte Papa. Da hatte Ehfje eine Idee. Sie malte auf ein Blatt Papier: Liebe Mama, die Piraten haben Hunger! Dann faltete sie einen Papierflieger. Wirf den Flieger zu Mama! Wisch mit dem Finger schnell nach oben!',
+  flicked(k,mx,my,ux,uy){ const F=TB.els.flieger; bhsWusch(mx); efArm('up'); mood('hexe','laugh'); kiPath(F,[[52,36],[70,30],[88,46],[100,64],[112,80]],2600); trail(F,2400);
+    try{ F.querySelector('svg').animate([{rotate:'-20deg'},{rotate:'0deg'},{rotate:'18deg'},{rotate:'30deg'}],{duration:2600,fill:'forwards'}); }catch(e){} },
+  done(){ mood('papa','laugh'); },
+  d:[()=>{ onPh('segelte',()=>{ efArm('dn'); },'d1'); onPh('Und unten',()=>{ mood('hexe','oh'); mood('papa','oh'); },'d1');
+       onPh('Ahoi, ihr',()=>{ const [x,y]=wpx(90,86); bubble('Ahoi!',x,y,4.4,'#d8fff6'); chime([659,880]); mood('hexe','laugh'); mood('papa','laugh'); },'d1');
+       onPh('etwas hoch',()=>{ efArm('up'); uniHop(); },'d1'); },
+     'Der Flieger segelte über das Geländer, hinunter in den Garten. Und unten rief Mama: Ahoi, ihr Piraten! Ich schicke euch etwas hoch!', 700]},
+
+ /* 5 – the basket on the rope: pull the rope down three times (pull, w-lines "Hau ruck!"), the basket comes up with biscuits and juice
+    – and it wobbles: Socke jumps out. "Ein blinder Passagier!" */
+ {set:'bhsoben', dark:0, u:[6,84,11], ef:[30,74,30,'st'], papa:[46,75,27], pasit:1, korb:1, sk:[64,86,9], skHide:1,
+  p:[['rolle','BHSROLLE',86,53,12,'bhsrolle']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',skm:'smile'},
+  enter(){ bhsKorbStep(0,0);
+    onPh('ein Seil',()=>{ const R=TB.els.rolle; sqs(R); glitterBurst(...ctr(R),10,10); bhsQuietsch(ctr(R)[0],0); });
+    onPh('Unten legte',()=>{ mood('hexe','oh'); }); onPh('hochziehen',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pull',id:'rolle',n:3,len:16,w:'KORB'},
+  x:[['w2','Hau ruck!'],['w3','Noch einmal: Hau ruck!']],
+  h:'Fass den Griff am Seil an und zieh ihn nach unten!',
+  s:'Am Ast hing ein Seil mit einem Korb. Unten legte Mama etwas hinein. Jetzt musste Ehfje den Korb hochziehen. Zieh am Seil nach unten!',
+  pullStep(k){ bhsKorbStep(k,900); bhsQuietsch(ctr(TB.els.rolle)[0],k); efArm(k%2?'up':'fwd'); mood('hexe',k===3?'laugh':'happy'); if(k===2) mood('papa','oh'); if(k===3){ mood('papa','laugh'); famArm('papa','up'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); famArm('papa','dn'); },
+  d:[()=>{ onPh('Da war der Korb',()=>{ bhsKorbRein(); },'d1');
+       onPh('ganz schön schwer',()=>{ mood('hexe','oh'); },'d1');
+       onPh('Kekse und',()=>{ const K=TB.els.korb2; if(K) glitterBurst(...relEl(K,[.5,.3]),14,14); chime([988,1175,1318]); mood('hexe','laugh'); mood('papa','happy'); },'d1');
+       onPh('wackelte',()=>{ const K=TB.els.korb2; if(K) wiggle(K); mood('hexe','oh'); mood('papa','oh'); },'d1');
+       onPh('Miau',()=>{ bhsSockeRaus(); },'d1'); },
+     'Da war der Korb! Er war ganz schön schwer. Ehfje guckte hinein: Kekse und Apfelsaft! Doch dann wackelte der Korb. Miau! Socke sprang heraus.',
+     ()=>{ talk('papa','Na so was','lachte Papa','d2'); onPh('Na so was',()=>{ mood('papa','laugh'); famArm('papa','up'); },'d2');
+       onPh('blinder Passagier',()=>{ famArm('papa','dn'); mood('hexe','laugh'); hearts(...relEl(TB.els.socke,[.5,0]),2); },'d2');
+       onPh('aßen alle',()=>{ const S=TB.els.socke; famHop(S,46,80,800,10); mood('papa','happy'); },'d2'); onPh('Schoß',()=>{ mood('socke','happy'); sqs(TB.els.socke); },'d2'); },
+     'Na so was, lachte Papa. Ein blinder Passagier! Dann aßen alle zusammen Kekse. Und Socke kuschelte sich auf Papas Schoß.', 700]},
+
+ /* 6 – dusk: it is getting dark in the treehouse. Her spell: hold the lantern (hold) until it shines; fireflies dance around the
+    treehouse. Papa tells a story about a pirate who loves biscuits – and his eyes get smaller and smaller */
+ {set:'bhsabend', dark:.35, u:[6,84,11], ef:[24,74,30,'st'], papa:[46,75,27], pasit:1, sk:[46,80,9], lat:[34,43,14],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',skm:'sleepy',lat:0},
+  enter(){ bhsKorbDeck();
+    onPh('Abend',()=>{ mood('hexe','oh'); }); onPh('dunkel',()=>{ mood('papa','oh'); });
+    onPh('Kribbel',()=>{ efSpell(16); efArm('up'); mood('hexe','laugh'); }); onPh('hell und fein',()=>{ const L=TB.els.laterne; sqs(L); glitterBurst(...ctr(L),10,10); });
+    onPh('Halte',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'hold',id:'laterne',ms:2200,grow:.08,pc:'rgba(255,220,120,.85)',w:'LATERNE'},
+  h:'Leg den Finger auf die Laterne und halte ihn dort, bis sie leuchtet!',
+  s:'So spielten sie den ganzen Nachmittag. Langsam wurde es Abend, und im Baumhaus wurde es dunkel. Da zauberte Ehfje: Kribbel, krabbel, Funkelschein – Laterne, leuchte hell und fein! Halte den Finger auf die Laterne!',
+  done(){ TST.lat=1; bhsLicht(1); FX.darkT=.22; mood('hexe','laugh'); efArm('up'); mood('papa','happy'); },
+  d:[()=>{ onPh('leuchtete',()=>{ const L=TB.els.laterne; glitterBurst(...ctr(L),16,16); },'d1');
+       onPh('Glühwürmchen',()=>{ bhsGluehw(14); chime([1568,1760,2093]); },'d1');
+       talk('papa','Ooh','staunte Papa','d1'); onPh('Ooh',()=>{ mood('papa','oh'); mood('hexe','laugh'); bhsGluehw(8); },'d1'); },
+     'Die Laterne leuchtete warm und hell. Und dann kamen kleine Glühwürmchen und tanzten um das Baumhaus. Ooh! staunte Papa.',
+     ()=>{ onPh('erzählte',()=>{ mood('papa','happy'); famArm('papa','up'); mood('hexe','smile'); efArm('dn'); },'d2');
+       onPh('immer langsamer',()=>{ famArm('papa','dn'); mood('papa','yawn'); },'d2'); onPh('immer kleiner',()=>{ mood('papa','sleepy'); },'d2'); },
+     'Papa erzählte eine Geschichte von einem Piraten, der Kekse liebte. Aber die Geschichte wurde immer langsamer, und Papas Augen wurden immer kleiner.', 900]},
+
+ /* 7 – night: Papa has fallen asleep over his own story – chrrr! Tickle him awake (kitzeln). Mama calls from below and comes up the
+    ladder: "Wie heißt das Passwort?" – "Ehfje ist die Allerbeste!" – "Woher weißt du das?" – "Das weiß doch jeder." Everybody climbs
+    down – Papa stands up: Bonk! Aua! (the running gag) */
+ {set:'bhsnacht', dark:.4, u:[6,84,11], ef:[24,74,30,'st'], papa:[46,75,27], pasit:1, sk:[46,80,9], lat:[34,43,14], luke:'mama',
+  st:{efm:'happy',efa:'dn',pam:'sleepy',paa:'dn',mam:'smile',skm:'sleepy',lat:1},
+  enter(){ bhsKorbDeck(); bLater(()=>bhsGluehw(8),800);
+    onPh('Chrrr',()=>bhsZzz()); onPh('eingeschlafen',()=>{ mood('hexe','oh'); }); onPh('eigenen',()=>bhsZzz());
+    onPh('kicherte',()=>{ mood('hexe','laugh'); efArm('up'); }); onPh('Kitzel',()=>{ efArm('fwd'); mood('hexe','grin'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','grin'); mood('papa','sleepy'); TB.bhsZ=setInterval(()=>{ if(TB&&TB.sc&&TB.sc.set==='bhsnacht'&&TB.live&&!TB.kz.k) bhsZzz(); },3200); taleT.push(TB.bhsZ); },
+  a:{t:'kitzeln',id:'papa',n:5,pad:4,w:'PAPA'},
+  h:'Fahr mit dem Finger schnell hin und her über Papas Bauch!',
+  s:'Chrrr! machte Papa. Er war eingeschlafen, mitten in seiner eigenen Geschichte! Ehfje kicherte. Kitzel Papa wach! Fahr mit dem Finger schnell hin und her über Papas Bauch!',
+  giggle(k){ mood('papa',k<2?'oh':'laugh'); famArm('papa',k%2?'up':'hug'); mood('hexe',k%2?'laugh':'grin'); if(k===2){ const S=TB.els.socke; mood('socke','oh'); famHop(S,36,89,700,12,()=>bubble('miau!',...relEl(S,[.5,0]),3.2,'#e0e0f0')); } },
+  done(){ mood('papa','laugh'); famArm('papa','up'); mood('hexe','laugh'); efArm('up'); clearInterval(TB.bhsZ); },
+  d:[()=>{ talk('papa','Hilfe','Da hörten','d1'); onPh('Hilfe',()=>{ famArm('papa','hug'); mood('papa','laugh'); },'d1');
+       onPh('Da hörten',()=>{ famArm('papa','dn'); mood('hexe','oh'); mood('papa','oh'); },'d1');
+       onPh('Abendessen',()=>{ const [x,y]=relEl(TB.lbx,[.5,.85]); bubble('Abendessen!',x,y,4,'#d8fff6'); chime([659,880]); },'d1'); },
+     'Papa wachte auf und lachte. Hilfe, ein Kitzelmonster! Da hörten sie Mama von unten: Abendessen! Darf ich auch hochkommen?',
+     ()=>{ talk('hexe','Wie heißt','rief Ehfje','d2'); onPh('Wie heißt',()=>{ efArm('fwd'); mood('hexe','grin'); },'d2');
+       onPh('Mamas Kopf',()=>{ bhsLuke('mama',1,900); bhsKlapp(ctr(TB.lbx)[0]); },'d2');
+       talk('mama','Ehfje ist','sagte Mama','d2'); onPh('Ehfje ist',()=>{ mood('mama','happy'); famArm('mama','up'); },'d2');
+       onPh('Richtig',()=>{ famArm('mama','dn'); mood('hexe','laugh'); efArm('up'); uniHop(); },'d2');
+       talk('papa','Woher','Mama zwinkerte','d2'); onPh('Woher',()=>{ mood('papa','oh'); },'d2');
+       talk('mama','Das weiß','Dann','d2'); onPh('Das weiß',()=>{ mood('mama','laugh'); mood('papa','laugh'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2'); },
+     'Wie heißt das Passwort? rief Ehfje. Da guckte Mamas Kopf durch die Luke. Ehfje ist die Allerbeste! sagte Mama. Richtig! Papa staunte: Woher weißt du das? Mama zwinkerte. Das weiß doch jeder.',
+     ()=>{ onPh('hinunterklettern',()=>{ bhsLuke('mama',0,900); efArm('dn'); },'d3');
+       onPh('Aber Papa',()=>{ const P=TB.els.papa; P.classList.remove('splcross'); kiPath(P,[[61,72]],700); },'d3');
+       onPh('Bonk',()=>{ bhsBonkAn('papa'); TB.els.papa.classList.add('snwduck'); famArm('papa','hug'); },'d3');
+       talk('papa','Aua','Ehfje lachte','d3'); onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); efArm('up'); famArm('papa','dn'); mood('papa','laugh'); },'d3');
+       onPh('Morgen',()=>{ bhsGluehw(12); hearts(...relEl(TB.els.hexe,[.5,.1]),3); uniHop(); },'d3'); },
+     'Dann wollten alle hinunterklettern. Aber Papa stand ein bisschen zu schnell auf. Bonk! Aua! Ehfje lachte: Morgen spielen wir wieder im Baumhaus!', 1800]}
+ ]};
+
+/* the basket on its rope: step 0 = still far down (hidden), 3 = up at the railing */
+function bhsKorbStep(k,ms){ const C=TB&&TB.els.korb; if(!C) return; C.style.transition=ms?`top ${ms/1000}s cubic-bezier(.3,1.3,.5,1)`:'none'; C.style.top=[118,82,52,24][k]+'%'; }
+/* the basket comes onto the deck (scene 5 end) */
+function bhsKorbRein(){ const C=TB.els.korb, K=TB.els.kb; if(!C) return; const [x,y]=ctr(C); C.remove(); if(K) K.remove();
+  const N=el('div','tp2 bhskorb2',bhsKorbSVG()); TB.act.appendChild(N); TB.els.korb2=N; putAt(N,x,y); kiPath(N,[[70,64],[40,66],[16,90]],1800,()=>{ sqs(N); bhsKlapp(ctr(N)[0]); });
+  if(TB.els.socke) TB.act.insertBefore(TB.els.socke,N); }
+/* the basket already stands on the deck (scenes 6, 7) */
+function bhsKorbDeck(){ const N=el('div','tp2 bhskorb2 leer',bhsKorbSVG()); N.style.left='16%'; N.style.top='90%'; TB.act.insertBefore(N,TB.els.hexe||null); TB.els.korb2=N; }
+/*<BAUMHAUS*/
 
 
 
@@ -25870,7 +26262,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -25883,7 +26275,7 @@ const KAPITEL=[
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
- {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -26202,6 +26594,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2 chr famdog lie" data-mood="happy" style="left:84%;top:88%;width:24%"><div class="bb">${borisSVG()}</div></div>`+
     [[14,12,3],[40,8,2.4],[88,20,2.6],[8,40,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<WBMART*/
+  if(id==='baumhaus') return `<div class="bhsartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#6ab4ee 0%,#a8d8f6 50%,#9ad874 74%,#4e9646 100%)"></div>`+
+    `<div class="tp2 bhsbaum" style="left:58%;top:50%;width:70%">${bhsBaumSVG(1)}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:45%;top:39%;width:17%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr famp fampa" data-mood="laugh" data-arm="up" style="left:84%;top:72%;width:22%"><div class="bb">${papaSVG()}</div></div>`+
+    `<div class="tp2 chr famdog lie" data-mood="happy" style="left:20%;top:90%;width:20%"><div class="bb">${borisSVG()}</div></div>`+
+    [[12,12,3],[30,6,2.4],[88,14,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<BHSART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -26495,6 +26893,8 @@ regTale2(HFR2);
 regTale2(JNK2);
 /* Ehfje und der Weihronte-Baum: after Janneke, so the older lines keep their order in voice/clips.tsv */
 regTale2(WBM2);
+/* Ehfje und Papa im Baumhaus: after the Weihronte-Baum, so the older lines keep their order in voice/clips.tsv */
+regTale2(BHS2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
