@@ -25753,11 +25753,11 @@ const WBM2={id:'weihbaum', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der W
     onPh('drüber springen',()=>{ const S=TB.els.socke; famHop(S,72,89,900,18,()=>{ mood('socke','happy'); bubble('miau!',...relEl(S,[.5,0]),3.2,'#e0e0f0'); }); });
     talk('hexe','Ups','Tipp auf'); onPh('Ups',()=>{ mood('hexe','laugh'); efArm('fwd'); }); },
   ready(){ efReady(); const T=TB.els.baum; T.classList.remove('krumm'); wbmSize(.14,300); const S=TB.els.socke; S.getAnimations().forEach(q=>q.cancel()); S.style.left='72%'; efArm('fwd'); mood('hexe','happy'); },
-  a:{t:'pat',id:'baum',at:[.5,.93],n:3,wait:1500,w:'BAUM'},
+  a:{t:'pat',id:'baum',at:[.5,.93],n:3,wait:2400,w:'BAUM'},
   x:[['w1','Noch ein bisschen!'],['w2','Noch ein bisschen mehr!'],['w3','Stopp! Genau richtig!']],
   h:'Tipp auf den kleinen Baum, dann wird er größer!',
   s:'Zu Hause stellte Papa den Baum ins Wohnzimmer. Aber oh nein! Der Baum war viel zu groß. Die Spitze stieß oben an die Decke und war ganz krumm. Kein Problem, sagte Ehfje: Kribbel, krabbel, Tannenbaum – werde kleiner, ich glaub es kaum! Schwupp! Da war der Baum auf einmal winzig klein. So klein, dass Socke drüber springen konnte. Ups! Tipp auf den Baum, dann wächst er wieder!',
-  patStep(k){ const T=TB.els.baum, s=[.14,.42,.72,1][k]; wbmSize(s,900); wbmWachs(ctr(T)[0],k); glitterBurst(...relEl(T,[.5,1-s*.5]),12,14); efSpell(8); efArm('up'); mood('hexe',k===3?'laugh':'happy');
+  patStep(k){ if(k===3&&!TB.pAuto) say(TB.n('w3')); const T=TB.els.baum, s=[.14,.42,.72,1][k]; wbmSize(s,900); wbmWachs(ctr(T)[0],k); glitterBurst(...relEl(T,[.5,1-s*.5]),12,14); efSpell(8); efArm('up'); mood('hexe',k===3?'laugh':'happy');
     TB.sc.a.at=[.5,Math.max(.5,1-s*.5)]; if(k===3) mood('papa','laugh'); },
   done(){ wbmSize(1,700); mood('hexe','laugh'); efArm('up'); mood('papa','happy'); },
   d:[()=>{ onPh('genau richtig',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.4]),26,26); chime([784,988,1175,1568]); uniHop(); },'d1');
@@ -25823,11 +25823,11 @@ const WBM2={id:'weihbaum', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der W
     onPh('schon dunkel',()=>{ mood('mama','oh'); });
     talk('hexe','Jetzt zaubern','sagte Ehfje'); onPh('Jetzt zaubern',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(8); }); onPh('bis drei',()=>{ efArm('fwd'); }); },
   ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
-  a:{t:'pat',id:'baum',at:[.5,.5],n:3,wait:900,w:'LICHT'},
+  a:{t:'pat',id:'baum',at:[.5,.5],n:3,wait:1300,w:'LICHT'},
   x:[['w1','Eins!'],['w2','Zwei!'],['w3','Drei!']],
   h:'Tipp dreimal auf den Baum und zähl mit: eins, zwei, drei!',
   s:'Am Abend kamen alle ins Wohnzimmer: Mama, Papa mit der kleinen Janneke, Boris und Socke. Draußen war es schon dunkel. Jetzt zaubern wir die Lichter an, sagte Ehfje. Wir zählen bis drei. Tipp dreimal auf den Baum!',
-  patStep(k,x,y){ wbmLichter(k-1); wbmGlow(.15+k*.25); efSpell(6); bubble(['eins!','zwei!','drei!'][k-1],x,y-vu()*6,3.6,'#fff6c8'); mood('hexe',k%2?'laugh':'happy'); },
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); wbmLichter(k-1); wbmGlow(.15+k*.25); efSpell(6); bubble(['eins!','zwei!','drei!'][k-1],x,y-vu()*6,3.6,'#fff6c8'); mood('hexe',k%2?'laugh':'happy'); },
   done(){ const T=TB.els.baum; T.classList.add('lights'); wbmGlow(1); FX.darkT=.36; glitterBurst(...relEl(T,[.5,.4]),30,30); chime([1318,1568,2093]); mood('hexe','laugh'); efArm('up'); },
   d:[()=>{ onPh('leuchteten alle',()=>{ const T=TB.els.baum; for(let i=0;i<6;i++) bLater(()=>glitterBurst(...relEl(T,[.2+Math.random()*.6,.15+Math.random()*.7]),6,10),i*160); },'d1');
        onPh('Stern strahlte',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.02]),20,20); chime([1568,2093]); },'d1');
