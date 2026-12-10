@@ -2705,6 +2705,18 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.gskkorb{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.22))}
 .tp2.gskwo{filter:hue-rotate(50deg) saturate(1.3) drop-shadow(0 0 2vh rgba(255,245,210,.45))}
 /*<GSKCSS*/
+/*VGLCSS>*/
+.vglbaum svg,.vglbowl svg,.vgltue svg,.vglhecke svg,.vglkn svg,.vglmz svg{display:block;width:100%;overflow:visible}
+.tp2.vglbaum{filter:drop-shadow(0 .8vh 1vh rgba(40,70,110,.2))} .tp2.vglhecke{filter:drop-shadow(0 .6vh .8vh rgba(40,70,110,.22))}
+.tp2.vglbowl,.tp2.vgltue{filter:drop-shadow(0 .8vh 1vh rgba(0,0,0,.25))}
+.vglbowl .vglkorn{transform-box:view-box;transform-origin:100px 54px;transform:scale(calc(.3 + var(--lv,0)*.7),var(--lv,0));opacity:calc(var(--lv,0)*5);transition:opacity .6s}
+.vglbowl.fett .vglkorn{opacity:0} .vglbowl .vglfett{opacity:0;transition:opacity .8s} .vglbowl.fett .vglfett{opacity:1}
+.vglbowl .ring2.flat{top:32%}
+.tp2.kgl.vglkn{filter:drop-shadow(0 .5vh .5vh rgba(0,0,0,.25))}
+.tp2.vglmz{filter:none;z-index:3}
+.vglv.vglplu>.bb{scale:1.12 1.06} .vglv>.bb{transition:scale .5s}
+.vglv.vglfl .wg{transform-box:view-box;transform-origin:46px 50px;animation:vglflap .16s ease-in-out infinite} @keyframes vglflap{50%{transform:rotate(-38deg) scaleY(1.2)}}
+/*<VGLCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -26569,6 +26581,380 @@ const GSK2={id:'geschenk', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das G
      'Mama lachte. Jetzt hat sie dich immer bei sich. Ehfje wurde ganz warm im Bauch. Schenken ist ja genauso schön wie Geschenke kriegen! Und wenn die Glöckchen nicht abgefallen sind, dann bimmelt Jannekes Puppe noch heute.', 1800]}
  ]};
 /*<GESCHENK*/
+/*WINTERVOEGEL>*/
+/* ================= Ehfje und die Wintervögel: on a cold snowy morning three little birds sit puffed up in the bare tree – a great
+   tit, a robin and a cheeky sparrow (tapall seq: Papa names them). In winter they find hardly any food. "Ich zaubere Futter!" – "Echtes
+   Futter ist besser." In the kitchen Ehfje pours seeds into the bowl (pour; Socke sniffs and sneezes), stirs them with the soft fat
+   (stir; no bread – bread is not good for birds), forms three balls (pat); out in the garden she hangs them on the tree (hang). No bird
+   comes – they are shy: hide behind the hedge and keep very still (hold) – and they come. In the afternoon she counts four birds at the
+   balls (tapall: great tit, blue tit, robin, blackbird) – and the fifth sits on Papa's bobble hat.
+   Running gag (rule of three): the sparrow Pips thinks Papa's red bobble is a fat ball and pecks at it (1, 5, 7); at the end Ehfje
+   makes Pips his very own little ball. All classes and helpers start with "vgl" (checked: unused before). Cast = FAM2.cast (garden in
+   the snow, the kitchen of the Kekse tale). Sounds vgl… only play in this tale (vglLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* a little bird in the style of the robin (viewBox 100×92, same eye/beak classes so the .rkh moods work).
+   kind: meise (great tit), blau (blue tit), rot (robin), spatz (house sparrow), amsel (blackbird) */
+const VGLV={
+  meise:{bk:'#8aa85a',bs:'#4e6430',br:'#ffd84a',bl:'#fff6c8',hd:'#1e1e26',ck:'#ffffff',wg:'#6a7e8a',tl:'#4e5a66',strip:1},
+  blau:{bk:'#8ab46a',bs:'#4e6a3a',br:'#ffe05a',bl:'#fff6c8',hd:'#3a8ae0',ck:'#ffffff',wg:'#3a7ad0',tl:'#2e62b0',eyestripe:1},
+  rot:{bk:'#8a6444',bs:'#4e3826',br:'#ff8a3c',bl:'#fff3e2',hd:'#8a6444',ck:'#ff8a3c',wg:'#6e4e34',tl:'#7a563a'},
+  spatz:{bk:'#9a6a3a',bs:'#5a3a1e',br:'#cfc2ae',bl:'#efe6d8',hd:'#8c8c96',ck:'#e8e0d2',wg:'#7a4e26',tl:'#6a4422',bib:1},
+  amsel:{bk:'#2a2a30',bs:'#121216',br:'#2a2a30',bl:'#3a3a42',hd:'#2a2a30',ck:'#2a2a30',wg:'#1e1e24',tl:'#1a1a20',beak:'#ffa020',ring:'#ffc030'}
+};
+function vglVogelSVG(kind){ const c=VGLV[kind]||VGLV.meise, E='#1e1612', bk=c.beak||'#3a2a1c', S=c.bs;
+  return `<svg viewBox="0 0 100 92" style="overflow:visible">
+  <g class="tl"><path d="M26 50 Q10 44 2 30 Q14 32 22 38 Q16 26 18 18 Q28 32 34 44Z" fill="${c.tl}" stroke="${S}" stroke-width="2.6" stroke-linejoin="round"/></g>
+  <g stroke="#6a4a30" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M44 74 L41 88 M36 88 H46 M56 74 L58 88 M53 88 H63"/></g>
+  <ellipse cx="50" cy="54" rx="29" ry="23" fill="${c.bk}" stroke="${S}" stroke-width="3"/>
+  <path d="M58 30 Q84 26 86 42 Q88 58 74 70 Q60 78 44 72 Q58 56 58 38Z" fill="${c.br}" stroke="${S}" stroke-width="1.6" stroke-opacity=".5"/>
+  <ellipse cx="54" cy="70" rx="15" ry="7" fill="${c.bl}"/>
+  ${c.strip?`<path d="M74 44 Q72 58 62 72" fill="none" stroke="#1e1e26" stroke-width="5" stroke-linecap="round"/>`:''}
+  <circle cx="68" cy="32" r="18" fill="${c.hd}" stroke="${S}" stroke-width="3"/>
+  ${kind==='rot'?`<path d="M66 24 Q84 20 86 38 Q84 46 74 50 Q64 50 62 40 Q60 30 66 24Z" fill="${c.ck}"/>`:''}
+  ${kind==='meise'||kind==='blau'?`<path d="M64 34 Q74 30 84 36 Q84 46 74 48 Q64 46 64 34Z" fill="${c.ck}"/>`:''}
+  ${c.eyestripe?`<path d="M58 28 Q72 24 86 30" fill="none" stroke="#1e2a5a" stroke-width="3" stroke-linecap="round"/>`:''}
+  ${kind==='spatz'?`<path d="M62 36 Q74 34 84 38 Q84 46 76 48 Q66 48 62 36Z" fill="${c.ck}"/><path d="M60 20 Q70 14 82 22 Q74 22 66 28Z" fill="#7a4e26"/>`:''}
+  ${c.bib?`<path d="M74 44 Q80 50 76 60 Q70 56 70 48Z" fill="#2a1e16"/>`:''}
+  <g class="wg"><path d="M30 46 Q44 34 62 46 Q58 64 40 66 Q28 62 30 46Z" fill="${c.wg}" stroke="${S}" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 52 Q46 48 56 52 M36 58 Q46 55 54 58" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/></g>
+  <g class="bk bk-c"><path d="M84 31 L96 34 L84 38Z" fill="${bk}" stroke="${bk}" stroke-width="1.4" stroke-linejoin="round"/></g>
+  <g class="bk bk-o"><path d="M84 30 L96 28 L85 34Z" fill="${bk}" stroke="${bk}" stroke-width="1.4" stroke-linejoin="round"/><path class="lb" d="M85 35 L95 40 L84 39Z" fill="${bk}" stroke="${bk}" stroke-width="1.4" stroke-linejoin="round"/></g>
+  <g class="blush"><ellipse cx="78" cy="44" rx="4" ry="2.4" fill="#ff5a7a" opacity=".55"/></g>
+  ${c.ring?`<circle cx="75" cy="29" r="5" fill="none" stroke="${c.ring}" stroke-width="2"/>`:''}
+  <g class="ey ey-o"><circle cx="75" cy="29" r="3.6" fill="${E}"/><circle cx="76.2" cy="27.8" r="1.3" fill="#fff"/></g>
+  <path class="ey ey-j" d="M71 30 q4 -5 8 0" fill="none" stroke="${c.ring?'#fff':E}" stroke-width="2.4" stroke-linecap="round"/></svg>`; }
+
+/* the bare winter tree with snow on its branches (viewBox 200×260); the fat balls hang at VGLHOOK, the birds sit at VGLSITZ */
+const VGLHOOK=[[.24,.4],[.5,.3],[.77,.42]];
+function vglBaumSVG(){ const T='#7a5434', TD='#4a321e';
+  const ast=(d,w)=>`<path d="${d}" fill="none" stroke="${TD}" stroke-width="${w+3}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${T}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const sn=(d)=>`<path d="${d}" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 200 260" style="overflow:visible">
+  <ellipse cx="100" cy="254" rx="54" ry="7" fill="rgba(90,120,160,.22)"/>
+  <path d="M86 256 Q92 200 90 150 Q88 120 96 96 L106 96 Q114 124 112 150 Q110 200 118 256Z" fill="${T}" stroke="${TD}" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M96 140 Q100 170 98 220" fill="none" stroke="${TD}" stroke-width="2" opacity=".5"/>
+  ${ast('M96 130 Q70 116 48 104 Q34 98 22 98',9)}${ast('M60 110 Q54 94 56 80',5)}${ast('M104 104 Q102 70 100 40 Q100 28 104 18',10)}${ast('M100 62 Q84 50 74 36',5)}
+  ${ast('M110 120 Q136 112 156 104 Q170 98 182 100',9)}${ast('M140 112 Q148 96 146 82',5)}${ast('M102 84 Q120 70 132 56',5)}
+  ${sn('M30 95 Q42 96 52 101')}${sn('M86 58 Q78 48 74 40')}${sn('M98 36 Q100 28 104 20')}${sn('M150 101 Q164 96 178 97')}${sn('M118 66 Q126 60 130 55')}
+  <g fill="#ffffff"><ellipse cx="100" cy="97" rx="14" ry="4"/><ellipse cx="22" cy="96" rx="7" ry="3"/><ellipse cx="182" cy="98" rx="7" ry="3"/><ellipse cx="56" cy="79" rx="4" ry="2.4"/><ellipse cx="146" cy="81" rx="4" ry="2.4"/></g>
+  <g fill="#c8102e" stroke="#7a0a1a" stroke-width="1"><circle cx="38" cy="104" r="2.6"/><circle cx="43" cy="106" r="2.4"/><circle cx="164" cy="104" r="2.6"/></g></svg>`; }
+
+/* a fat ball for the birds: seeds in fat, with a little string loop on top (viewBox 60×80) */
+function vglKnoedelSVG(){ const id='vgk'+(++LANC), r=seeded(7301); let s='';
+  for(let i=0;i<22;i++){ const a=r()*6.28, d=r()*17, x=30+Math.cos(a)*d, y=52+Math.sin(a)*d*.95; s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(1.6+r()*1.6).toFixed(1)}" ry="${(1+r()).toFixed(1)}" fill="${['#5a3a1e','#f4e6c0','#c8964a','#2a2a2a'][i%4]}" transform="rotate(${(r()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }
+  return `<svg viewBox="0 0 60 80" style="overflow:visible"><defs><radialGradient id="${id}" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff2c8"/><stop offset=".6" stop-color="#e8c87a"/><stop offset="1" stop-color="#b8904a"/></radialGradient></defs>
+  <path d="M30 33 Q16 12 30 2 Q44 12 30 33" fill="none" stroke="#c8344a" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="30" cy="52" r="22" fill="url(#${id})" stroke="#8a6430" stroke-width="2.4"/>${s}
+  <path d="M18 42 Q24 34 34 34" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".7"/></svg>`; }
+
+/* the paper bag with seeds (pour from its open top-left corner). viewBox 0 0 120 160 */
+function vglTueteSVG(){ return `<svg viewBox="0 0 120 160" style="overflow:visible">
+  <path d="M14 30 L106 30 L112 150 Q60 158 8 150Z" fill="#d8b47a" stroke="#8a6436" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M14 30 L22 14 L98 14 L106 30" fill="#c8a066" stroke="#8a6436" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#5a3a1e"><ellipse cx="34" cy="22" rx="4" ry="2.4"/><ellipse cx="50" cy="20" rx="3" ry="2"/><ellipse cx="70" cy="22" rx="4" ry="2.4"/><ellipse cx="86" cy="20" rx="3" ry="2"/></g>
+  <circle cx="60" cy="86" r="30" fill="#fff6dc" stroke="#8a6436" stroke-width="2"/>
+  <g transform="translate(60 86)">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse cx="0" cy="-16" rx="5" ry="9" fill="#ffd23f" stroke="#c89a1a" stroke-width="1.4" transform="rotate(${a})"/>`).join('')}<circle r="10" fill="#6a4422"/></g>
+  <path d="M30 134 Q60 140 92 134" fill="none" stroke="#8a6436" stroke-width="2" stroke-dasharray="4 4"/></svg>`; }
+
+/* the mixing bowl: seeds rise with --lv (pour), turn into a glossy fat mix with .fett, .swirl turns while stirring. viewBox 200×140 */
+function vglSchuesselSVG(){ const id='vgs'+(++LANC), r=seeded(7303); let k='';
+  for(let i=0;i<34;i++){ const x=36+r()*128, y=26+r()*26; k+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(2+r()*2).toFixed(1)}" ry="${(1.2+r()).toFixed(1)}" fill="${['#5a3a1e','#f4e6c0','#c8964a','#2a2a2a','#e8d0a0'][i%5]}" transform="rotate(${(r()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }
+  return `<svg viewBox="0 0 200 140" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a46a"/><stop offset="1" stop-color="#c8643a"/></linearGradient></defs>
+  <ellipse cx="100" cy="136" rx="70" ry="5" fill="rgba(0,0,0,.18)"/>
+  <ellipse cx="100" cy="44" rx="92" ry="22" fill="#fbe8d8" stroke="#8a3a1e" stroke-width="4"/>
+  <g class="vglkorn"><path d="M30 50 Q50 18 100 14 Q150 18 170 50 Q100 62 30 50Z" fill="#d8b47a" stroke="#a8844a" stroke-width="2"/>${k}</g>
+  <g class="vglfett"><ellipse cx="100" cy="44" rx="80" ry="17" fill="#e8c87a" stroke="#b8904a" stroke-width="2"/>
+   <g transform="translate(100 44) scale(1 .22)"><g class="swirl"><path d="M0 0 C10 -12 26 -2 24 14 C22 36 -12 40 -28 20 C-46 0 -30 -34 4 -40 C42 -44 62 -12 52 22" fill="none" stroke="#fff2c8" stroke-width="7" stroke-linecap="round"/>
+   ${[[20,-30],[-30,10],[40,20],[-10,30],[0,-10],[-40,-20]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="10" fill="${['#5a3a1e','#2a2a2a','#c8964a'][i%3]}"/>`).join('')}</g></g></g>
+  <path d="M8 44 Q12 130 100 132 Q188 130 192 44 Q150 70 100 68 Q50 70 8 44Z" fill="url(#${id})" stroke="#8a3a1e" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#fff" opacity=".8">${[[40,84],[74,102],[110,108],[146,98],[170,78]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -6 L1.8 -1.8 L6 0 L1.8 1.8 L0 6 L-1.8 1.8 L-6 0 L-1.8 -1.8Z"/>`).join('')}</g>
+  <path d="M26 66 Q40 100 76 116" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/></svg>`; }
+
+/* the snowy hedge to hide behind (viewBox 300×140) */
+function vglHeckeSVG(){ const r=seeded(7307); let b='';
+  for(let i=0;i<14;i++){ const x=20+i*20+r()*6, y=60+r()*30, rr=26+r()*12; b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="${i%2?'#3e7a4a':'#4e8a56'}" stroke="#2a5a34" stroke-width="2.4"/>`; }
+  let s=''; for(let i=0;i<9;i++){ const x=24+i*32+r()*8, y=40+r()*16; s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(16+r()*8).toFixed(1)}" ry="${(6+r()*3).toFixed(1)}" fill="#ffffff"/>`; }
+  return `<svg viewBox="0 0 300 140" style="overflow:visible"><rect x="6" y="80" width="288" height="60" rx="8" fill="#2e6a3c"/>${b}${s}
+  <g fill="#c8102e">${[[60,90],[140,100],[226,92],[180,118]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
+  <path d="M0 136 Q150 126 300 136 L300 142 L0 142Z" fill="#ffffff"/></svg>`; }
+
+/* Papa's red bobble hat (on his head, like the snow lump of the Schnee tale). viewBox 0 0 60 50 */
+function vglMuetzeSVG(){ return `<svg viewBox="0 0 60 50" style="overflow:visible">
+  <path d="M6 42 Q4 14 30 12 Q56 14 54 42Z" fill="#d8344a" stroke="#8a1a2a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M14 20 V40 M22 15 V40 M30 13 V40 M38 15 V40 M46 20 V40" stroke="#b02238" stroke-width="2"/>
+  <rect x="2" y="36" width="56" height="10" rx="5" fill="#fff4e8" stroke="#c8b8a8" stroke-width="2"/>
+  <g class="vglbm"><circle cx="30" cy="9" r="9" fill="#fff4e8" stroke="#c8b8a8" stroke-width="2"/><path d="M24 6 Q30 2 36 6" fill="none" stroke="#fff" stroke-width="2"/></g></svg>`; }
+
+Object.assign(SVGP,{VGLBAUM:[vglBaumSVG,200/260],VGLKNOEDEL:[vglKnoedelSVG,60/80],VGLTUETE:[vglTueteSVG,.75],VGLSCHUESSEL:[vglSchuesselSVG,200/140],VGLHECKE:[vglHeckeSVG,300/140]});
+Object.assign(TSYL,{VOGEL:TSYL.VOGEL||'VO-GEL',KERNE:TSYL.KERNE||'KER-NE',FUTTER:TSYL.FUTTER||'FUT-TER',KUGEL:TSYL.KUGEL||'KU-GEL',BAUM:TSYL.BAUM||'BAUM',LEISE:TSYL.LEISE||'LEI-SE',MEISE:TSYL.MEISE||'MEI-SE'});
+
+/* ---------- the sets: the garden in the snow (morning, afternoon) and the kitchen ---------- */
+Object.assign(SETS2,{
+  vglgarten:{clean:1, sky:'linear-gradient(180deg,#9ab8e0 0%,#c4d6f0 44%,#eef2fa 100%)', farp:[['CLD',26,16,7],['CLD',70,10,6]],
+    far:sil(hills(7311,236,70,'#dfe8f6')+pines(7313,24,80,'#6a8aa0',96)+hills(7317,292,40,'#eef3fb'),58), gnd:'linear-gradient(180deg,#ffffff 0%,#eef4fc 45%,#d2e2f4 100%)',
+    act:[['haus','SNWHAUS',92,47,40,'snwhs']], mid:[['SPINE',6,52,22],['SPINE',14,56,14]], fore:[['SMOUND',3,98,12]]},
+  vglnachm:{clean:1, sky:'linear-gradient(180deg,#7a8ad0 0%,#c8a0c8 40%,#ffd0b0 72%,#fff0e0 100%)', sun:[14,30],
+    far:sil(hills(7311,236,70,'#e8dcea')+pines(7313,24,80,'#7a7a9a',96)+hills(7317,292,40,'#f4ecf2'),58), gnd:'linear-gradient(180deg,#fff8f4 0%,#f2eaf2 45%,#dcd4ea 100%)',
+    act:[['haus','SNWHAUS',92,47,40,'snwhs']], mid:[['SPINE',6,52,22],['SPINE',14,56,14]], fore:[['SMOUND',3,98,12]]},
+  vglkueche:{clean:1, sky:'#fff4dc'}
+});
+
+/* ---------- sounds: chirping, pecking, seeds, a sneeze ---------- */
+const vglLate=()=>!tale||!tale.t||tale.t.id!=='wintervoegel'||!taleOn();
+function vglTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||vglLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function vglNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||vglLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.03,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+/* each bird sings a little differently */
+function vglPiep(x,kind){ const k=kind||'meise';
+  if(k==='meise'){ vglTone(x,3800,3700,120,.03,'sine'); vglTone(x,2900,2800,140,.03,'sine',.16); vglTone(x,3800,3700,120,.03,'sine',.34); vglTone(x,2900,2800,140,.03,'sine',.5); }
+  else if(k==='blau'){ for(let i=0;i<5;i++) vglTone(x,4200-i*120,4100-i*120,70,.022,'sine',i*.08); }
+  else if(k==='rot'){ vglTone(x,2600,3600,200,.03,'sine'); vglTone(x,3400,2400,260,.028,'sine',.22); vglTone(x,3000,3300,160,.024,'sine',.5); }
+  else if(k==='amsel'){ vglTone(x,1600,2200,260,.035,'sine'); vglTone(x,2200,1800,300,.03,'sine',.28); vglTone(x,1900,2400,220,.026,'sine',.6); }
+  else { vglTone(x,2600,2900,90,.035,'triangle'); vglTone(x,2700,3000,90,.035,'triangle',.14); vglTone(x,2600,2800,90,.03,'triangle',.28); } }
+function vglPick(x,n){ for(let i=0;i<(n||3);i++) vglNoise(x,.07,3000,2200,40,'highpass',i*.13); }
+function vglRiesel(x){ vglNoise(x,.05,2400,3600,600,'highpass'); }
+function vglFlatter(x){ for(let i=0;i<5;i++) vglNoise(x,.05,900,600,60,'bandpass',i*.05); }
+function vglHatschi(x){ vglNoise(x,.06,700,1400,240,'bandpass'); vglNoise(x,.14,2400,900,260,'bandpass',.26); vglTone(x,500,300,220,.05,'triangle',.26); }
+
+/* ---------- helpers ---------- */
+/* Papa's bobble hat goes on his head (in the garden) */
+function vglMuetze(){ const P=TB&&TB.els.papa; if(!P) return; const b=P.querySelector(':scope>.bb'); if(!b||b.querySelector('.vglmz')) return;
+  const M=el('div','tp2 kid vglmz',vglMuetzeSVG()); M.style.cssText='left:51%;top:5%;width:38%'; b.appendChild(M); TB.els.muetze=M; }
+/* the birds: [id, kind, x, y, w(vh), flip] – on the stage */
+function vglVoegel(list){ (list||[]).forEach(([id,k,x,y,w,flip,hide])=>{ const B=TB.mk(id,'rkh vglv vgl'+k+(flip?' flip':''),vglVogelSVG(k),x,y,w); B.dataset.mood=TST[id+'m']||'smile'; B.dataset.k=k; if(hide) B.style.opacity=0; }); }
+/* a bird flies (hops through the air) to a stage point, then sits; flaps on the way */
+function vglFlieg(id,x,y,ms,cb){ const B=TB&&TB.els[id]; if(!B) return; B.style.transition='opacity .25s'; B.style.opacity=1; B.classList.add('vglfl'); vglFlatter(ctr(B)[0]);
+  famHop(B,x,y,ms||900,10,()=>{ B.classList.remove('vglfl'); if(cb) cb(); }); }
+/* a bird flies in from off-stage (left or right) */
+function vglHer(id,x,y,ms,cb){ const B=TB&&TB.els[id]; if(!B) return; const from=x>50?112:-12; B.style.transition='none'; B.style.left=from+'%'; B.style.top=(y-22)+'%'; B.style.opacity=1;
+  B.classList.add('vglfl'); requestAnimationFrame(()=>kiPath(B,[[(from+x)/2,y-16],[x,y]],ms||1400,()=>{ B.classList.remove('vglfl'); vglPiep(ctr(B)[0],B.dataset.k); if(cb) cb(); })); vglFlatter(innerWidth*(from>50?.95:.05)); }
+/* a bird pecks (at the ball / at the hat) n times */
+function vglPicken(id,n){ const B=TB&&TB.els[id]; if(!B) return; const bb=B.querySelector('.bb'), fl=B.classList.contains('flip');
+  for(let i=0;i<(n||3);i++) bLater(()=>{ try{ bb.animate([{transform:'none'},{transform:`translateY(10%) rotate(${fl?-22:22}deg)`},{transform:'none'}],{duration:260}); }catch(e){} vglPick(ctr(B)[0],1); },i*300); }
+/* the sparrow Pips lands on Papa's bobble and pecks: "pick!" */
+function vglBommel(cb){ const S=TB&&TB.els.pips, M=TB&&TB.els.muetze; if(!S||!M) return; const bm=M.querySelector('.vglbm'), [x,y]=relEl(bm||M,[.5,.2]), [px,py]=wpos(x,y-vu()*3.2);
+  mood('pips','happy'); vglFlieg('pips',px,py,900,()=>{ vglPicken('pips',3); bubble('pick!',x+vu()*4,y-vu()*7,3.2,'#fff0d8'); mood('papa','oh');
+    bLater(()=>{ const P=TB&&TB.els.papa; if(P){ sqs(P); P.classList.add('shiver'); bLater(()=>P.classList.remove('shiver'),900); } },500); if(cb) bLater(cb,900); }); }
+/* the balls in the bowl (scene 4): k = how many are formed */
+function vglKugeln(k){ for(let i=1;i<=3;i++){ const K=TB&&TB.els['k'+i]; if(K){ K.style.transition='opacity .4s,scale .4s'; K.style.opacity=i<=k?1:0; K.style.scale=i<=k?1:.4; } } }
+/* the bowl: seeds level, fat mix */
+function vglBowl(){ const B=TB&&TB.els.schuessel; if(!B) return; B.style.setProperty('--lv',TST.lv||0); B.classList.toggle('fett',!!TST.fett); }
+/* seeds fly out (Socke's sneeze) */
+function vglKoerner(x,y,n){ const u=vu(); for(let i=0;i<(n||14);i++) fxAdd({k:'fall',x:x+(Math.random()-.5)*u*8,y,vx:(Math.random()-.5)*50*u,vy:-(10+Math.random()*18)*u,g:70*u,yEnd:y+u*(8+Math.random()*12),life:1.4,s:.6+Math.random()*.5,ph:Math.random()*6,c:Math.random()<.5?'rgba(90,58,30,.95)':'rgba(244,230,192,.95)'}); }
+/* positions worked out from the props' own numbers (not from the screen: the stage may still be moving in while the cast is built).
+   vglTreePt(f): a point of the tree (fractions of its box) in % of the stage; a bird of width w (vh) sits with its feet there */
+function vglStage(){ const W=TB.W; return [W.offsetWidth||innerWidth, W.offsetHeight||innerHeight, innerHeight/100]; }
+function vglTreePt(f){ const T=TB.els.baum, [sw,sh,vh]=vglStage(), z=parseFloat(T.dataset.z||60), tw=z*200/260*vh, th=z*vh;
+  return [parseFloat(T.style.left)+(f[0]-.5)*tw/sw*100, parseFloat(T.style.top)+(f[1]-.5)*th/sh*100]; }
+function vglAst(f,w){ const [x,y]=vglTreePt(f), [sw,sh,vh]=vglStage(); return [x, y-w*.92*.44*vh/sh*100]; }
+/* a bird clinging to the side of fat ball i (0..2) */
+function vglAnKugel(i,w,side){ const [x,y]=vglTreePt(VGLHOOK[i]), [sw,sh,vh]=vglStage(), bw=9*60/80*vh, bh=9*vh; return [x+(side<0?-1:1)*(bw*.5+w*vh*.18)/sw*100, y+(bh*.56-w*.92*.3*vh)/sh*100]; }
+/* the balls already hang in the tree (scenes 6, 7); the tiny one for Pips (scene 7) */
+function vglHaengen(n,klein){ const T=TB.els.baum; if(!T) return; VGLHOOK.slice(0,n).forEach((f,i)=>{ const K=el('div','tp2 kgl hung kid vglkn',vglKnoedelSVG()); K.style.cssText=`left:${f[0]*100}%;top:${f[1]*100}%;width:${9*60/80}vh;animation-delay:${-i*.7}s`; T.appendChild(K); TB.els['k'+(i+1)]=K; }); }
+function vglPipsKugel(){ const T=TB.els.baum; if(!T||TB.els.k4) return; const K=el('div','tp2 kgl hung kid vglkn vglklein',vglKnoedelSVG()); K.style.cssText=`left:36%;top:${.43*100}%;width:${4.6*60/80}vh`; T.appendChild(K); TB.els.k4=K;
+  const [x,y]=relEl(K,[.5,.6]); glitterBurst(x,y,14,14); chime([1175,1568,2093]); try{ K.animate([{scale:'.2',opacity:0},{scale:'1',opacity:1}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'}); }catch(e){} }
+
+/* ---------- the tale ---------- */
+const VGL2={id:'wintervoegel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Wintervögel', vtitle:'Ehfje und die Wintervögel', icon:'🐦', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#5a8ad0 0%,#9cc0ec 40%,#e0ecfa 72%,#ffffff 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.set==='vglkueche'){ const R=el('div','eikroom wkkroom',wkkRoomSVG()); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  FAM2.cast.call(this,sc);
+  const Bm=TB.els.baum; if(Bm){ const p=(sc.p||[]).find(q=>q[0]==='baum'); if(p) Bm.dataset.z=p[4]; }
+  if(sc.mz) vglMuetze(); tuiDress(TB.els.hexe);
+  if(sc.hung) vglHaengen(sc.hung);
+  vglVoegel(sc.v);
+  (sc.vb||[]).forEach(([id,k,f,w,flip,hide])=>{ const [x,y]=vglAst(f,w); vglVoegel([[id,k,x,y,w,flip,hide]]); });
+  (sc.vk||[]).forEach(([id,k,i,w,side,hide])=>{ const [x,y]=vglAnKugel(i,w,side); vglVoegel([[id,k,x,y,w,side<0,hide]]); });
+  vglBowl(); if(sc.kg!=null) vglKugeln(TST.kg||0);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(b&&b.classList.contains('vglv')){ sqs(b); const k=b.dataset.k; bubble(rnd(['piep!','tschilp!','zwitscher!']),x,y-u*4,3.2,'#fff0d8'); vglPiep(x,k); return true; }
+  if(id==='baum'){ wiggle(b); snwFlocken(x,y-u*6,8); return true; }
+  if(/^k\d$/.test(id)){ sqs(b); vglPick(x,2); return true; }
+  if(id==='schuessel'){ sqs(b); vglRiesel(x); return true; }
+  if(id==='tuete'){ sqs(b); vglRiesel(x); vglKoerner(x,y-u*6,6); return true; }
+  if(id==='hecke'){ wiggle(b); snwFlocken(x,y-u*4,8); return true; }
+  if(id==='muetze'){ sqs(b); chime([784,988]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – a cold snowy morning in the garden: three little birds sit puffed up in the bare tree. Tap them one after the other (tapall seq):
+    a great tit, a robin, a sparrow. In winter they find hardly any food. The sparrow lands on Papa's red bobble and pecks: "pick!" –
+    "Ich bin doch kein Futter!" "Ich zaubere Futter!" – "Wir machen echtes Vogelfutter. Meisenknödel!" */
+ {set:'vglgarten', dark:0, u:[8,80,13], ef:[22,70,26,'st'], papa:[84,61,25], mz:1, fx:{snow:.3},
+  p:[['baum','VGLBAUM',52,50,66,'tp2 vglbaum']],
+  vb:[['meise','meise',[.2,.39],8.4],['rot','rot',[.6,.27],8.4],['pips','spatz',[.76,.41],8.4,1]],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',tw:'m s',meisem:'oh',rotm:'oh',pipsm:'smile',lv:0,fett:0},
+  enter(){ ['meise','rot','pips'].forEach(id=>TB.els[id].classList.add('vglplu'));
+    onPh('kalter Wintermorgen',()=>{ snwKnirsch(ctr(TB.els.hexe)[0]); mood('hexe','happy'); });
+    onPh('drei kleine Vögel',()=>{ ['meise','rot','pips'].forEach((id,i)=>bLater(()=>{ const B=TB.els[id]; sqs(B); vglPiep(ctr(B)[0],B.dataset.k); },i*350)); efArm('fwd'); mood('hexe','oh'); });
+    talk('hexe','Wer seid','Tipp auf'); onPh('Wer seid',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['meise','rot','pips'],seq:1,w:'VOGEL'},
+  h:'Tipp auf die Vögel, einen nach dem anderen!',
+  s:'Es war ein kalter Wintermorgen. Im Garten lag Schnee. Ehfje und Papa stapften hinaus. Auf dem kahlen Baum saßen drei kleine Vögel und plusterten sich dick auf. Wer seid ihr denn? Tipp auf die Vögel, einen nach dem anderen!',
+  item(id,b){ const [x,y]=ctr(b), t={meise:'Kohlmeise!',rot:'Rotkehlchen!',pips:'Spatz!'}[id]; bubble(t,x,y-vu()*7,3.2,'#fff0d8'); vglPiep(x,b.dataset.k); mood(id,'happy'); b.classList.remove('vglplu');
+    mood('hexe',id==='pips'?'laugh':'happy'); if(id==='rot') mood('papa','happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); uniHop(); },
+  d:[()=>{ onPh('Die mit dem gelben',()=>{ const B=TB.els.meise; sqs(B); vglPiep(ctr(B)[0],'meise'); famArm('papa','up'); },'d1');
+       onPh('roten Brust',()=>{ const B=TB.els.rot; sqs(B); vglPiep(ctr(B)[0],'rot'); },'d1'); onPh('frecher Spatz',()=>{ const B=TB.els.pips; sqs(B); vglPiep(ctr(B)[0],'spatz'); famArm('papa','dn'); mood('hexe','laugh'); },'d1');
+       onPh('Der heißt Pips',()=>{ efArm('up'); mood('hexe','laugh'); },'d1'); },
+     'Papa kannte sie alle. Die mit dem gelben Bauch und der schwarzen Mütze ist eine Kohlmeise. Der mit der roten Brust ist ein Rotkehlchen. Und das da ist ein frecher Spatz. Der heißt Pips! rief Ehfje.',
+     ()=>{ talk('papa','Im Winter','Da flatterte','d2'); onPh('Im Winter',()=>{ mood('papa','smile'); famArm('papa','dn'); efArm('dn'); mood('hexe','oh'); },'d2');
+       onPh('gefroren',()=>{ ['meise','rot'].forEach(id=>{ mood(id,'oh'); TB.els[id].classList.add('vglplu'); }); },'d2');
+       onPh('Da flatterte',()=>vglBommel(),'d2'); talk('papa','Aua!',null,'d2'); onPh('Aua!',()=>{ mood('papa','oh'); famArm('papa','up'); bLater(()=>{ if(!TB||!TB.els.pips) return; mood('hexe','laugh'); efArm('up'); famArm('papa','dn'); mood('papa','laugh'); vglFlieg('pips',...vglAst([.76,.41],8.4)); },1400); },'d2'); },
+     'Im Winter finden die Vögel nur wenig Futter, sagte Papa. Die Beeren sind aufgefuttert, und der Boden ist gefroren. Da flatterte Pips auf Papas rote Bommelmütze und pickte hinein. Pick! Aua! Ich bin doch kein Futter!',
+     ()=>{ talk('hexe','Dann zaubere','rief Ehfje','d3'); onPh('Dann zaubere',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(5); },'d3');
+       onPh('Papa schüttelte',()=>{ mood('papa','smile'); efArm('dn'); },'d3'); talk('papa','Zauberfutter','Komm','d3');
+       onPh('Meisenknödel',()=>{ famArm('papa','up'); mood('papa','happy'); mood('hexe','happy'); chime([784,988,1175]); },'d3'); onPh('Komm',()=>{ famArm('papa','dn'); },'d3'); },
+     'Dann zaubere ich ihnen Futter! rief Ehfje. Papa schüttelte den Kopf. Zauberfutter kennen die Vögel nicht. Wir machen echtes Vogelfutter,. Meisenknödel! Komm, wir gehen in die Küche.', 700]},
+
+ /* 2 – the kitchen: Papa warms the fat in the pot; Ehfje pours the seeds into the bowl (pour). Socke comes to sniff – and sneezes:
+    "Hatschi!" – the seeds fly. "Das ist Vogelfutter, Socke. Nichts für Kater!" */
+ {set:'vglkueche', dark:0, u:[94,84,11], ef:[22,66,26,'st'], papa:[85,57,24], sk:[33,72,8],
+  p:[['tisch','EIKTISCH',52,88,100],['schuessel','VGLSCHUESSEL',50,70,19,'tp2 vglbowl'],['tuete','VGLTUETE',69,68,20,'tp2 vgltue']],
+  front:['tisch','socke','schuessel','tuete'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',skm:'smile',tw:'',lv:0,fett:0},
+  enter(){ onPh('Fett',()=>{ mood('papa','happy'); famArm('papa','up'); });
+    onPh('Haferflocken',()=>{ const T=TB.els.tuete; sqs(T); vglRiesel(ctr(T)[0]); famArm('papa','dn'); mood('hexe','happy'); });
+    onPh('Kipp',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); mood('hexe','happy'); efArm('fwd'); },
+  a:{t:'pour',id:'tuete',to:'schuessel',lv:[0,1],lip:[-.3,-.44],tilt:-112,ms:3000,col:'rgba(200,160,100,.96)',pc:'rgba(244,230,192,.95)',w:'KERNE'},
+  h:'Zieh die Tüte über die Schüssel und halt sie still!',
+  s:'In der Küche war es schön warm. Papa machte im Topf das Fett weich. Ehfje holte die Tüte mit den Körnern. Haferflocken, Sonnenblumenkerne und Nüsse. Kipp die Körner in die Schüssel! Zieh die Tüte über die Schüssel und halt sie still.',
+  pouring(p){ TST.lv=p; vglBowl(); if(p>.3&&!TB.wp){ TB.wp=1; mood('hexe','laugh'); vglRiesel(ctr(TB.els.schuessel)[0]); } if(p>.6&&!TB.wq){ TB.wq=1; mood('socke','oh'); } },
+  done(){ TST.lv=1; vglBowl(); mood('hexe','happy'); efArm('dn'); },
+  d:[()=>{ onPh('Da kam Socke',()=>{ const S=TB.els.socke; mood('socke','happy'); famHop(S,42,66,800,10); },'d1');
+       onPh('schnupperte',()=>{ const S=TB.els.socke; sqs(S); },'d1');
+       onPh('Hatschi',()=>{ const S=TB.els.socke, B=TB.els.schuessel, [x,y]=relEl(B,[.5,.2]); vglHatschi(x); bubble('hatschi!',...relEl(S,[.5,0]),3.6,'#e8e0f8'); vglKoerner(x,y,22); mood('socke','oh'); mood('hexe','oh'); mood('papa','oh'); },'d1'); },
+     'Da kam Socke auf den Tisch und schnupperte an der Schüssel. Und dann machte er: Hatschi! Die Körner flogen durch die ganze Küche.',
+     ()=>{ onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); mood('papa','laugh'); },'d2'); talk('hexe','Das ist','Socke sprang','d2');
+       onPh('Nichts für Kater',()=>{ efArm('up'); const S=TB.els.socke; famHop(S,33,72,800,10,()=>mood('socke','smile')); },'d2'); onPh('Socke sprang',()=>{ efArm('dn'); },'d2'); },
+     'Ehfje lachte. Das ist Vogelfutter, Socke. Nichts für Kater! Socke sprang beleidigt vom Tisch.', 700]},
+
+ /* 3 – Papa pours in the soft fat; stir it all together (stir). "Darf ich noch Brot reintun?" – "Nein, Brot macht Vögel krank. Körner
+    und Nüsse sind viel besser." It smells like nut cake – "Lieber nicht probieren!" */
+ {set:'vglkueche', dark:0, u:[94,84,11], ef:[22,66,26,'st'], papa:[85,57,24], sk:[10,84,8],
+  p:[['tisch','EIKTISCH',52,88,100],['schuessel','VGLSCHUESSEL',50,70,19,'tp2 vglbowl'],['brot','🍞',72,74,6]],
+  front:['tisch','schuessel','brot'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',skm:'sleepy',lv:1,fett:1},
+  enter(){ onPh('goss Papa',()=>{ mood('papa','happy'); famArm('papa','fwd'); const B=TB.els.schuessel; glitterBurst(...relEl(B,[.5,.3]),10,10); });
+    onPh('Rühr',()=>{ famArm('papa','dn'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'stir',id:'schuessel',turns:2,pc:'rgba(255,236,170,.9)',w:'FUTTER'},
+  h:'Mal mit dem Finger Kreise in der Schüssel!',
+  s:'Jetzt goss Papa das warme Fett über die Körner. Rühr alles gut um, bis es zusammenklebt! Mal mit dem Finger Kreise in der Schüssel.',
+  stirring(p){ if(p>.5&&!TB.sp){ TB.sp=1; mood('hexe','laugh'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Darf ich','fragte Ehfje','d1'); onPh('Darf ich',()=>{ const B=TB.els.brot; sqs(B); efArm('fwd'); mood('hexe','happy'); },'d1');
+       onPh('Papa schüttelte',()=>{ mood('papa','smile'); famArm('papa','up'); },'d1'); talk('papa','Brot ist','Ehfje legte','d1');
+       onPh('Ehfje legte',()=>{ famArm('papa','dn'); const B=TB.els.brot; B.style.transition='opacity .6s,translate .6s'; B.style.opacity=0; B.style.translate='-50% -120%'; mood('hexe','smile'); efArm('dn'); },'d1'); },
+     'Darf ich auch noch Brot reintun? fragte Ehfje. Papa schüttelte den Kopf. Brot ist nicht gut für Vögel. Davon bekommen sie Bauchweh. Körner und Nüsse sind viel besser. Ehfje legte das Brot wieder weg.',
+     ()=>{ onPh('Nusskuchen',()=>{ mood('hexe','happy'); const [x,y]=relEl(TB.els.schuessel,[.5,0]); hearts(x,y,2); },'d2'); talk('hexe','Mmh','Papa lachte','d2');
+       onPh('Papa lachte',()=>{ mood('papa','laugh'); },'d2'); talk('papa','Lieber nicht',null,'d2'); onPh('nur für die Vögel',()=>{ mood('hexe','laugh'); efArm('up'); },'d2'); },
+     'Das Futter roch wie Nusskuchen. Mmh, darf ich mal probieren? Papa lachte. Lieber nicht. Das ist nur für die Vögel!', 700]},
+
+ /* 4 – forming the balls: tap the bowl three times – a ball, another ball, a big one (pat). Papa ties a string loop into each; outside
+    in the cold the fat gets hard */
+ {set:'vglkueche', dark:0, u:[94,84,11], ef:[22,66,26,'st'], papa:[85,57,24],
+  p:[['tisch','EIKTISCH',52,88,100],['schuessel','VGLSCHUESSEL',46,72,17,'tp2 vglbowl'],['k1','VGLKNOEDEL',62,74,8,'tp2 kgl vglkn'],['k2','VGLKNOEDEL',68,75,8,'tp2 kgl vglkn'],['k3','VGLKNOEDEL',74,74,9,'tp2 kgl vglkn']],
+  front:['tisch','schuessel','k1','k2','k3'], kg:0,
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',lv:1,fett:1,kg:0},
+  enter(){ onPh('Kugeln formen',()=>{ efArm('fwd'); mood('hexe','happy'); }); onPh('klebte',()=>{ mood('hexe','laugh'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'pat',id:'schuessel',at:[.5,.3],n:3,wait:1300,w:'KUGEL'},
+  x:[['w1','Eine Kugel!'],['w2','Noch eine Kugel!'],['w3','Und eine ganz große!']],
+  h:'Tipp dreimal auf die Schüssel!',
+  s:'Jetzt konnte Ehfje Kugeln formen. Das klebte ganz schön an den Fingern! Tipp dreimal auf die Schüssel!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); TST.kg=k; vglKugeln(k); const K=TB.els['k'+k]; if(K){ const [kx,ky]=ctr(K); glitterBurst(kx,ky,10,10); } vglKoerner(x,y,6); mood('hexe',k%2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Papa band',()=>{ mood('papa','happy'); famArm('papa','fwd'); ['k1','k2','k3'].forEach((id,i)=>bLater(()=>{ const K=TB.els[id]; sqs(K); chime([880+i*120]); },i*400)); },'d1');
+       talk('papa','Draußen','Ehfje konnte','d1'); onPh('ganz fest',()=>{ famArm('papa','dn'); },'d1'); onPh('Ehfje konnte',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); },'d1'); },
+     'Drei Meisenknödel! Papa band an jeden eine rote Schnur. Draußen in der Kälte wird das Fett ganz fest, sagte Papa. Ehfje konnte es kaum erwarten.', 700]},
+
+ /* 5 – the garden: hang the three balls on the tree (hang). Pips sits on the bobble again – "Schon wieder!" "Kommt, ihr Vögel!" – but no
+    bird comes. "Vögel sind scheu. Wir müssen uns verstecken und ganz still sein." */
+ {set:'vglgarten', dark:0, u:[8,80,13], ef:[22,70,26,'st'], papa:[84,61,25], mz:1, fx:{snow:.2},
+  p:[['baum','VGLBAUM',52,50,66,'tp2 vglbaum'],['k1','VGLKNOEDEL',30,90,9,'tp2 kgl vglkn'],['k2','VGLKNOEDEL',37,92,9,'tp2 kgl vglkn'],['k3','VGLKNOEDEL',44,90,9,'tp2 kgl vglkn']],
+  vb:[['pips','spatz',[.285,.33],8.4,1]],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',tw:'m s',pipsm:'smile'},
+  enter(){ onPh('in den Garten',()=>{ snwKnirsch(ctr(TB.els.hexe)[0]); mood('hexe','happy'); });
+    onPh('Pips',()=>vglBommel()); talk('papa','Schon wieder','Häng'); onPh('Schon wieder',()=>{ mood('papa','laugh'); famArm('papa','up'); mood('hexe','laugh'); });
+    onPh('Häng',()=>{ famArm('papa','dn'); vglFlieg('pips',...vglAst([.285,.33],8.4)); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); const S=TB.els.pips, [x,y]=vglAst([.285,.33],8.4); S.getAnimations().forEach(q=>q.cancel()); S.style.left=x+'%'; S.style.top=y+'%'; },
+  a:{t:'hang',ids:['k1','k2','k3'],tree:'baum',hooks:VGLHOOK,w:'BAUM'},
+  h:'Zieh die Meisenknödel auf die leuchtenden Punkte am Baum!',
+  s:'Am Nachmittag trugen Ehfje und Papa die Meisenknödel in den Garten. Und wer saß schon wieder auf Papas Bommelmütze? Pips! Schon wieder! lachte Papa. Häng die Meisenknödel an den Baum! Zieh sie auf die leuchtenden Punkte.',
+  item(id,b){ mood('hexe',id==='k2'?'happy':'laugh'); vglPick(ctr(b)[0],1); },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('schaukelten',()=>{ const T=TB.els.baum; wiggle(T); snwFlocken(...relEl(T,[.5,.3]),10); },'d1'); talk('hexe','Kommt','rief Ehfje','d1');
+       onPh('Kommt',()=>{ efArm('up'); mood('hexe','laugh'); },'d1'); onPh('Aber kein',()=>{ efArm('dn'); mood('hexe','oh'); const S=TB.els.pips; vglFlatter(ctr(S)[0]); kiPath(S,[[90,10],[118,4]],1200); },'d1'); },
+     'Drei Meisenknödel hingen im Baum und schaukelten im Wind. Kommt, ihr Vögel, hier ist euer Futter! rief Ehfje. Aber kein Vogel kam. Sogar Pips flog weg.',
+     ()=>{ talk('hexe','Warum','fragte Ehfje','d2'); onPh('Warum',()=>{ mood('hexe','oh'); efArm('fwd'); },'d2');
+       onPh('Papa flüsterte',()=>{ mood('papa','smile'); famArm('papa','up'); },'d2'); talk('papa','Vögel sind','Komm','d2');
+       onPh('ganz still',()=>{ famArm('papa','dn'); mood('hexe','happy'); },'d2'); onPh('Komm',()=>{ efArm('dn'); },'d2'); },
+     'Warum kommen sie nicht? fragte Ehfje. Papa flüsterte. Vögel sind scheu. Wir sind zu laut und zu nah. Wir müssen uns verstecken und ganz still sein. Komm!', 700]},
+
+ /* 6 – behind the snowy hedge: keep very still (hold on the hedge). Then they come, one after the other: the great tit, the robin, a blue
+    tit and a blackbird – and they eat. "Es klappt!" whispers Ehfje */
+ {set:'vglgarten', dark:0, u:[6,84,11], ef:[18,72,22,'st'], papa:[36,71,22], mz:1, fx:{snow:.15},
+  p:[['baum','VGLBAUM',68,50,66,'tp2 vglbaum'],['hecke','VGLHECKE',28,84,22,'tp2 vglhecke']], hung:3,
+  v:[['meise','meise',-10,30,7.4,0,1],['rot','rot',110,30,7.4,1,1],['blau','blau',-10,20,7,0,1],['amsel','amsel',110,40,8.4,1,1]],
+  front:['hecke'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',tw:'m s',meisem:'smile',rotm:'smile',blaum:'smile',amselm:'smile'},
+  enter(){ onPh('hinter der Hecke',()=>{ const H=TB.els.hecke; wiggle(H); snwFlocken(...relEl(H,[.5,.2]),8); mood('hexe','happy'); });
+    onPh('Psst',()=>{ mood('papa','smile'); famArm('papa','up'); }); onPh('Halte',()=>{ famArm('papa','dn'); }); },
+  ready(){ efReady(); },
+  a:{t:'hold',id:'hecke',ms:2600,grow:.02,pc:'rgba(255,255,255,.85)',w:'LEISE'},
+  h:'Halte den Finger lange auf die Hecke!',
+  s:'Ehfje und Papa versteckten sich hinter der Hecke. Psst! Jetzt ganz leise sein. Kein Wort und kein Wackeln. Halte den Finger lange auf die Hecke, dann bleibt Ehfje ganz still.',
+  done(){ mood('hexe','oh'); },
+  d:[()=>{ onPh('Zuerst kam',()=>{ vglHer('meise',...vglAnKugel(0,7.4,-1),1400,()=>vglPicken('meise',4)); },'d1');
+       onPh('Dann das Rotkehlchen',()=>{ vglHer('rot',...vglAnKugel(2,7.4,1),1400,()=>vglPicken('rot',4)); },'d1');
+       onPh('eine Blaumeise',()=>{ vglHer('blau',...vglAnKugel(1,7,1),1300,()=>vglPicken('blau',4)); },'d1');
+       onPh('eine Amsel',()=>{ vglHer('amsel',...vglAst([.3,.99],8.4),1500,()=>vglPicken('amsel',3)); },'d1');
+       onPh('pickten',()=>{ ['meise','rot','blau'].forEach((id,i)=>bLater(()=>vglPicken(id,3),i*200)); },'d1'); },
+     'Und dann kamen sie. Zuerst kam die Kohlmeise. Dann das Rotkehlchen. Dann eine Blaumeise und eine Amsel. Sie pickten und pickten.',
+     ()=>{ onPh('flüsterte',()=>{ mood('hexe','laugh'); efArm('up'); },'d2'); talk('hexe','Es klappt','Papa zwinkerte','d2');
+       onPh('Papa zwinkerte',()=>{ mood('papa','happy'); efArm('dn'); hearts(...relEl(TB.els.hexe,[.5,.1]),2); },'d2'); },
+     'Ehfje flüsterte ganz leise: Es klappt! Sie fressen unser Futter! Papa zwinkerte ihr zu.', 700]},
+
+ /* 7 – late afternoon: count the birds at the balls (tapall: eins, zwei, drei, vier). Where is Pips? On Papa's bobble again (3rd time).
+    Ehfje forms a tiny ball just for Pips from the last of the mix – Pips pecks at his own ball, Papa's hat has peace at last.
+    "Wer im Winter an die kleinen Vögel denkt, hat ganz viele kleine Freunde." */
+ {set:'vglnachm', dark:.12, u:[6,84,11], ef:[18,72,22,'st'], papa:[36,71,22], mz:1,
+  p:[['baum','VGLBAUM',68,50,66,'tp2 vglbaum'],['hecke','VGLHECKE',28,84,22,'tp2 vglhecke']], hung:3,
+  vk:[['meise','meise',0,7.4,-1],['blau','blau',1,7,1],['rot','rot',2,7.4,1]], vb:[['amsel','amsel',[.3,.99],8.4,1]], v:[['pips','spatz',110,10,7.4,1,1]],
+  front:['hecke'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',tw:'m s',meisem:'happy',rotm:'happy',blaum:'happy',amselm:'happy',pipsm:'smile'},
+  enter(){
+    onPh('Sonne',()=>{ glitterBurst(innerWidth*.14,innerHeight*.3,10,14); chime([1175,988]); });
+    onPh('noch immer',()=>{ ['meise','blau','rot','amsel'].forEach((id,i)=>bLater(()=>vglPicken(id,2),i*250)); mood('hexe','happy'); });
+    talk('hexe','Wie viele','Zähl'); onPh('Wie viele',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['meise','blau','rot','amsel'],w:'MEISE'},
+  h:'Tipp jeden Vogel an und zähl mit!',
+  s:'Die Sonne ging schon unter. Die Vögel waren noch immer da. Wie viele seid ihr denn? Zähl die Vögel! Tipp jeden Vogel an und zähl mit!',
+  item(id,b){ const [x,y]=ctr(b), n=TB.a.ids.length-TB.left.length; bubble(['eins!','zwei!','drei!','vier!'][n-1]||'!',x,y-vu()*7,3.6,'#fff0d8'); vglPiep(x,b.dataset.k); mood('hexe',n%2?'happy':'laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); uniHop(); },
+  d:[()=>{ onPh('Vier Vögel',()=>{ efArm('up'); mood('hexe','laugh'); },'d1'); talk('hexe','Und wo','fragte','d1'); onPh('Und wo',()=>{ efArm('dn'); mood('hexe','oh'); },'d1');
+       onPh('Da!',()=>{ const S=TB.els.pips; S.style.opacity=1; vglBommel(); },'d1');
+       talk('papa','Der denkt',null,'d1'); onPh('Der denkt',()=>{ mood('papa','laugh'); mood('hexe','laugh'); },'d1'); },
+     'Vier Vögel! Und wo ist Pips? fragte Ehfje. Da! Pips saß schon wieder auf Papas Bommelmütze. Pick, pick! Der denkt immer noch, ich bin ein Meisenknödel!',
+     ()=>{ onPh('formte',()=>{ efArm('fwd'); mood('hexe','happy'); vglPipsKugel(); },'d2'); talk('hexe','Die ist','Da hüpfte','d2'); onPh('Die ist',()=>{ efArm('up'); mood('hexe','laugh'); },'d2');
+       onPh('Da hüpfte',()=>{ efArm('dn'); const K=TB.els.k4; if(!K) return; const [x,y]=relEl(K,[.95,.55]), [px,py]=wpos(x+vu()*2.6,y-vu()*1.4); vglFlieg('pips',px,py,1000,()=>vglPicken('pips',5)); },'d2');
+       onPh('Ruhe',()=>{ mood('papa','happy'); famArm('papa','up'); hearts(...relEl(TB.els.papa,[.5,0]),2); },'d2'); },
+     'Da formte Ehfje aus dem letzten Rest eine winzig kleine Kugel. Die ist nur für dich, Pips! Da hüpfte Pips hinüber und pickte an seiner eigenen Kugel. Endlich hat meine Mütze Ruhe! lachte Papa.',
+     ()=>{ onPh('jeden Morgen',()=>{ famArm('papa','dn'); mood('hexe','happy'); ['meise','blau','rot','amsel','pips'].forEach((id,i)=>bLater(()=>{ const B=TB.els[id]; if(B){ sqs(B); vglPiep(ctr(B)[0],B.dataset.k); } },i*300)); },'d3');
+       onPh('kleine Freunde',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.1]),3); glitterBurst(innerWidth*.5,innerHeight*.35,18,24); },'d3');
+       onPh('noch heute',()=>{ vglBommel(); },'d3'); },
+     'Von da an brachte Ehfje den Vögeln jeden Morgen Futter, den ganzen Winter lang. Wer im Winter an die Vögel denkt, hat ganz viele kleine Freunde. Und wenn Papa in den Garten kommt, dann sitzt Pips noch heute auf seiner Bommelmütze.', 1800]}
+ ]};
+/*<WINTERVOEGEL*/
 
 
 
@@ -26596,7 +26982,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -26611,7 +26997,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -26941,6 +27327,14 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 gskpp ganz" style="left:50%;top:82%;width:13%">${gskPuppeSVG()}</div>`+
     `<div class="tp2 pkt tied" style="left:86%;top:88%;width:20%;--fl:1;--fr:1;--bk:1">${gskPaketSVG()}</div>`+
     [[12,12,3],[40,8,2.4],[62,16,2.6],[8,40,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<GSKART*/
+  if(id==='wintervoegel') return `<div class="vglartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#9ab8e0 0%,#c4d6f0 44%,#ffffff 74%,#e2ecf8 100%)"></div>`+
+    `<div class="tp2 vglbaum" style="left:62%;top:48%;width:58%">${vglBaumSVG()}</div>`+
+    `<div class="tp2 kgl vglkn" style="left:50%;top:44%;width:7%">${vglKnoedelSVG()}</div><div class="tp2 kgl vglkn" style="left:79%;top:47%;width:7%">${vglKnoedelSVG()}</div>`+
+    `<div class="tp2 chr rkh vglv" data-mood="happy" style="left:43%;top:44%;width:9%"><div class="bb">${vglVogelSVG('meise')}</div></div>`+
+    `<div class="tp2 chr rkh vglv flip" data-mood="happy" style="left:87%;top:46%;width:9%"><div class="bb">${vglVogelSVG('rot')}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:22%;top:66%;width:38%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr rkh vglv" data-mood="sing" style="left:28%;top:30%;width:9%"><div class="bb">${vglVogelSVG('spatz')}</div></div>`+
+    [[12,12,3],[40,8,2.4],[88,14,2.6],[8,40,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<VGLART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -27238,6 +27632,8 @@ regTale2(WBM2);
 regTale2(BHS2);
 /* Ehfje und das Geschenk für Janneke: after the Baumhaus, so the older lines keep their order in voice/clips.tsv */
 regTale2(GSK2);
+/* Ehfje und die Wintervögel: after the Geschenk, so the older lines keep their order in voice/clips.tsv */
+regTale2(VGL2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
