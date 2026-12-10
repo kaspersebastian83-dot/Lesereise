@@ -5233,6 +5233,29 @@
      "say": "Geschenk"
     }
    ]
+  },
+  {
+   "id": "w_x083_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Kerne. Futter. Leise. Meise.",
+   "items": [
+    {
+     "key": "wort_kerne",
+     "say": "Kerne"
+    },
+    {
+     "key": "wort_futter",
+     "say": "Futter"
+    },
+    {
+     "key": "wort_leise",
+     "say": "Leise"
+    },
+    {
+     "key": "wort_meise",
+     "say": "Meise"
+    }
+   ]
   }
  ]
 }
