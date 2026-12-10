@@ -5210,6 +5210,29 @@
      "say": "Flieger"
     }
    ]
+  },
+  {
+   "id": "w_x082_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Wunsch. Puppe. Zopf. Geschenk.",
+   "items": [
+    {
+     "key": "wort_wunsch",
+     "say": "Wunsch"
+    },
+    {
+     "key": "wort_puppe",
+     "say": "Puppe"
+    },
+    {
+     "key": "wort_zopf",
+     "say": "Zopf"
+    },
+    {
+     "key": "wort_geschenk",
+     "say": "Geschenk"
+    }
+   ]
   }
  ]
 }

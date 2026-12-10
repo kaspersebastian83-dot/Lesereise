@@ -2694,6 +2694,17 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.bhsast{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.25))}
 .bhsartx .bhsbaum{filter:none}
 /*<BHSCSS*/
+/*GSKCSS>*/
+.tp2.gskpp{filter:drop-shadow(0 .8vh .8vh rgba(0,0,0,.22))} .gskpp>svg,.gskwu>svg{display:block;width:100%;overflow:visible}
+.gskpp .gk,.gskpp .gb,.gskpp .gl,.gskpp .gz1,.gskpp .gz2,.gskpp .gz3,.gskpp .gz4,.gskpp .ggl{opacity:0;transition:opacity .45s}
+.gskpp.k .gk,.gskpp.b .gb,.gskpp.l .gl,.gskpp.z1 .gz1,.gskpp.z2 .gz2,.gskpp.z3 .gz3,.gskpp.z4 .gz4,.gskpp.gl .ggl{opacity:1}
+.gskpp .gsku{transition:opacity .6s} .gskpp.l .gsku{opacity:0}
+.gskpp.ganz .gk,.gskpp.ganz .gb,.gskpp.ganz .gl,.gskpp.ganz .gz1,.gskpp.ganz .gz2,.gskpp.ganz .gz3,.gskpp.ganz .gz4,.gskpp.ganz .ggl{opacity:1} .gskpp.ganz .gsku{opacity:0}
+.tp2.gskwu{filter:drop-shadow(0 .5vh .6vh rgba(60,40,120,.18));animation:gskschweb 3s ease-in-out infinite} .gskwu .gske{position:absolute;left:50%;top:46%;translate:-50% -50%;font-size:5.4vh;line-height:1}
+@keyframes gskschweb{50%{transform:translateY(-.8vh)}}
+.tp2.gskkorb{filter:drop-shadow(0 .6vh .8vh rgba(0,0,0,.22))}
+.tp2.gskwo{filter:hue-rotate(50deg) saturate(1.3) drop-shadow(0 0 2vh rgba(255,245,210,.45))}
+/*<GSKCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -26235,6 +26246,329 @@ function bhsKorbRein(){ const C=TB.els.korb, K=TB.els.kb; if(!C) return; const [
 /* the basket already stands on the deck (scenes 6, 7) */
 function bhsKorbDeck(){ const N=el('div','tp2 bhskorb2 leer',bhsKorbSVG()); N.style.left='16%'; N.style.top='90%'; TB.act.insertBefore(N,TB.els.hexe||null); TB.els.korb2=N; }
 /*<BAUMHAUS*/
+/*GESCHENK>*/
+/* ================= Ehfje und das Geschenk für Janneke: in Advent Ehfje dictates her wish list (tapall seq on three wish bubbles) – and
+   Mama asks: "Und was schenkst du Janneke?" What does Janneke like? A teddy – meh; a little bell – she laughs; a rubber duck – and then
+   she grabs Ehfje's plait (tapall seq) – the idea: a soft doll that looks like Ehfje, with plaits and bells! Collect wool, cloth and
+   buttons in the craft basket with Papa (drag) – no magic, made by hand; the doll gets head, tummy, legs (pat); Ehfje plaits its two
+   plaits (streicheln); Socke jumps into the box, then the gift is wrapped (wrap); on Christmas Eve Janneke tears the paper (kitzeln),
+   pulls the doll's plait – bimmel! – instead of Ehfje's, and says "Fefe!". "Schenken ist ja genauso schön wie Geschenke kriegen!"
+   Running gags: Janneke grabs plaits; Socke wants to be in every box. All classes and helpers start with "gsk" (checked: unused
+   before). Cast = LWL2.cast (living room by day and in the evening) + the decorated tree from the Weihronte-Baum (wbmHung). Sounds gsk…
+   only play in this tale (gskLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the doll that looks like Ehfje (viewBox 100×140): orange wool hair with two plaits (green ties, little golden bells), button eyes,
+   purple dress with yellow stars, red-white legs. Parts show by class on the prop: .k (head), .b (dress + arms), .l (legs),
+   .z1 .z2 (left plait half/whole), .z3 .z4 (right plait), .gl (bells). .ganz = everything. */
+function gskPuppeSVG(){ const H='#e8692e', HD='#a8421a', D='#7b4fd6', DD='#3e2290', K='#ffe2cc', KS='#d79a7a';
+  const zopf=(x0,s)=>{ let d=''; for(let i=0;i<5;i++){ const y=44+i*9, x=x0+s*i*1.6; d+=`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="5.6" fill="${H}" stroke="${HD}" stroke-width="1.8" transform="rotate(${s*-20} ${x} ${y})"/>`; } return d; };
+  return `<svg viewBox="0 0 100 140" style="overflow:visible">
+  <ellipse cx="50" cy="136" rx="30" ry="4" fill="rgba(0,0,0,.15)"/>
+  <g class="gsku"><path d="M50 8 C68 8 74 24 72 36 C86 42 82 70 76 96 L72 132 L28 132 L24 96 C18 70 14 42 28 36 C26 24 32 8 50 8Z" fill="rgba(255,255,255,.35)" stroke="#a89878" stroke-width="2" stroke-dasharray="5 5"/></g>
+  <g class="gl"><path d="M38 112 L36 132 M62 112 L64 132" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M38 112 L36 132 M62 112 L64 132" stroke="#e8445a" stroke-width="9" stroke-dasharray="4 4" stroke-linecap="round"/>
+   <ellipse cx="35" cy="133" rx="7" ry="4" fill="#3e2290"/><ellipse cx="65" cy="133" rx="7" ry="4" fill="#3e2290"/></g>
+  <g class="gb"><path d="M24 76 Q14 88 16 98 M76 76 Q86 88 84 98" stroke="${DD}" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M24 76 Q14 88 16 98 M76 76 Q86 88 84 98" stroke="${D}" stroke-width="7" stroke-linecap="round" fill="none"/>
+   <circle cx="16" cy="100" r="5.4" fill="${K}" stroke="${KS}" stroke-width="1.8"/><circle cx="84" cy="100" r="5.4" fill="${K}" stroke="${KS}" stroke-width="1.8"/>
+   <path d="M34 66 L66 66 L78 116 Q50 122 22 116Z" fill="${D}" stroke="${DD}" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M24 108 Q50 116 76 108" fill="none" stroke="#ffe27a" stroke-width="2.4" stroke-dasharray="3 4"/>
+   <g fill="#ffe27a"><path transform="translate(40 86)" d="M0 -4 L1.2 -1.2 4 -1 2 1 2.5 4 0 2.4 -2.5 4 -2 1 -4 -1 -1.2 -1.2Z"/><path transform="translate(60 96) scale(.8)" d="M0 -4 L1.2 -1.2 4 -1 2 1 2.5 4 0 2.4 -2.5 4 -2 1 -4 -1 -1.2 -1.2Z"/><path transform="translate(48 104) scale(.7)" d="M0 -4 L1.2 -1.2 4 -1 2 1 2.5 4 0 2.4 -2.5 4 -2 1 -4 -1 -1.2 -1.2Z"/></g>
+   <path d="M44 66 L50 74 L56 66" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></g>
+  <g class="gz1">${zopf(26,-1)}</g>
+  <g class="gz3">${zopf(74,1)}</g>
+  <g class="gk"><circle cx="50" cy="40" r="25" fill="${K}" stroke="${KS}" stroke-width="2.4"/>
+   <path d="M26 36 Q28 14 50 14 Q72 14 74 36 Q66 26 58 30 Q52 22 44 30 Q36 24 26 36Z" fill="${H}" stroke="${HD}" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M34 22 Q40 28 38 32 M50 16 Q54 22 50 28 M64 22 Q60 28 62 32" fill="none" stroke="${HD}" stroke-width="1.6" stroke-linecap="round"/>
+   <circle cx="41" cy="42" r="4" fill="#2a1a2e"/><circle cx="59" cy="42" r="4" fill="#2a1a2e"/><circle cx="42.2" cy="40.8" r="1.2" fill="#fff"/><circle cx="60.2" cy="40.8" r="1.2" fill="#fff"/>
+   <path d="M39 42 h4 M41 40 v4 M57 42 h4 M59 40 v4" stroke="#6a5a7a" stroke-width=".8"/>
+   <circle cx="35" cy="51" r="4" fill="#ff9aa8" opacity=".7"/><circle cx="65" cy="51" r="4" fill="#ff9aa8" opacity=".7"/>
+   <path d="M42 53 Q50 60 58 53" fill="none" stroke="#c8445a" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="2.6 2"/></g>
+  <g class="gz2"><circle cx="18" cy="84" r="3.4" fill="#5ad08a" stroke="#2a8a5a" stroke-width="1.4"/></g>
+  <g class="gz4"><circle cx="82" cy="84" r="3.4" fill="#5ad08a" stroke="#2a8a5a" stroke-width="1.4"/></g>
+  <g class="ggl"><g transform="translate(18 92)"><path d="M-4 4 Q-4 -4 0 -4 Q4 -4 4 4Z" fill="#ffd24a" stroke="#a8780e" stroke-width="1.4"/><circle cy="5" r="1.4" fill="#a8780e"/></g>
+   <g transform="translate(82 92)"><path d="M-4 4 Q-4 -4 0 -4 Q4 -4 4 4Z" fill="#ffd24a" stroke="#a8780e" stroke-width="1.4"/><circle cy="5" r="1.4" fill="#a8780e"/></g></g></svg>`; }
+/* the parcel with the doll in it (viewBox 160×120, same parts as paketSVG so the wrap gesture and the .pkt styles work) */
+function gskPaketSVG(){ const pap=(x0,x1)=>{ let d=''; for(let x=x0+8;x<x1;x+=16) for(let y=44;y<96;y+=16) d+=`<path transform="translate(${x} ${y+((x/16|0)%2)*8})" d="M0 -4 L1.2 -1.2 4 -1 2 1 2.5 4 0 2.4 -2.5 4 -2 1 -4 -1 -1.2 -1.2Z"/>`; return `<g fill="#fff3b8">${d}</g>`; };
+  return `<svg viewBox="0 0 160 120"><rect x="44" y="34" width="72" height="62" rx="3" fill="#c8945a" stroke="#7a5030" stroke-width="2.6"/>
+   <circle cx="80" cy="34" r="13" fill="#ffe2cc" stroke="#d79a7a" stroke-width="2"/><path d="M67 32 Q68 20 80 20 Q92 20 93 32 Q86 26 80 28 Q74 26 67 32Z" fill="#e8692e" stroke="#a8421a" stroke-width="1.8"/>
+   <circle cx="75" cy="35" r="2" fill="#2a1a2e"/><circle cx="85" cy="35" r="2" fill="#2a1a2e"/><path d="M76 40 Q80 43 84 40" fill="none" stroke="#c8445a" stroke-width="1.6"/>
+   <path d="M44 34 L56 26 L104 26 L116 34" fill="#b88048" stroke="#7a5030" stroke-width="2.2" stroke-linejoin="round"/>
+   <g class="bk"><rect x="44" y="34" width="72" height="62" rx="2" fill="#c8344a" stroke="#7a1a2a" stroke-width="2.4"/>${pap(44,116)}</g>
+   <g class="fl"><rect x="4" y="38" width="40" height="58" rx="3" fill="#c8344a" stroke="#7a1a2a" stroke-width="2.4"/>${pap(4,44)}</g>
+   <g class="fr"><rect x="116" y="38" width="40" height="58" rx="3" fill="#c8344a" stroke="#7a1a2a" stroke-width="2.4"/>${pap(116,156)}</g>
+   <g class="rib"><rect x="74" y="34" width="12" height="62" fill="#ffd24a" stroke="#a8780e" stroke-width="1.6"/><rect x="44" y="58" width="72" height="11" fill="#ffd24a" stroke="#a8780e" stroke-width="1.6"/></g>
+   <g class="bow"><path d="M80 36 C64 14 46 18 52 32 C56 42 72 40 80 36Z M80 36 C96 14 114 18 108 32 C104 42 88 40 80 36Z" fill="#ffd24a" stroke="#a8780e" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M78 38 L68 54 M82 38 L92 54" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="36" r="5" fill="#ffe88a" stroke="#a8780e" stroke-width="2"/></g></svg>`; }
+/* a thought bubble with a wish in it (emoji) */
+function gskWunschSVG(){ return `<svg viewBox="0 0 100 100" style="overflow:visible"><circle cx="50" cy="48" r="44" fill="#fffaf0" stroke="#c8b8e8" stroke-width="3"/><circle cx="18" cy="96" r="6" fill="#fffaf0" stroke="#c8b8e8" stroke-width="2.4"/><circle cx="8" cy="108" r="3.4" fill="#fffaf0" stroke="#c8b8e8" stroke-width="2"/></svg>`; }
+Object.assign(SVGP,{GSKPUPPE:[gskPuppeSVG,100/140],GSKPAKET:[gskPaketSVG,160/120],GSKWUNSCH:[gskWunschSVG,1]});
+Object.assign(TSYL,{WUNSCH:TSYL.WUNSCH||'WUNSCH',GLOCKE:TSYL.GLOCKE||'GLO-CKE',WOLLE:TSYL.WOLLE||'WOL-LE',PUPPE:TSYL.PUPPE||'PUP-PE',ZOPF:TSYL.ZOPF||'ZOPF',PAKET:TSYL.PAKET||'PA-KET',GESCHENK:TSYL.GESCHENK||'GE-SCHENK'});
+
+/* ---------- the sets: the living room by day and on Christmas Eve ---------- */
+Object.assign(SETS2,{
+  gskwohn:{clean:1, sky:'#e8f4e4', lroom:'sonne'},
+  gskabend:{clean:1, sky:'#e8f4e4', lroom:'abend'}
+});
+
+/* ---------- sounds: little bells, paper ---------- */
+const gskLate=()=>!tale||!tale.t||tale.t.id!=='geschenk'||!taleOn();
+function gskTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||gskLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function gskNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||gskLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function gskBimmel(x,n){ for(let i=0;i<(n||4);i++) gskTone(x,[2637,3136,2794,3520][i%4],[2637,3136,2794,3520][i%4]*.995,420,.028,'sine',i*.09); }
+function gskRaschel(x){ gskNoise(x,.07,3800,2200,260,'highpass'); }
+function gskRitsch(x){ gskNoise(x,.1,1800,4200,220,'bandpass'); gskNoise(x,.05,5000,3000,140,'highpass',.12); }
+function gskQuietsch(x){ gskTone(x,900,1500,140,.05,'triangle'); gskTone(x,1500,1000,160,.04,'triangle',.14); }
+function gskMiau(x){ gskTone(x,700,1100,180,.05,'triangle'); gskTone(x,1100,600,360,.05,'triangle',.18); }
+function gskPlumps(x){ gskNoise(x,.12,900,180,420,'lowpass'); gskTone(x,170,80,240,.1,'triangle'); }
+
+/* ---------- helpers ---------- */
+/* the decorated tree (living room): baubles from the Weihronte-Baum, star on top, lights in the evening */
+const GSKBK=[['KUGR',[.36,.36]],['KUGB',[.63,.4]],['KUGG',[.28,.55]],['KUGS',[.52,.52]],['KUGR',[.73,.6]],['KUGB',[.4,.7]],['KUGG',[.62,.76]]];
+/* the doll's parts: k = how far it is (0 outline, 1 head, 2 + dress, 3 + legs); z = plaits 0…4; gl = bells */
+function gskPuppe(P,k,z,gl){ if(!P) return; P.classList.toggle('k',k>=1); P.classList.toggle('b',k>=2); P.classList.toggle('l',k>=3);
+  for(let i=1;i<=4;i++) P.classList.toggle('z'+i,z>=i); P.classList.toggle('gl',!!gl); }
+/* a part pops in with sparkle */
+function gskPop(P,f){ if(!P) return; const [x,y]=relEl(P,f||[.5,.4]); glitterBurst(x,y,10,10); sqs(P); }
+/* Socke jumps into (in=1) or is lifted out of the box/parcel */
+function gskSockeRein(B,cb){ const S=TB&&TB.els.socke; if(!S||!B) return; const [bx,by]=ctr(B), [x,y]=wpos(bx,by); mood('socke','happy');
+  famHop(S,x,y-2,700,14,()=>{ S.style.transition='opacity .25s'; S.style.opacity=0; gskPlumps(bx); sqs(B); const [px,py]=relEl(B,[.5,.1]); bubble('miau!',px,py-vu()*3,3.4,'#e8e0f8'); gskMiau(px); if(cb) cb(); }); }
+function gskSockeRaus(x,y){ const S=TB&&TB.els.socke, B=TB&&TB.els.paket; if(!S) return; if(B){ const [bx,by]=ctr(B), [px,py]=wpos(bx,by); putAt(S,bx,by-vu()*4); }
+  S.style.transition='opacity .25s'; S.style.opacity=1; famHop(S,x,y,800,12,()=>mood('socke','smile')); }
+/* paper scraps fly off while Janneke tears the paper (scene 7) */
+function gskFetzen(x,y,n){ const u=vu(); for(let i=0;i<(n||5);i++) fxAdd({k:'fall',x:x+(Math.random()-.5)*u*10,y,vx:(Math.random()-.5)*40*u,vy:-(10+Math.random()*16)*u,g:60*u,yEnd:y+u*22,life:1.4,s:1+Math.random()*.6,ph:Math.random()*6,c:Math.random()<.5?'rgba(200,52,74,.95)':'rgba(255,243,184,.95)'}); }
+/* the doll comes out of the parcel into Janneke's arms (scene 7) */
+function gskAuspacken(){ const B=TB&&TB.els.paket, P=TB&&TB.els.puppe; if(!B||!P) return; const [x,y]=ctr(B); gskFetzen(x,y,14); B.style.transition='opacity .5s,scale .5s'; B.style.opacity=0; B.style.scale='.6';
+  P.style.transition='opacity .4s'; P.style.opacity=1; gskPop(P,[.5,.3]); chime([784,988,1175,1568]); }
+/* tugging the doll's plait: the bells ring */
+function gskZupf(){ const P=TB&&TB.els.puppe; if(!P) return; const z=P.querySelector('.gz1'); if(z) try{ z.animate([{translate:'0 0'},{translate:'3px 5px'},{translate:'-2px 2px'},{translate:'0 0'}],{duration:600}); }catch(e){}
+  const [x,y]=relEl(P,[.15,.62]); gskBimmel(x,5); bubble('bimmel!',x,y-vu()*4,3.4,'#fff6c8'); glitterBurst(x,y,8,8); }
+/* ---------- the new gesture: gskreissen (tear the paper) = kitzeln, but "ritsch! ratsch!", paper scraps fly, paper sound. a:{id, n, pad};
+   hook giggle(k, p) like kitzeln ---------- */
+G2.gskreissen=Object.assign(Object.create(G2.kitzeln),{
+  spark(x,y){ const u=vu(); if(Math.random()<.5) fxAdd({k:'spark',x,y,vx:(Math.random()-.5)*12*u,vy:-(3+Math.random()*6)*u,life:.5,s:.8,c:'rgba(255,236,150,.95)'}); },
+  tick(x,y){ const s=TB.kz; if(s.fin) return; s.c++; const T=TB.els[TB.a.id], u=vu(); gskRaschel(x);
+    try{ T.animate([{transform:'none'},{transform:`rotate(${s.c%2?3:-3}deg)`},{transform:'none'}],{duration:200}); }catch(e){}
+    if(s.c%3===0) this.giggle(x,y); },
+  giggle(x,y){ const s=TB.kz, n=TB.a.n||5; if(s.fin) return; s.k++; const T=TB.els[TB.a.id], [cx,cy]=relEl(T,[.5,.2]), u=vu();
+    bubble(s.k%2?'ritsch!':'ratsch!',cx+(Math.random()-.5)*u*10,cy-u*3,3.4+s.k*.2,'#fff2d8'); gskRitsch(cx); gskFetzen(cx,cy+u*4,5); poke2();
+    if(TB.sc.giggle) TB.sc.giggle(s.k,s.k/n);
+    if(s.k>=n){ s.fin=true; bLater(()=>done2(),700); } }
+});
+
+/* ---------- the tale ---------- */
+const GSK2={id:'geschenk', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das Geschenk für Janneke', vtitle:'Ehfje und das Geschenk für Janneke', icon:'🎁', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#7a2a4a 0%,#c8445a 40%,#ffd8a8 74%,#fff3d8 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  LWL2.cast.call(this,sc);
+  const T=TB.els.baum; if(T){ wbmHung(T); T.classList.add('star'); if(sc.blink){ T.classList.add('lights'); } }
+  (sc.wue||[]).forEach((e,i)=>{ const W=TB.els['wu'+(i+1)]; if(W){ const s=el('span','gske',e); W.appendChild(s); } });
+  const P=TB.els.puppe; if(P){ if(sc.ganz) P.classList.add('ganz'); else gskPuppe(P,TST.pk||0,TST.pz||0,TST.pg); if(sc.pversteckt) P.style.opacity=0; }
+  const K=TB.els.paket; if(K&&sc.tied){ K.classList.add('tied'); ['--fl','--fr','--bk'].forEach(v=>K.style.setProperty(v,1)); }
+  const Pa=TB.els.papa; if(Pa&&sc.pasit) Pa.classList.add('splcross');
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='baum'){ wiggle(b); glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(/^hk\d$/.test(id)){ sqs(b); chime([1568+Math.random()*400]); return true; }
+  if(/^wu\d$/.test(id)){ wiggle(b); chime([1175,1568]); return true; }
+  if(id==='puppe'){ sqs(b); if(b.classList.contains('gl')||b.classList.contains('ganz')) gskBimmel(x,3); else chime([784,988]); return true; }
+  if(id==='paket'){ sqs(b); gskRaschel(x); return true; }
+  if(id==='korb'){ sqs(b); chime([523,659]); return true; }
+  if(id==='t2'){ sqs(b); gskBimmel(x,3); return true; }
+  if(id==='t3'){ sqs(b); gskQuietsch(x); return true; }
+  if(['t1','wolle','stoff','knopf'].includes(id)){ sqs(b); chime([880,1175]); return true; }
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – Advent, the living room with the decorated tree: Mama writes Ehfje's wish list – tap the three wish bubbles in turn (tapall seq).
+    "Und was schenkst du Janneke?" – "Ich? Ich bin doch ein Kind! Kinder kriegen Geschenke!" – "Schenken macht auch froh. Probier es mal aus!" */
+ {set:'gskwohn', dark:0, u:[7,84,12], ef:[24,72,26,'st'], mama:[60,62,24], jn:[75,86,11], boris:[92,91,14,'lie'],
+  p:[['baum','WBMBAUM',90,55,50,'wbmbm drin'],['matte','MALMATTE',75,92,24],['wu1','GSKWUNSCH',20,30,11,'tp2 gskwu'],['wu2','GSKWUNSCH',33,20,11,'tp2 gskwu'],['wu3','GSKWUNSCH',46,30,11,'tp2 gskwu']],
+  wue:['🧩','🪄','🎨'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',jam:'smile',bom:'smile',bk:GSKBK,pk:0,pz:0,pg:0},
+  enter(){ ['wu1','wu2','wu3'].forEach(id=>TB.els[id].style.opacity=0);
+    onPh('Adventszeit',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.3]),12,14); chime([1175,1568]); });
+    onPh('Wunschzettel',()=>{ mood('mama','happy'); famArm('mama','up'); });
+    talk('mama','Was wünschst','fragte Mama'); onPh('fragte Mama',()=>famArm('mama','dn'));
+    onPh('nicht lange',()=>{ mood('hexe','laugh'); efArm('up'); ['wu1','wu2','wu3'].forEach((id,i)=>bLater(()=>{ const W=TB.els[id]; W.style.transition='opacity .4s'; W.style.opacity=1; glitterBurst(...ctr(W),6,8); chime([988+i*180]); },i*300)); }); },
+  ready(){ efReady(); ['wu1','wu2','wu3'].forEach(id=>TB.els[id].style.opacity=1); efArm('up'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['wu1','wu2','wu3'],seq:1,w:'WUNSCH'},
+  h:'Tipp auf die Wünsche, einen nach dem anderen!',
+  s:'Es war Adventszeit. Im Wohnzimmer stand schon der Weihnachtsbaum. Mama schrieb Ehfjes Wunschzettel. Was wünschst du dir? fragte Mama. Da musste Ehfje nicht lange überlegen. Tipp auf Ehfjes Wünsche!',
+  item(id,b){ const [x,y]=ctr(b), t={wu1:'ein Einhorn-Puzzle!',wu2:'einen Zauberstab!',wu3:'einen Malkasten!'}[id]; bubble(t,x,y-vu()*8,3.2,'#f2e8ff');
+    mood('hexe',id==='wu2'?'laugh':'happy'); efArm(id==='wu2'?'dn':'up'); if(id==='wu3'){ mood('mama','laugh'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); uniHop(); },
+  d:[()=>{ talk('hexe','Ein Einhorn-Puzzle','rief Ehfje','d1'); onPh('Mama schrieb',()=>{ mood('mama','smile'); efArm('dn'); },'d1');
+       talk('mama','Und was schenkst','fragte Mama','d1'); onPh('Und was schenkst',()=>{ famArm('mama','dn'); mood('mama','happy'); const J=TB.els.janneke; sqs(J); mood('janneke','happy'); },'d1');
+       onPh('fragte Mama',()=>{ mood('hexe','oh'); ['wu1','wu2','wu3'].forEach((id,i)=>bLater(()=>{ const W=TB.els[id]; W.style.transition='opacity .5s'; W.style.opacity=0; },i*200)); },'d1'); },
+     'Ein Einhorn-Puzzle, einen Zauberstab und einen Malkasten! rief Ehfje. Mama schrieb alles auf. Und was schenkst du Janneke? fragte Mama.',
+     ()=>{ onPh('Ehfje staunte',()=>{ mood('hexe','oh'); efArm('fwd'); },'d2'); talk('hexe','Ich? Ich bin','Mama lachte','d2');
+       onPh('Kinder kriegen',()=>{ efArm('up'); mood('hexe','laugh'); },'d2'); onPh('Mama lachte',()=>{ efArm('dn'); mood('mama','laugh'); },'d2');
+       talk('mama','Schenken kann','Ehfje überlegte','d2'); onPh('ganz froh',()=>{ hearts(...relEl(TB.els.mama,[.5,.1]),2); },'d2');
+       onPh('Ehfje überlegte',()=>{ mood('hexe','smile'); const [x,y]=relEl(TB.els.hexe,[.75,0]); bubble('?',x,y,4.4,'#f2e8ff'); },'d2');
+       talk('hexe','Was mag',null,'d2'); onPh('Was mag',()=>{ const J=TB.els.janneke; sqs(J); jnkPlapper('gugu!'); },'d2'); },
+     'Ehfje staunte. Ich? Ich bin doch ein Kind! Kinder kriegen Geschenke! Mama lachte. Schenken kann jeder. Und es macht ganz froh. Probier es doch mal aus! Ehfje überlegte. Was mag Janneke denn?', 700]},
+
+ /* 2 – the play mat: what does Janneke like? Show her a teddy (she just looks), a little bell (she laughs), a rubber duck (she giggles)
+    (tapall seq) – and then she grabs Ehfje's plait. The idea: a doll that looks like Ehfje, with plaits and bells! */
+ {set:'gskwohn', dark:0, u:[7,84,12], ef:[28,70,26,'st'], jn:[55,84,13], boris:[72,93,13,'lie'],
+  p:[['baum','WBMBAUM',90,55,50,'wbmbm drin'],['matte','MALMATTE',55,92,34],['t1','🧸',40,89,6.4],['t2','🔔',67,84,5],['t3','🦆',73,91,5.6]],
+  st:{efm:'happy',efa:'dn',jam:'smile',bom:'smile'},
+  enter(){ onPh('Krabbeldecke',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); });
+    talk('hexe','Mal sehen','Da lagen'); onPh('Mal sehen',()=>{ mood('hexe','happy'); efArm('fwd'); });
+    onPh('ein Teddy',()=>wiggle(TB.els.t1)); onPh('ein Glöckchen',()=>wiggle(TB.els.t2)); onPh('eine Quietscheente',()=>wiggle(TB.els.t3)); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['t1','t2','t3'],seq:1,w:'GLOCKE'},
+  h:'Tipp zuerst auf den Teddy, dann auf das Glöckchen und dann auf die Ente!',
+  s:'Ehfje setzte sich zu Janneke auf die Krabbeldecke. Mal sehen, was dir gefällt! Da lagen ein Teddy, ein Glöckchen und eine Quietscheente. Zeig Janneke die Sachen! Tipp zuerst auf den Teddy, dann auf das Glöckchen und dann auf die Ente!',
+  item(id,b){ const [x,y]=ctr(b), J=TB.els.janneke;
+    if(id==='t1'){ mood('janneke','oh'); bubble('hm?',...relEl(J,[.5,0]),3.2,'#ffe0ea'); }
+    if(id==='t2'){ gskBimmel(x,5); bubble('bimmel!',x,y-vu()*6,3.4,'#fff6c8'); bLater(()=>jnkLach(4),300); }
+    if(id==='t3'){ gskQuietsch(x); bubble('quietsch!',x,y-vu()*6,3.4,'#fff6c8'); bLater(()=>{ mood('janneke','happy'); famGiggle(ctr(J)[0],2); },300); }
+    mood('hexe',id==='t1'?'smile':'laugh'); },
+  done(){ mood('hexe','happy'); },
+  d:[()=>{ onPh('Der Teddy',()=>{ wiggle(TB.els.t1); mood('janneke','oh'); },'d1'); onPh('Das Glöckchen',()=>{ const B=TB.els.t2; wiggle(B); gskBimmel(ctr(B)[0],4); },'d1');
+       onPh('lachte Janneke',()=>jnkLach(4),'d1'); onPh('Die Ente',()=>{ const B=TB.els.t3; wiggle(B); gskQuietsch(ctr(B)[0]); },'d1'); onPh('kicherte',()=>{ mood('janneke','happy'); famGiggle(ctr(TB.els.janneke)[0],2); },'d1'); },
+     'Der Teddy? Janneke guckte nur. Das Glöckchen? Bimmel, bimmel! Da lachte Janneke laut. Die Ente? Quietsch! Janneke kicherte.',
+     ()=>{ onPh('packte Janneke',()=>{ zhsHin('hexe',42,72,700,null,()=>jnkZopf()); },'d2'); onPh('lachte trotzdem',()=>{ mood('hexe','laugh'); jnkLach(3); },'d2');
+       talk('hexe','Jetzt weiß',null,'d2'); onPh('Jetzt weiß',()=>{ efArm('up'); mood('hexe','oh'); glitterBurst(...relEl(TB.els.hexe,[.5,0]),10,10); chime([1047,1319,1568]); },'d2');
+       onPh('meine Zöpfe',()=>{ mood('hexe','laugh'); efArm('dn'); },'d2'); },
+     'Und dann? Dann packte Janneke Ehfjes Zopf. Aua! Ehfje lachte trotzdem. Jetzt weiß ich es! Janneke mag Glöckchen. Und am allerliebsten mag sie meine Zöpfe!',
+     ()=>{ onPh('eine Idee',()=>{ efArm('up'); mood('hexe','laugh'); uniHop(); const [x,y]=relEl(TB.els.hexe,[.6,-.05]); bubble('💡',x,y,5,'#fff6c8'); chime([1047,1319,1568,2093]); },'d3');
+       talk('hexe','Ich mache',null,'d3'); onPh('aussieht wie ich',()=>{ hearts(...relEl(TB.els.hexe,[.5,.1]),2); },'d3'); onPh('Glöckchen dran',()=>{ gskBimmel(ctr(TB.els.t2)[0],4); efArm('dn'); },'d3'); },
+     'Da hatte Ehfje eine Idee. Ich mache ihr eine Puppe! Eine Puppe, die aussieht wie ich. Mit zwei Zöpfen und mit Glöckchen dran!', 700]},
+
+ /* 3 – Papa brings the craft basket. "Kannst du die nicht einfach herzaubern?" – "Nein, ein Geschenk für Janneke mache ich selbst!" Drag
+    wool, purple cloth and buttons into the basket (drag); Socke wants the wool */
+ {set:'gskwohn', dark:0, u:[7,84,12], ef:[24,72,26,'st'], papa:[72,68,25], sk:[92,90,8],
+  p:[['baum','WBMBAUM',90,55,50,'wbmbm drin'],['korb','FAMKORB',50,86,14,'tp2 gskkorb'],['wolle','🧶',30,90,6,'tp2 gskwo'],['stoff','🟪',38,93,5],['knopf','🔘',64,92,4.4]],
+  pasit:1, front:['korb','wolle','stoff','knopf'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',skm:'smile'},
+  enter(){ onPh('Bastelkorb',()=>{ const K=TB.els.korb; sqs(K); glitterBurst(...ctr(K),8,10); chime([659,880]); });
+    talk('hexe','Hilfst du','fragte Ehfje'); talk('hexe','Ich will','Kannst du'); onPh('Hilfst du',()=>{ mood('hexe','happy'); efArm('fwd'); });
+    talk('papa','Kannst du','fragte Papa'); onPh('herzaubern',()=>{ mood('papa','happy'); famArm('papa','up'); efSpell(4); });
+    talk('hexe','Nein','sagte Ehfje'); talk('hexe','Ein Geschenk','Leg die'); onPh('Nein',()=>{ famArm('papa','dn'); mood('hexe','smile'); efArm('dn'); });
+    onPh('mache ich selbst',()=>{ mood('hexe','laugh'); efArm('up'); mood('papa','laugh'); hearts(...relEl(TB.els.papa,[.5,.1]),2); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); famArm('papa','dn'); },
+  a:{t:'drag',ids:['wolle','stoff','knopf'],to:'korb',w:'WOLLE'},
+  h:'Zieh die Wolle, den Stoff und den Knopf in den Korb!',
+  s:'Papa holte den großen Bastelkorb. Hilfst du mir? fragte Ehfje. Ich will eine Puppe für Janneke machen. Kannst du die nicht einfach herzaubern? fragte Papa. Nein, sagte Ehfje. Ein Geschenk für Janneke mache ich selbst! Leg die Sachen in den Korb!',
+  item(id,b){ const K=TB.els.korb; sqs(K); mood('hexe',id==='stoff'?'happy':'laugh');
+    if(id==='wolle'){ const S=TB.els.socke; mood('socke','happy'); sqs(S); }
+    if(id==='knopf'){ mood('papa','laugh'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Orange Wolle',()=>wiggle(TB.els.wolle),'d1'); onPh('Lila Stoff',()=>wiggle(TB.els.stoff),'d1'); onPh('Knöpfe',()=>wiggle(TB.els.knopf),'d1');
+       onPh('Da kam Socke',()=>{ const S=TB.els.socke; mood('socke','happy'); zhsHin('socke',58,88,1500); },'d1');
+       onPh('spielen',()=>{ const W=TB.els.wolle, S=TB.els.socke; sqs(S); try{ W.animate([{transform:'none'},{transform:'translate(4vh,-1vh) rotate(160deg)'},{transform:'translate(8vh,0) rotate(320deg)'}],{duration:900,fill:'forwards'}); }catch(e){} gskMiau(ctr(S)[0]); },'d1'); },
+     'Orange Wolle für die Haare. Lila Stoff für das Kleid. Und zwei Knöpfe für die Augen. Da kam Socke angeschlichen. Er wollte mit der Wolle spielen!',
+     ()=>{ talk('hexe','Nein, Socke','rief Ehfje','d2'); onPh('Nein, Socke',()=>{ mood('hexe','oh'); efArm('up'); },'d2');
+       onPh('Papa lachte',()=>{ efArm('dn'); mood('papa','laugh'); mood('hexe','laugh'); },'d2'); talk('papa','Socke bekommt','Da schnurrte','d2');
+       onPh('Da schnurrte',()=>{ const S=TB.els.socke; mood('socke','happy'); hearts(...relEl(S,[.5,0]),2); },'d2'); },
+     'Nein, Socke, die ist für Janneke! rief Ehfje. Papa lachte. Socke bekommt seine eigene Wolle. Da schnurrte Socke zufrieden.', 700]},
+
+ /* 4 – making the doll: Papa cuts, Ehfje stuffs it with cotton – head, tummy, legs (pat 3×: "Ein Kopf!" "Ein Bauch!" "Und zwei Beine!").
+    "Die sieht ja aus wie du!" – but the plaits are still missing */
+ {set:'gskwohn', dark:0, u:[7,84,12], ef:[24,72,26,'st'], papa:[70,68,25], boris:[60,94,12,'lie'],
+  p:[['baum','WBMBAUM',90,55,50,'wbmbm drin'],['puppe','GSKPUPPE',50,74,21,'tp2 gskpp'],['korb','FAMKORB',36,88,11,'tp2 gskkorb']],
+  pasit:1, front:['korb'],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',bom:'smile',pk:0,pz:0,pg:0},
+  enter(){ onPh('fingen an',()=>{ mood('papa','happy'); famArm('papa','up'); }); onPh('beim Schneiden',()=>{ famArm('papa','dn'); gskRitsch(ctr(TB.els.papa)[0]); });
+    onPh('Watte',()=>{ efArm('fwd'); const P=TB.els.puppe; glitterBurst(...relEl(P,[.5,.5]),10,10); fxBurst(...relEl(P,[.5,.5]),10,['rgba(255,255,255,.95)']); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'pat',id:'puppe',at:[.5,.45],n:3,wait:1300,w:'PUPPE'},
+  x:[['w1','Ein Kopf!'],['w2','Ein Bauch!'],['w3','Und zwei Beine!']],
+  h:'Tipp dreimal auf die Puppe!',
+  s:'Ehfje und Papa fingen an. Papa half beim Schneiden. Ehfje stopfte die Puppe mit ganz viel weicher Watte aus. Erst den Kopf, dann den Bauch, dann die Beine. Tipp dreimal auf die Puppe!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); const P=TB.els.puppe; TST.pk=k; gskPuppe(P,k,0,0); gskPop(P,[[.5,.28],[.5,.62],[.5,.9]][k-1]); fxBurst(x,y,8,['rgba(255,255,255,.95)']);
+    mood('hexe',k%2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('papa','oh'); },
+  d:[()=>{ onPh('Knopfaugen',()=>{ const P=TB.els.puppe; glitterBurst(...relEl(P,[.5,.3]),10,10); chime([1175,1568]); },'d1');
+       onPh('Papa staunte',()=>{ mood('papa','oh'); famArm('papa','up'); },'d1'); talk('papa','Die sieht',null,'d1'); onPh('wie du',()=>{ mood('papa','laugh'); famArm('papa','dn'); mood('hexe','laugh'); },'d1'); },
+     'Die Puppe hatte einen Kopf, einen Bauch und zwei Beine. Und Knopfaugen und einen lachenden Mund. Papa staunte. Die sieht ja aus wie du!',
+     ()=>{ talk('hexe','Aber etwas','sagte Ehfje','d2'); onPh('fehlt noch',()=>{ mood('hexe','smile'); efArm('fwd'); },'d2'); onPh('Die Zöpfe',()=>{ mood('hexe','laugh'); efArm('up'); },'d2'); },
+     'Aber etwas fehlt noch, sagte Ehfje. Die Zöpfe!', 700]},
+
+ /* 5 – the plaits: Ehfje plaits the orange wool the way Mama does hers every morning (streicheln, 4 strokes = left plait, left tie,
+    right plait, right tie); then a little bell on each – bimmel! Papa: "Das schönste Geschenk, das ich je gesehen habe." */
+ {set:'gskwohn', dark:0, u:[7,84,12], ef:[24,72,26,'st'], papa:[70,68,25], sk:[60,91,7],
+  p:[['baum','WBMBAUM',90,55,50,'wbmbm drin'],['puppe','GSKPUPPE',50,74,21,'tp2 gskpp']],
+  pasit:1,
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',skm:'smile',pk:3,pz:0,pg:0},
+  enter(){ onPh('die Zöpfe',()=>{ mood('hexe','happy'); efArm('fwd'); }); onPh('morgens bei ihr',()=>{ const p=TB.els.hexe.querySelector('.pig'); if(p) try{ p.animate([{translate:'0 0'},{translate:'0 -4px'},{translate:'0 0'}],{duration:600}); }catch(e){} });
+    onPh('Links, rechts',()=>{ mood('papa','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'streicheln',id:'puppe',n:4,w:'ZOPF'},
+  h:'Streich mit dem Finger über die Puppe hin und her!',
+  s:'Jetzt kamen die Zöpfe. Ehfje flocht die orange Wolle, so wie Mama es morgens bei ihr macht. Links, rechts, links, rechts. Streich über die Puppe, dann flicht Ehfje die Zöpfe!',
+  stroked(k){ const P=TB.els.puppe; TST.pz=k; gskPuppe(P,3,k,0); gskPop(P,[[.2,.5],[.18,.6],[.8,.5],[.82,.6]][k-1]||[.5,.5]); mood('hexe',k%2?'happy':'laugh'); },
+  done(){ const P=TB.els.puppe; TST.pz=4; gskPuppe(P,3,4,0); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Zwei schöne',()=>{ const P=TB.els.puppe; glitterBurst(...relEl(P,[.5,.5]),14,14); },'d1');
+       onPh('ein kleines Glöckchen',()=>{ const P=TB.els.puppe; TST.pg=1; gskPuppe(P,3,4,1); gskPop(P,[.5,.66]); },'d1');
+       onPh('Bimmel, bimmel',()=>{ const P=TB.els.puppe; gskBimmel(ctr(P)[0],6); bubble('bimmel!',...relEl(P,[.5,.1]),3.6,'#fff6c8'); },'d1'); },
+     'Zwei schöne Zöpfe! Und an jeden Zopf band Ehfje ein kleines Glöckchen. Bimmel, bimmel!',
+     ()=>{ onPh('Papa nahm',()=>{ mood('papa','oh'); famArm('papa','up'); },'d2'); talk('papa','Das ist','Ehfje wurde','d2');
+       onPh('je gesehen',()=>{ mood('papa','laugh'); hearts(...relEl(TB.els.papa,[.5,.1]),2); },'d2'); onPh('Ehfje wurde',()=>{ famArm('papa','dn'); mood('hexe','laugh'); efArm('up'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2'); },
+     'Papa nahm die Puppe in die Hand. Das ist das schönste Geschenk, das ich je gesehen habe. Ehfje wurde ganz stolz.', 700]},
+
+ /* 6 – wrapping: the doll goes into a box – hop! Socke jumps in ("Du bist doch nicht das Geschenk!") – then the paper (wrap: fold left,
+    fold right, then the golden bow). Hidden under the tree; Ehfje nearly gives it away: "Janneke, ich hab eine Pup… Psst!" */
+ {set:'gskwohn', dark:0, u:[7,84,12], ef:[24,72,26,'st'], jn:[78,86,11], sk:[66,90,8], boris:[94,91,13,'lie'],
+  p:[['baum','WBMBAUM',90,55,50,'wbmbm drin'],['paket','GSKPAKET',50,76,24,'tp2 pkt']],
+  st:{efm:'happy',efa:'dn',jam:'smile',skm:'smile',bom:'smile'},
+  enter(){ onPh('in einen Karton',()=>{ const K=TB.els.paket; sqs(K); glitterBurst(...relEl(K,[.5,.25]),8,8); });
+    onPh('Hopp',()=>gskSockeRein(TB.els.paket)); talk('hexe','Nein, Socke','Ehfje hob'); onPh('Nein, Socke',()=>{ mood('hexe','oh'); efArm('up'); });
+    onPh('Ehfje hob',()=>{ efArm('dn'); mood('hexe','laugh'); gskSockeRaus(...wpx(64,90)); }); },
+  ready(){ efReady(); const S=TB.els.socke; S.style.opacity=1; efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'wrap',id:'paket',bow:[[.5,.3],[.38,.12],[.27,.2],[.36,.33],[.5,.3],[.62,.12],[.73,.2],[.64,.33],[.5,.3]],r:7,w:'PAKET'},
+  x:[['w1','Und jetzt die Schleife! Fahr von Punkt zu Punkt, rundherum.']],
+  h:'Zieh das Papier über das Paket, dann mal die Schleife!',
+  s:'Jetzt musste das Geschenk eingepackt werden. Ehfje legte die Puppe in einen Karton. Hopp! Da sprang Socke hinein. Nein, Socke, du bist doch nicht das Geschenk! Ehfje hob Socke wieder heraus. Pack das Geschenk ein! Klapp das Papier über den Karton.',
+  folded(s){ mood('hexe',s==='l'?'happy':'laugh'); gskRaschel(ctr(TB.els.paket)[0]); },
+  bowStep(k){ if(k===5) mood('hexe','laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); const K=TB.els.paket; gskBimmel(ctr(K)[0],3); },
+  d:[()=>{ onPh('goldenen Schleife',()=>{ const K=TB.els.paket; glitterBurst(...relEl(K,[.5,.3]),14,14); },'d1');
+       onPh('versteckte es',()=>{ const K=TB.els.paket; efArm('dn'); K.style.transition='scale 1.4s ease-in-out'; K.style.scale='.5'; kiPath(K,[[70,76],[80,82]],1600); },'d1'); },
+     'Fertig! Ein rotes Paket mit einer goldenen Schleife. Ehfje versteckte es ganz hinten unter dem Weihnachtsbaum.',
+     ()=>{ onPh('ganz schön schwer',()=>{ mood('hexe','oh'); },'d2'); onPh('Beinahe',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); zhsHin('hexe',58,74,1300); },'d2');
+       talk('hexe','Janneke, ich','Ehfje hielt','d2'); onPh('Ehfje hielt',()=>{ mood('hexe','oh'); efArm('up'); },'d2'); talk('hexe','Psst',null,'d2');
+       onPh('Überraschung',()=>{ mood('hexe','laugh'); efArm('dn'); jnkLach(2); },'d2'); },
+     'Das Warten war ganz schön schwer. Beinahe hätte Ehfje es Janneke verraten. Janneke, ich hab eine Pup… Ehfje hielt sich schnell den Mund zu. Psst! Das ist doch eine Überraschung!', 700]},
+
+ /* 7 – Christmas Eve, the tree is lit. "Erst Janneke!" Tear the paper with Janneke (gskreissen) – the doll! Janneke pulls the doll's
+    plait (bimmel!) instead of Ehfje's, hugs it and says "Fefe!". "Schenken ist ja genauso schön wie Geschenke kriegen!" */
+ {set:'gskabend', dark:.35, u:[7,84,12], ef:[24,72,26,'st'], mama:[42,63,24], papa:[94,61,25], jn:[64,84,13], boris:[84,92,13,'lie'], sk:[8,91,7],
+  p:[['baum','WBMBAUM',80,55,52,'wbmbm drin'],['puppe','GSKPUPPE',72,84,16,'tp2 gskpp'],['paket','GSKPAKET',72,86,15,'tp2 pkt']],
+  blink:1, tied:1, ganz:1, pversteckt:1, front:['paket'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',jam:'smile',bom:'smile',skm:'smile'},
+  enter(){ wbmGlow(1); FX.darkT=.36;
+    onPh('Heiligabend',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.3]),20,24); chime([1318,1568,2093]); });
+    onPh('nicht zuerst',()=>{ mood('hexe','smile'); mood('mama','oh'); });
+    talk('hexe','Erst Janneke','rief sie'); onPh('Erst Janneke',()=>{ mood('hexe','laugh'); efArm('up'); });
+    onPh('gab Janneke',()=>{ efArm('fwd'); const J=TB.els.janneke; sqs(J); mood('janneke','oh'); sqs(TB.els.paket); }); },
+  ready(){ efReady(); efArm('fwd'); mood('janneke','oh'); },
+  a:{t:'gskreissen',id:'paket',n:5,pad:8,w:'GESCHENK'},
+  h:'Wackel mit dem Finger schnell über dem Paket hin und her, dann reißt Janneke das Papier auf!',
+  s:'Endlich war Heiligabend. Der Weihnachtsbaum leuchtete, und darunter lagen viele Geschenke. Aber Ehfje wollte nicht zuerst auspacken. Erst Janneke! rief sie und gab Janneke das rote Paket. Hilf Janneke beim Auspacken!',
+  giggle(k){ const J=TB.els.janneke; mood('janneke',k%2?'happy':'laugh'); if(k%2) famGiggle(ctr(J)[0],2); mood('hexe',k%2?'laugh':'happy'); },
+  done(){ gskAuspacken(); mood('janneke','oh'); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Da war die Puppe',()=>{ const P=TB.els.puppe; glitterBurst(...relEl(P,[.5,.3]),14,14); },'d1'); onPh('große Augen',()=>{ mood('janneke','oh'); ['mama','papa'].forEach(id=>mood(id,'oh')); },'d1');
+       onPh('am Zopf',()=>{ jnkGreif(); },'d1'); onPh('Bimmel, bimmel',()=>gskZupf(),'d1'); onPh('lachte und lachte',()=>{ jnkLach(6); ['mama','papa','hexe'].forEach(id=>mood(id,'laugh')); },'d1'); },
+     'Ritsch, ratsch! Da war die Puppe! Janneke machte ganz große Augen. Dann packte sie die Puppe am Zopf. Bimmel, bimmel! Janneke lachte und lachte.',
+     ()=>{ onPh('Ehfje strahlte',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); },'d2'); talk('hexe','Jetzt hast','Janneke drückte','d2');
+       onPh('Janneke drückte',()=>{ efArm('dn'); const J=TB.els.janneke, P=TB.els.puppe; sqs(J); sqs(P); hearts(...relEl(J,[.5,0]),3); },'d2');
+       onPh('Dann guckte',()=>{ mood('janneke','happy'); mood('hexe','oh'); },'d2');
+       onPh('Ehfje an und',()=>bLater(()=>{ if(!TB||!TB.els.janneke) return; jnkPlapper('Fefe!'); const [x,y]=relEl(TB.els.janneke,[.5,-.1]); glitterBurst(x,y,14,14); chime([784,988,1175]); mood('hexe','laugh'); },1300),'d2'); },
+     'Ehfje strahlte. Jetzt hast du deinen eigenen Zopf! Janneke drückte die Puppe ganz fest. Dann guckte sie Ehfje an und sagte: Fefe!',
+     ()=>{ onPh('Mama lachte',()=>{ mood('mama','laugh'); famArm('mama','up'); },'d3'); talk('mama','Jetzt hat sie','Ehfje wurde','d3');
+       onPh('warm im Bauch',()=>{ famArm('mama','dn'); hearts(...relEl(TB.els.hexe,[.5,.2]),4); mood('hexe','happy'); },'d3'); talk('hexe','Schenken ist','Und wenn','d3');
+       onPh('Geschenke kriegen',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); glitterBurst(innerWidth*.5,innerHeight*.35,18,24); },'d3');
+       onPh('noch heute',()=>{ gskZupf(); jnkLach(4); const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.3]),24,30); },'d3'); },
+     'Mama lachte. Jetzt hat sie dich immer bei sich. Ehfje wurde ganz warm im Bauch. Schenken ist ja genauso schön wie Geschenke kriegen! Und wenn die Glöckchen nicht abgefallen sind, dann bimmelt Jannekes Puppe noch heute.', 1800]}
+ ]};
+/*<GESCHENK*/
 
 
 
@@ -26262,7 +26596,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -26277,7 +26611,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -26600,6 +26934,13 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr famp fampa" data-mood="laugh" data-arm="up" style="left:84%;top:72%;width:22%"><div class="bb">${papaSVG()}</div></div>`+
     `<div class="tp2 chr famdog lie" data-mood="happy" style="left:20%;top:90%;width:20%"><div class="bb">${borisSVG()}</div></div>`+
     [[12,12,3],[30,6,2.4],[88,14,2.6]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<BHSART*/
+  if(id==='geschenk') return `<div class="gskartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#5a2a4a 0%,#a8445a 44%,#f0c8a0 74%,#d8a878 100%)"></div>`+
+    `<div class="tp2 wbmbm drin lights star" style="left:84%;top:46%;width:34%">${wbmBaumSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:64%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr famjn" data-mood="laugh" style="left:66%;top:80%;width:24%"><div class="bb">${jannekeSVG()}</div></div>`+
+    `<div class="tp2 gskpp ganz" style="left:50%;top:82%;width:13%">${gskPuppeSVG()}</div>`+
+    `<div class="tp2 pkt tied" style="left:86%;top:88%;width:20%;--fl:1;--fr:1;--bk:1">${gskPaketSVG()}</div>`+
+    [[12,12,3],[40,8,2.4],[62,16,2.6],[8,40,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<GSKART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -26895,6 +27236,8 @@ regTale2(JNK2);
 regTale2(WBM2);
 /* Ehfje und Papa im Baumhaus: after the Weihronte-Baum, so the older lines keep their order in voice/clips.tsv */
 regTale2(BHS2);
+/* Ehfje und das Geschenk für Janneke: after the Baumhaus, so the older lines keep their order in voice/clips.tsv */
+regTale2(GSK2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
