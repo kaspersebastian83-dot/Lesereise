@@ -27263,9 +27263,9 @@ const BWZ2={id:'badewanne', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der 
 
  /* 5 – floats or sinks? A boat, a sponge, a spoon and a pebble from her pocket lie on the stool; push them into the water (drag).
     Light things and things with air inside float, heavy little things sink. Socke tries to fish out the pebble: "Igitt, nass!" */
- {set:'bwzbad', dark:0, u:[7,90,10], ef:[45,60,36,'st'], bade:1, mama:[87,56,30], sk:[33,62,7], skw:.07,
-  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn'],['hocker','BWZHOCKER',20,84,24],
-     ['boot','⛵',12.5,71,6.5],['schwamm','🧽',18.5,72.5,5.5],['loeffel','🥄',23.5,72.5,5.5],['stein','BWZSTEIN',28.5,73,4.6]], ente:[.8,.24,6.5], front:['vorn','socke'],
+ {set:'bwzbad', dark:0, u:[6,92,9], ef:[45,60,36,'st'], bade:1, mama:[87,56,30], sk:[33,62,7], skw:.07,
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn'],['hocker','BWZHOCKER',17,84,24],
+     ['boot','⛵',9.5,71,6.5],['schwamm','🧽',15.5,72.5,5.5],['loeffel','🥄',20.5,72.5,5.5],['stein','BWZSTEIN',25,73,4.6]], ente:[.8,.24,6.5], front:['vorn','socke','boot','schwamm','loeffel','stein'],
   st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'smile',lv:1,sf:.35,krone:1,meer:1},
   enter(){ onPh('Auf dem Hocker',()=>{ const H=TB.els.hocker; sqs(H); ['boot','schwamm','loeffel','stein'].forEach((id,i)=>bLater(()=>sqs(TB.els[id]),i*250)); });
     onPh('Was schwimmt',()=>{ mood('hexe','oh'); }); onPh('Schieb',()=>{ mood('hexe','happy'); }); },
