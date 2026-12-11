@@ -2744,6 +2744,26 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .bwzkopf .dust{background:radial-gradient(circle,rgba(138,90,50,.85) 0,rgba(120,78,44,.7) 36%,rgba(120,78,44,0) 66%);width:24%}
 .tp2.kid.bwzkr,.tp2.kid.bwzbart,.tp2.kid.bwztuch{filter:none}
 /*<BWZCSS*/
+/*LGNCSS>*/
+.lgnlat svg,.lgnglobus svg,.lgnlampe svg,.lgnhaus svg,.lgnschat svg{display:block;width:100%;overflow:visible}
+.tp2.lgnlat .lgt1,.tp2.lgnlat .lgt2,.tp2.lgnlat .lgt3{opacity:0;transition:opacity .4s}
+.tp2.lgnlat.lgnhas1 .lgt1,.tp2.lgnlat.lgnhas2 .lgt2,.tp2.lgnlat.lgnhas3 .lgt3{opacity:1}
+.tp2.lgnlat.lgnganz .lgnumriss{opacity:0} .lgnumriss{transition:opacity .4s}
+.lgnlat .lgnglow{opacity:var(--gl,0);transition:opacity .2s} .lgnlat .lgnflamme{opacity:calc(var(--gl,0)*.9)!important;transition:opacity .2s}
+.lgnlat.lgnganz{filter:drop-shadow(0 0 calc(var(--gl,0)*2vh) rgba(255,200,90,.8))}
+.tp2.kid.lgnlat{filter:none;z-index:3}
+.lgnheld .lgnglow{animation:lgnflacker 2.2s ease-in-out infinite alternate}
+@keyframes lgnflacker{from{opacity:.75}to{opacity:1}}
+.lgnlampe .lgnbeam{opacity:0;transition:opacity .4s} .lgnlampe.an .lgnbeam{opacity:1}
+.tp2.lgnlampe{z-index:0}
+.lgnglobus .ring2.flat{top:22%}
+.lgnkont{transition:transform .15s linear}
+.lgnhaus .lgnhell{opacity:0;transition:opacity .6s} .lgnhaus.lit .lgnhell{opacity:1}
+.tp2.lgnschat{pointer-events:none;opacity:0;transition:opacity 1s,transform 1s;filter:brightness(0) blur(.35vh)}
+.tp2.lgnschat.on{opacity:.32} .tp2.lgnschat.lgnschlaf{transform:translateY(8%) scaleY(.82)}
+.wrtfe.lgnziel,.lgnziel{filter:drop-shadow(0 0 1.6vh rgba(255,220,120,.95));animation:lgnziel 1.4s ease-in-out infinite alternate}
+@keyframes lgnziel{from{filter:drop-shadow(0 0 .6vh rgba(255,220,120,.6))}to{filter:drop-shadow(0 0 2vh rgba(255,220,120,1))}}
+/*<LGNCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -27335,6 +27355,286 @@ const BWZ2={id:'badewanne', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der 
      'Weißt du was? sagte Ehfje. Morgen will ich wieder baden! Und wenn Kapitän Quak nicht gerade auf großer Fahrt ist, dann schwimmt er noch heute in Ehfjes Badewanne.', 1800]}
  ]};
 /*<BADEWANNE*/
+/*LAENGSTENACHT>*/
+/* ================= Ehfje und die längste Nacht: on the way home from the Kita it is dark at four o'clock already (tap the first stars).
+   At home Papa shows her why with a globe and a torch (stir: turn the Earth; in winter our land is tipped away from the sun, today is the
+   longest night, from tomorrow the days grow longer again). "Dann machen wir uns selber Licht!" They make a paper lantern with a sun on
+   it (drag the paper, the sun and the stick), a little lamp goes inside (hold; no real candle), and they go on a walk of lights through
+   the snowy village (tapall: the neighbours' windows light up). Boris runs after his shadow into the dark garden – find him with the
+   lantern (torch: an owl, a snowman, Boris). At home the lantern goes onto the window sill (drag), "damit die Sonne morgen den Weg zurück
+   findet." Running gag (rule of three): Boris and his shadow – he barks at the big black dog on the wall (4), chases it into the dark (5,
+   6), lies down next to it to sleep (7). All classes and helpers start with "lgn" (checked: unused before). Cast = WRT2.cast in her room at
+   night (window), FAM2.cast outside. Sounds lgn… only play in this tale (lgnLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the paper lantern with a sun on it, on its stick (viewBox 100×140; the stick's top end at 10,4 – that is where her hand holds it).
+   Parts: .lgt1 paper ball, .lgt2 the sun, .lgt3 the stick; .lgnumriss = dashed outline (while it is being made); --gl = glow 0..1 */
+function lgnLaterneSVG(){ const id='lgl'+(++LANC);
+  return `<svg viewBox="0 0 100 140" style="overflow:visible"><defs><radialGradient id="${id}g"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd25a" stop-opacity=".5"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>
+   <radialGradient id="${id}p" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f08a2a"/></radialGradient></defs>
+  <circle class="lgnglow" cx="50" cy="88" r="70" fill="url(#${id}g)"/>
+  <g class="lgnumriss" fill="none" stroke="#fff3c0" stroke-width="2.4" stroke-dasharray="5 5" opacity=".8"><circle cx="50" cy="88" r="36"/><path d="M10 4 L50 44"/></g>
+  <g class="lgt3"><path d="M10 4 L50 46" stroke="#8a5a2a" stroke-width="4.4" stroke-linecap="round"/><path d="M50 46 V52" stroke="#c8a040" stroke-width="2"/><circle cx="10" cy="4" r="3.4" fill="#c84a3a"/></g>
+  <g class="lgt1"><rect x="34" y="50" width="32" height="6" rx="2" fill="#c84a3a" stroke="#8a2a1a" stroke-width="1.6"/>
+   <circle cx="50" cy="88" r="36" fill="url(#${id}p)" stroke="#b85a1a" stroke-width="2.6"/>
+   <path d="M20 76 Q50 68 80 76 M16 92 Q50 86 84 92 M20 106 Q50 112 80 106" fill="none" stroke="#c86a1a" stroke-width="1.6" opacity=".6"/>
+   <rect x="36" y="120" width="28" height="6" rx="2" fill="#c84a3a" stroke="#8a2a1a" stroke-width="1.6"/>
+   <circle class="lgnflamme" cx="50" cy="90" r="9" fill="#fffbe0" opacity="0"/></g>
+  <g class="lgt2"><g fill="#ffe25a" stroke="#c88a1a" stroke-width="1.4">${Array.from({length:10},(_,i)=>{ const a=i*36*Math.PI/180, x=50+Math.cos(a)*19, y=88+Math.sin(a)*19; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6"/>`; }).join('')}</g>
+   <circle cx="50" cy="88" r="13" fill="#ffe25a" stroke="#c88a1a" stroke-width="1.6"/><path d="M44 86 q2 -2.4 4 0 M52 86 q2 -2.4 4 0" fill="none" stroke="#8a4a1a" stroke-width="1.6" stroke-linecap="round"/>
+   <path d="M45 92 q5 4 10 0" fill="none" stroke="#8a4a1a" stroke-width="1.6" stroke-linecap="round"/><circle cx="43" cy="91" r="1.8" fill="#ff8a6a" opacity=".6"/><circle cx="57" cy="91" r="1.8" fill="#ff8a6a" opacity=".6"/></g></svg>`; }
+/* the parts for making it (viewBox 60×60 each) */
+function lgnPapierSVG(){ return `<svg viewBox="0 0 60 60" style="overflow:visible"><path d="M8 10 L50 6 L54 50 L10 54Z" fill="#ffb24a" stroke="#c86a1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 18 L46 15 M15 28 L47 25 M16 38 L48 35" stroke="#ffd27a" stroke-width="2" stroke-linecap="round"/><path d="M50 6 L44 14 L54 12Z" fill="#ffd27a"/></svg>`; }
+function lgnSonneSVG(){ return `<svg viewBox="0 0 60 60" style="overflow:visible"><g fill="#ffe25a" stroke="#c88a1a" stroke-width="1.6">${Array.from({length:10},(_,i)=>{ const a=i*36*Math.PI/180; return `<circle cx="${(30+Math.cos(a)*22).toFixed(1)}" cy="${(30+Math.sin(a)*22).toFixed(1)}" r="4.4"/>`; }).join('')}</g>
+  <circle cx="30" cy="30" r="15" fill="#ffe25a" stroke="#c88a1a" stroke-width="2"/><path d="M23 28 q2.4 -3 5 0 M32 28 q2.4 -3 5 0" fill="none" stroke="#8a4a1a" stroke-width="2" stroke-linecap="round"/><path d="M24 35 q6 5 12 0" fill="none" stroke="#8a4a1a" stroke-width="2" stroke-linecap="round"/></svg>`; }
+function lgnStabSVG(){ return `<svg viewBox="0 0 60 60" style="overflow:visible"><path d="M8 52 L50 10" stroke="#5a3a1a" stroke-width="7" stroke-linecap="round"/><path d="M8 52 L50 10" stroke="#a8743e" stroke-width="4.4" stroke-linecap="round"/><circle cx="8" cy="52" r="4.4" fill="#c84a3a"/><path d="M50 10 q6 2 4 8" fill="none" stroke="#c8a040" stroke-width="2.4" stroke-linecap="round"/></svg>`; }
+/* the globe on its stand, the axis tipped; the continents slide round (--gr), a red heart = "hier wohnen wir". The torch shines from the
+   left, so the right half lies in the night. viewBox 120×160 */
+function lgnGlobusSVG(){ const id='lgg'+(++LANC);
+  const k=(dx)=>`<g transform="translate(${dx} 0)"><path d="M18 40 Q30 30 42 36 Q48 44 40 50 Q34 58 26 54 Q16 50 18 40Z M50 30 Q62 24 70 30 Q76 38 68 44 Q58 46 54 40Z M44 66 Q54 60 62 68 Q66 80 56 88 Q48 92 44 82 Q40 74 44 66Z M74 56 Q84 52 90 60 Q90 70 82 72 Q74 68 74 56Z" fill="#6ad07a" stroke="#2a8a4a" stroke-width="1.4"/>
+    <path d="M30 42 l3 -3 3 3 v4 h-6Z" fill="#ff5a6a"/></g>`;
+  return `<svg viewBox="0 0 120 160" style="overflow:visible"><defs><radialGradient id="${id}" cx=".35" cy=".32" r=".8"><stop offset="0" stop-color="#8ad8ff"/><stop offset=".7" stop-color="#3a8ae0"/><stop offset="1" stop-color="#1a4a9a"/></radialGradient>
+   <linearGradient id="${id}n" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#0a1040" stop-opacity="0"/><stop offset=".62" stop-color="#0a1040" stop-opacity=".6"/><stop offset="1" stop-color="#0a1040" stop-opacity=".75"/></linearGradient>
+   <clipPath id="${id}c"><circle cx="60" cy="62" r="40"/></clipPath></defs>
+  <ellipse cx="60" cy="152" rx="34" ry="7" fill="#8a5a2a" stroke="#5a3a1a" stroke-width="2.4"/><path d="M60 150 V112" stroke="#8a5a2a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M30 104 A48 48 0 0 1 86 20" fill="none" stroke="#c8a040" stroke-width="4" stroke-linecap="round"/>
+  <g transform="rotate(-23 60 62)"><circle cx="60" cy="62" r="40" fill="url(#${id})" stroke="#1a3a7a" stroke-width="2.4"/>
+   <g clip-path="url(#${id}c)"><g class="lgnkont">${k(0)}${k(80)}${k(-80)}</g><path d="M20 62 H100" stroke="#fff" stroke-width="1" opacity=".4"/></g>
+   <path d="M60 14 V22 M60 102 V110" stroke="#c8a040" stroke-width="3" stroke-linecap="round"/></g>
+  <circle cx="60" cy="62" r="40" fill="url(#${id}n)"/><ellipse cx="44" cy="44" rx="10" ry="6" fill="#fff" opacity=".35"/></svg>`; }
+/* the torch with its beam to the right (viewBox 100×60; the beam reaches far beyond the box) */
+function lgnLampeSVG(){ const id='lgb'+(++LANC);
+  return `<svg viewBox="0 0 100 60" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6b0" stop-opacity=".85"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></linearGradient></defs>
+  <path class="lgnbeam" d="M78 22 L300 -40 L300 100 L78 38Z" fill="url(#${id})"/>
+  <rect x="8" y="22" width="56" height="16" rx="6" fill="#3a7ae0" stroke="#1a3a7a" stroke-width="2.4"/><path d="M62 18 L80 14 V46 L62 42Z" fill="#c8d4de" stroke="#5a6a7a" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="26" y="18" width="10" height="6" rx="2" fill="#ff5a6a" stroke="#a82a3a" stroke-width="1.6"/><path d="M14 26 H52" stroke="#8ab8ff" stroke-width="2" stroke-linecap="round"/></svg>`; }
+/* a little star in the sky to tap (viewBox 40×40) */
+function lgnSternSVG(){ return `<svg viewBox="0 0 40 40" style="overflow:visible"><circle cx="20" cy="21" r="17" fill="#fff6c0" opacity=".2"/><path d="M20 2 L25.3 14.6 L38.5 15.5 L28.4 24.2 L31.6 37.5 L20 30.2 L8.4 37.5 L11.6 24.2 L1.5 15.5 L14.7 14.6Z" fill="#fff3a0" stroke="#ffc83a" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="21" r="5" fill="#fff"/></svg>`; }
+/* a neighbour's house in the snow; its windows (.lgnfen) light up with .lit (viewBox 120×120) */
+function lgnHausSVG(c,s){ return `<svg viewBox="0 0 120 120" style="overflow:visible">
+  <rect x="18" y="50" width="84" height="66" fill="${c}" stroke="${s}" stroke-width="3"/>
+  <path d="M8 54 L60 12 L112 54Z" fill="#7a4a3a" stroke="#4a2a1a" stroke-width="3" stroke-linejoin="round"/><path d="M8 54 L60 12 L112 54 L104 58 L60 22 L16 58Z" fill="#f8fbff" stroke="#c4d8ee" stroke-width="1.6"/>
+  <rect x="80" y="20" width="12" height="22" fill="#8a5a4a" stroke="#4a2a1a" stroke-width="2"/><path d="M78 20 H94" stroke="#f8fbff" stroke-width="5" stroke-linecap="round"/>
+  <g class="lgnfen">${[[30,64],[70,64]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="20" rx="2" fill="#2a2a4a" stroke="#f8fbff" stroke-width="3"/><path d="M${x+10} ${y} V${y+20} M${x} ${y+10} H${x+20}" stroke="#f8fbff" stroke-width="2"/>`).join('')}</g>
+  <g class="lgnhell">${[[30,64],[70,64]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="20" rx="2" fill="#ffe08a" stroke="#f8fbff" stroke-width="3"/><path d="M${x+10} ${y} V${y+20} M${x} ${y+10} H${x+20}" stroke="#f8fbff" stroke-width="2"/><circle cx="${x+10}" cy="${y+10}" r="22" fill="#ffd25a" opacity=".25"/>`).join('')}</g>
+  <rect x="50" y="90" width="18" height="26" rx="3" fill="#6a3a2a" stroke="#3a1a0a" stroke-width="2"/>
+  <path d="M4 118 Q30 106 60 112 Q90 104 116 116 L116 120 H4Z" fill="#f6faff" stroke="#c4d8ee" stroke-width="1.6"/></svg>`; }
+/* Boris' shadow on the wall: his own drawing, black and soft */
+function lgnSchattenSVG(){ return borisSVG(); }
+
+Object.assign(SVGP,{LGNLATERNE:[lgnLaterneSVG,100/140],LGNPAPIER:[lgnPapierSVG,1],LGNSONNE:[lgnSonneSVG,1],LGNSTAB:[lgnStabSVG,1],LGNGLOBUS:[lgnGlobusSVG,120/160],LGNLAMPE:[lgnLampeSVG,100/60],LGNSTERN:[lgnSternSVG,1],
+  LGNHAUS1:[()=>lgnHausSVG('#f4c8a8','#a8684a'),1],LGNHAUS2:[()=>lgnHausSVG('#b8d8f0','#4a7aa8'),1],LGNHAUS3:[()=>lgnHausSVG('#f0e0a0','#a8904a'),1]});
+Object.assign(TSYL,{STERN:TSYL.STERN||'STERN',ERDE:TSYL.ERDE||'ER-DE',LATERNE:TSYL.LATERNE||'LA-TER-NE',LICHT:TSYL.LICHT||'LICHT',FENSTER:TSYL.FENSTER||'FENS-TER',HUND:TSYL.HUND||'HUND',SONNE:TSYL.SONNE||'SON-NE'});
+
+/* ---------- the sets: the snowy village at dusk and at night (her room = wrtnacht of the Weihronte tale) ---------- */
+Object.assign(SETS2,{
+  lgndaemmer:{sky:'linear-gradient(180deg,#1c2056 0%,#3a3a86 38%,#7a5a9a 70%,#c88aa0 100%)', moon:[84,16], moonc:'frost', stars:30, dcol:'14,14,48',
+    far:sil(hills(8151,250,60,'#5a6aa0')+pines(8153,30,90,'#3e4e86',150)+hills(8157,296,40,'#6a7ab0'),56), gnd:'linear-gradient(180deg,#e8eefa 0%,#c4d0ec 40%,#9aa8d4 100%)',
+    mid:[['SPINE',4,52,26]], fore:[['SMOUND',3,98,12],['SMOUND',97,99,11]]},
+  lgnnacht:{sky:'linear-gradient(180deg,#070b28 0%,#15205a 50%,#2c3e7c 85%,#3a5090 100%)', moon:[84,14], moonc:'frost', stars:70, dcol:'6,10,34',
+    far:sil(hills(8161,250,60,'#4a5c94')+pines(8163,30,90,'#34487e',150)+hills(8167,296,40,'#5a6ca4'),56), gnd:'linear-gradient(180deg,#c8d4ee 0%,#9aaad4 40%,#6a7ab0 100%)',
+    mid:[['SPINE',4,52,26],['SPINE',96,50,28]], fore:[['SMOUND',3,98,12],['SMOUND',97,99,11]]}
+});
+
+/* ---------- sounds ---------- */
+const lgnLate=()=>!tale||!tale.t||tale.t.id!=='laengstenacht'||!taleOn();
+function lgnTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||lgnLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function lgnNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||lgnLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.03,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function lgnKlick(x){ lgnTone(x,1800,1200,40,.05,'square'); }
+function lgnKnirsch(x){ for(let i=0;i<3;i++) lgnNoise(x,.05,1400,900,120,'bandpass',i*.28); }
+function lgnPapier(x){ lgnNoise(x,.05,2600,1400,220,'bandpass'); }
+function lgnFunkel(x){ lgnTone(x,1568,2093,180,.025,'sine'); lgnTone(x,2093,2637,200,.02,'sine',.12); }
+function lgnHuhu(x){ lgnTone(x,420,380,380,.05,'sine'); lgnTone(x,420,360,520,.05,'sine',.5); }
+/* ---------- helpers ---------- */
+/* the lantern as a prop (in her room): which parts it has, how much it glows */
+function lgnLat(){ const L=TB&&TB.els.lat; if(!L) return; const p=TST.parts||[]; [1,2,3].forEach(k=>L.classList.toggle('lgnhas'+k,p.includes(k))); L.classList.toggle('lgnganz',p.length>=3);
+  L.style.setProperty('--gl',(TST.gl||0).toFixed(3)); }
+/* Ehfje holds the lit lantern (outside): a kid of her body, the stick's top end in her hand */
+function lgnHalten(){ const H=TB&&TB.els.hexe; if(!H||TB.els.lat) return; const K=el('div','tp2 kid lgnlat lgnhas1 lgnhas2 lgnhas3 lgnganz lgnheld',lgnLaterneSVG()); K.style.cssText='left:84%;top:92%;width:40%;--gl:1';
+  H.querySelector(':scope>.bb').appendChild(K); TB.els.lat=K; H.dataset.arm='fwd'; TST.efa='fwd';
+  if(TB.sc.dark) TB.latL=light({el:K,r0:16,rT:16,k0:1,kT:1}); }
+/* Boris' shadow on the wall (in her room): [x, y, w] */
+function lgnSchatten(s){ if(!s) return; const [x,y,w]=s, S=el('div','tp2 lgnschat',`<div class="bb">${lgnSchattenSVG()}</div>`); S.style.cssText=`left:${x}%;top:${y}%;width:${w}vh`;
+  const R=TB.els.fenster||TB.els.room; if(R) R.after(S); else TB.act.insertBefore(S,TB.act.firstChild); TB.els.schatten=S; if(TST.sch) S.classList.add('on'); }
+function lgnSchattenAn(on){ const S=TB&&TB.els.schatten; if(!S) return; TST.sch=on?1:0; S.classList.toggle('on',!!on); }
+/* the globe turns: p 0..1 */
+function lgnDreh(p){ const G=TB&&TB.els.globus; if(!G) return; const K=G.querySelector('.lgnkont'); if(K) K.style.transform=`translateX(${((p*240)%80).toFixed(1)}px)`; }
+/* Boris barks / runs */
+function lgnWuff(t){ const B=TB&&TB.els.boris; if(!B) return; sqs(B); const [x,y]=relEl(B,[.8,0]); bubble(t||'wuff!',x,y,3.6,'#fff0d8'); famWoof(x); }
+
+/* ---------- the tale ---------- */
+const LGN2={id:'laengstenacht', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die längste Nacht', vtitle:'Ehfje und die längste Nacht', icon:'🏮', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#070b28 0%,#1c2a6a 45%,#5a4a9a 75%,#f0a86a 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.fe) WRT2.cast.call(this,sc); else FAM2.cast.call(this,sc);
+  if(sc.mz) vglMuetze(); if(TB.els.hexe) tuiDress(TB.els.hexe);
+  lgnSchatten(sc.schatten);
+  if(TB.els.lat) lgnLat();
+  if(sc.halten) lgnHalten();
+  (sc.hell||[]).forEach(id=>{ const H=TB.els[id]; if(H) H.classList.add('lit'); });
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='lat'){ sqs(b); lgnFunkel(x); glitterBurst(x,y,8,8); return true; }
+  if(id==='globus'){ sqs(b); chime([659,880]); return true; }
+  if(id==='lampe'){ sqs(b); lgnKlick(x); return true; }
+  if(/^s\d$/.test(id)){ sqs(b); lgnFunkel(x); return true; }
+  if(/^h\d$/.test(id)){ sqs(b); chime([523,659]); return true; }
+  if(id==='eule'){ sqs(b); bubble('huhu!',x,y-u*5,3.2,'#e8e0ff'); lgnHuhu(x); return true; }
+  if(id==='schneemann'){ sqs(b); chime([784]); return true; }
+  if(['papier','sonne','stab'].includes(id)){ sqs(b); lgnPapier(x); return true; }
+  if(TB.sc.fe) return WRT2.react(id,b,x,y);
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – on the way home from the Kita: it is only four o'clock and dark already; tap the first stars (tapall). "Papa, wo ist denn die
+    Sonne?" – "Heute ist der kürzeste Tag und die längste Nacht vom ganzen Jahr. Komm, zu Hause zeige ich dir, warum." */
+ {set:'lgndaemmer', dark:.15, u:[8,84,11], ef:[26,72,30,'st'], papa:[72,62,30], boris:[48,86,18], mz:1, fx:{snow:.15},
+  p:[['s1','LGNSTERN',20,24,9],['s2','LGNSTERN',46,14,8],['s3','LGNSTERN',66,28,8.5]],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'m s',parts:[],gl:0,sch:0},
+  enter(){ onPh('von der Kita',()=>{ lgnKnirsch(ctr(TB.els.hexe)[0]); famWag(1); });
+    onPh('schon fast dunkel',()=>{ mood('hexe','oh'); }); onPh('ersten Sterne',()=>{ ['s1','s2','s3'].forEach((id,i)=>bLater(()=>{ const S=TB.els[id]; sqs(S); lgnFunkel(ctr(S)[0]); },i*300)); efArm('up'); });
+    onPh('Tipp',()=>{ efArm('dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'tapall',ids:['s1','s2','s3'],w:'STERN'},
+  h:'Tipp auf die Sterne!',
+  s:'Ehfje kam mit Papa und Boris von der Kita nach Hause. Es war erst vier Uhr, aber es war schon fast dunkel. Am Himmel funkelten die ersten Sterne. Tipp auf die Sterne!',
+  item(id,b){ const [x,y]=ctr(b), n=TB.a.ids.length-TB.left.length; bubble(['eins!','zwei!','drei!'][n-1]||'!',x,y+vu()*6,3.4,'#fff6c0'); lgnFunkel(x); mood('hexe',n%2?'laugh':'happy'); },
+  done(){ mood('hexe','happy'); },
+  d:[()=>{ talk('hexe','Papa, wo','fragte Ehfje','d1'); onPh('Papa, wo',()=>{ mood('hexe','oh'); efArm('up'); },'d1'); onPh('Schlafenszeit',()=>{ efArm('dn'); mood('papa','smile'); },'d1'); },
+     'Papa, wo ist denn die Sonne? fragte Ehfje. Es ist doch noch gar nicht Schlafenszeit!',
+     ()=>{ talk('papa','Heute ist',null,'d2'); onPh('Heute ist',()=>{ famArm('papa','up'); mood('papa','happy'); },'d2');
+       onPh('die längste Nacht',()=>{ glitterBurst(innerWidth*.5,innerHeight*.2,10,14); mood('hexe','oh'); },'d2'); onPh('Komm',()=>{ famArm('papa','dn'); mood('hexe','happy'); famWag(1); },'d2'); },
+     'Heute ist ein ganz besonderer Tag. Der kürzeste Tag und die längste Nacht vom ganzen Jahr. Komm, zu Hause zeige ich dir, warum.', 700]},
+
+ /* 2 – her room: the globe and the torch. "Die Taschenlampe ist die Sonne, und der Globus ist unsere Erde." Turn the Earth (stir).
+    Day where the sun shines, night on the other side; in winter our land is tipped away from the sun – the longest night; from tomorrow
+    the days grow longer. "Dann machen wir uns heute selber Licht!" */
+ {set:'wrtnacht', dark:0, u:[8,82,12], fe:[40,42,50], ef:[22,74,30,'st'], papa:[85,64,30], boris:[44,90,16],
+  p:[['lampe','LGNLAMPE',36,72,7,'tp2 lgnlampe'],['globus','LGNGLOBUS',62,70,32,'tp2 lgnglobus']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'smile',tw:'',fc:0,fl:0,ps:0,fm:0,viel:0,kauf:0,bk:[],bs:0},
+  enter(){ onPh('Globus',()=>{ const G=TB.els.globus; sqs(G); glitterBurst(...relEl(G,[.5,.4]),10,10); famArm('papa','fwd'); });
+    onPh('Taschenlampe',()=>{ const L=TB.els.lampe; sqs(L); lgnKlick(ctr(L)[0]); L.classList.add('an'); });
+    onPh('ist die Sonne',()=>{ famArm('papa','dn'); mood('hexe','oh'); }); onPh('unsere Erde',()=>{ mood('hexe','happy'); });
+    onPh('Dreh',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); TB.els.lampe.classList.add('an'); },
+  a:{t:'stir',id:'globus',turns:1.5,pc:'rgba(160,220,255,.9)',w:'ERDE'},
+  h:'Mal mit dem Finger Kreise auf dem Globus!',
+  s:'Zu Hause holte Papa den Globus und eine Taschenlampe. Die Taschenlampe ist die Sonne, sagte Papa. Und der Globus ist unsere Erde. Dreh die Erde! Mal mit dem Finger Kreise auf dem Globus.',
+  stirring(p){ lgnDreh(p); if(p>.5&&!TB.sp){ TB.sp=1; mood('hexe','laugh'); } },
+  done(){ lgnDreh(1); mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ talk('papa','Die Erde','Auf der','d1'); onPh('Die Erde',()=>{ famArm('papa','up'); },'d1'); onPh('ist Tag',()=>{ const G=TB.els.globus; glitterBurst(...relEl(G,[.35,.4]),8,8); },'d1');
+       onPh('ist Nacht',()=>{ famArm('papa','dn'); mood('hexe','oh'); },'d1'); },
+     'Die Erde dreht sich immer rundherum, sagte Papa. Wo die Sonne hinscheint, ist Tag. Auf der anderen Seite ist Nacht.',
+     ()=>{ talk('papa','Im Winter','Dann mache','d2'); onPh('weggekippt',()=>{ const G=TB.els.globus; wiggle(G); },'d2');
+       onPh('die längste Nacht',()=>{ mood('hexe','oh'); },'d2'); onPh('ab morgen',()=>{ famArm('papa','up'); mood('papa','happy'); mood('hexe','happy'); },'d2');
+       talk('hexe','Dann mache',null,'d2'); onPh('Dann mache',()=>{ famArm('papa','dn'); efArm('up'); mood('hexe','laugh'); efSpell(5); },'d2'); },
+     'Im Winter ist unser Land ein bisschen von der Sonne weggekippt. Darum ist der Tag so kurz. Heute ist die längste Nacht. Aber ab morgen werden die Tage wieder länger, jeden Tag ein kleines Stückchen. Dann machen wir uns heute selber Licht!', 700]},
+
+ /* 3 – making the lantern: drag the paper, the sun and the stick to it (drag). "Damit die richtige Sonne weiß, dass wir auf sie warten." */
+ {set:'wrtnacht', dark:0, u:[8,82,12], fe:[40,42,50], ef:[22,74,30,'st'], papa:[85,64,30], boris:[86,90,16],
+  p:[['lat','LGNLATERNE',56,62,32,'tp2 lgnlat'],['papier','LGNPAPIER',36,88,12],['sonne','LGNSONNE',52,91,11],['stab','LGNSTAB',70,89,12]],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',parts:[],gl:0},
+  enter(){ onPh('bastelten',()=>{ const L=TB.els.lat; sqs(L); glitterBurst(...ctr(L),10,10); mood('hexe','laugh'); famArm('papa','up'); });
+    onPh('Schieb',()=>{ famArm('papa','dn'); efArm('fwd'); }); },
+  ready(){ efReady(); },
+  a:{t:'drag',ids:['papier','sonne','stab'],to:'lat',w:'LATERNE'},
+  h:'Schieb die Teile zur Laterne!',
+  s:'Dann bastelten Ehfje und Papa eine Laterne. Schieb die Teile zur Laterne! Das Papier, die Sonne und den Stab.',
+  item(id,b){ const k={papier:1,sonne:2,stab:3}[id]; TST.parts=[...(TST.parts||[]),k]; bLater(()=>{ b.style.transition='opacity .3s,scale .3s'; b.style.opacity=0; b.style.scale=.5; lgnLat(); const L=TB.els.lat; sqs(L); lgnPapier(ctr(L)[0]); glitterBurst(...ctr(L),10,10); },420);
+    mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('Fertig',()=>{ const L=TB.els.lat; glitterBurst(...ctr(L),16,14); chime([988,1318,1568]); },'d1');
+       talk('hexe','Damit die',null,'d1'); onPh('Damit die',()=>{ efArm('up'); mood('hexe','happy'); },'d1'); onPh('auf sie warten',()=>{ efArm('dn'); mood('papa','happy'); hearts(...relEl(TB.els.papa,[.5,.1]),2); },'d1'); },
+     'Fertig! Vorne auf die Laterne hatte Ehfje eine Sonne geklebt. Damit die richtige Sonne weiß, dass wir auf sie warten!', 700]},
+
+ /* 4 – a little lamp goes inside – no real candle: hold the finger on the lantern (hold), it glows. Running gag 1: Boris sees a big
+    black dog on the wall – "Wuff, wuff! Wer bist du denn?" – "Das ist doch dein Schatten, Boris!" */
+ {set:'wrtnacht', dark:0, u:[8,82,12], fe:[40,42,50], ef:[22,74,30,'st'], papa:[85,64,30], boris:[60,90,17], schatten:[65,56,30],
+  p:[['lat','LGNLATERNE',42,74,26,'tp2 lgnlat']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'smile',parts:[1,2,3],gl:0,sch:0},
+  enter(){ onPh('Lämpchen',()=>{ famArm('papa','fwd'); lgnKlick(innerWidth*.46); }); onPh('zu gefährlich',()=>{ famArm('papa','up'); mood('papa','oh'); });
+    onPh('Halt den Finger',()=>{ famArm('papa','dn'); mood('papa','smile'); efArm('fwd'); }); },
+  ready(){ efReady(); g2loop(()=>{ const p=TB.hp||0; TST.gl=p; lgnLat(); }); },
+  a:{t:'hold',id:'lat',ms:2400,grow:.001,pc:'rgba(255,220,120,.9)',w:'LICHT'},
+  h:'Halt den Finger lange auf die Laterne!',
+  s:'Jetzt kam ein kleines Lämpchen hinein. Keine echte Kerze, die wäre viel zu gefährlich. Halt den Finger lange auf die Laterne, dann leuchtet sie!',
+  done(){ TST.gl=1; lgnLat(); mood('hexe','laugh'); efArm('up'); bLater(()=>{ lgnSchattenAn(1); },500); },
+  d:[()=>{ onPh('großen, schwarzen Hund',()=>{ lgnSchattenAn(1); mood('boris','oh'); },'d1'); onPh('Wuff, wuff',()=>{ lgnWuff('wuff, wuff!'); famWag(0); const S=TB.els.schatten; if(S) wiggle(S); },'d1');
+       onPh('Wer bist du',()=>{ lgnWuff('wuff?'); },'d1'); },
+     'Da sah Boris an der Wand einen großen, schwarzen Hund. Wuff, wuff! bellte Boris. Wer bist du denn?',
+     ()=>{ onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); mood('papa','laugh'); efArm('dn'); },'d2'); talk('hexe','Das ist doch','Boris legte','d2');
+       onPh('Boris legte',()=>{ mood('boris','sleepy'); famWag(1); },'d2'); },
+     'Ehfje lachte. Das ist doch dein Schatten, Boris! Der kommt von der Laterne. Boris legte den Kopf schief.', 700]},
+
+ /* 5 – the walk of lights through the snowy village: Ehfje carries her lantern; the neighbours' windows are dark – tap the houses
+    (tapall), the lights go on. Papa: in the longest night people lit lights long ago already. Running gag 2: Boris sees his shadow in the
+    snow and chases it – away into the dark garden. */
+ {set:'lgnnacht', dark:.5, u:[6,86,10], ef:[24,72,30,'st'], papa:[38,62,30], boris:[50,86,17], mz:1, halten:1, fx:{snow:.12},
+  p:[['h1','LGNHAUS1',58,50,22,'tp2 lgnhaus'],['h2','LGNHAUS2',74,48,20,'tp2 lgnhaus'],['h3','LGNHAUS3',90,52,22,'tp2 lgnhaus']],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',bom:'happy',tw:'m s',sch:0},
+  enter(){ onPh('Lichterspaziergang',()=>{ lgnKnirsch(ctr(TB.els.hexe)[0]); famWag(1); }); onPh('leuchtete hell',()=>{ const L=TB.els.lat; glitterBurst(...ctr(L),10,10); lgnFunkel(ctr(L)[0]); mood('hexe','laugh'); });
+    onPh('noch dunkel',()=>{ mood('hexe','oh'); }); onPh('Tipp',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); TB.els.hexe.dataset.arm='fwd'; },
+  a:{t:'tapall',ids:['h1','h2','h3'],w:'FENSTER'},
+  h:'Tipp auf die Häuser!',
+  s:'Dann gingen Ehfje, Papa und Boris auf einen Lichterspaziergang. Ehfjes Laterne leuchtete hell. Bei den Nachbarn waren die Fenster noch dunkel. Tipp auf die Häuser, dann gehen die Lichter an!',
+  item(id,b){ b.classList.add('lit'); const [x,y]=relEl(b,[.5,.6]); glitterBurst(x,y,12,12); lgnKlick(x); light({el:b,r0:0,rT:10,k0:.7,kT:.7}); mood('hexe','laugh'); },
+  done(){ mood('hexe','laugh'); mood('papa','happy'); },
+  d:[()=>{ talk('papa','Schon vor','Ehfje','d1'); onPh('Schon vor',()=>{ famArm('papa','up'); },'d1'); onPh('auf die Sonne',()=>{ famArm('papa','dn'); mood('hexe','happy'); },'d1'); },
+     'Schon vor ganz langer Zeit haben die Menschen in der längsten Nacht Lichter angezündet, sagte Papa. Damit es nicht so dunkel ist. Und weil sie sich auf die Sonne freuen.',
+     ()=>{ onPh('seinen Schatten',()=>{ mood('boris','oh'); lgnWuff('wuff!'); },'d2');
+       onPh('rannte hinterher',()=>{ const B=TB.els.boris; famWag(1); famHop(B,70,90,700,6,()=>famHop(B,118,88,900,6)); },'d2');
+       onPh('Und weg war er',()=>{ mood('hexe','oh'); mood('papa','oh'); efArm('fwd'); },'d2'); talk('hexe','Boris!',null,'d2'); },
+     'Plötzlich sah Boris seinen Schatten im Schnee. Er rannte hinterher, immer weiter. Und weg war er, im dunklen Garten! Boris!', 700]},
+
+ /* 6 – the dark garden: where is Boris? Light the dark with the lantern (torch): an owl, a snowman – and Boris, sniffing at his shadow.
+    "Den kannst du nicht fangen, Boris. Der läuft immer mit." */
+ {set:'lgnnacht', dark:.86, u:[6,86,10], ef:[20,72,30,'st'], papa:[8,62,28], boris:[74,86,17], mz:1, halten:1,
+  p:[['eule','🦉',46,30,11],['schneemann','⛄',56,76,15]],
+  st:{efm:'oh',efa:'fwd',pam:'smile',paa:'dn',bom:'happy',tw:'m s'},
+  enter(){ onPh('Wo ist Boris',()=>{ mood('hexe','oh'); }); onPh('ganz dunkel',()=>{ mood('papa','oh'); }); onPh('Leuchte',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); TB.els.hexe.dataset.arm='fwd'; },
+  a:{t:'torch',ids:['eule','schneemann','boris'],r:18,lr:9,w:'HUND'},
+  h:'Fahr mit dem Finger durch die Dunkelheit!',
+  s:'Wo ist Boris? Im Garten war es ganz dunkel. Leuchte mit der Laterne! Fahr mit dem Finger durch die Dunkelheit.',
+  item(id,b){ const [x,y]=ctr(b), u=vu();
+    if(id==='eule'){ bubble('huhu!',x,y-u*6,3.2,'#e8e0ff'); lgnHuhu(x); mood('hexe','oh'); }
+    else if(id==='schneemann'){ bubble('nur ein Schneemann!',x,y-u*9,3,'#eef6ff'); mood('hexe','laugh'); }
+    else { lgnWuff('wuff!'); famWag(1); mood('hexe','laugh'); } },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ onPh('Da war Boris',()=>{ lgnWuff('wuff!'); famWag(1); },'d1'); onPh('schnüffelte',()=>{ const B=TB.els.boris; B.classList.add('famsnf'); bLater(()=>B.classList.remove('famsnf'),1400); },'d1');
+       onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); },'d1'); talk('hexe','Den kannst',null,'d1'); onPh('immer mit',()=>{ mood('papa','laugh'); },'d1'); },
+     'Da war Boris! Er schnüffelte an seinem Schatten im Schnee. Ehfje lachte. Den kannst du nicht fangen, Boris. Der läuft immer mit!',
+     ()=>{ talk('papa','Kommt',null,'d2'); onPh('Kommt',()=>{ famArm('papa','up'); },'d2'); onPh('nach Hause',()=>{ famArm('papa','dn'); famWag(1); },'d2'); },
+     'Kommt, ihr zwei, sagte Papa. Wir gehen nach Hause.', 700]},
+
+ /* 7 – at home the lantern goes onto the window sill (drag): "Damit die Sonne morgen den Weg zurück findet!" From tomorrow every day a
+    little longer – first just a cock's stride. Running gag 3: Boris lies down next to his shadow on the wall to sleep. */
+ {set:'wrtnacht', dark:0, u:[8,82,12], fe:[40,42,50], ef:[18,74,30,'st'], papa:[85,64,30], boris:[64,90,17], schatten:[64,57,30],
+  p:[['lat','LGNLATERNE',28,66,22,'tp2 lgnlat']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',tw:'',parts:[1,2,3],gl:1,sch:1},
+  enter(){ onPh('Zu Hause',()=>{ mood('hexe','happy'); const L=TB.els.lat; glitterBurst(...ctr(L),8,8); }); onPh('Schieb',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); const F=TB.els.fenster; if(F) F.classList.add('lgnziel'); },
+  a:{t:'drag',ids:['lat'],to:'fenster',w:'SONNE'},
+  h:'Schieb die Laterne auf das Fensterbrett!',
+  s:'Zu Hause wollte Ehfje ihre Laterne ins Fenster stellen. Schieb die Laterne auf das Fensterbrett!',
+  item(id,b){ const F=TB.els.fenster; if(F) F.classList.remove('lgnziel'); bLater(()=>{ const [x,y]=relEl(F,[.5,.78]), [px,py]=wpos(x,y); b.style.transition='left .5s ease-out,top .5s ease-out,width .5s'; b.style.left=px+'%'; b.style.top=py+'%'; },460);
+    efArm('dn'); },
+  done(){ const L=TB.els.lat; glitterBurst(...ctr(L),18,16); lgnFunkel(ctr(L)[0]); mood('hexe','laugh'); },
+  d:[()=>{ talk('hexe','Damit die','Papa','d1'); onPh('Damit die',()=>{ efArm('up'); mood('hexe','happy'); },'d1');
+       onPh('Papa',()=>{ efArm('dn'); mood('papa','happy'); },'d1'); talk('papa','Ab morgen',null,'d1'); onPh('Hahnenschritt',()=>{ famArm('papa','up'); mood('hexe','laugh'); },'d1');
+       onPh('im Sommer',()=>{ famArm('papa','dn'); glitterBurst(...relEl(TB.els.fenster,[.5,.3]),12,14); },'d1'); },
+     'Damit die Sonne morgen den Weg zurück findet! Papa lächelte. Ab morgen wird jeder Tag ein kleines bisschen länger. Erst nur einen Hahnenschritt. Und im Sommer ist es abends noch ganz lange hell.',
+     ()=>{ onPh('Boris legte',()=>{ mood('boris','sleepy'); famWag(0); const S=TB.els.schatten; if(S) S.classList.add('lgnschlaf'); },'d2');
+       talk('hexe','Gute Nacht',null,'d2'); onPh('Gute Nacht',()=>{ mood('hexe','happy'); hearts(...relEl(TB.els.boris,[.5,0]),2); },'d2');
+       onPh('früher aufgeht',()=>{ const L=TB.els.lat; glitterBurst(...ctr(L),14,14); },'d2'); onPh('winkt Ehfje',()=>{ uniHop(); glitterBurst(innerWidth*.5,innerHeight*.35,18,24); },'d2'); },
+     'Boris legte sich ganz nah neben seinen Schatten an die Wand. Gute Nacht, Schatten, flüsterte Ehfje. Und morgen früh, wenn die Sonne ein kleines bisschen früher aufgeht, winkt Ehfje ihr zu.', 1800]}
+ ]};
+/*<LAENGSTENACHT*/
 
 
 
@@ -27362,7 +27662,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -27377,7 +27677,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -27721,6 +28021,10 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 bwzvorn" style="--lv:1;--sf:.8;left:50%;top:76%;width:92%">${bwzVornSVG()}</div>`+
     `<div class="tp2 chr bwzente" data-mood="happy" style="left:73%;top:63%;width:16%"><div class="bb">${bwzEnteSVG()}</div></div>`+
     [[22,30,7],[70,24,9],[56,14,6],[84,36,5]].map(([x,y,z],k)=>`<div class="tp2 pb2" style="left:${x}%;top:${y}%;font-size:${z}vh"><div class="bubble2"></div></div>`).join('')+`</div>`+tw;/*<BWZART*/
+  if(id==='laengstenacht') return `<div class="lgnartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#070b28 0%,#1c2a6a 55%,#3a4a8a 62%,#c8d4ee 63%,#9aaad4 100%)"></div>`+
+    [[12,12,4],[30,8,3],[52,16,3.5],[74,10,4],[88,22,3]].map(([x,y,z])=>`<div class="tp2" style="left:${x}%;top:${y}%;width:${z}vh">${lgnSternSVG()}</div>`).join('')+
+    `<div class="tp2 lgnhaus lit" style="left:74%;top:60%;width:30%">${lgnHausSVG('#b8d8f0','#4a7aa8')}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="fwd" style="left:34%;top:62%;width:40%"><div class="bb">${eefjeSVG()}<div class="tp2 kid lgnlat lgnhas1 lgnhas2 lgnhas3 lgnganz lgnheld" style="left:84%;top:92%;width:40%;--gl:1">${lgnLaterneSVG()}</div></div></div></div>`+tw;/*<LGNART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -28022,6 +28326,8 @@ regTale2(GSK2);
 regTale2(VGL2);
 /* Ehfje und der Badewannen-Zauber: after the Wintervögel, so the older lines keep their order in voice/clips.tsv */
 regTale2(BWZ2);
+/* Ehfje und die längste Nacht: after the Badewannen-Zauber, so the older lines keep their order in voice/clips.tsv */
+regTale2(LGN2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
