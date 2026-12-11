@@ -2717,6 +2717,33 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .vglv.vglplu>.bb{scale:1.12 1.06} .vglv>.bb{transition:scale .5s}
 .vglv.vglfl .wg{transform-box:view-box;transform-origin:46px 50px;animation:vglflap .16s ease-in-out infinite} @keyframes vglflap{50%{transform:rotate(-38deg) scaleY(1.2)}}
 /*<VGLCSS*/
+/*BWZCSS>*/
+.bwzwanne svg,.bwzvorn svg,.bwzhahn svg,.bwzente svg,.bwzmud svg,.bwzkr svg,.bwzbart svg,.bwztuch svg{display:block;width:100%;overflow:visible}
+.tp2.bwzwanne,.tp2.bwzvorn{pointer-events:none} .tp2.bwzvorn{filter:drop-shadow(0 1vh 1.2vh rgba(40,90,130,.22))}
+.bwzwanne .ring2.flat{top:2%}
+.bwzwas{transform:translateY(calc((1 - var(--lv,0))*20px));opacity:calc(var(--lv,0)*8);transition:transform .25s linear}
+.bwzw1{opacity:0;transition:opacity 1.2s} .meer .bwzw1{opacity:1} .meer .bwzw0{opacity:0;transition:opacity 1.2s}
+.bwzwl{opacity:0;transition:opacity 1s} .meer .bwzwl{opacity:1;animation:bwzwelle 2.4s ease-in-out infinite alternate}
+@keyframes bwzwelle{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
+.bwzinsel{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:scale(.2);transition:opacity .8s,transform .9s cubic-bezier(.3,1.6,.5,1)} .meer .bwzinsel{opacity:1;transform:none}
+.bwzwanne .swirl{transform-box:fill-box;transform-origin:center}
+.bwzsch,.bwzschb{transform-box:fill-box;transform-origin:50% 100%;transform:scale(calc(.4 + var(--sf,0)*.6),var(--sf,0));opacity:calc(var(--sf,0)*4);transition:transform .3s,opacity .3s}
+.bwzstrahl{position:absolute;width:1.3vh;translate:-50% 0;border-radius:1vh;background:repeating-linear-gradient(180deg,rgba(200,240,255,.95) 0 1.4vh,rgba(140,210,250,.9) 1.4vh 2.8vh);opacity:0;transition:opacity .25s;pointer-events:none;animation:bwzfliess .3s linear infinite}
+.bwzstrahl.on{opacity:.95} @keyframes bwzfliess{to{background-position:0 2.8vh}}
+.bwzlicht{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 9% 5% at 20% 30%,rgba(120,220,255,.55),transparent),radial-gradient(ellipse 12% 6% at 70% 22%,rgba(120,220,255,.5),transparent),radial-gradient(ellipse 8% 4% at 45% 45%,rgba(140,230,255,.5),transparent),radial-gradient(ellipse 10% 5% at 85% 50%,rgba(120,220,255,.45),transparent),radial-gradient(ellipse 9% 4% at 10% 60%,rgba(120,220,255,.4),transparent),linear-gradient(180deg,rgba(40,140,220,.18),rgba(40,160,220,.08));
+  animation:bwzlichtw 5s ease-in-out infinite alternate}
+.bwzlicht.on{opacity:1} @keyframes bwzlichtw{from{background-position:0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:3vh 2vh,-4vh 1vh,2vh -2vh,-3vh 2vh,4vh -1vh,0 0}}
+.bwzente.bwzbob>.bb,.tp2.bwzbob{animation:bwzbob 2s ease-in-out infinite}
+@keyframes bwzbob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6%) rotate(4deg)}}
+.tp2.bwzsunk{opacity:.45;filter:blur(.5px) saturate(.6) hue-rotate(10deg) brightness(.85)}
+.tp2.kid.bwzmud{filter:none;z-index:2}
+.eef.bwzbade .bb>svg>path:not(.bwzleib),.eef.bwzbade .bb>svg>g[fill],.eef.bwzbade .st,.eef.bwzbade .sit,.eef.bwzbade .brm{display:none}
+.eef.bwzbade .arm path:nth-of-type(odd){stroke:#d79a7a} .eef.bwzbade .arm path:nth-of-type(even){stroke:#ffe2cc}
+.tp2.bwzkopf{pointer-events:auto}
+.bwzkopf .dust{background:radial-gradient(circle,rgba(138,90,50,.85) 0,rgba(120,78,44,.7) 36%,rgba(120,78,44,0) 66%);width:24%}
+.tp2.kid.bwzkr,.tp2.kid.bwzbart,.tp2.kid.bwztuch{filter:none}
+/*<BWZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -26955,6 +26982,359 @@ const VGL2={id:'wintervoegel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und d
      'Von da an brachte Ehfje den Vögeln jeden Morgen Futter, den ganzen Winter lang. Wer im Winter an die Vögel denkt, hat ganz viele kleine Freunde. Und wenn Papa in den Garten kommt, dann sitzt Pips noch heute auf seiner Bommelmütze.', 1800]}
  ]};
 /*<WINTERVOEGEL*/
+/*BADEWANNE>*/
+/* ================= Ehfje und der Badewannen-Zauber: Ehfje comes home from playing, full of mud (tapall: nose, hair, knee). "Ab in die
+   Badewanne!" – "Nein! Ich will nicht baden!" – but Kapitän Quak, the rubber duck, wants to go on a big voyage. She lets the water in
+   (hold on the tap), stirs up the bubble bath (stir), and because the tub is too small for a big voyage she magics it into a sea (trace
+   the wave): waves, a little island, light ripples on the walls. Floats or sinks? She pushes a boat, a sponge, a spoon and a pebble into
+   the water (drag; light things and things with air inside float, heavy little things sink). Then the mud is washed off (rub), and at
+   the end soap bubbles rise from the foam (pop). Mama pulls the plug: "Tschüss, Meer!" – "Morgen will ich wieder baden!"
+   Running gag (rule of three): Socke and the water – a drop on his nose (2), a wet paw fishing for the pebble (5), the last soap bubble
+   lands on his nose and gives him a foam beard (7). All classes and helpers start with "bwz" (checked: unused before). Cast = ZHS2.cast
+   (room = the bathroom of the Zahnputz tale without its little bath tub). Sounds bwz… only play in this tale (bwzLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the bath tub, viewBox 300×150, in two layers so Ehfje can sit inside: BWZWANNE (rim, inside, water surface, island, back foam) and
+   BWZVORN (the front: the near half of the water, the rim and the outer wall, front foam). Both read --lv (water 0..1) and --sf (foam
+   0..1) and the class .meer (the sea). */
+function bwzWasserDefs(id){ return `<linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8f8"/><stop offset="1" stop-color="#7cc8ec"/></linearGradient>
+   <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ab8d8"/><stop offset=".6" stop-color="#1e7cc0"/><stop offset="1" stop-color="#1a5aa0"/></linearGradient>
+   <clipPath id="${id}c"><ellipse cx="150" cy="42" rx="124" ry="19"/></clipPath>`; }
+function bwzSchaum(list,cls){ return `<g class="${cls}">`+list.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffffff" stroke="#cfe6f2" stroke-width="1.6"/>`).join('')+
+  list.filter((q,i)=>i%3===0).map(([x,y,r])=>`<circle cx="${x-r*.35}" cy="${y-r*.4}" r="${(r*.22).toFixed(1)}" fill="#e8f8ff"/>`).join('')+`</g>`; }
+function bwzWanneSVG(){ const id='bwz'+(++LANC);
+  let wl=''; for(let i=0;i<5;i++){ const y=38+i*4, x0=40+(i%2)*14; let d=`M${x0} ${y}`; for(let x=x0;x<262;x+=22) d+=` q5.5 -3 11 0 t11 0`; wl+=`<path d="${d}" fill="none" stroke="#e8fbff" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>`; }
+  return `<svg viewBox="0 0 300 150" style="overflow:visible"><defs>${bwzWasserDefs(id)}</defs>
+  <ellipse cx="150" cy="40" rx="140" ry="27" fill="#ffffff" stroke="#9ab4c8" stroke-width="4"/>
+  <ellipse cx="150" cy="42" rx="124" ry="19" fill="#dcebf4" stroke="#b4cadc" stroke-width="2"/>
+  <path d="M40 40 Q60 30 110 27" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <g clip-path="url(#${id}c)"><g class="bwzwas">
+   <ellipse class="bwzw0" cx="150" cy="44" rx="124" ry="19" fill="url(#${id}w)"/><ellipse class="bwzw1" cx="150" cy="44" rx="124" ry="19" fill="url(#${id}m)"/>
+   <g class="bwzwl">${wl}</g>
+   <g transform="translate(150 45) scale(1 .28)"><g class="swirl"><path d="M0 0 m-6 0 a6 6 0 0 1 12 0 a12 12 0 0 1 -24 0 a20 20 0 0 1 40 0 a30 30 0 0 1 -60 0" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" opacity=".7"/></g></g>
+  </g></g>
+  <g class="bwzinsel"><ellipse cx="248" cy="40" rx="20" ry="5" fill="#ffe8a8" stroke="#d8b060" stroke-width="1.6"/><path d="M247 38 Q249 26 244 16" fill="none" stroke="#8a5a2a" stroke-width="3" stroke-linecap="round"/>
+   <g fill="#3ab060" stroke="#1e7a3a" stroke-width="1.2" stroke-linejoin="round"><path d="M244 16 Q234 10 226 16 Q236 14 244 17Z"/><path d="M244 16 Q254 8 263 14 Q252 13 244 17Z"/><path d="M244 16 Q240 6 232 4 Q240 10 243 17Z"/><path d="M244 16 Q250 5 258 4 Q250 10 245 17Z"/></g>
+   <circle cx="246" cy="18" r="2" fill="#8a5a2a"/></g>
+  ${bwzSchaum([[48,40,9],[64,36,11],[204,36,10],[222,40,8],[236,37,9],[120,34,8],[180,33,9]],'bwzschb')}
+  </svg>`; }
+function bwzVornSVG(){ const id='bwv'+(++LANC);
+  return `<svg viewBox="0 0 300 150" style="overflow:visible"><defs>${bwzWasserDefs(id)}<linearGradient id="${id}t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d4e4f0"/></linearGradient></defs>
+  <path d="M26 42 A124 19 0 0 0 274 42Z" fill="#dcebf4"/>
+  <g clip-path="url(#${id}c)"><g class="bwzwas"><path class="bwzw0" d="M26 44 A124 19 0 0 0 274 44Z" fill="url(#${id}w)" opacity=".92"/><path class="bwzw1" d="M26 44 A124 19 0 0 0 274 44Z" fill="url(#${id}m)" opacity=".94"/>
+   <path class="bwzwl" d="M40 50 q6 -3 12 0 t12 0 t12 0 M110 56 q6 -3 12 0 t12 0 t12 0 M190 52 q6 -3 12 0 t12 0 t12 0" fill="none" stroke="#e8fbff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/></g></g>
+  <path d="M10 40 A140 27 0 0 0 290 40 L288 98 Q286 134 244 136 H56 Q14 134 12 98Z" fill="url(#${id}t)" stroke="#9ab4c8" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M10 40 A140 27 0 0 0 290 40 L274 42 A124 19 0 0 1 26 42Z" fill="#ffffff" stroke="#9ab4c8" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M30 92 q15 -8 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#7ac8e8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <g fill="#ffb8d0">${[60,120,180,240].map(x=>`<circle cx="${x}" cy="110" r="4"/>`).join('')}</g>
+  <path d="M40 74 Q42 104 64 120" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  <g fill="#e8b040" stroke="#a8761a" stroke-width="2.4" stroke-linejoin="round"><path d="M50 128 Q44 146 34 148 H64 Q60 140 66 130Z"/><path d="M250 128 Q256 146 266 148 H236 Q240 140 234 130Z"/></g>
+  ${bwzSchaum([[40,44,10],[58,42,11],[76,44,10],[96,46,10],[116,44,10],[134,44,10],[150,46,9],[170,42,10],[190,44,9],[212,40,11],[232,42,10],[256,42,9],[86,48,9],[106,48,9],[66,48,9]],'bwzsch')}
+  </svg>`; }
+/* the tap: a chrome spout over the left end of the tub, a red and a blue knob (viewBox 80×100) */
+function bwzHahnSVG(){ return `<svg viewBox="0 0 80 100" style="overflow:visible">
+  <path d="M18 100 V40 Q18 20 38 20 H62 Q72 20 72 30 V36" fill="none" stroke="#7a8a9a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 100 V40 Q18 20 38 20 H62 Q72 20 72 30 V36" fill="none" stroke="#e8eef4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 90 V44 Q15 30 26 25" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="72" cy="38" rx="7" ry="3" fill="#6a7a8a"/>
+  <g><rect x="-2" y="56" width="16" height="10" rx="3" fill="#c8d4de" stroke="#7a8a9a" stroke-width="2"/><circle cx="-4" cy="61" r="7" fill="#ff5a6a" stroke="#b02a3a" stroke-width="2"/></g>
+  <g><rect x="22" y="56" width="16" height="10" rx="3" fill="#c8d4de" stroke="#7a8a9a" stroke-width="2"/><circle cx="40" cy="61" r="7" fill="#5aa8ff" stroke="#2a68b8" stroke-width="2"/></g></svg>`; }
+/* Kapitän Quak: a yellow rubber duck with a captain's cap (viewBox 100×90, looks right) */
+function bwzEnteSVG(){ return `<svg viewBox="0 0 100 90" style="overflow:visible">
+  <path d="M10 52 Q4 40 14 36 Q24 44 40 44 L62 42 Q90 44 88 64 Q84 84 50 84 Q18 84 10 64Z" fill="#ffd83a" stroke="#c8961a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M30 56 Q46 50 60 58 Q50 70 34 66Z" fill="#ffc81a" stroke="#c8961a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="66" cy="32" r="18" fill="#ffd83a" stroke="#c8961a" stroke-width="3"/>
+  <path d="M82 34 Q98 34 96 40 Q90 46 80 42Z" fill="#ff8a2a" stroke="#c8561a" stroke-width="2" stroke-linejoin="round"/>
+  <g class="ey ey-o"><circle cx="72" cy="28" r="3.4" fill="#2a1a2e"/><circle cx="73.2" cy="26.8" r="1.2" fill="#fff"/></g>
+  <path class="ey ey-j" d="M68 29 q4 -4 8 0" fill="none" stroke="#2a1a2e" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="blush"><ellipse cx="74" cy="38" rx="4" ry="2.2" fill="#ff8a6a" opacity=".55"/></g>
+  <g class="bwzmz"><path d="M48 20 Q50 6 68 6 Q84 6 84 18 Z" fill="#1e3a6a" stroke="#0e1e3a" stroke-width="2" stroke-linejoin="round"/><path d="M46 20 H86 Q90 20 88 24 H48 Q44 24 46 20Z" fill="#ffffff" stroke="#0e1e3a" stroke-width="1.6"/>
+   <path d="M82 22 Q96 22 98 27 Q90 28 84 25Z" fill="#0e1e3a"/><circle cx="66" cy="13" r="3.2" fill="#ffd84a" stroke="#a8761a" stroke-width="1"/></g></svg>`; }
+/* a splash of mud (viewBox 40×34) */
+function bwzMatschSVG(){ return `<svg viewBox="0 0 40 34" style="overflow:visible"><path d="M8 14 Q4 6 12 6 Q14 0 22 3 Q30 0 32 8 Q40 10 36 18 Q40 26 30 27 Q26 34 18 30 Q8 33 8 25 Q0 22 8 14Z" fill="#8a5a32" stroke="#5a3a1e" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="17" cy="12" rx="5" ry="3" fill="#a87448" opacity=".8"/><circle cx="38" cy="4" r="2.6" fill="#8a5a32"/><circle cx="2" cy="30" r="2" fill="#8a5a32"/></svg>`; }
+/* a crown of foam (viewBox 100×60) */
+function bwzKroneSVG(){ return `<svg viewBox="0 0 100 60" style="overflow:visible">${bwzSchaum([[16,44,12],[34,34,14],[52,28,16],[70,34,14],[86,44,12],[30,50,10],[52,48,12],[72,50,10],[52,10,9]],'')}
+  <g fill="#ffe25a" stroke="#c8961a" stroke-width="1">${[[34,20],[70,20],[52,-2]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.9)" d="M0 -5 L1.5 -1.6 5 -1.4 2.3 1 3.1 4.6 0 2.7 -3.1 4.6 -2.3 1 -5 -1.4 -1.5 -1.6Z"/>`).join('')}</g></svg>`; }
+/* a little foam beard (viewBox 60×40) */
+function bwzBartSVG(){ return `<svg viewBox="0 0 60 40" style="overflow:visible">${bwzSchaum([[12,14,9],[26,20,11],[42,16,10],[54,10,7],[20,30,8],[36,30,9]],'')}</svg>`; }
+/* the towel (wrapped around her shoulders, viewBox 120×80) */
+function bwzTuchSVG(){ return `<svg viewBox="0 0 120 80" style="overflow:visible"><path d="M8 34 Q10 10 60 8 Q110 10 112 34 Q116 70 96 78 H24 Q4 70 8 34Z" fill="#ff9ac0" stroke="#d8608a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M36 14 Q60 34 84 14" fill="none" stroke="#d8608a" stroke-width="3" stroke-linecap="round"/><path d="M14 56 H106 M16 64 H104" stroke="#ffffff" stroke-width="3.4" opacity=".8"/>
+  <path d="M60 30 V76" stroke="#d8608a" stroke-width="2.4" opacity=".7"/></svg>`; }
+/* a pebble (viewBox 50×36) */
+function bwzSteinSVG(){ return `<svg viewBox="0 0 50 36" style="overflow:visible"><path d="M6 22 Q2 10 16 6 Q30 0 42 8 Q50 16 44 26 Q36 34 22 32 Q8 32 6 22Z" fill="#9aa4b0" stroke="#5a6470" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M14 12 Q22 8 30 10" fill="none" stroke="#d8e0e8" stroke-width="2.6" stroke-linecap="round"/><circle cx="34" cy="22" r="2" fill="#7a8490"/><circle cx="20" cy="24" r="1.4" fill="#7a8490"/></svg>`; }
+/* a little wooden stool (viewBox 120×90) */
+function bwzHockerSVG(){ return `<svg viewBox="0 0 120 90" style="overflow:visible"><ellipse cx="60" cy="88" rx="52" ry="4" fill="rgba(0,0,0,.14)"/>
+  <path d="M22 22 L14 86 M98 22 L106 86 M40 24 L38 84 M80 24 L82 84" stroke="#a8743e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M18 60 H102" stroke="#8a5a2a" stroke-width="5" stroke-linecap="round"/>
+  <rect x="4" y="12" width="112" height="16" rx="6" fill="#d8a060" stroke="#8a5a2a" stroke-width="3"/><path d="M14 17 H70" stroke="#f0c890" stroke-width="3" stroke-linecap="round"/></svg>`; }
+/* an empty box (a zone to rub on) */
+function bwzLeerSVG(){ return `<svg viewBox="0 0 100 100"></svg>`; }
+/* Ehfje in the bath: her dress goes, a body in skin colour goes in (the dress paths are hidden by .bwzbade) */
+const BWZLEIB='<path class="bwzleib" d="M64 76 Q80 68 96 76 Q106 82 108 96 L110 122 Q80 130 50 122 L52 96 Q54 82 64 76Z" fill="#ffe2cc" stroke="#d79a7a" stroke-width="2.6" stroke-linejoin="round"/>';
+function bwzBadeSVG(){ return eefjeSVG().replace('<svg viewBox="0 0 160 160">','<svg viewBox="0 0 160 160">'+BWZLEIB); }
+
+Object.assign(SVGP,{BWZWANNE:[bwzWanneSVG,2],BWZVORN:[bwzVornSVG,2],BWZHAHN:[bwzHahnSVG,.8],BWZSTEIN:[bwzSteinSVG,50/36],BWZHOCKER:[bwzHockerSVG,120/90],BWZLEER:[bwzLeerSVG,1]});
+Object.assign(TSYL,{'PFÜTZE':TSYL['PFÜTZE']||'PFÜT-ZE',WASSER:TSYL.WASSER||'WAS-SER',SCHAUM:TSYL.SCHAUM||'SCHAUM',MEER:TSYL.MEER||'MEER',BOOT:TSYL.BOOT||'BOOT',SEIFE:TSYL.SEIFE||'SEI-FE',BLASE:TSYL.BLASE||'BLA-SE'});
+
+/* ---------- the set: the bathroom of the Zahnputz tale, without its little bath tub (ours stands in the middle) ---------- */
+function bwzBadSVG(){ const s=betBadSVG(), i=s.indexOf('<g transform="translate(1180 560)">'); if(i<0) return s; const k=s.indexOf('M370 206 L380 236',i), j=s.indexOf('</g>',k)+4; return s.slice(0,i)+s.slice(j); }
+Object.assign(ZHSROOM,{bwzbad:bwzBadSVG});
+Object.assign(SETS2,{bwzbad:{clean:1, sky:'#d4f0f0', zroom:'bwzbad'}});
+
+/* ---------- sounds: running water, splash, blubb, quack, waves, gulls ---------- */
+const bwzLate=()=>!tale||!tale.t||tale.t.id!=='badewanne'||!taleOn();
+function bwzTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||bwzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function bwzNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||bwzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.03,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function bwzPlatsch(x){ bwzNoise(x,.12,1800,500,380,'bandpass'); bwzTone(x,420,160,200,.05,'sine'); }
+function bwzPitsch(x){ bwzTone(x,1800,900,90,.05,'sine'); bwzNoise(x,.05,3000,2000,80,'highpass'); }
+function bwzBlubb(x){ for(let i=0;i<3;i++) bwzTone(x,300+i*90,700+i*120,110,.05,'sine',i*.16); }
+function bwzQuietsch(x){ bwzTone(x,900,1500,140,.05,'square'); bwzTone(x,1500,1100,160,.04,'square',.15); }
+function bwzRausch(x,ms){ bwzNoise(x,.05,800,1400,ms||900,'lowpass'); }
+function bwzWellen(x){ bwzNoise(x,.06,400,900,1400,'lowpass'); bwzNoise(x,.05,900,400,1600,'lowpass',1.3); }
+function bwzMoewe(x){ bwzTone(x,1300,1900,220,.03,'triangle'); bwzTone(x,1900,1200,260,.03,'triangle',.24); bwzTone(x,1400,1800,180,.025,'triangle',.62); }
+function bwzGluck(x){ for(let i=0;i<5;i++) bwzTone(x,260-i*20,520-i*30,120,.05,'sine',i*.22); }
+function bwzRubbel(x){ bwzNoise(x,.05,1600,2600,180,'bandpass'); }
+/* ---------- helpers ---------- */
+/* positions worked out from the tub's own numbers (not from the screen: the stage may still be moving in while the cast is built).
+   bwzPt(f): a point of the tub (fractions of its box) in % of the stage */
+function bwzStage(){ const W=TB.W; return [W.offsetWidth||innerWidth, W.offsetHeight||innerHeight, innerHeight/100]; }
+function bwzPt(f){ const T=TB.els.wanne, [sw,sh,vh]=bwzStage(), z=parseFloat(T.dataset.z||31), tw=z*2*vh, th=z*vh;
+  return [parseFloat(T.style.left)+(f[0]-.5)*tw/sw*100, parseFloat(T.style.top)+(f[1]-.5)*th/sh*100]; }
+/* water level, foam and the sea on both layers of the tub */
+function bwzWanne(){ ['wanne','vorn'].forEach(id=>{ const W=TB&&TB.els[id]; if(!W) return; W.style.setProperty('--lv',(TST.lv||0).toFixed(3)); W.style.setProperty('--sf',(TST.sf||0).toFixed(3)); W.classList.toggle('meer',!!TST.meer); });
+  const L=TB&&TB.els.licht; if(L) L.classList.toggle('on',!!TST.meer); }
+/* mud on Ehfje: nose, hair, knee (kids of her body, so they move with her) */
+const BWZMUD=[['m1',50,38,11],['m2',57,21,12],['m3',56,80,11]];
+/* Socke's spot on the rim: fx of the tub, his feet on the front rim */
+function bwzRand(fx,z){ const [x,y]=bwzPt([fx,.33]), [sw,sh,vh]=bwzStage(); return [x,y-(z||8)*.45*vh/sh*100]; }
+function bwzMatsch(){ const H=TB&&TB.els.hexe; if(!H||!TST.mud) return; const b=H.querySelector(':scope>.bb');
+  BWZMUD.forEach(([id,x,y,w],i)=>{ const M=el('div','tp2 kid bwzmud',bwzMatschSVG()); M.style.cssText=`left:${x}%;top:${y}%;width:${w}%;rotate:${[10,-20,30][i]}deg`; b.appendChild(M); TB.els[id]=M; }); }
+/* Ehfje in the bath: dress off, arms in skin colour */
+function bwzBade(){ const H=TB&&TB.els.hexe; if(!H) return; H.classList.add('bwzbade'); const s=H.querySelector('svg'); if(s&&!s.querySelector('.bwzleib')) s.insertAdjacentHTML('afterbegin',BWZLEIB); }
+/* Kapitän Quak: [fx, fy (of the tub), w (vh), front] – front = on the rim (in front of the tub), otherwise on the water (behind its front) */
+function bwzEnte(e){ if(!e) return; const [fx,fy,w,front,hide]=e, [x,y]=bwzPt([fx,fy]), [sw,sh,vh]=bwzStage(), E=TB.mk('ente','bwzente',bwzEnteSVG(),x,y-w*.9*.36*vh/sh*100,w);
+  E.dataset.mood=TST.enm||'happy'; if(!front) TB.act.insertBefore(E,TB.els.vorn); if(hide) E.style.opacity=0; if(!front&&TST.lv>.5) E.classList.add('bwzbob'); }
+/* the tap at the left end of the tub, and its stream of water */
+function bwzHahn(){ const [sw,sh,vh]=bwzStage(), w=10, [x,y]=bwzPt([.06,.2]), H=el('div','tp2 bwzhahn',bwzHahnSVG()); H.style.cssText=`left:${x}%;top:${y-w*1.25*.5*vh/sh*100}%;width:${w}vh`;
+  TB.act.insertBefore(H,TB.els.wanne); TB.els.hahn=H; H.dataset.z=w;
+  const S=el('div','bwzstrahl'), [tx,ty]=[x+(.9-.5)*w*vh/sw*100, y-w*1.25*vh/sh*100*(1-.38)], [wx,wy]=bwzPt([.13,.32]); S.style.cssText=`left:${tx}%;top:${ty}%;height:${(wy-ty).toFixed(1)}%`; TB.act.insertBefore(S,TB.els.wanne); TB.els.strahl=S; }
+/* water splashes / drops from a point */
+function bwzSpritz(x,y,n,up){ const u=vu(); for(let i=0;i<(n||8);i++) fxAdd({k:'fall',x:x+(Math.random()-.5)*u*4,y,vx:(Math.random()-.5)*36*u,vy:-(up||14)*(.5+Math.random())*u,g:70*u,yEnd:y+u*(2+Math.random()*4),life:1,s:.7+Math.random()*.5,ph:Math.random()*6,c:Math.random()<.5?'rgba(150,215,255,.95)':'rgba(230,248,255,.95)'}); }
+/* the light of the sea dances on the walls */
+function bwzLicht(){ const L=el('div','bwzlicht'); const R=TB.els.room; if(R) R.after(L); else TB.act.insertBefore(L,TB.act.firstChild); TB.els.licht=L; }
+/* a thing lands in the water: floats (bobs on the surface) or sinks (blubb, under the water, behind the front) */
+function bwzRein(id,f,sink){ const b=TB.els[id]; if(!b) return; const [x,y]=bwzPt(f), [px0,py0]=ctr(b); TB.act.insertBefore(b,TB.els.vorn);
+  b.style.transition='left .5s ease-out,top .5s ease-out'; b.style.left=x+'%'; b.style.top=y+'%'; bLater(()=>{ const [cx,cy]=ctr(b); bwzPlatsch(cx); bwzSpritz(cx,cy,10,16); bubs(cx,cy,4);
+    if(sink){ const [sx,sy]=bwzPt([f[0],f[1]+.045]); b.style.transition='left 1.4s ease-in,top 1.4s ease-in,opacity 1.4s,filter 1.4s'; b.style.top=sy+'%'; b.classList.add('bwzsunk'); bwzBlubb(cx); for(let i=0;i<3;i++) bLater(()=>{ if(TB&&TB.els[id]) bubs(...ctr(b),3); },300+i*350); }
+    else b.classList.add('bwzbob'); },500); }
+/* Socke: a drop / a wet paw – he shakes */
+function bwzSchuettel(){ const S=TB&&TB.els.socke; if(!S) return; const b=S.querySelector('.bb'); try{ b.animate([{rotate:'0deg'},{rotate:'-12deg'},{rotate:'12deg'},{rotate:'-9deg'},{rotate:'9deg'},{rotate:'0deg'}],{duration:700}); }catch(e){} bwzSpritz(...ctr(S),8,10); }
+/* a kid on a character (crown, beard, towel) */
+function bwzKind(par,id,svg,x,y,w){ const P=TB&&TB.els[par]; if(!P||TB.els[id]) return null; const K=el('div','tp2 kid '+id,svg); K.style.cssText=`left:${x}%;top:${y}%;width:${w}%`; P.querySelector(':scope>.bb').appendChild(K); TB.els[id]=K;
+  try{ K.animate([{scale:'.3',opacity:0},{scale:'1',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'}); }catch(e){} return K; }
+
+/* ---------- the tale ---------- */
+const BWZ2={id:'badewanne', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Badewannen-Zauber', vtitle:'Ehfje und der Badewannen-Zauber', icon:'🛁', kap:'zuhause',
+ cover:'linear-gradient(180deg,#3ab8d8 0%,#8ad8f0 40%,#e8f8ff 72%,#ffffff 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  ZHS2.cast.call(this,sc);
+  const Wn=TB.els.wanne; if(Wn){ const p=(sc.p||[]).find(q=>q[0]==='wanne'); if(p) Wn.dataset.z=p[4]; }
+  bwzLicht();
+  if(sc.hahn) bwzHahn();
+  if(sc.bade) bwzBade();
+  bwzMatsch();
+  bwzEnte(sc.ente);
+  if(sc.skw&&TB.els.socke){ const [x,y]=bwzRand(sc.skw,sc.sk[2]), S=TB.els.socke; S.style.left=x+'%'; S.style.top=y+'%'; }
+  if(TST.krone) bwzKind('hexe','bwzkr',bwzKroneSVG(),50,9,46);
+  bwzWanne();
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='ente'){ sqs(b); bubble(rnd(['quietsch!','quak!','ahoi!']),x,y-u*5,3.2,'#fff6b0'); bwzQuietsch(x); return true; }
+  if(id==='wanne'||id==='vorn'){ if(TST.lv>.3){ bwzPlatsch(x); bwzSpritz(x,y,8,14); } else chime([660,880]); return true; }
+  if(id==='hahn'){ sqs(b); bwzPitsch(x); return true; }
+  if(/^m\d$/.test(id)){ sqs(b); bubble('matsch!',x,y-u*4,3,'#f4e4d0'); return true; }
+  if(['boot','schwamm','loeffel','stein'].includes(id)){ sqs(b); chime([784,988]); return true; }
+  if(id==='hocker'||id==='kopf'){ chime([659]); return true; }
+  return ZHS2.react(id,b,x,y); },
+ sc:[
+ /* 1 – Ehfje comes home from playing outside: she jumped into every puddle and is full of mud. Tap the mud (tapall seq: nose, hair,
+    knee). "Ab in die Badewanne!" – "Nein! Ich will nicht baden!" Mama puts Kapitän Quak on the rim: "Schade. Dabei wollte Kapitän Quak
+    heute auf große Fahrt gehen." – "Na gut. Aber nur ganz kurz!" */
+ {set:'bwzbad', dark:0, u:[8,84,11], ef:[19,60,38,'st'], mama:[86,56,30], sk:[70,90,8],
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn']], ente:[.72,.44,7.5,1,1],
+  st:{efm:'laugh',efa:'dn',mam:'oh',maa:'dn',skm:'smile',enm:'happy',mud:1,lv:0,sf:0,meer:0,krone:0},
+  enter(){ onPh('Platsch',()=>{ const H=TB.els.hexe; bwzPlatsch(ctr(H)[0]); bwzSpritz(...relEl(H,[.5,.9]),12,18); mood('hexe','laugh'); efArm('up'); });
+    onPh('voller Matsch',()=>{ efArm('dn'); mood('mama','oh'); famArm('mama','up'); });
+    onPh('Wo ist',()=>{ famArm('mama','dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['m1','m2','m3'],seq:1,w:'PFÜTZE'},
+  h:'Tipp auf den Matsch, einen Fleck nach dem anderen!',
+  s:'Ehfje kam vom Spielen nach Hause. Draußen hatte es geregnet, und sie war in jede Pfütze gesprungen. Platsch! Jetzt war sie voller Matsch. Wo ist überall Matsch? Tipp drauf!',
+  item(id,b){ const [x,y]=ctr(b), t={m1:'an der Nase!',m2:'in den Haaren!',m3:'am Knie!'}[id]; bubble(t,x+vu()*6,y-vu()*5,3.2,'#f4e4d0'); mood('hexe',id==='m2'?'oh':'laugh'); if(id==='m3') mood('mama','smile'); },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ talk('mama','Ab in die','Ehfje','d1'); onPh('Ab in die',()=>{ mood('mama','happy'); famArm('mama','up'); },'d1');
+       onPh('verschränkte',()=>{ famArm('mama','dn'); efArm('hug'); mood('hexe','wut'); },'d1');
+       talk('hexe','Nein!',null,'d1'); onPh('Ich will nicht',()=>{ mood('hexe','wut'); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{rotate:'0deg'},{rotate:'-5deg'},{rotate:'5deg'},{rotate:'-4deg'},{rotate:'0deg'}],{duration:900}); }catch(e){} },'d1');
+       onPh('langweilig',()=>{ mood('mama','smile'); },'d1'); },
+     'Ab in die Badewanne! sagte Mama. Ehfje verschränkte die Arme. Nein! Ich will nicht baden! Baden ist langweilig!',
+     ()=>{ onPh('Mama zuckte',()=>{ mood('mama','smile'); },'d2'); talk('mama','Schade','Sie stellte','d2');
+       onPh('Kapitän Quak',()=>{ mood('hexe','oh'); efArm('dn'); },'d2');
+       onPh('Sie stellte',()=>{ famArm('mama','fwd'); const E=TB.els.ente; E.style.transition='opacity .3s'; E.style.opacity=1; try{ E.animate([{scale:'.2'},{scale:'1'}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'}); }catch(e){} glitterBurst(...ctr(E),10,10); },'d2');
+       onPh('Quietsch',()=>{ const E=TB.els.ente; sqs(E); bwzQuietsch(ctr(E)[0]); bubble('quietsch!',...relEl(E,[.6,-.2]),3.2,'#fff6b0'); famArm('mama','dn'); },'d2');
+       onPh('schaute neugierig',()=>{ mood('hexe','happy'); },'d2'); talk('hexe','Na gut',null,'d2'); onPh('nur ganz kurz',()=>{ mood('hexe','laugh'); mood('mama','happy'); },'d2'); },
+     'Mama zuckte mit den Schultern. Schade. Dabei wollte Kapitän Quak heute auf große Fahrt gehen. Sie stellte die Quietscheente auf den Wannenrand. Quietsch! Ehfje schaute neugierig. Na gut. Aber nur ganz kurz!', 700]},
+
+ /* 2 – let the water in: hold the finger on the tap (hold), the tub fills. Socke jumps on the rim to look – a drop on his nose:
+    "Pitsch!" He jumps down in a fright. "Katzen mögen kein Wasser." Then Ehfje climbs into the warm water. */
+ {set:'bwzbad', dark:0, u:[8,84,11], ef:[17,61,36,'st'], mama:[86,56,30], sk:[72,90,8], hahn:1,
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn']], ente:[.72,.44,7.5,1],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'smile',lv:0,sf:0},
+  enter(){ onPh('Wasser selbst',()=>{ const H=TB.els.hahn; sqs(H); glitterBurst(...ctr(H),8,8); mood('hexe','laugh'); });
+    onPh('nicht zu kalt',()=>{ famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); }); onPh('Halt den Finger',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy');
+    g2loop(()=>{ const p=TB.hp||0, on=!!(TB.holding||TB.autoHold); TST.lv=p; bwzWanne(); const S=TB.els.strahl; if(S) S.classList.toggle('on',on&&p<1);
+      if(on&&Math.random()<.12) bwzRausch(ctr(TB.els.wanne)[0],500);
+      if(p>.55&&!TB.bwzE){ TB.bwzE=1; const E=TB.els.ente; if(E){ mood('hexe','laugh'); } } }); },
+  a:{t:'hold',id:'hahn',ms:3000,grow:.001,pc:'rgba(200,240,255,.85)',w:'WASSER'},
+  h:'Halt den Finger lange auf den Wasserhahn!',
+  s:'Ehfje durfte das Wasser selbst einlassen. Nicht zu heiß und nicht zu kalt. Halt den Finger lange auf den Wasserhahn, dann läuft das Wasser in die Wanne!',
+  done(){ TST.lv=1; bwzWanne(); const S=TB.els.strahl; if(S) S.classList.remove('on'); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Da sprang Socke',()=>{ const S=TB.els.socke, [x,y]=bwzRand(.88,8); mood('socke','happy'); famHop(S,x,y,800,12); },'d1');
+       onPh('guckte ins Wasser',()=>{ const S=TB.els.socke; sqs(S); mood('socke','oh'); },'d1');
+       onPh('Pitsch',()=>{ const S=TB.els.socke, [x,y]=relEl(S,[.8,.3]); bwzPitsch(x); bwzSpritz(x,y,6,12); bubble('pitsch!',x,y-vu()*5,3.2,'#e8fbff'); mood('socke','oh'); bwzSchuettel(); },'d1');
+       onPh('sprang erschrocken',()=>{ const S=TB.els.socke; famHop(S,74,90,800,12,()=>mood('socke','smile')); mood('hexe','laugh'); },'d1');
+       talk('mama','Katzen mögen',null,'d1'); onPh('Katzen mögen',()=>{ mood('mama','laugh'); },'d1'); },
+     'Da sprang Socke auf den Wannenrand und guckte ins Wasser. Pitsch! Ein Tropfen spritzte ihm genau auf die Nase. Socke sprang erschrocken herunter. Katzen mögen kein Wasser, lachte Mama.',
+     ()=>{ onPh('Matschsachen',()=>{ efArm('dn'); mood('hexe','happy'); },'d2'); onPh('kletterte',()=>{ const H=TB.els.hexe, [x,y]=bwzPt([.3,.2]); famHop(H,x,y,900,10); },'d2');
+       talk('hexe','Hui',null,'d2'); onPh('Hui',()=>{ const [x,y]=bwzPt([.3,.3]); bwzPlatsch(x*innerWidth/100); mood('hexe','laugh'); },'d2'); },
+     'Ehfje zog ihre Matschsachen aus und kletterte in die Wanne. Hui, ist das schön warm!', 700]},
+
+ /* 3 – bubble bath: Mama adds a squirt; stir the water (stir), foam mountains grow. Ehfje puts on a foam crown: "Ich bin die
+    Schaumkönigin!" Kapitän Quak looks sad: the tub is too small for a big voyage – "Ich zaubere uns ein Meer!" */
+ {set:'bwzbad', dark:0, u:[8,84,11], ef:[45,60,36,'st'], bade:1, mama:[86,56,30], sk:[90,90,8],
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn']], ente:[.74,.25,7], front:['vorn'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'sleepy',lv:1,sf:0},
+  enter(){ onPh('Badeschaum',()=>{ famArm('mama','fwd'); mood('mama','happy'); const [x,y]=bwzPt([.6,.28]); glitterBurst(...wpx(x,y),12,12); bubs(...wpx(x,y),6); });
+    onPh('Rühr',()=>{ famArm('mama','dn'); efArm('up'); mood('hexe','laugh'); }); onPh('Mal mit',()=>{ efArm('dn'); }); },
+  ready(){ efReady(); },
+  a:{t:'stir',id:'wanne',turns:2,pc:'rgba(255,255,255,.95)',w:'SCHAUM'},
+  h:'Mal mit dem Finger Kreise in der Wanne!',
+  s:'Mama gab einen Spritzer Badeschaum ins Wasser. Rühr das Wasser um, dann wird es schön schaumig! Mal mit dem Finger Kreise in der Wanne.',
+  stirring(p){ TST.sf=Math.max(TST.sf||0,p); bwzWanne(); if(Math.random()<.2){ const [x,y]=bwzPt([.3+Math.random()*.5,.26]); bubs(...wpx(x,y),2); } if(p>.5&&!TB.sp){ TB.sp=1; mood('hexe','laugh'); } },
+  done(){ TST.sf=1; bwzWanne(); mood('hexe','laugh'); const [x,y]=bwzPt([.5,.2]); glitterBurst(...wpx(x,y),20,20); },
+  d:[()=>{ onPh('Schaumberge',()=>{ const [x,y]=bwzPt([.5,.2]); bubs(...wpx(x,y),8); mood('mama','happy'); },'d1');
+       onPh('Schaumkrone',()=>{ efArm('up'); TST.krone=1; bwzKind('hexe','bwzkr',bwzKroneSVG(),50,9,46); chime([1175,1568]); bLater(()=>efArm('dn'),900); },'d1');
+       talk('hexe','Ich bin die',null,'d1'); onPh('Schaumkönigin',()=>{ mood('hexe','laugh'); mood('mama','laugh'); const K=TB.els.bwzkr; if(K) glitterBurst(...ctr(K),12,10); },'d1'); },
+     'Was für Schaumberge! Ehfje setzte sich eine Schaumkrone auf den Kopf. Ich bin die Schaumkönigin!',
+     ()=>{ onPh('schaukelte',()=>{ const E=TB.els.ente; sqs(E); },'d2'); onPh('Aber er sah',()=>{ mood('ente','oh'); mood('hexe','oh'); },'d2');
+       talk('hexe','Die Wanne','Aber ich','d2'); onPh('Aber ich',()=>{ mood('hexe','happy'); efArm('up'); efSpell(5); },'d2');
+       talk('hexe','Aber ich',null,'d2'); onPh('ein Meer',()=>{ mood('hexe','laugh'); mood('ente','happy'); glitterBurst(innerWidth*.5,innerHeight*.5,14,16); },'d2'); },
+     'Kapitän Quak schaukelte auf dem Wasser. Aber er sah ein bisschen traurig aus. Die Wanne ist viel zu klein für eine große Fahrt, Kapitän Quak. Aber ich bin doch eine kleine Hexe! Ich zaubere uns ein Meer!', 700]},
+
+ /* 4 – the spell: "Blubber, blubber, Wellen her, aus der Wanne wird ein Meer!" Trace the wave (trace) – the tub turns into a sea: waves,
+    a little island with a palm tree, light ripples on the walls, a gull. Kapitän Quak sets off: "Ahoi! Volle Fahrt voraus!" */
+ {set:'bwzbad', dark:0, u:[8,84,11], ef:[45,60,36,'st'], bade:1, mama:[86,56,30], sk:[90,90,8],
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn']], ente:[.74,.25,7], front:['vorn'],
+  st:{efm:'happy',efa:'up',mam:'smile',maa:'dn',skm:'sleepy',lv:1,sf:.5,krone:1,meer:0},
+  enter(){ onPh('Zauberspruch',()=>{ efArm('up'); efSpell(5); mood('hexe','laugh'); });
+    onPh('Blubber, blubber',()=>{ const [x,y]=bwzPt([.5,.3]); bubs(...wpx(x,y),6); bwzBlubb(innerWidth*.5); });
+    onPh('wird ein Meer',()=>{ glitterBurst(innerWidth*.5,innerHeight*.6,14,16); }); onPh('Mal die Welle',()=>{ efArm('dn'); }); },
+  ready(){ efReady(); },
+  a:{t:'trace',path:[[33,84],[39,77],[45,84],[51,77],[57,84],[63,77],[69,84]],pearl:1,w:'MEER'},
+  h:'Fahr mit dem Finger die Welle nach!',
+  s:'Ehfje sagte ihren Zauberspruch. Blubber, blubber, Wellen her, aus der Wanne wird ein Meer! Mal die Welle nach!',
+  done(){ TST.meer=1; TST.sf=.35; bwzWanne(); bwzWellen(innerWidth*.5); const [x,y]=bwzPt([.5,.3]); glitterBurst(...wpx(x,y),26,26); mood('hexe','laugh'); efArm('up'); mood('mama','oh'); },
+  d:[()=>{ onPh('rauschten',()=>{ bwzWellen(innerWidth*.5); },'d1'); onPh('kleine Insel',()=>{ const [x,y]=bwzPt([.83,.2]); glitterBurst(...wpx(x,y),12,12); chime([988,1318]); },'d1');
+       onPh('Möwe',()=>{ bwzMoewe(innerWidth*.7); },'d1');
+       onPh('fuhr los',()=>{ const E=TB.els.ente; E.classList.remove('bwzbob'); const p0=[parseFloat(E.style.left),parseFloat(E.style.top)], [x1,y1]=bwzPt([.6,.2]), [x2,y2]=bwzPt([.45,.26]);
+         kiPath(E,[[x1,y1-3],[x2,y2-3],[p0[0],p0[1]]],3200,()=>E.classList.add('bwzbob')); bwzPlatsch(ctr(E)[0]); },'d1');
+       talk('hexe','Ahoi',null,'d1'); onPh('Ahoi',()=>{ efArm('up'); mood('hexe','laugh'); },'d1'); onPh('Volle Fahrt',()=>{ efArm('dn'); },'d1'); },
+     'Da rauschten echte Wellen in der Wanne. Eine kleine Insel tauchte auf, mit einer Palme drauf. Und irgendwo rief eine Möwe. Kapitän Quak fuhr los. Ahoi! rief Ehfje. Volle Fahrt voraus!',
+     ()=>{ onPh('Mama staunte',()=>{ mood('mama','happy'); famArm('mama','up'); },'d2'); talk('mama','So ein schönes',null,'d2'); onPh('So ein schönes',()=>{ famArm('mama','dn'); mood('hexe','laugh'); },'d2'); },
+     'Mama staunte. So ein schönes Meer hatten wir noch nie im Badezimmer!', 700]},
+
+ /* 5 – floats or sinks? A boat, a sponge, a spoon and a pebble from her pocket lie on the stool; push them into the water (drag).
+    Light things and things with air inside float, heavy little things sink. Socke tries to fish out the pebble: "Igitt, nass!" */
+ {set:'bwzbad', dark:0, u:[6,92,9], ef:[45,60,36,'st'], bade:1, mama:[87,56,30], sk:[33,62,7], skw:.07,
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn'],['hocker','BWZHOCKER',17,84,24],
+     ['boot','⛵',9.5,71,6.5],['schwamm','🧽',15.5,72.5,5.5],['loeffel','🥄',20.5,72.5,5.5],['stein','BWZSTEIN',25,73,4.6]], ente:[.8,.24,6.5], front:['vorn','socke','boot','schwamm','loeffel','stein'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'smile',lv:1,sf:.35,krone:1,meer:1},
+  enter(){ onPh('Auf dem Hocker',()=>{ const H=TB.els.hocker; sqs(H); ['boot','schwamm','loeffel','stein'].forEach((id,i)=>bLater(()=>sqs(TB.els[id]),i*250)); });
+    onPh('Was schwimmt',()=>{ mood('hexe','oh'); }); onPh('Schieb',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'drag',ids:['boot','schwamm','loeffel','stein'],to:'wanne',w:'BOOT'},
+  x:[['i1','Das Boot schwimmt!'],['i2','Der Schwamm schwimmt!'],['i3','Blubb! Der Löffel geht unter.'],['i4','Blubb! Der Stein geht unter.']],
+  h:'Schieb die Sachen ins Wasser!',
+  s:'Auf dem Hocker lagen noch mehr Sachen. Ein Boot, ein Schwamm, ein Löffel und ein Stein aus Ehfjes Hosentasche. Was schwimmt, und was geht unter? Schieb die Sachen ins Wasser!',
+  item(id,b){ const k={boot:1,schwamm:2,loeffel:3,stein:4}[id], f={boot:[.56,.19],schwamm:[.72,.2],loeffel:[.5,.21],stein:[.64,.22]}[id], sink=k>2;
+    bwzRein(id,f,sink); say(TB.n('i'+k)); bLater(()=>{ const [x,y]=ctr(b); bubble(sink?'blubb!':'schwimmt!',x,y-vu()*6,3.2,'#e8fbff'); mood('hexe',sink?'oh':'laugh'); },700); },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ talk('mama','Das Boot und','Der Löffel','d1'); onPh('Das Boot und',()=>{ famArm('mama','up'); ['boot','schwamm'].forEach(id=>sqs(TB.els[id])); },'d1');
+       onPh('ganz viel Luft',()=>{ const S=TB.els.schwamm; bubs(...ctr(S),4); },'d1');
+       talk('mama','Der Löffel',null,'d1'); onPh('Der Löffel',()=>{ ['loeffel','stein'].forEach(id=>{ const B=TB.els[id]; bubs(...ctr(B),3); }); bwzBlubb(innerWidth*.55); },'d1');
+       onPh('Die sind schwer',()=>{ famArm('mama','dn'); mood('hexe','happy'); },'d1'); },
+     'Das Boot und der Schwamm schwimmen, sagte Mama. Die sind ganz leicht, und im Schwamm ist ganz viel Luft. Der Löffel und der Stein gehen unter. Die sind klein und schwer.',
+     ()=>{ onPh('fischen',()=>{ const S=TB.els.socke; mood('socke','happy'); sqs(S); },'d2');
+       onPh('Pfote',()=>{ const S=TB.els.socke, [x,y]=relEl(S,[.9,.7]); try{ S.querySelector('.bb').animate([{translate:'0 0'},{translate:'14% 10%'},{translate:'0 0'}],{duration:700}); }catch(e){} bwzPitsch(x); bwzSpritz(x,y,6,10); },'d2');
+       onPh('Igitt',()=>{ mood('socke','oh'); bubble('igitt!',...relEl(TB.els.socke,[.5,0]),3.2,'#e8fbff'); bwzSchuettel(); },'d2');
+       onPh('kicherte',()=>{ mood('hexe','laugh'); mood('mama','laugh'); },'d2'); },
+     'Socke wollte den Stein aus dem Wasser fischen. Er tauchte die Pfote hinein. Igitt, nass! Er schüttelte die Pfote, so schnell er konnte. Ehfje kicherte.', 700]},
+
+ /* 6 – washing: Mama gives her a flannel with soap; rub the mud off (rub). Behind the ears too – "Das kitzelt!" – sparkling clean. */
+ {set:'bwzbad', dark:0, u:[8,84,11], ef:[45,60,36,'st'], bade:1, mama:[80,56,30], sk:[93,90,7],
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn'],['kopf','BWZLEER',45,52,20,'tp2 bwzkopf']], ente:[.8,.24,6.5], front:['vorn','kopf'],
+  st:{efm:'smile',efa:'dn',mam:'smile',maa:'dn',skm:'sleepy',lv:1,sf:.35,krone:0,meer:1},
+  enter(){ onPh('Jetzt aber',()=>{ famArm('mama','fwd'); mood('mama','happy'); }); onPh('Seife',()=>{ const [x,y]=relEl(TB.els.mama,[.8,.45]); bubs(x,y,5); chime([880,1175]); });
+    onPh('Rubbel',()=>{ famArm('mama','dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'rub',id:'kopf',w:'SEIFE'},
+  h:'Wisch mit dem Finger hin und her über Ehfje!',
+  s:'Jetzt aber waschen! Mama gab Ehfje einen Waschlappen mit Seife. Rubbel den Matsch ab! Wisch mit dem Finger hin und her.',
+  rubbing(x,y){ if(Math.random()<.5) bubs(x,y,1); if(Math.random()<.3) bwzRubbel(x); },
+  rubStep(cl){ ['m1','m2','m3'].forEach((id,i)=>{ const M=TB.els[id]; if(M){ M.style.transition='opacity .4s'; M.style.opacity=Math.max(0,1-cl*1.6+i*.1).toFixed(2); } }); mood('hexe',cl>.4?'laugh':'happy'); },
+  done(){ TST.mud=0; ['m1','m2','m3'].forEach(id=>{ const M=TB.els[id]; if(M) M.style.opacity=0; }); mood('hexe','laugh'); const H=TB.els.hexe; glitterBurst(...relEl(H,[.5,.35]),20,16); },
+  d:[()=>{ talk('mama','Hinter den','Ehfje','d1'); onPh('Hinter den',()=>{ famArm('mama','up'); mood('mama','happy'); },'d1');
+       onPh('Ehfje kicherte',()=>{ famArm('mama','dn'); mood('hexe','laugh'); const b=TB.els.hexe.querySelector(':scope>.bb'); try{ b.animate([{rotate:'0deg'},{rotate:'-4deg'},{rotate:'4deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:700}); }catch(e){} },'d1');
+       talk('hexe','Das kitzelt',null,'d1'); onPh('blitzblank',()=>{ const H=TB.els.hexe; glitterBurst(...relEl(H,[.5,.3]),16,14); chime([1318,1568,2093]); },'d1'); },
+     'Hinter den Ohren auch, sagte Mama. Ehfje kicherte. Das kitzelt! Jetzt war Ehfje blitzblank sauber.', 700]},
+
+ /* 7 – soap bubbles rise from the foam: tap them (pop). The very last one lands on Socke's nose – a foam beard. Mama pulls the plug:
+    gluck, gluck, the sea is a bath tub again – "Tschüss, Meer!" A warm towel. "Morgen will ich wieder baden!" */
+ {set:'bwzbad', dark:0, u:[8,84,11], ef:[45,60,36,'st'], bade:1, mama:[84,56,30], sk:[30,90,8],
+  p:[['wanne','BWZWANNE',53,73,38,'tp2 bwzwanne'],['vorn','BWZVORN',53,73,38,'tp2 bwzvorn']], ente:[.8,.24,6.5], front:['vorn'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'smile',lv:1,sf:.6,krone:0,meer:1,mud:0},
+  enter(){ onPh('Seifenblasen',()=>{ const [x,y]=bwzPt([.5,.2]); bubs(...wpx(x,y),8); mood('hexe','oh'); }); onPh('Fang',()=>{ mood('hexe','laugh'); efArm('up'); }); onPh('Tipp die',()=>{ efArm('dn'); }); },
+  ready(){ efReady(); },
+  a:{t:'pop',src:'wanne',at:[.45,.18],n:5,top:14,every:1500,max:3,v:7,sz:8,spread:22,w:'BLASE'},
+  h:'Tipp die Seifenblasen an!',
+  s:'Aus dem Schaum stiegen glitzernde Seifenblasen auf. Fang sie! Tipp die Seifenblasen an, bevor sie wegfliegen.',
+  popped(k,x,y){ mood('hexe',k%2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('Da kam Socke',()=>{ const S=TB.els.socke, [x,y]=bwzRand(.13,8); mood('socke','happy'); famHop(S,x,y,800,12,()=>TB.act.appendChild(S)); },'d1');
+       onPh('allerletzte',()=>{ const S=TB.els.socke, [x,y]=relEl(S,[.75,.25]), B=el('div','tp2 pb2','<div class="bubble2"></div>'); B.style.fontSize='6vh'; TB.act.appendChild(B); const [px,py]=wpos(x,y-vu()*22); B.style.left=px+'%'; B.style.top=py+'%';
+         const [qx,qy]=wpos(x,y); B.style.transition='left 1.6s ease-in-out,top 1.6s ease-in-out'; requestAnimationFrame(()=>{ B.style.left=qx+'%'; B.style.top=qy+'%'; }); TB.els.lblase=B; },'d1');
+       onPh('Plopp',()=>{ const B=TB.els.lblase, S=TB.els.socke; if(B){ const [x,y]=ctr(B); B.remove(); TB.els.lblase=null; bubs(x,y,6); dingRing(x,y,vu()*6,'#dff6ff'); bubble('plopp!',x,y-vu()*4,3.4,'#e8fbff'); chime([1175,1568]); }
+         bwzKind('socke','bwzbart',bwzBartSVG(),80,52,48); mood('socke','oh'); },'d1');
+       onPh('Alle lachten',()=>{ mood('hexe','laugh'); mood('mama','laugh'); mood('socke','smile'); },'d1'); },
+     'Da kam Socke wieder auf den Wannenrand. Und die allerletzte Seifenblase landete genau auf seiner Nase. Plopp! Jetzt hatte Socke einen Schaumbart. Alle lachten.',
+     ()=>{ onPh('Stöpsel',()=>{ famArm('mama','fwd'); mood('mama','happy'); },'d2');
+       onPh('Gluck',()=>{ famArm('mama','dn'); bwzGluck(ctr(TB.els.wanne)[0]); const t0=now(), run=tale.run, sc=TB.sc; const iv=setInterval(()=>{ if(!okRun(run,sc)){ clearInterval(iv); return; } const p=Math.min(1,(now()-t0)/2600); TST.lv=1-p*.85; TST.sf=.6*(1-p); if(p>.4) TST.meer=0; bwzWanne(); if(p>=1) clearInterval(iv); },60); taleT.push(iv); },'d2');
+       talk('hexe','Tschüss, Meer',null,'d2'); onPh('Tschüss, Meer',()=>{ efArm('up'); mood('hexe','happy'); bLater(()=>efArm('dn'),900); },'d2');
+       onPh('wickelte',()=>{ bwzKind('hexe','bwztuch',bwzTuchSVG(),50,56,68); mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.2]),2); },'d2'); },
+     'Dann zog Mama den Stöpsel. Gluck, gluck, gluck! Das Meer wurde wieder eine ganz normale Badewanne. Tschüss, Meer! rief Ehfje. Mama wickelte sie in ein warmes, weiches Handtuch.',
+     ()=>{ talk('hexe','Weißt du was','sagte Ehfje','d3'); onPh('Weißt du was',()=>{ mood('hexe','happy'); },'d3'); onPh('Morgen will ich',()=>{ mood('hexe','laugh'); mood('mama','happy'); hearts(...relEl(TB.els.mama,[.5,.1]),2); },'d3');
+       onPh('Kapitän Quak',()=>{ const E=TB.els.ente; if(E){ sqs(E); bwzQuietsch(ctr(E)[0]); } },'d3'); onPh('noch heute',()=>{ glitterBurst(innerWidth*.5,innerHeight*.4,18,24); uniHop(); },'d3'); },
+     'Weißt du was? sagte Ehfje. Morgen will ich wieder baden! Und wenn Kapitän Quak nicht gerade auf großer Fahrt ist, dann schwimmt er noch heute in Ehfjes Badewanne.', 1800]}
+ ]};
+/*<BADEWANNE*/
 
 
 
@@ -26982,7 +27362,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -26995,7 +27375,7 @@ const KAPITEL=[
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
- {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -27335,6 +27715,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:22%;top:66%;width:38%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2 chr rkh vglv" data-mood="sing" style="left:28%;top:30%;width:9%"><div class="bb">${vglVogelSVG('spatz')}</div></div>`+
     [[12,12,3],[40,8,2.4],[88,14,2.6],[8,40,2.2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">✦</span>`).join('')+`</div>`+tw;/*<VGLART*/
+  if(id==='badewanne') return `<div class="bwzartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#d4f0f0 0%,#c4ecf0 55%,#f4fbff 56%,#e4f4fa 100%)"></div>`+
+    `<div class="tp2 bwzwanne" style="--lv:1;--sf:.8;left:50%;top:76%;width:92%">${bwzWanneSVG()}</div>`+
+    `<div class="tp2 eef bwzbade" data-mood="laugh" data-arm="up" style="left:39%;top:62%;width:40%"><div class="bb">${bwzBadeSVG()}</div></div>`+
+    `<div class="tp2 bwzvorn" style="--lv:1;--sf:.8;left:50%;top:76%;width:92%">${bwzVornSVG()}</div>`+
+    `<div class="tp2 chr bwzente" data-mood="happy" style="left:73%;top:63%;width:16%"><div class="bb">${bwzEnteSVG()}</div></div>`+
+    [[22,30,7],[70,24,9],[56,14,6],[84,36,5]].map(([x,y,z],k)=>`<div class="tp2 pb2" style="left:${x}%;top:${y}%;font-size:${z}vh"><div class="bubble2"></div></div>`).join('')+`</div>`+tw;/*<BWZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -27634,6 +28020,8 @@ regTale2(BHS2);
 regTale2(GSK2);
 /* Ehfje und die Wintervögel: after the Geschenk, so the older lines keep their order in voice/clips.tsv */
 regTale2(VGL2);
+/* Ehfje und der Badewannen-Zauber: after the Wintervögel, so the older lines keep their order in voice/clips.tsv */
+regTale2(BWZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
