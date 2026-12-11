@@ -27392,7 +27392,9 @@ function bNav(){ const fl=flaumiOn()||!FLAUMI2.wip, nk=nikoPage(), sig=`${fl|0}$
   return BNAV={sig,items,chaps}; }
 const bChapOf=i=>bNav().chaps.find(ch=>i>=ch.i&&i<=ch.end)||null;
 function bStartIdx(){ const k=S.bookKey; if(!k) return 0; const i=bItems().findIndex(x=>bKey(x)===k); return i<0?0:i; }
-function bMiniBg(it){ return it.k==='lesen'?TBG.nacht:it.k==='advent'?'linear-gradient(180deg,#060a24 0%,#15205a 55%,#3a5090 100%)':it.t.cover; }
+/* also for the bookmark row on the contents page: the bookmark may lie on the contents or a chapter page (no .t there) */
+function bMiniBg(it){ if(!it) return '#6a4620'; if(it.k==='kap') return `radial-gradient(circle at 35% 30%,#fff3,transparent 60%),${it.c.c}`; if(it.k==='inhalt') return 'radial-gradient(circle at 35% 30%,#f6e6c0,#c9a258 70%,#8a5a20)';
+  return it.k==='lesen'?TBG.nacht:it.k==='advent'?'linear-gradient(180deg,#060a24 0%,#15205a 55%,#3a5090 100%)':(it.t&&it.t.cover)||'#3a2a5a'; }
 function bName(it){ return it.k==='lesen'?'Lesen lernen mit Funkel':it.k==='advent'?'Funkels Adventskalender':(it.t.title||'').replace(/Ehfje/g,'Eefje'); }
 /* a round, gold-rimmed miniature of a page; tap = riffle there */
 function bMini(idx,big){ const it=bItems()[idx]; if(!it) return ''; const ic=it.k==='lesen'?'🦄':it.k==='advent'?'🎄':it.t.icon, done=it.k==='tale'&&!!S.tales[it.t.id];
@@ -27419,7 +27421,7 @@ function bmkUpd(){ const b=$('bmk'); if(!b||b.classList.contains('drag')) return
   if(d){ const off=6+Math.min(1,Math.abs(d)/24)*16; b.style.left=(d>0?50+off:50-off).toFixed(1)+'%'; } else b.style.left=''; }
 function bmkTurn(){ const b=$('bmk'); if(b) b.classList.add('turn'); }
 function bNavUpd(){ bTabs(); bmkUpd(); }
-function bmkTap(){ const b=$('bmk'), j=bmkIdx(); if(!BOOK.open||BOOK.busy) return;
+function bmkTap(){ const b=$('bmk'), j=bmkIdx(); if(!BOOK.open||BOOK.busy||BOOK.leaf) return;
   if(j!==BOOK.i) return bJump(j);
   b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); chime([988,1318]); owlDo('joy',900); bTitle(j); bIdle(); }
 function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); save(); bmkUpd(); bSet('L',BOOK.i); bSet('R',BOOK.i);
@@ -27444,7 +27446,7 @@ function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); save(); bmk
     <g stroke="url(#bmkT)" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="M10 19 Q7.5 40 5.5 58"/><path d="M11.8 19 Q10.4 42 9.4 61"/><path d="M13.6 19 Q13 42 12.8 62"/><path d="M15.4 19 Q15.8 42 16.4 62"/><path d="M17.2 19 Q18.6 42 20 61"/><path d="M19.6 19 Q22 40 24.4 58"/></g>
     <rect x="8.6" y="20.5" width="12.8" height="3.4" rx="1.4" fill="url(#bmkG)" stroke="#6a4410" stroke-width=".5"/></svg>`; })();
 (function(){ const b=$('bmk'); if(!b) return; let d=null;
-  b.addEventListener('pointerdown',e=>{ e.stopPropagation(); e.preventDefault(); if(!BOOK.open||BOOK.busy||d) return; try{ b.setPointerCapture(e.pointerId); }catch(_){}
+  b.addEventListener('pointerdown',e=>{ e.stopPropagation(); e.preventDefault(); if(!BOOK.open||BOOK.busy||BOOK.leaf||BOOK.drag||d) return; try{ b.setPointerCapture(e.pointerId); }catch(_){}
     d={id:e.pointerId,x:e.clientX,y:e.clientY,m:0}; clearTimeout(BOOK.idle); });
   b.addEventListener('pointermove',e=>{ if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; d.m=Math.max(d.m,Math.hypot(dx,dy));
     if(d.m>14){ if(!b.classList.contains('drag')){ b.classList.add('drag'); pageSnd(.3); } b.style.translate=`${dx}px ${dy}px`; } });
@@ -27454,7 +27456,7 @@ function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); save(); bmk
     if(e.type==='pointerup'&&inBook&&BOOK.open&&!BOOK.busy&&bmkIdx()!==BOOK.i) bmkPlace(); else { bmkUpd(); bIdle(); } };
   b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up); })();
 /* riffle: jump several pages at once – a little stack of leaves flips over, the last one shows the target */
-function bJump(j){ const n=bItems().length; j=Math.max(0,Math.min(n-1,j|0)); if(!BOOK.open||BOOK.busy) return; const i=BOOK.i;
+function bJump(j){ const n=bItems().length; j=Math.max(0,Math.min(n-1,j|0)); if(!BOOK.open||BOOK.busy||BOOK.leaf) return; const i=BOOK.i;
   if(j===i){ owlDo('joy',900); bTitle(i); bIdle(); return; }
   if(Math.abs(j-i)===1){ clearTimeout(BOOK.idle); return bTurn(j-i); }
   BOOK.busy=true; BOOK.run++; clearTimeout(BOOK.idle); stopAll(); bmkTurn();
@@ -27469,8 +27471,8 @@ function bJump(j){ const n=bItems().length; j=Math.max(0,Math.min(n-1,j|0)); if(
     setTimeout(()=>pageSnd(!k||k===m-1?.55:.3),k*gap+40); }
   requestAnimationFrame(()=>requestAnimationFrame(()=>Ls.forEach(L=>L.style.transform=L.dataset.t)));
   chime(dir>0?[784,988,1175,1318]:[1318,1175,988,784]);
-  setTimeout(()=>{ bSet(dir>0?'L':'R',j); Ls.forEach(L=>L.remove()); BOOK.i=j; S.bookPage=j; S.bookKey=bKey(bItems()[j]); save(); BOOK.busy=false; BOOK.flow=(BOOK.flow||0)+1;
-    bDots(); owlDo('joy',900); bTitle(j); bIdle(); },(m-1)*gap+dur+40); }
+  setTimeout(()=>{ try{ bSet(dir>0?'L':'R',j); }catch(e){ console.error(e); } Ls.forEach(L=>L.remove()); BOOK.i=j; S.bookPage=j; S.bookKey=bKey(bItems()[j]); save(); BOOK.busy=false; BOOK.flow=(BOOK.flow||0)+1;
+    try{ bDots(); }catch(e){ console.error(e); } owlDo('joy',900); bTitle(j); bIdle(); },(m-1)*gap+dur+40); }
 /* on the contents and chapter pages a tap off the miniatures makes them shimmer */
 function bPulse(){ const p=$('bk'); p.querySelectorAll('.mgrid,.tl').forEach(g=>{ g.classList.remove('pulse'); void g.offsetWidth; g.classList.add('pulse'); }); }
 /*<BUCHNAV*/
@@ -27832,10 +27834,11 @@ function bLeafMake(dir){ const n=bItems().length, i=BOOK.i, j=i+dir; if(j<0||j>=
   else { L.querySelector('.lf').innerHTML=bPageR(j); L.querySelector('.lb').innerHTML=bPageL(i); bSet('L',j); L.style.transform='rotateY(-180deg)'; L.dataset.a=180; }
   $('bk').appendChild(L); BOOK.leaf=L; bmkTurn(); return L; }
 function bLeafAngle(a){ const L=BOOK.leaf; if(!L) return; L.dataset.a=a; L.style.transform=`rotateY(${-a}deg)`; const sh=Math.sin(a*Math.PI/180); L.style.setProperty('--sh',sh.toFixed(2)); $('bk').style.setProperty('--ts',(sh*.9).toFixed(2)); }
-function bLeafEnd(ok){ const L=BOOK.leaf; if(!L) return; const dir=+L.dataset.dir, i=BOOK.i, j=i+dir;
-  if(ok){ BOOK.flow=(BOOK.flow||0)+1; BOOK.i=j; S.bookPage=j; S.bookKey=bKey(bItems()[j]); save(); bSet(dir>0?'L':'R',j); pageSnd(.45); chime([dir>0?988:880,dir>0?1318:1175]); }
-  else bSet(dir>0?'R':'L',i);
-  L.remove(); BOOK.leaf=null; BOOK.busy=false; $('bk').style.setProperty('--ts',0); bDots(); if(ok){ owlDo('joy',900); bTitle(BOOK.i); } bIdle(); }
+function bLeafEnd(ok){ const L=BOOK.leaf; if(!L) return; const dir=+L.dataset.dir, i=BOOK.i, j=i+dir; if(j<0||j>=bItems().length) ok=false;
+  /* whatever happens while drawing the pages: the leaf goes away and the book stays usable (a stuck BOOK.busy froze the book) */
+  try{ if(ok){ BOOK.flow=(BOOK.flow||0)+1; BOOK.i=j; S.bookPage=j; S.bookKey=bKey(bItems()[j]); save(); bSet(dir>0?'L':'R',j); pageSnd(.45); chime([dir>0?988:880,dir>0?1318:1175]); }
+  else bSet(dir>0?'R':'L',i); }catch(e){ console.error(e); }
+  L.remove(); BOOK.leaf=null; BOOK.busy=false; $('bk').style.setProperty('--ts',0); try{ bDots(); }catch(e){ console.error(e); } if(ok){ owlDo('joy',900); bTitle(BOOK.i); } bIdle(); }
 function bTurn(dir,from){ if(BOOK.busy||!BOOK.open) return; const L=BOOK.leaf||bLeafMake(dir);
   if(!L){ const b=$('bk'); b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); chime([330]); return; }
   BOOK.busy=true; stopAll(); pageSnd(); L.classList.add('anim'); requestAnimationFrame(()=>bLeafAngle(dir>0?180:0)); setTimeout(()=>bLeafEnd(true),780); }
