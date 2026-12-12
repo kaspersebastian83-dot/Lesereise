@@ -2791,6 +2791,11 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.kid.wszstk{filter:drop-shadow(0 0 .6vh rgba(255,216,74,.95));z-index:3}
 .tp2.wszst,.tp2.wszg{z-index:2}
 /*<WSZCSS*/
+/*MBRCSS>*/
+.mbrkl{aspect-ratio:1;border-radius:52% 46% 56% 44%/48% 56% 44% 52%;background:radial-gradient(circle at 34% 30%,#fffbe6 0,#ffe08a 38%,#f0b84a 78%,#c88a2a 100%);box-shadow:0 .2vh .4vh rgba(120,70,20,.35);pointer-events:none}
+.bowl.mbrwirbel .swirl{animation:spin .35s linear infinite} .bowl.mbrwirbel{animation:mbrwack .18s ease-in-out infinite alternate}
+@keyframes mbrwack{from{rotate:-4deg}to{rotate:4deg}}
+/*<MBRCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -27999,6 +28004,177 @@ const WSZ2={id:'wunschzettel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und d
      'Unten im Brief klebte ein kleiner goldener Stern. Für den Glitzerkater, stand daneben. Socke schnurrte. Und Ehfje strahlte noch heller als der Stern.', 1800]}
  ]};
 /*<WUNSCHZETTEL*/
+/*MONDBAER>*/
+/* ================= Ehfje und der Mondkuchen-Bär =================
+   A retelling of "Der Bär, der einen Mond backen wollte" (BAER2) with Ehfje: she flies by on her broom with your unicorn, lands and helps.
+   Reuses BAER2's sets, cast (bear, mouse, moon, bowl), gestures and finale; adds Ehfje (efCast) and her three spells that go a bit wrong:
+   the egg hops away faster (2), the dough whirls off and splats on the bear's nose (5), the cold oven only puffs a little cloud (6) –
+   until the stars' dust helps, then her spell works. Original tale stays untouched. Prefix mbr. */
+/* Ehfje lands from her broom: glide to x,y (% of the stage), then stand */
+function mbrLand(x,y,cb){ const E=TB&&TB.els.hexe; if(!E) return; kiPath(E,[[x,y-8],[x,y]],1300,()=>{ E.classList.remove('ride'); E.dataset.arm='dn'; sqs(E); glitterBurst(...relEl(E,[.5,.9]),10,10); if(cb) cb(); }); chime([523,659,784]); }
+/* a little puff of smoke where the spell fizzles */
+function mbrPuff(e,f){ if(!e) return; const [x,y]=relEl(e,f||[.5,.4]), u=vu(); for(let i=0;i<7;i++) fxAdd({k:'steam',x:x+(Math.random()-.5)*u*5,y:y+(Math.random()-.5)*u*3,vy:-(5+Math.random()*6)*u,vx:(Math.random()-.5)*6*u,ph:Math.random()*6,s:1.8,life:1.8,c:'rgba(235,230,245,.92)'});
+  bubble('puff!',x,y-u*5,3.6,'#f2eef8'); chime([330,262]); }
+/* the dough splat on the bear's nose (stays for the rest of the scene) */
+function mbrKleks(){ const B=TB&&TB.els.baer; if(!B||B.querySelector('.mbrkl')) return; const K=el('div','tp2 kid mbrkl'); K.style.cssText='left:50%;top:'+MBRNASE+'%;width:18%'; B.querySelector(':scope>.bb').appendChild(K); return K; }
+const MBRNASE=44;
+function mbrKleksFlieg(){ const S=TB&&TB.els.schale, B=TB&&TB.els.baer; if(!S||!B) return; const [x0,y0]=relEl(S,[.5,.3]), [px,py]=wpos(x0,y0), T=el('div','tp2 mbrkl');
+  T.style.cssText=`left:${px}%;top:${py}%;width:5vh`; TB.act.appendChild(T); const [bx,by]=relEl(B.querySelector(':scope>.bb'),[.5,MBRNASE/100]), [qx,qy]=wpos(bx,by);
+  kiPath(T,[[(px+qx)/2,Math.min(py,qy)-16,1.2],[qx,qy,1]],900,()=>{ T.remove(); mbrKleks(); sqs(B); const u=vu(); bubble('platsch!',bx,by-u*9,4,'#fff3c4'); chime([196,147]); mood('baer','oh'); }); }
+/* the bowl whirls faster for a moment */
+function mbrWirbel(on){ const S=TB&&TB.els.schale; if(!S) return; S.classList.toggle('mbrwirbel',!!on); if(!on) return; const [x,y]=ctr(S); glitterBurst(x,y,12,12); chime([659,784,988]);
+  const run=tale.run, sc=TB.sc; let n=0; const iv=setInterval(()=>{ if(!okRun(run,sc)||++n>30||!S.classList.contains('mbrwirbel')){ clearInterval(iv); return; } const [cx,cy]=relEl(S,[.5,.25]), u=vu();
+    for(let k=0;k<2;k++) fxAdd({k:'spark',x:cx+(Math.random()-.5)*u*10,y:cy,vx:(Math.random()-.5)*40*u,vy:-(16+Math.random()*18)*u,life:.9,s:1.8,c:rnd(['rgba(255,236,170,.98)','rgba(255,214,110,.98)'])}); },90); taleT.push(iv); }
+
+const MBR2={id:'mondbaer', v2:true, eef:1, dur:{}, title:'Eefje und der Mondkuchen-Bär', vtitle:'Ehfje und der Mondkuchen-Bär', icon:'🥮', kap:'zauber',
+ cover:'linear-gradient(180deg,#1a1450 0%,#4a3a8a 45%,#c890c0 78%,#ffe0a8 100%)',
+ cast(sc){ efCast(Object.assign({},sc,{mn:null})); try{ alignLoad(['d4'].map(s=>TB.n(s))); }catch(e){}
+  BAER2.cast.call(this,sc); if(TST.kl) mbrKleks(); },
+ react(id,b,x,y){ if(BAER2.react(id,b,x,y)) return true; return efReact(id,b,x,y); },
+ sc:[
+ /* 1 – night over the Zuckerland: Ehfje flies by on her broom with your unicorn and hears the mouse. Wipe the clouds away; the thin
+    sleeping moon; the bear's idea and verse; Ehfje lands: "Ich helfe mit! Ich kann nämlich zaubern!" */
+ {set:'zucker', dark:.42, u:[11,77,22], ef:[86,55,28,'ride'], br:[40,71,38], ms:'win', mn:[82,24,17],
+  st:{efm:'smile',efa:'fwd',bm:'smile',mm:'scared',mo:'asleep',mp:0,lv:0,dc:'#fff3c4',cow:false,kl:0},
+  p:[['wolke','CLD',81,25,18,'windc front']],
+  lights:[{id:'maus',r0:12,rT:12,k0:.9,kT:.9,warm:.8},{id:'baer',r0:16,rT:16,k0:.45,kT:.45},{id:'hexe',r0:14,rT:14,k0:.5,kT:.5}],
+  enter(){ onPh('die kleine Hexe',()=>{ mood('hexe','happy'); efSpell(10); chime([988,1318]); });
+    onPh('Piep',()=>{ const M=TB.els.maus; sqs(M); const [x,y]=ctr(M); bubble('piep!',x,y-vu()*5,3.6,'#ffb6e1'); mood('hexe','oh'); });
+    onPh('Wisch',()=>{ mood('hexe','smile'); }); },
+  ready(){ efReady(); mood('hexe','smile'); },
+  a:{t:'swipe',id:'wolke',n:2,calm:1,w:'MOND'},
+  s:'Es war einmal ein Bär, der war Bäcker im Zuckerland. Oben unter seinem Dach wohnte die kleine Maus. In dieser Nacht flog die kleine Hexe Ehfje mit deinem Einhorn über das Zuckerland. Da hörte sie die Maus am Fenster: Piep, es ist so dunkel! Wo ist denn der Mond? Dicke Wolken hatten ihn versteckt. Wisch die Wolken weg!',
+  h:'Wisch die Wolke mit dem Finger weg, ganz schnell!',
+  x:[['w2','Da kommt noch eine Wolke!']],
+  done(){ TB.moonL.kT=.85; const m=TB.els.mond; fxBurst(...ctr(m),20,['rgba(255,240,170,.95)']); mood('hexe','happy'); },
+  d:['Da war der Mond! Aber nur ein ganz dünnes Stückchen. Er hatte seine Schlafmütze auf und schlief tief und fest.',
+     ()=>{ onPh('eine Idee',()=>{ mood('baer','joy'); const [x,y]=ctr(TB.els.baer); glitterBurst(x,y-vu()*16,26,16); chime([784,1175,1568]); },'d2'); },
+     'Da hatte der Bär eine Idee: Dann backe ich dir einen Mond! '+VERS,
+     ()=>{ onPh('landete',()=>mbrLand(86,69),'d3'); talk('hexe','Ich helfe','rief Ehfje','d3'); talk('hexe','Ich kann','Die Maus','d3');
+       onPh('Ich kann',()=>{ efArm('up'); mood('hexe','laugh'); efSpell(12); },'d3');
+       onPh('Die Maus',()=>{ efArm('dn'); mood('maus','ok'); TST.bm='smile'; hopTo(TB.els.maus,TB.els.baer.querySelector('.bb'),'onhat'); },'d3'); },
+     'Ehfje landete mit ihrem Besen. Ich helfe mit! rief Ehfje. Ich kann nämlich zaubern! Die Maus hüpfte auf die Bäckermütze. Und los ging es!', 500]},
+
+ /* 2 – the hen's egg: Ehfje's first spell "Ei, Ei, bleib stehn!" makes it hop away even faster – catch it yourself */
+ {set:'huegel', dark:.34, u:[8,79,18], ef:[21,70,28,'st'], br:[87,66,32], ms:'hat', bo:[76,88,11],
+  st:{efm:'smile',efa:'dn',mm:'ok'},
+  p:[['henne','🐔',24,21,10,'onp lost','tal'],['ei','EGG',30,50,7]],
+  lights:[{id:'henne',r0:10,rT:10,k0:.6,kT:.6},{id:'ei',r0:10,rT:10,k0:.75,kT:.75,warm:.5},{id:'baer',r0:15,rT:15,k0:.45,kT:.45},{id:'hexe',r0:14,rT:14,k0:.45,kT:.45}],
+  enter(){ talk('hexe','Ei, Ei','Aber das Ei'); onPh('Ei, Ei',()=>{ efArm('up'); mood('hexe','happy'); efSpell(12); });
+    onPh('noch schneller',()=>{ const E=TB.els.ei; sqs(E); const [x,y]=ctr(E); bubble('hopp!',x,y-vu()*5,3.4,'#fff'); glitterBurst(x,y,8,8); mood('hexe','oh'); });
+    onPh('Hoppla',()=>{ mood('hexe','laugh'); efArm('dn'); }); },
+  ready(){ efReady(); efArm('dn'); mood('hexe','smile'); },
+  a:{t:'catch',id:'ei',on:'tal',track:[.27,.73],lift:.42,spd:.85,roll:600,w:'EI'},
+  s:'Für einen Mondkuchen braucht man ein Ei. Also gingen sie zur Henne auf dem Zuckerberg. Gack, gack! rief die Henne. Mein Ei kullert weg! Ehfje zauberte: Ei, Ei, bleib stehn! Aber das Ei hüpfte nur noch schneller. Hoppla! Fang du das Ei! Tippe es an, wenn es vorbeikullert.',
+  h:'Tippe auf das Ei, ganz schnell!',
+  done(){ BAER2.sc[1].done.call(this); mood('hexe','laugh'); },
+  d:['Gefangen! Gack, danke! sagte die Henne. Wer mir hilft, dem helfe ich auch. Nimm das Ei für deinen Mondkuchen.',
+     ()=>{ mood('maus','ok'); TB.els.henne.classList.remove('hopy'); onPh('kicherte',()=>mood('hexe','laugh'),'d2');
+       talk('hexe','Zaubern ist','sagte Ehfje','d2'); talk('hexe','Aber zusammen',null,'d2'); onPh('Aber zusammen',()=>{ efArm('up'); efSpell(6); },'d2'); },
+     'Ehfje kicherte. Zaubern ist gar nicht so leicht, sagte Ehfje. Aber zusammen klappt es!', 400]},
+
+ /* 3 – the bees' honey: pour it into the bowl; Ehfje licks a finger "nur zum Probieren" */
+ {set:'bienen', dark:.3, u:[6,80,17], ef:[33,68,27,'st'], br:[18,63,34], ms:'hat', bo:[49,81,15],
+  st:{efm:'smile',efa:'dn',lv:.22},
+  p:[['glas','JAR',72,72,15,'jar'],['b1','🐝',67,56,6,'shiver'],['b2','🐝',78,58,5,'shiver']],
+  lights:[{id:'glas',r0:13,rT:13,k0:.7,kT:.7,warm:.7},{id:'schale',r0:13,rT:13,k0:.6,kT:.6},{id:'baer',r0:15,rT:15,k0:.4,kT:.4},{id:'hexe',r0:14,rT:14,k0:.45,kT:.45}],
+  enter(){ onPh('Summ',()=>{ mood('hexe','happy'); }); onPh('Zieh',()=>efArm('fwd')); },
+  ready(){ efReady(); efArm('dn'); },
+  a:{t:'pour',id:'glas',to:'schale',lv:[.22,.5],lip:[-.31,-.43],ms:3400,col:'rgba(255,176,40,.96)',w:'HONIG'},
+  s:'Dann kamen sie zu den Bienen. Die wollten dem Bären Honig schenken. Aber das Honigglas war viel zu schwer für sie. Summ, summ! Zieh das Glas über die Schüssel und halt es dort, bis der Honig hineinläuft!',
+  h:'Zieh das Honigglas über die Schüssel und halt es still!',
+  pouring(p){ BAER2.sc[2].pouring.call(this,p); },
+  done(){ BAER2.sc[2].done.call(this); mood('hexe','happy'); },
+  d:['Der goldene Honig tropfte in die Schüssel. Summ, summ, danke! sangen die Bienen.',
+     ()=>{ ['b1','b2'].forEach(i=>hearts(...ctr(TB.els[i]),2));
+       onPh('einen Finger',()=>{ efArm('fwd'); mood('hexe','happy'); },'d2');
+       onPh('Mmh',()=>{ efArm('dn'); mood('hexe','laugh'); const [x,y]=efHead(); bubble('mmh!',x,y-vu()*8,3.8,'#ffe9a0'); chime([784,988]); },'d2');
+       talk('hexe','Nur zum','sagte Ehfje','d2'); onPh('Die Bienen lachten',()=>{ ['b1','b2'].forEach(i=>wiggle(TB.els[i])); mood('baer','joy'); },'d2'); },
+     'Ehfje steckte schnell einen Finger in den Honig und schleckte. Mmh! Nur zum Probieren, sagte Ehfje. Die Bienen lachten: Wer uns hilft, dem helfen wir auch. Kommt, wir zeigen euch den Weg zur Kuh!',
+     ()=>{ mood('baer','smile'); ['b1','b2'].forEach((i,k)=>{ const b=TB.els[i]; b.classList.remove('buzz'); try{ b.animate([{transform:'none'},{transform:'translate(10vw,-12vh) rotate(10deg)'},{transform:'translate(45vw,-4vh)'}],{duration:2000,delay:k*250,easing:'ease-in',fill:'forwards'}); }catch(e){} trail(b,2000); }); }, 900]},
+
+ /* 4 – the sleeping cow: ring the bell three times (Ehfje already holds her ears) */
+ {set:'weide', dark:.34, u:[6,80,16], ef:[64,69,26,'st'], br:[47,65,31], ms:'hat', bo:[40,90,11],
+  st:{efm:'smile',efa:'dn',lv:.5,cow:false},
+  p:[['pfosten','POST',27,52,46],['glocke','🔔',50,23,9,'bellk','pfosten'],['kuh','🐄',80,77,20,'snore'],['zzz','💤',89,62,7,'tw'],['kanne','CAN',94,84,10]],
+  lights:[{id:'glocke',r0:12,rT:12,k0:.7,kT:.7,warm:.6},{id:'kuh',r0:16,rT:16,k0:.5,kT:.5},{id:'baer',r0:15,rT:15,k0:.4,kT:.4},{id:'hexe',r0:14,rT:14,k0:.45,kT:.45}],
+  enter(){ onPh('Ohren zu',()=>{ efArm('up'); mood('hexe','laugh'); }); },
+  ready(){ efReady(); efArm('up'); mood('hexe','happy'); },
+  a:{t:'pull',id:'glocke',n:3,len:22,w:'MILCH'},
+  s:'Die Kuh stand auf der Wiese und schlief tief und fest. Schnarch, schnarch! Aber der Bär brauchte doch noch Milch. Ehfje hielt sich schon mal die Ohren zu. Läute die Glocke! Zieh das Seil nach unten und lass los.',
+  h:'Zieh das Seil nach unten und lass es los!',
+  x:[['w2','Bimm! Die Kuh brummt im Schlaf. Noch mal!'],['w3','Bamm! Sie blinzelt schon. Noch einmal, ganz doll!']],
+  pullStep(k){ BAER2.sc[3].pullStep.call(this,k); mood('hexe',k===1?'oh':'laugh'); sqs(TB.els.hexe); },
+  done(){ BAER2.sc[3].done.call(this); efArm('dn'); mood('hexe','laugh'); },
+  d:['Bumm! Da wachte die Kuh auf und gähnte: Muuuh! Was, ein Mondkuchen für die kleine Maus? Da gebe ich gern meine Milch.',
+     ()=>BAER2.sc[3].d[1](), 3800]},
+
+ /* 5 – the bakery: stir; the verse; Ehfje's stirring spell whirls the dough – platsch, a splat on the bear's nose; it tastes of moon */
+ {set:'backstube', dark:.66, u:[4,81,15], ef:[31,66,27,'st'], br:[15,61,36], ms:'hat', bo:[57,70,22],
+  st:{efm:'smile',efa:'dn',lv:.82,kl:0},
+  p:[['tisch','TABLE',57,87,16]],
+  lights:[{id:'lampe',name:'lampL',oy:.62,r0:0,rT:0,k0:1,kT:1,warm:1},{id:'schale',r0:10,rT:10,k0:.6,kT:.6},{id:'hexe',r0:12,rT:12,k0:.4,kT:.4}],
+  enter(){ bLater(()=>{ TB.els.lampe.classList.add('on'); TB.lampL.rT=72; FX.darkT=.12; chime([523,659,784]); mood('baer','smile'); mood('hexe','happy'); },1700); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'stir',id:'schale',turns:2,w:'TEIG'},
+  s:'Zu Hause in der Backstube machte der Bär Licht. Ei, Honig und Milch waren in der Schüssel. Jetzt wird gerührt! Rühr mit dem Finger, immer rundherum!',
+  h:'Rühr mit dem Finger in der Schüssel, immer im Kreis!',
+  stirring(p){ BAER2.sc[4].stirring.call(this,p); },
+  done(){ BAER2.sc[4].done.call(this); efArm('dn'); mood('hexe','laugh'); },
+  d:[600,'Der Bär rührte mit und sang: '+VERS,
+     ()=>{ talk('hexe','Rühr-Zauber','Da wirbelte','d2'); onPh('Rühr-Zauber',()=>{ efArm('up'); mood('hexe','happy'); efSpell(14); },'d2');
+       onPh('Da wirbelte',()=>{ mbrWirbel(true); efArm('dn'); mood('hexe','oh'); },'d2');
+       onPh('Platsch',()=>{ mbrKleksFlieg(); },'d2'); onPh('mitten auf',()=>{ mbrWirbel(false); TST.kl=1; },'d2'); },
+     'Ehfje wollte helfen und zauberte: Rühr-Zauber, rühr allein! Da wirbelte der Teig los, immer schneller und schneller. Platsch! Ein Klecks Teig flog dem Bären mitten auf die Nase.',
+     ()=>{ onPh('Der Bär lachte',()=>{ mood('baer','joy'); mood('hexe','laugh'); sqs(TB.els.baer); },'d3');
+       onPh('schleckte',()=>{ const K=TB.els.baer.querySelector('.mbrkl'); if(K){ K.style.transition='opacity .5s,scale .5s'; K.style.opacity=0; K.style.scale=.3; } TST.kl=0; },'d3');
+       onPh('ganz golden',()=>BAER2.sc[4].d[2](),'d3'); },
+     'Der Bär lachte und schleckte ihn ab. Mmh, schmeckt schon nach Mond! Da wurde der Teig ganz golden. Und draußen am Fenster drängten sich die Sterne und hörten zu.', 400]},
+
+ /* 6 – the cold oven: Ehfje's spell only puffs a little cloud; the stars send their dust – sprinkle it (shake); now it glows */
+ {set:'backstube', dark:.12, u:[8,81,15], ef:[45,67,26,'st'], br:[62,63,33], ms:'hat',
+  st:{efm:'smile',efa:'dn',kl:0},
+  p:[['tisch','TABLE',27,87,16],['g0','⭐',36,28,4.2,'gstar'],['g1','⭐',41,24,4.2,'gstar'],['g2','⭐',46,28,4.2,'gstar'],['g3','⭐',37,37,4.2,'gstar'],['g4','⭐',45,37,4.2,'gstar']],
+  lights:[{id:'lampe',name:'lampL',oy:.62,r0:72,rT:72,k0:1,kT:1,warm:1},{id:'ofen',name:'ovL',oy:.72,r0:0,rT:0,k0:.9,kT:.9,warm:1}],
+  enter(){ BAER2.sc[5].enter.call(this); talk('hexe','Ofen, Ofen','Aber aus');
+    onPh('Ofen, Ofen',()=>{ efArm('up'); mood('hexe','happy'); efSpell(12); }); onPh('kleines Wölkchen',()=>{ mbrPuff(TB.els.ofen,[.5,.45]); mood('hexe','oh'); efArm('dn'); });
+    onPh('Da klopften',()=>mood('hexe','smile')); },
+  ready(){ efReady(); BAER2.sc[5].ready.call(this); efArm('up'); },
+  a:{t:'shake',id:'ofen',n:13,w:'STERN'},
+  s:'Der Bär schob den Teig in den Ofen. Aber der Ofen blieb kalt. Oje! Ehfje zauberte: Ofen, Ofen, werde warm! Aber aus dem Ofen kam nur ein kleines Wölkchen. Puff! Da klopften die Sterne ans Fenster und schickten dir Sternenstaub. Streu ihn über den Ofen! Wackel mit dem Finger ganz schnell hin und her.',
+  h:'Wackel mit dem Finger über dem Ofen, hin und her, hin und her!',
+  shaking(p){ BAER2.sc[5].shaking.call(this,p); },
+  done(){ BAER2.sc[5].done.call(this); mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ const O=TB.els.ofen; O.style.setProperty('--rise',1); sqs(O); talk('hexe','Siehst du','sagte Ehfje','d1'); talk('hexe','mit Sternenstaub','Und drinnen','d1');
+       onPh('mit Sternenstaub',()=>{ efArm('up'); efSpell(10); mood('hexe','laugh'); },'d1'); onPh('Und drinnen',()=>efArm('dn'),'d1'); },
+     'Da glühte der Ofen warm und rot. Siehst du, sagte Ehfje, mit Sternenstaub klappt mein Zauber! Und drinnen ging der Kuchen auf, rund und immer runder.',
+     ()=>{ BAER2.sc[5].d[2](); mood('hexe','happy'); },
+     'Pling! Fertig war der Mondkuchen. Er leuchtete wie ein echter kleiner Mond.', 600]},
+
+ /* 7 – the ending: hold the cake up; its smell reaches the moon, the moon wakes, grows round and sings back. Ehfje waves and flies home
+    with your unicorn; the mouse falls asleep with a moon in the sky and one at her window. */
+ {set:'zucker', dark:.48, u:[9,78,20], ef:[20,42,28,'ride'], br:[46,76,36], brUp:1, ms:'win', mn:[82,24,17],
+  st:{efm:'happy',efa:'fwd',mm:'happy',mo:'asleep',mp:0,kl:0},
+  p:[['kuchen','CAKE',46,55,14,'glow cake front']],
+  lights:[{id:'maus',r0:12,rT:12,k0:.9,kT:.9,warm:.8},{id:'kuchen',name:'hpL',r0:9,rT:9,k0:.9,kT:.9,warm:1},{id:'baer',r0:15,rT:15,k0:.35,kT:.35},{id:'hexe',r0:14,rT:14,k0:.45,kT:.45}],
+  enter(){ mood('maus','happy'); mood('baer','smile'); onPh('Halte',()=>mood('hexe','smile')); },
+  ready(){ efReady(); },
+  a:{t:'hold',id:'kuchen',ms:2200,grow:.14,pc:'rgba(255,214,120,.85)',w:'KUCHEN'},
+  s:'Ganz vorsichtig trug der Bär den Mondkuchen zum Fenster der kleinen Maus. Ehfje flog auf ihrem Besen nebenher. Halte deinen Finger auf den Kuchen, bis er ganz hell leuchtet!',
+  h:'Leg deinen Finger auf den Kuchen und halt ihn ganz still!',
+  done(){ BAER2.sc[6].done.call(this); mood('hexe','happy'); },
+  d:[BAER2.sc[6].d[0],
+     'Mmh, wie das duftete! Der süße Duft stieg hinauf, bis zum Mond.',
+     BAER2.sc[6].d[2],
+     'Der Mond schnupperte. Er blinzelte und machte die Augen auf.',
+     ()=>{ BAER2.sc[6].d[4](); onPh('kleine Maus, ich',()=>{ mood('hexe','laugh'); efSpell(10); },'d3'); },
+     'Dann wurde er rund und hell, und er sang: Rund und golden, warm und hell, kleine Maus, ich leuchte schnell!',
+     ()=>{ BAER2.sc[6].d[6](); onPh('winkte',()=>{ efArm('up'); mood('hexe','happy'); },'d4');
+       onPh('nach Hause',()=>{ const E=TB.els.hexe; efArm('fwd'); kiPath(E,[[30,30,.8],[46,14,.45],[60,8,.2]],3200,()=>{ E.style.opacity=0; }); uniFly(true);
+         const U=TB.els.uni; if(U) kiPath(U,[[22,50,.8],[44,20,.4],[58,10,.2]],3600,()=>{ U.style.opacity=0; }); trail(E,3200); },'d4'); },
+     'Die kleine Maus lächelte und gähnte. Sie hatte keine Angst mehr. Leise winkte Ehfje und flog mit deinem Einhorn nach Hause. Und die kleine Maus schlief ein, mit einem Mond am Himmel und einem an ihrem Fenster. Ende.']}
+ ]};
+/*<MONDBAER*/
 
 
 
@@ -28026,7 +28202,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -28037,7 +28213,7 @@ const bItems=()=>bNav().items;
 const KAPITEL=[
  {id:'start',     n:'Lesen und Advent',       emo:'✨', c:'#2e4196', rep:'lesen',     ids:['lesen','advent']},
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
- {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren']},
+ {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
@@ -28397,6 +28573,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr wszvogel" style="left:76%;top:16%;width:22%"><div class="bb">${wszVogelSVG()}</div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:24%;top:64%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2 chr sck wszglitz" data-mood="happy" style="left:40%;top:86%;width:14%"><div class="bb">${sockeSVG()}</div></div></div>`+tw;/*<WSZART*/
+  if(id==='mondbaer') return `<div class="mbrartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#1a1450 0%,#4a3a8a 55%,#b880b8 80%,#e8b8c8 100%)"></div>`+
+    [[12,10,2.6],[34,6,2],[58,14,2.2],[90,30,2.4],[46,24,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div class="tp2 luna" data-mood="sing" style="left:80%;top:14%;width:20%">${moonSVG()}</div>`+
+    `<div class="tp2 chr bear" data-mood="joy" style="left:66%;top:66%;width:34%"><div class="bb">${bearSVG()}<div class="chr mouse onhat" data-mood="happy"><div class="bb">${mouseSVG()}</div></div></div></div>`+
+    `<div class="tp2 glow cake" style="left:46%;top:44%;width:20%">${cakeSVG()}</div>`+
+    `<div class="tp2 chr eef ride" data-mood="laugh" data-arm="fwd" style="left:26%;top:56%;width:42%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<MBRART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -28703,6 +28885,8 @@ regTale2(BWZ2);
 regTale2(LGN2);
 /* Ehfje und der Wunschzettel: after the längste Nacht, so the older lines keep their order in voice/clips.tsv */
 regTale2(WSZ2);
+/* Ehfje und der Mondkuchen-Bär: after the Wunschzettel, so the older lines keep their order in voice/clips.tsv */
+regTale2(MBR2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
