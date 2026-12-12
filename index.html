@@ -2764,6 +2764,33 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .wrtfe.lgnziel,.lgnziel{filter:drop-shadow(0 0 1.6vh rgba(255,220,120,.95));animation:lgnziel 1.4s ease-in-out infinite alternate}
 @keyframes lgnziel{from{filter:drop-shadow(0 0 .6vh rgba(255,220,120,.6))}to{filter:drop-shadow(0 0 2vh rgba(255,220,120,1))}}
 /*<LGNCSS*/
+/*WSZCSS>*/
+.wszz svg,.wszro svg,.wszbf svg,.wszvogel svg,.wszstk svg{display:block;width:100%;overflow:visible}
+.wszz .wn,.wszz .wh1,.wszz .wh2,.wszz .wh3,.wszz .wo1,.wszz .wo2,.wszz .wo3,.wszz .whz,.wszz .wgl{opacity:0;transition:opacity .5s}
+.wszz.wn1 .wn1,.wszz.wn2 .wn2,.wszz.wn3 .wn3,.wszz.wn4 .wn4,.wszz.wn5 .wn5,.wszz.wh1 .wh1,.wszz.wh2 .wh2,.wszz.wh3 .wh3,
+.wszz.wo1 .wo1,.wszz.wo2 .wo2,.wszz.wo3 .wo3,.wszz.whz .whz,.wszz.wgl .wgl{opacity:1}
+.wszz.whz .whu{opacity:0} .wszz .whu{transition:opacity .5s}
+.wszz .wgl path{animation:wszfunkel 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes wszfunkel{from{opacity:.35;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
+.tp2.wszz{filter:drop-shadow(0 .6vh .8vh rgba(80,50,30,.25))}
+.wszro .wr0,.wszro .wr1,.wszro .wr2,.wszro .wr3{opacity:0;transition:opacity .35s}
+.wszro.k0 .wr0,.wszro.k1 .wr1,.wszro.k2 .wr2,.wszro.k3 .wr2,.wszro.k3 .wr3{opacity:1}
+.wszro .wszglow{opacity:var(--gl,0);transition:opacity .2s}
+.wszro{filter:drop-shadow(0 0 calc(var(--gl,0)*2.4vh) rgba(255,210,90,.9))}
+.wszbf .wba{opacity:0;transition:opacity .5s} .wszbf.auf .wba{opacity:1} .wszbf.auf .wbz{opacity:0} .wszbf .wbz{transition:opacity .4s}
+.wszbf{filter:drop-shadow(0 0 1.2vh rgba(255,210,90,.85))}
+.wszbf .wbst{transition:opacity .3s}
+.wszvogel .wszfl{transform-box:fill-box;animation:wszflap .32s ease-in-out infinite alternate}
+.wszvogel .wszfl1{transform-origin:100% 100%} .wszvogel .wszfl2{transform-origin:0% 100%}
+@keyframes wszflap{from{transform:rotate(-14deg) scaleY(1)}to{transform:rotate(18deg) scaleY(.55)}}
+.tp2.wszvogel{z-index:6;filter:drop-shadow(0 0 1.4vh rgba(255,220,110,.95))}
+.sck.wszglitz>.bb{filter:drop-shadow(0 0 .7vh rgba(255,216,74,.95)) drop-shadow(0 0 .25vh rgba(255,246,190,1))}
+.sck .wszfunk{position:absolute;translate:-50% -50%;font-size:1.6vh;line-height:1;color:#ffe27a;pointer-events:none;text-shadow:0 0 .6vh #fff3b0;animation:wszfunk 1.3s ease-in-out infinite alternate}
+@keyframes wszfunk{from{opacity:.2;scale:.6}to{opacity:1;scale:1.2}}
+.sck.wszlieg>.bb{transform:scaleY(.82) translateY(8%)}
+.tp2.kid.wszstk{filter:drop-shadow(0 0 .6vh rgba(255,216,74,.95));z-index:3}
+.tp2.wszst,.tp2.wszg{z-index:2}
+/*<WSZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -27635,6 +27662,343 @@ const LGN2={id:'laengstenacht', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und 
      'Boris legte sich ganz nah neben seinen Schatten an die Wand. Gute Nacht, Schatten, flüsterte Ehfje. Und morgen früh, wenn die Sonne ein kleines bisschen früher aufgeht, winkt Ehfje ihr zu.', 1800]}
  ]};
 /*<LAENGSTENACHT*/
+/*WUNSCHZETTEL>*/
+/* ================= Ehfje und der Wunschzettel: in Advent Ehfje writes her wish list all by herself. First her name (dots: E E F J E),
+   then her own wish – a new magic hat with stars (tapall seq: purple, yellow, green crayon). Then she thinks of the others and draws a
+   wish for each (drag: a little bell for Janneke, a bone for Boris, a ball of wool for Socke) and the biggest one for Mama and Papa: a
+   heart (trace) – lots of cuddles. Papa rolls the list up with a red bow (pat), at night by the open window Ehfje's spell turns it into
+   a golden bird that flies to the Weihnachtsmann (stir), and next morning a little golden letter lies on the window sill (hold).
+   Message: wishing something for the others makes you happy too; writing it yourself.
+   Running gag: Socke wants to be part of the wish list – he lies down on it (1), purrs at his wool (3), sneezes into the glitter and
+   sparkles from nose to tail (4), wants to catch the golden bird (6), and gets his own golden star in the reply (7).
+   All classes and helpers start with "wsz" (checked: unused before). Cast = LWL2.cast in the living room (evening, tree with lights),
+   WRT2.cast in her room (window). Sounds wsz… only play in this tale (wszLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* a little five-pointed star path at x,y with radius r */
+function wszStern(x,y,r){ let d=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, q=i%2?r*.45:r; d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1); } return d+'Z'; }
+/* the heart (sheet units, viewBox 200×260): t 0..2π */
+function wszHerzPt(t){ const s=2.55; return [100+s*16*Math.pow(Math.sin(t),3), 196-s*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]; }
+function wszHerzD(){ let d=''; for(let i=0;i<=48;i++){ const [x,y]=wszHerzPt(i/48*2*Math.PI); d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); } return d+'Z'; }
+/* the letters of her name, in crayon: E E F J E (centres x, top 24, bottom 58) */
+const WSZNX=[36,68,100,132,164], WSZNCOL=['#ff4a5a','#ff9a3a','#3aa84a','#4a9aff','#a86af0'];
+function wszBuchstabe(k){ const c=WSZNX[k], L='EEFJE'[k];
+  if(L==='E') return `M${c+10} 25 H${c-9} V57 H${c+10} M${c-9} 41 H${c+6}`;
+  if(L==='F') return `M${c+10} 25 H${c-9} V57 M${c-9} 41 H${c+6}`;
+  return `M${c+8} 25 V48 Q${c+8} 58 ${c-1} 58 Q${c-9} 58 ${c-10} 50`; }
+/* the wish list (viewBox 200×260). Classes on the prop show what is on it already:
+   wn1–wn5 letters · wh1 hat, wh2 its stars, wh3 its band · wo1 bell, wo2 bone, wo3 wool · whz heart · wgl glitter */
+function wszZettelSVG(){ const b=(i,d)=>`<path class="wn wn${i+1}" d="${d}" fill="none" stroke="${WSZNCOL[i]}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 200 260" style="overflow:visible">
+  <path d="M8 8 L192 5 L194 252 L6 255Z" fill="#fffdf2" stroke="#d6c8a4" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M192 5 L194 30 L170 6Z" fill="#efe6cc" stroke="#d6c8a4" stroke-width="1.6" stroke-linejoin="round"/>
+  <g stroke="#e8e0c8" stroke-width="1.2">${[66,154].map(y=>`<path d="M18 ${y} H182"/>`).join('')}</g>
+  ${[0,1,2,3,4].map(i=>b(i,wszBuchstabe(i))).join('')}
+  <g class="wh1"><path d="M18 146 Q55 132 94 146 Q56 158 18 146Z" fill="#a86af0" stroke="#6a34b8" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M30 142 Q42 106 50 86 Q57 68 76 62 Q66 76 68 92 L82 142 Q56 134 30 142Z" fill="#a86af0" stroke="#6a34b8" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M38 132 Q46 108 54 90" fill="none" stroke="#c8a0ff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>
+  <g class="wh2" fill="#ffd83a" stroke="#c8961a" stroke-width="1.6" stroke-linejoin="round"><path d="${wszStern(52,116,8)}"/><path d="${wszStern(67,98,6.5)}"/><path d="${wszStern(66,124,5.5)}"/><path d="${wszStern(78,62,7)}"/></g>
+  <g class="wh3"><path d="M32 135 Q56 127 81 135 L79 126 Q56 118 35 126Z" fill="#5ac85a" stroke="#2a8a2a" stroke-width="2.4" stroke-linejoin="round"/></g>
+  <g class="wo1"><path d="M122 104 Q121 82 134 81 Q147 82 146 104 Z" fill="#ffd24a" stroke="#c8961a" stroke-width="2.8" stroke-linejoin="round"/>
+   <path d="M118 104 H150" stroke="#c8961a" stroke-width="3.4" stroke-linecap="round"/><circle cx="134" cy="109" r="4" fill="#c8961a"/><circle cx="134" cy="78" r="3.4" fill="none" stroke="#c8961a" stroke-width="2.4"/>
+   <path d="M152 86 q5 -3 6 -9 M116 86 q-5 -3 -6 -9" fill="none" stroke="#ffb43a" stroke-width="2.2" stroke-linecap="round"/></g>
+  <g class="wo2"><path d="M160 116 H182" stroke="#a88a6a" stroke-width="11" stroke-linecap="round"/><path d="M160 116 H182" stroke="#fffaf0" stroke-width="6.4" stroke-linecap="round"/>
+   <g fill="#fffaf0" stroke="#a88a6a" stroke-width="2.2"><circle cx="157" cy="111" r="5"/><circle cx="157" cy="121" r="5"/><circle cx="185" cy="111" r="5"/><circle cx="185" cy="121" r="5"/></g>
+   <path d="M160 116 H182" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/></g>
+  <g class="wo3"><circle cx="134" cy="138" r="13" fill="#ff7a9a" stroke="#c83a5a" stroke-width="2.6"/>
+   <path d="M123 132 Q134 128 145 134 M122 140 Q134 136 146 142 M126 148 Q136 144 144 148 M128 127 Q126 138 130 150" fill="none" stroke="#c83a5a" stroke-width="1.8" stroke-linecap="round"/>
+   <path d="M146 144 Q156 152 164 144 Q170 138 178 144" fill="none" stroke="#ff7a9a" stroke-width="2.6" stroke-linecap="round"/></g>
+  <path class="whu" d="${wszHerzD()}" fill="none" stroke="#e8b0b8" stroke-width="2.4" stroke-dasharray="5 6"/>
+  <g class="whz"><path d="${wszHerzD()}" fill="#ff5a6e" stroke="#c8203e" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M76 186 Q80 174 92 176" fill="none" stroke="#ffb0bc" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="wgl" fill="#ffd83a">${[[70,170],[132,168],[100,184],[84,206],[118,206],[100,226],[62,192],[140,192],[92,166],[112,196],[78,224],[124,224],[56,176],[146,176]].map(([x,y],i)=>`<path d="M${x} ${y-4} L${x+1.3} ${y-1.3} L${x+4} ${y} L${x+1.3} ${y+1.3} L${x} ${y+4} L${x-1.3} ${y+1.3} L${x-4} ${y} L${x-1.3} ${y-1.3}Z" style="animation-delay:${(-i*.23).toFixed(2)}s"/>`).join('')}</g>
+  </svg>`; }
+/* the wish list being rolled up (viewBox 160×120): r0 flat, r1 half rolled, r2 a scroll, r3 + red bow; --gl glow (scene 6) */
+function wszRolleSVG(){ const id='wszr'+(++LANC);
+  return `<svg viewBox="0 0 160 120" style="overflow:visible"><defs><radialGradient id="${id}g"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd25a" stop-opacity=".45"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient></defs>
+  <circle class="wszglow" cx="80" cy="60" r="78" fill="url(#${id}g)"/>
+  <g class="wr0"><path d="M40 6 L122 8 L124 112 L38 114Z" fill="#fffdf2" stroke="#d6c8a4" stroke-width="2.4" stroke-linejoin="round"/>
+   <g stroke-width="4" stroke-linecap="round" fill="none"><path d="M54 22 H64" stroke="#ff4a5a"/><path d="M68 22 H78" stroke="#ff9a3a"/><path d="M82 22 H90" stroke="#3aa84a"/><path d="M94 22 H100" stroke="#4a9aff"/><path d="M104 22 H112" stroke="#a86af0"/></g>
+   <path d="M52 66 L60 40 L68 66Z" fill="#a86af0"/><circle cx="96" cy="46" r="5" fill="#ffd24a"/><path d="M104 56 H116" stroke="#c8b8a0" stroke-width="5" stroke-linecap="round"/><circle cx="98" cy="66" r="5" fill="#ff7a9a"/>
+   <path d="M80 104 C64 92 66 80 74 80 C78 80 80 84 80 86 C80 84 82 80 86 80 C94 80 96 92 80 104Z" fill="#ff5a6e"/></g>
+  <g class="wr1"><path d="M40 6 L122 8 L124 70 L38 72Z" fill="#fffdf2" stroke="#d6c8a4" stroke-width="2.4" stroke-linejoin="round"/>
+   <g stroke-width="4" stroke-linecap="round" fill="none"><path d="M54 22 H64" stroke="#ff4a5a"/><path d="M68 22 H78" stroke="#ff9a3a"/><path d="M82 22 H90" stroke="#3aa84a"/><path d="M94 22 H100" stroke="#4a9aff"/><path d="M104 22 H112" stroke="#a86af0"/></g>
+   <path d="M52 66 L60 40 L68 66Z" fill="#a86af0"/><circle cx="96" cy="46" r="5" fill="#ffd24a"/>
+   <rect x="34" y="68" width="94" height="22" rx="11" fill="#f6efd8" stroke="#c8b890" stroke-width="2.4"/><path d="M40 79 H122" stroke="#e0d4b0" stroke-width="2"/></g>
+  <g class="wr2"><rect x="30" y="44" width="100" height="32" rx="16" fill="#fffdf2" stroke="#c8b890" stroke-width="2.6"/>
+   <ellipse cx="34" cy="60" rx="8" ry="16" fill="#f0e6c8" stroke="#c8b890" stroke-width="2.2"/><path d="M34 52 q-4 8 0 16" fill="none" stroke="#c8b890" stroke-width="1.6"/>
+   <path d="M60 50 q8 -3 10 4 M92 64 q6 4 12 -2" fill="none" stroke="#ff9a3a" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+  <g class="wr3"><rect x="74" y="42" width="12" height="36" rx="2" fill="#e8344a" stroke="#9a1a2a" stroke-width="2"/>
+   <path d="M80 44 C66 26 50 30 56 42 C60 50 72 48 80 44Z M80 44 C94 26 110 30 104 42 C100 50 88 48 80 44Z" fill="#e8344a" stroke="#9a1a2a" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M78 46 L70 62 M82 46 L90 62" stroke="#e8344a" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="44" r="5" fill="#ff6a7a" stroke="#9a1a2a" stroke-width="2"/></g></svg>`; }
+/* the golden bird that carries the scroll away (viewBox 120×90, flapping wings .wszfl) */
+function wszVogelSVG(){ return `<svg viewBox="0 0 120 90" style="overflow:visible">
+  <g class="wszfl wszfl1"><path d="M54 40 Q36 6 8 10 Q22 26 30 44Z" fill="#ffe27a" stroke="#c8961a" stroke-width="2.4" stroke-linejoin="round"/><path d="M48 36 Q34 18 18 16" fill="none" stroke="#fff6c0" stroke-width="2" stroke-linecap="round"/></g>
+  <path d="M30 48 Q30 30 58 32 Q86 32 92 44 Q86 60 58 62 Q38 62 30 48Z" fill="#ffd24a" stroke="#c8961a" stroke-width="2.6"/>
+  <path d="M32 50 L10 40 L14 52 L6 60 L32 54Z" fill="#ffd24a" stroke="#c8961a" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="88" cy="38" r="12" fill="#ffd24a" stroke="#c8961a" stroke-width="2.6"/><circle cx="92" cy="35" r="2.6" fill="#3a2a1a"/><circle cx="93" cy="34" r=".9" fill="#fff"/>
+  <path d="M99 38 L110 41 L99 44Z" fill="#ff9a3a" stroke="#c8601a" stroke-width="1.6" stroke-linejoin="round"/>
+  <g transform="translate(96 46) rotate(12)"><rect x="-4" y="0" width="30" height="10" rx="5" fill="#fffdf2" stroke="#c8b890" stroke-width="1.8"/><rect x="9" y="-1" width="4" height="12" fill="#e8344a"/></g>
+  <g class="wszfl wszfl2"><path d="M60 40 Q62 4 90 2 Q80 22 76 44Z" fill="#fff0a8" stroke="#c8961a" stroke-width="2.4" stroke-linejoin="round"/></g></svg>`; }
+/* the little golden letter (viewBox 120×100): closed (envelope) or .auf (open letter with lines, a star sticker for Socke) */
+function wszBriefSVG(){ return `<svg viewBox="0 0 120 100" style="overflow:visible">
+  <g class="wbz"><rect x="10" y="22" width="100" height="66" rx="4" fill="#ffd86a" stroke="#b8861a" stroke-width="2.6"/><path d="M10 26 L60 62 L110 26" fill="none" stroke="#b8861a" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M10 88 L48 56 M110 88 L72 56" stroke="#d8a83a" stroke-width="2"/><circle cx="60" cy="60" r="10" fill="#e8344a" stroke="#9a1a2a" stroke-width="2"/><path d="${wszStern(60,60,6)}" fill="#ffd86a"/></g>
+  <g class="wba"><path d="M18 2 L102 4 L104 98 L16 98Z" fill="#fffdf2" stroke="#d8b860" stroke-width="2.6" stroke-linejoin="round"/>
+   <g stroke="#7a8ac8" stroke-width="2.4" stroke-linecap="round" fill="none">${[16,26,36,46,56,66].map((y,i)=>`<path d="M28 ${y} q8 -4 14 0 t14 0 t14 0 ${i%2?'t10 0':'t14 0 t12 0'}"/>`).join('')}</g>
+   <path d="${wszStern(84,84,9)}" fill="#ffd24a" stroke="#c8961a" stroke-width="1.8" class="wbst"/><path d="M30 84 q6 -8 12 0 q6 8 12 0" fill="none" stroke="#c8344a" stroke-width="2.4" stroke-linecap="round"/></g></svg>`; }
+/* the star sticker on Socke (scene 7) */
+function wszSternSVG(){ return `<svg viewBox="0 0 40 40" style="overflow:visible"><path d="${wszStern(20,20,17)}" fill="#ffd24a" stroke="#c8961a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="15" cy="17" r="2.6" fill="#fff6c0"/></svg>`; }
+Object.assign(SVGP,{WSZZETTEL:[wszZettelSVG,200/260],WSZROLLE:[wszRolleSVG,160/120],WSZVOGEL:[wszVogelSVG,120/90],WSZBRIEF:[wszBriefSVG,1.2]});
+Object.assign(TSYL,{NAME:TSYL.NAME||'NA-ME',STIFT:TSYL.STIFT||'STIFT',WUNSCH:TSYL.WUNSCH||'WUNSCH',HERZ:TSYL.HERZ||'HERZ',PAPIER:TSYL.PAPIER||'PA-PIER',VOGEL:TSYL.VOGEL||'VO-GEL',BRIEF:TSYL.BRIEF||'BRIEF'});
+
+/* ---------- the sets: the living room in the evening (tree with lights) ---------- */
+Object.assign(SETS2,{
+  wszabend:{clean:1, sky:'#e8f4e4', lroom:'abend'}
+});
+
+/* ---------- sounds: crayon, paper, bird, purr ---------- */
+const wszLate=()=>!tale||!tale.t||tale.t.id!=='wunschzettel'||!taleOn();
+function wszTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||wszLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function wszNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||wszLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function wszKritzel(x){ for(let i=0;i<3;i++) wszNoise(x,.06,2400+i*300,1600,110,'bandpass',i*.12); }
+function wszRaschel(x){ wszNoise(x,.07,3800,2200,260,'highpass'); }
+function wszMiau(x){ wszTone(x,700,1100,180,.05,'triangle'); wszTone(x,1100,600,360,.05,'triangle',.18); }
+function wszSchnurr(x){ for(let i=0;i<6;i++) wszNoise(x,.05,140,110,160,'lowpass',i*.2); }
+function wszHatschi(x){ wszNoise(x,.06,1200,2600,260,'bandpass'); wszNoise(x,.14,3000,900,260,'bandpass',.32); }
+function wszBimmel(x,n){ for(let i=0;i<(n||4);i++) wszTone(x,[2637,3136,2794,3520][i%4],[2637,3136,2794,3520][i%4]*.995,420,.028,'sine',i*.09); }
+function wszPiep(x){ wszTone(x,2400,3400,90,.04,'sine'); wszTone(x,2600,3800,90,.04,'sine',.14); wszTone(x,3000,2200,140,.035,'sine',.3); }
+function wszFlatter(x){ for(let i=0;i<5;i++) wszNoise(x,.05,900,500,90,'bandpass',i*.11); }
+/* ---------- helpers ---------- */
+/* the wish list shows what is on it already (TST.wn letters, TST.wh hat parts, TST.wo others, TST.whz heart, TST.wgl glitter) */
+function wszZettel(){ const Z=TB&&TB.els.zettel; if(!Z) return; for(let i=1;i<=5;i++) Z.classList.toggle('wn'+i,(TST.wn||0)>=i);
+  for(let i=1;i<=3;i++) Z.classList.toggle('wh'+i,(TST.wh||0)>=i); for(let i=1;i<=3;i++) Z.classList.toggle('wo'+i,(TST.wo||[]).includes(i));
+  Z.classList.toggle('whz',!!TST.whz); Z.classList.toggle('wgl',!!TST.wgl); }
+/* the rolled list: k 0..3 */
+function wszRolle(k){ const R=TB&&TB.els.rolle; if(!R) return; [0,1,2,3].forEach(i=>R.classList.toggle('k'+i,i===k)); }
+/* Socke sparkles with glitter (from scene 4 on) */
+function wszGlitz(on){ const S=TB&&TB.els.socke; if(!S) return; TST.sg=on?1:0; S.classList.toggle('wszglitz',!!on); const b=S.querySelector(':scope>.bb'); if(!b) return;
+  b.querySelectorAll('.wszfunk').forEach(e=>e.remove()); if(!on) return;
+  [[.2,.3],[.7,.18],[.5,.55],[.85,.6],[.3,.8],[.62,.86]].forEach(([x,y],i)=>{ const F=el('span','wszfunk','✦'); F.style.cssText=`left:${x*100}%;top:${y*100}%;animation-delay:${(-i*.37).toFixed(2)}s`; b.appendChild(F); }); }
+/* a point on the wish list (sheet units 200×260) in stage % */
+function wszAt(x,y){ return eikAt(TB.els.zettel,x/200,y/260); }
+/* a bubble with the letter while her name is written */
+function wszBubble(t,x,y){ bubble(t,x,y-vu()*4,4.2,'#fff6dc'); }
+/* Socke purrs */
+function wszSchnurrt(){ const S=TB&&TB.els.socke; if(!S) return; mood('socke','happy'); sqs(S); const [x,y]=relEl(S,[.5,0]); hearts(x,y,2); bubble('rrrr…',x,y-vu()*3,3,'#efe6ff'); wszSchnurr(x); }
+/* the scroll turns into the golden bird and flies out of the window, up to the stars */
+function wszVerwandeln(){ const R=TB&&TB.els.rolle; if(!R) return; const [x,y]=ctr(R), [px,py]=wpos(x,y); glitterBurst(x,y,26,20); fxBurst(x,y,30,['rgba(255,226,122,.95)','rgba(255,255,255,.95)']);
+  R.style.transition='opacity .35s,scale .35s'; R.style.opacity=0; R.style.scale=.4; chime([784,988,1175,1568]);
+  const V=el('div','tp2 chr wszvogel',`<div class="bb">${wszVogelSVG()}</div>`); V.style.cssText=`left:${px}%;top:${py}%;width:13vh;opacity:0`; TB.act.appendChild(V); TB.els.vogel=V;
+  bLater(()=>{ V.style.transition='opacity .4s'; V.style.opacity=1; wszPiep(x); },250); }
+function wszFliegt(){ const V=TB&&TB.els.vogel; if(!V) return; const F=TB.els.fenster; const [fx,fy]=F?wpos(...relEl(F,[.62,.22])):[50,20]; wszFlatter(ctr(V)[0]);
+  kiPath(V,[[fx-4,fy+12,.9],[fx,fy,.6],[fx+6,fy-8,.25]],2600,()=>{ V.style.transition='opacity .6s'; V.style.opacity=0; const [x,y]=wpx(fx+6,fy-8); glitterBurst(x,y,12,10); chime([1568,2093]); });
+  const run=tale.run, sc=TB.sc; let n=0; const iv=setInterval(()=>{ if(!okRun(run,sc)||++n>40||!V.isConnected){ clearInterval(iv); return; } const [x,y]=ctr(V);
+    fxAdd({k:'spark',x,y,vx:(Math.random()-.5)*6*vu(),vy:2*vu(),life:1.2,s:1.2,c:rnd(['rgba(255,226,122,.95)','rgba(255,246,190,.95)'])}); },70); taleT.push(iv); }
+/* the letter opens and comes closer */
+function wszAuf(){ const B=TB&&TB.els.brief; if(!B) return; B.classList.add('auf'); B.style.transition='left .7s ease-out,top .7s ease-out,width .7s ease-out'; B.style.left='56%'; B.style.top='50%'; B.style.width='36vh';
+  bLater(()=>{ const [x,y]=ctr(B); glitterBurst(x,y,20,18); wszRaschel(x); },500); }
+/* the star sticker flies from the letter onto Socke */
+function wszSternZuSocke(){ const B=TB&&TB.els.brief, S=TB&&TB.els.socke; if(!B||!S) return; const st=B.querySelector('.wbst'); if(st) st.style.opacity=0;
+  const [x0,y0]=relEl(B,[.7,.84]), [px,py]=wpos(x0,y0), T=el('div','tp2 wszstk',wszSternSVG()); T.style.cssText=`left:${px}%;top:${py}%;width:4vh`; TB.act.appendChild(T);
+  const [sx,sy]=relEl(S,[.5,.62]), [qx,qy]=wpos(sx,sy); kiPath(T,[[(px+qx)/2,Math.min(py,qy)-14,1.3],[qx,qy,.8]],1300,()=>{ T.remove(); const K=el('div','tp2 kid wszstk',wszSternSVG()); K.style.cssText='left:50%;top:58%;width:52%';
+    const b=S.querySelector(':scope>.bb'); if(b) b.appendChild(K); glitterBurst(sx,sy,12,10); wszSchnurrt(); }); }
+
+/* ---------- the tale ---------- */
+const WSZ2={id:'wunschzettel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Wunschzettel', vtitle:'Ehfje und der Wunschzettel', icon:'📜', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#2a2a6a 0%,#6a4a9a 40%,#f0b8a0 74%,#fff3d8 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.fe) WRT2.cast.call(this,sc); else LWL2.cast.call(this,sc);
+  const T=TB.els.baum; if(T){ wbmHung(T); T.classList.add('star','lights'); }
+  if(TB.els.zettel) wszZettel();
+  if(TB.els.rolle) wszRolle(TST.rk||0);
+  const B=TB.els.brief; if(B&&sc.offen) B.classList.add('auf');
+  if(TST.sg) wszGlitz(1);
+  if(sc.stk&&TB.els.socke){ const K=el('div','tp2 kid wszstk',wszSternSVG()); K.style.cssText='left:50%;top:58%;width:52%'; TB.els.socke.querySelector(':scope>.bb').appendChild(K); }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='zettel'){ sqs(b); wszRaschel(x); glitterBurst(x,y,6,8); return true; }
+  if(id==='rolle'){ sqs(b); wszRaschel(x); return true; }
+  if(id==='brief'){ sqs(b); wszRaschel(x); glitterBurst(x,y,8,8); return true; }
+  if(/^st\d$/.test(id)){ sqs(b); wszKritzel(x); return true; }
+  if(id==='g1'){ sqs(b); wszBimmel(x,3); return true; }
+  if(id==='g2'||id==='g3'){ sqs(b); chime([880,1175]); return true; }
+  if(id==='socke'){ sqs(b); bubble('miau!',x,y-u*5,3.4,'#e8e0f8'); wszMiau(x); if(TST.sg) glitterBurst(x,y,8,8); return true; }
+  if(id==='baum'){ wiggle(b); glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(/^hk\d$/.test(id)){ sqs(b); chime([1568+Math.random()*400]); return true; }
+  if(TB.sc.fe) return WRT2.react(id,b,x,y);
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – Advent evening in the living room: "Heute schreibe ich meinen Wunschzettel. Ganz allein!" First her name: connect the dots
+    (dots), each one writes a letter – E E F J E. Running gag 1: Socke jumps on the table and lies down right on the wish list. */
+ {set:'wszabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], mama:[83,62,24], sk:[33,91,7],
+  p:[['baum','WBMBAUM',95,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['zettel','WSZZETTEL',48,50,52,'tp2 wszz']],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',skm:'smile',bk:GSKBK,wn:0,wh:0,wo:[],whz:0,wgl:0,sg:0,rk:0},
+  enter(){ const Z=TB.els.zettel; this.a.pts=WSZNX.map(x=>wszAt(x,41));
+    onPh('Adventszeit',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.3]),12,14); chime([1175,1568]); });
+    onPh('großes Blatt Papier',()=>{ sqs(Z); wszRaschel(ctr(Z)[0]); glitterBurst(...ctr(Z),8,10); });
+    talk('hexe','Heute schreibe','sagte Ehfje'); talk('hexe','Ganz allein','Verbinde'); onPh('Heute schreibe',()=>{ mood('hexe','happy'); efArm('up'); });
+    onPh('Ganz allein',()=>{ mood('hexe','laugh'); mood('mama','happy'); }); onPh('Zuerst kommt',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'dots',pts:[[30,30],[40,30],[50,30],[60,30],[70,30]],sz:4.6,r:9,w:'NAME'},
+  h:'Verbinde die Punkte, einen nach dem anderen!',
+  s:'Es war Adventszeit. Am Abend holte Ehfje ein großes Blatt Papier. Heute schreibe ich meinen Wunschzettel, sagte Ehfje. Ganz allein! Zuerst kommt mein Name. Verbinde die Punkte, dann schreibt Ehfje ihren Namen!',
+  dotStep(k,s){ TST.wn=k; wszZettel(); s.style.opacity=0; const [x,y]=ctr(s); wszBubble('EEFJE'[k-1],x,y); wszKritzel(x); glitterBurst(x,y,8,6); mood('hexe',k%2?'happy':'laugh'); },
+  done(){ TST.wn=5; wszZettel(); if(TB.dsv) TB.dsv.style.opacity=0; (TB.dst||[]).forEach(s=>s.style.opacity=0); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('ganz groß und bunt',()=>{ const Z=TB.els.zettel; glitterBurst(...relEl(Z,[.5,.16]),16,16); chime([784,988,1175,1568]); efArm('dn'); },'d1');
+       onPh('Mama staunte',()=>{ mood('mama','oh'); famArm('mama','up'); },'d1'); talk('mama','Den hast',null,'d1');
+       onPh('ganz allein geschrieben',()=>{ mood('mama','laugh'); famArm('mama','dn'); hearts(...relEl(TB.els.mama,[.5,.1]),2); mood('hexe','laugh'); },'d1'); },
+     'Da stand er, ganz groß und bunt: Ehfjes Name! Mama staunte. Den hast du ja ganz allein geschrieben!',
+     ()=>{ onPh('sprang Socke',()=>{ const S=TB.els.socke; mood('socke','happy'); famHop(S,48,70,800,22); },'d2');
+       onPh('mitten auf den Wunschzettel',()=>{ const S=TB.els.socke; TB.act.appendChild(S); S.classList.add('wszlieg'); sqs(TB.els.zettel); wszRaschel(ctr(S)[0]); },'d2');
+       onPh('Miau',()=>{ const S=TB.els.socke; const [x,y]=relEl(S,[.5,0]); bubble('miau!',x,y-vu()*3,3.4,'#e8e0f8'); wszMiau(x); },'d2');
+       talk('hexe','Socke, runter','rief Ehfje','d2'); onPh('Socke, runter',()=>{ mood('hexe','oh'); efArm('up'); },'d2');
+       talk('hexe','Da muss ich',null,'d2'); onPh('Da muss ich',()=>{ efArm('dn'); mood('mama','laugh'); const S=TB.els.socke; S.classList.remove('wszlieg'); famHop(S,33,91,800,18,()=>mood('socke','smile')); },'d2'); },
+     'Da sprang Socke auf den Tisch. Er legte sich mitten auf den Wunschzettel. Miau! Socke, runter! rief Ehfje. Da muss ich doch noch draufmalen!', 700]},
+
+ /* 2 – her own wish: a new magic hat with stars. Tap the purple, the yellow and the green crayon in turn (tapall seq): the hat, the
+    stars, the band. Then: "Ich habe ja schon so viel. Jetzt wünsche ich mir etwas für die anderen!" */
+ {set:'wszabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], mama:[83,62,24], sk:[33,91,7],
+  p:[['baum','WBMBAUM',95,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['zettel','WSZZETTEL',48,50,52,'tp2 wszz'],
+     ['st1','MALSTIFTL',30,80,12,'tp2 wszst'],['st2','MALSTIFTY',36,83,12,'tp2 wszst'],['st3','MALSTIFTG',66,81,12,'tp2 wszst']],
+  st:{efm:'happy',efa:'fwd',mam:'smile',maa:'dn',skm:'smile',wn:5,wh:0},
+  enter(){ talk('hexe','Und jetzt','sagte Ehfje'); talk('hexe','Einen neuen','Tipp');
+    onPh('Und jetzt',()=>{ mood('hexe','happy'); efArm('fwd'); }); onPh('Zauberhut',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(5); });
+    onPh('Mit Sternen',()=>{ glitterBurst(...relEl(TB.els.zettel,[.28,.42]),10,10); chime([1175,1568]); }); onPh('Tipp',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['st1','st2','st3'],seq:1,w:'STIFT'},
+  h:'Tipp zuerst auf den lila Stift, dann auf den gelben und dann auf den grünen!',
+  s:'Und jetzt male ich, was ich mir wünsche, sagte Ehfje. Einen neuen Zauberhut! Mit Sternen drauf! Tipp zuerst auf den lila Stift, dann auf den gelben und dann auf den grünen!',
+  item(id,b){ const k=+id.slice(2); TST.wh=k; wszZettel(); const Z=TB.els.zettel, [x,y]=relEl(Z,[[.3,.42],[.32,.4],[.28,.5]][k-1]); wszKritzel(x); glitterBurst(x,y,10,10);
+    bubble(['ein Hut!','Sterne!','ein Band!'][k-1],x,y-vu()*8,3.4,'#f2e8ff'); mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); uniHop(); },
+  d:[()=>{ onPh('Fertig war',()=>{ const Z=TB.els.zettel; glitterBurst(...relEl(Z,[.28,.42]),16,14); chime([988,1318,1568]); efArm('dn'); },'d1');
+       onPh('Mama lächelte',()=>{ mood('mama','happy'); },'d1'); talk('mama','Und was wünschst','fragte Mama','d1'); onPh('Und was wünschst',()=>{ famArm('mama','up'); },'d1');
+       onPh('Ehfje überlegte',()=>{ famArm('mama','dn'); mood('hexe','smile'); const [x,y]=relEl(TB.els.hexe,[.75,0]); bubble('?',x,y,4.4,'#f2e8ff'); },'d1'); },
+     'Fertig war der Zauberhut, lila mit gelben Sternen. Mama lächelte. Und was wünschst du dir noch? fragte Mama. Ehfje überlegte.',
+     ()=>{ talk('hexe','Ich habe ja','Mama','d2'); onPh('so viel',()=>{ efArm('fwd'); },'d2');
+       onPh('für die anderen',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.6,-.05]); bubble('💡',x,y,5,'#fff6c8'); chime([1047,1319,1568,2093]); },'d2');
+       onPh('Mama',()=>{ mood('mama','oh'); },'d2'); onPh('ganz warm',()=>{ mood('mama','laugh'); hearts(...relEl(TB.els.mama,[.5,.1]),3); efArm('dn'); },'d2'); },
+     'Ich habe ja schon so viel. Jetzt wünsche ich mir etwas für die anderen! Mama wurde es ganz warm ums Herz.', 700]},
+
+ /* 3 – wishes for the others: drag a little bell (Janneke loves bells), a bone (Boris) and a ball of wool (Socke) onto the list (drag);
+    each one appears drawn on it. Janneke squeals, Boris wags, Socke purrs (gag 1 pays off). "Und für Mama und Papa?" */
+ {set:'wszabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], jn:[82,87,11], boris:[90,94,13,'lie'], sk:[33,91,7],
+  p:[['baum','WBMBAUM',95,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['zettel','WSZZETTEL',48,50,52,'tp2 wszz'],
+     ['g1','🔔',30,81,6,'tp2 wszg'],['g2','🦴',66,82,6.4,'tp2 wszg'],['g3','🧶',38,83,6,'tp2 wszg']],
+  st:{efm:'happy',efa:'fwd',jam:'smile',bom:'smile',skm:'smile',wn:5,wh:3,wo:[]},
+  enter(){ onPh('für Janneke',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); wiggle(TB.els.g1); });
+    onPh('bimmelt',()=>{ wszBimmel(ctr(TB.els.g1)[0],3); }); onPh('für Boris',()=>{ const B=TB.els.boris; sqs(B); famWag(1); wiggle(TB.els.g2); });
+    onPh('für Socke',()=>{ const S=TB.els.socke; sqs(S); wiggle(TB.els.g3); }); onPh('Zieh',()=>{ efArm('fwd'); famWag(0); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'drag',ids:['g1','g2','g3'],to:'zettel',w:'WUNSCH'},
+  h:'Zieh das Glöckchen, den Knochen und die Wolle auf den Wunschzettel!',
+  s:'Ein Glöckchen für Janneke, weil sie so gern bimmelt. Einen großen Knochen für Boris. Und ein Wollknäuel für Socke. Zieh die Sachen auf den Wunschzettel, dann malt Ehfje sie auf!',
+  item(id,b){ const k=+id.slice(1); TST.wo=[...(TST.wo||[]),k]; const Z=TB.els.zettel;
+    bLater(()=>{ b.style.transition='opacity .3s,scale .3s'; b.style.opacity=0; b.style.scale=.5; wszZettel(); const [x,y]=relEl(Z,[[.67,.37],[.85,.45],[.67,.54]][k-1]); glitterBurst(x,y,10,10); wszKritzel(x); },420);
+    if(k===1) bLater(()=>{ jnkLach(3); wszBimmel(ctr(TB.els.janneke)[0],3); },500);
+    if(k===2) bLater(()=>{ const B=TB.els.boris; sqs(B); famWag(1); const [x,y]=relEl(B,[.8,0]); bubble('wuff!',x,y,3.6,'#fff0d8'); famWoof(x); },500);
+    if(k===3) bLater(()=>wszSchnurrt(),500);
+    mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Janneke quietschte',()=>{ jnkLach(4); },'d1'); onPh('Boris wedelte',()=>{ famWag(1); sqs(TB.els.boris); },'d1');
+       onPh('Socke schnurrte',()=>{ wszSchnurrt(); },'d1'); onPh('Ehfje strahlte',()=>{ mood('hexe','laugh'); efArm('dn'); hearts(...relEl(TB.els.hexe,[.5,.05]),2); },'d1'); },
+     'Janneke quietschte vor Freude. Boris wedelte mit dem Schwanz. Und Socke schnurrte ganz laut. Ehfje strahlte.',
+     ()=>{ talk('hexe','Jetzt fehlen',null,'d2'); onPh('Jetzt fehlen',()=>{ mood('hexe','smile'); efArm('fwd'); },'d2');
+       onPh('das Allergrößte',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.zettel,[.5,.75]),14,14); chime([988,1318,1568]); },'d2'); },
+     'Jetzt fehlen nur noch Mama und Papa. Für die male ich das Allergrößte!', 700]},
+
+ /* 4 – the biggest wish: a heart for Mama and Papa – trace round it (trace). "Ganz viel Kuscheln!" Running gag 2: glitter on the heart,
+    Socke sniffs it – Hatschi! – and sparkles from his nose to his tail. */
+ {set:'wszabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], mama:[83,62,24], sk:[33,91,7],
+  p:[['baum','WBMBAUM',95,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['zettel','WSZZETTEL',48,50,52,'tp2 wszz']],
+  st:{efm:'happy',efa:'fwd',mam:'smile',maa:'dn',skm:'smile',wn:5,wh:3,wo:[1,2,3],whz:0,wgl:0},
+  enter(){ const pts=[]; for(let i=0;i<=24;i++) pts.push(wszAt(...wszHerzPt(i/24*2*Math.PI))); this.a.path=pts;
+    onPh('riesengroßes Herz',()=>{ glitterBurst(...relEl(TB.els.zettel,[.5,.75]),12,14); chime([1175,1568]); mood('hexe','laugh'); }); onPh('Fahr',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'trace',path:[[50,50],[52,52]],pearl:1,w:'HERZ'},
+  h:'Fahr mit dem Finger um das Herz herum!',
+  s:'Für Mama und Papa malte Ehfje ein riesengroßes Herz. Fahr mit dem Finger um das Herz herum!',
+  done(){ TST.whz=1; wszZettel(); bLater(()=>{ if(TB.rbw) TB.rbw.style.transition='opacity .6s'; if(TB.rbw) TB.rbw.style.opacity=0; },300); const Z=TB.els.zettel; glitterBurst(...relEl(Z,[.5,.75]),20,18); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Für Mama und Papa wünsche','sagte Ehfje','d1'); onPh('ganz viel Kuscheln',()=>{ efArm('dn'); mood('hexe','laugh'); },'d1');
+       onPh('Mama nahm',()=>{ mood('mama','laugh'); famArm('mama','up'); zhsHin('mama',9,63,1300); },'d1'); onPh('ganz fest',()=>{ hearts(...relEl(TB.els.hexe,[.6,.1]),4); mood('hexe','happy'); },'d1'); },
+     'Für Mama und Papa wünsche ich mir ganz viel Kuscheln, sagte Ehfje. Da nahm Mama sie ganz fest in den Arm.',
+     ()=>{ onPh('streute Ehfje',()=>{ TST.wgl=1; wszZettel(); const Z=TB.els.zettel; glitterBurst(...relEl(Z,[.5,.72]),24,18); chime([1568,2093,2637]); },'d2');
+       onPh('Da kam Socke',()=>{ const S=TB.els.socke; famHop(S,48,73,800,22,()=>TB.act.appendChild(S)); },'d2');
+       onPh('Hatschi',()=>{ const S=TB.els.socke, [x,y]=relEl(S,[.6,.2]); sqs(S); mood('socke','oh'); bubble('hatschi!',x,y-vu()*4,4.2,'#fff3b0'); wszHatschi(x);
+         for(let i=0;i<3;i++) bLater(()=>glitterBurst(x,y,20,24),i*120); fxBurst(x,y,24,['rgba(255,226,122,.95)','rgba(255,246,190,.95)']); },'d2');
+       onPh('von der Nase',()=>{ wszGlitz(1); mood('socke','happy'); mood('hexe','laugh'); mood('mama','laugh'); },'d2'); },
+     'Zum Schluss streute Ehfje noch Glitzer auf das Herz. Da kam Socke und schnupperte daran. Hatschi! Der Glitzer flog durch die Luft. Und jetzt glitzerte Socke von der Nase bis zum Schwanz!', 700]},
+
+ /* 5 – Papa comes home. "Aber wie kommt der Wunschzettel zum Weihnachtsmann?" Roll it up, roll again, a red bow (pat ×3). */
+ {set:'wszabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], papa:[83,64,25], sk:[33,91,7],
+  p:[['baum','WBMBAUM',95,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['rolle','WSZROLLE',48,66,26,'tp2 wszro']],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',skm:'happy',sg:1,rk:0},
+  enter(){ onPh('kam Papa',()=>{ mood('papa','happy'); famArm('papa','up'); }); talk('papa','Was für ein','fragte Papa');
+    onPh('wie kommt',()=>{ famArm('papa','dn'); mood('hexe','oh'); }); talk('hexe','Ich rolle','Tipp'); onPh('Ich rolle',()=>{ mood('hexe','laugh'); efArm('up'); });
+    onPh('Tipp',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'pat',id:'rolle',at:[.5,.5],n:3,wait:1300,w:'PAPIER'},
+  x:[['w1','Einmal rollen!'],['w2','Noch einmal!'],['w3','Und eine rote Schleife drum!']],
+  h:'Tipp dreimal auf das Papier!',
+  s:'Da kam Papa nach Hause. Was für ein schöner Wunschzettel! Aber wie kommt der zum Weihnachtsmann? fragte Papa. Ich rolle ihn ganz fest zusammen! Tipp dreimal auf das Papier!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); TST.rk=k; wszRolle(k); wszRaschel(x); glitterBurst(x,y,10,10); mood('hexe',k%2?'laugh':'happy'); if(k===3) chime([988,1318,1568]); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('papa','oh'); },
+  d:[()=>{ onPh('Papa kratzte',()=>{ mood('papa','smile'); famArm('papa','up'); },'d1'); talk('papa','Und jetzt',null,'d1');
+       onPh('Ehfje lachte',()=>{ famArm('papa','dn'); mood('hexe','laugh'); },'d1'); talk('hexe','Das zeige',null,'d1'); onPh('heute Abend',()=>{ efSpell(6); },'d1'); },
+     'Papa kratzte sich am Kopf. Und jetzt? Wir haben doch gar keine Briefmarke! Ehfje lachte. Das zeige ich dir heute Abend!', 700]},
+
+ /* 6 – night, her room, the window open: Ehfje's spell – draw circles round the scroll (stir), it glows and turns into a golden bird
+    that flies out of the window to the stars. Running gag 3: Socke wants to catch the bird – Papa catches Socke instead. */
+ {set:'wrtnacht', dark:0, u:[8,82,12], fe:[40,42,50], ef:[20,74,30,'st'], papa:[84,64,30], sk:[62,90,8],
+  p:[['rolle','WSZROLLE',40,61,13,'tp2 wszro']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',skm:'happy',sg:1,rk:3,fc:0,fl:0,ps:0,fm:0,viel:0,kauf:0,bk:[],bs:0},
+  enter(){ onPh('Fenster auf',()=>{ const F=TB.els.fenster; if(F){ sqs(F); glitterBurst(...relEl(F,[.5,.4]),10,12); } famArm('papa','fwd'); });
+    onPh('funkelten',()=>{ famArm('papa','dn'); chime([1568,2093]); }); talk('hexe','Kribbel','Mal');
+    onPh('Kribbel',()=>{ efArm('up'); mood('hexe','laugh'); efSpell(10); }); onPh('Mal',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'stir',id:'rolle',turns:1.5,pc:'rgba(255,226,122,.9)',w:'VOGEL'},
+  h:'Mal mit dem Finger Kreise um den Wunschzettel!',
+  s:'Am Abend machte Papa das Fenster auf. Draußen funkelten die Sterne. Ehfje zauberte: Kribbel, krabbel, Wunschpapier, flieg zum Weihnachtsmann von hier! Mal mit dem Finger Kreise um den Wunschzettel!',
+  stirring(p){ const R=TB.els.rolle; if(R) R.style.setProperty('--gl',p.toFixed(2)); if(p>.5&&!TB.sp){ TB.sp=1; mood('hexe','laugh'); } },
+  done(){ wszVerwandeln(); mood('hexe','oh'); efArm('up'); },
+  d:[()=>{ onPh('goldener Vogel',()=>{ const V=TB.els.vogel; if(V){ sqs(V); wszPiep(ctr(V)[0]); } mood('hexe','laugh'); },'d1');
+       onPh('flog',()=>{ wszFliegt(); efArm('fwd'); },'d1'); onPh('so klein',()=>{ mood('papa','happy'); },'d1'); },
+     'Da wurde aus dem Wunschzettel ein kleiner goldener Vogel. Piep, piep! Er flog aus dem Fenster, hoch zu den Sternen, bis er so klein war wie ein Glitzerpunkt.',
+     ()=>{ onPh('Socke wollte',()=>{ const S=TB.els.socke; mood('socke','oh'); famHop(S,50,66,700,24); },'d2');
+       onPh('Hoppla',()=>{ famArm('papa','up'); mood('papa','oh'); const S=TB.els.socke; famHop(S,76,62,700,16,()=>sqs(S)); },'d2');
+       talk('papa','Nein, Socke','Ehfje','d2'); onPh('Nein, Socke',()=>{ mood('papa','laugh'); },'d2');
+       onPh('Glitzer rieselte',()=>{ const P=TB.els.papa, [x,y]=relEl(P,[.5,.16]); glitterBurst(x,y,16,10); fxBurst(x,y,12,['rgba(255,226,122,.95)']); mood('hexe','laugh'); },'d2');
+       onPh('Papas Nase',()=>{ famArm('papa','dn'); const S=TB.els.socke; famHop(S,62,90,800,12,()=>mood('socke','smile')); },'d2'); },
+     'Socke wollte hinterherspringen. Hoppla! Papa fing ihn gerade noch auf. Nein, Socke, du bleibst hier! Ehfje lachte. Der Glitzer rieselte von Socke auf Papas Nase.', 700]},
+
+ /* 7 – next morning a little golden letter lies on the window sill: hold the finger on it, it opens (hold). Mama reads the reply
+    from the Weihnachtsmann – "Darüber habe ich mich am allermeisten gefreut." Gag payoff: a golden star sticker for the glitter cat. */
+ {set:'wrttag', dark:0, u:[8,82,12], fe:[40,42,50], ef:[20,74,30,'st'], mama:[84,62,27], sk:[62,90,8], boris:[72,92,14,'lie'],
+  p:[['brief','WSZBRIEF',40,61,9,'tp2 wszbf']],
+  st:{efm:'oh',efa:'dn',mam:'smile',maa:'dn',skm:'smile',bom:'smile',sg:1,fc:0,fl:0,ps:0,fm:0,viel:0,kauf:0,bk:[],bs:0},
+  enter(){ onPh('nächsten Morgen',()=>{ mood('hexe','happy'); }); onPh('Fensterbrett',()=>{ const B=TB.els.brief; sqs(B); glitterBurst(...ctr(B),10,10); chime([1568,2093]); mood('hexe','oh'); });
+    onPh('goldener Brief',()=>{ mood('hexe','laugh'); efArm('up'); }); onPh('Halt',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'hold',id:'brief',ms:2000,grow:.001,pc:'rgba(255,220,120,.9)',w:'BRIEF'},
+  h:'Halt den Finger lange auf den Brief!',
+  s:'Am nächsten Morgen lag etwas auf dem Fensterbrett. Ein kleiner goldener Brief! Halt den Finger lange auf den Brief, dann geht er auf!',
+  done(){ wszAuf(); mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('Mama las vor',()=>{ mood('mama','happy'); famArm('mama','fwd'); },'d1'); talk('mama','Liebe Ehfje',null,'d1');
+       onPh('ganz allein geschrieben',()=>{ mood('hexe','laugh'); },'d1'); onPh('für alle anderen',()=>{ hearts(...relEl(TB.els.hexe,[.5,.05]),2); },'d1');
+       onPh('am allermeisten',()=>{ const B=TB.els.brief; glitterBurst(...ctr(B),14,14); chime([1175,1568]); },'d1'); onPh('Dein Weihnachtsmann',()=>{ famArm('mama','dn'); mood('mama','laugh'); },'d1'); },
+     'Mama las vor: Liebe Ehfje! Danke für deinen schönen Wunschzettel. Deinen Namen hast du ganz allein geschrieben. Und du hast dir etwas für alle anderen gewünscht. Darüber habe ich mich am allermeisten gefreut. Dein Weihnachtsmann.',
+     ()=>{ onPh('goldener Stern',()=>{ const B=TB.els.brief, st=B&&B.querySelector('.wbst'); if(st){ const [x,y]=relEl(B,[.7,.84]); glitterBurst(x,y,10,8); } },'d2');
+       onPh('Glitzerkater',()=>{ wszSternZuSocke(); mood('hexe','laugh'); },'d2');
+       onPh('heller als',()=>{ mood('hexe','laugh'); uniHop(); glitterBurst(innerWidth*.5,innerHeight*.35,18,24); hearts(...relEl(TB.els.hexe,[.5,.05]),3); },'d2'); },
+     'Unten im Brief klebte ein kleiner goldener Stern. Für den Glitzerkater, stand daneben. Socke schnurrte. Und Ehfje strahlte noch heller als der Stern.', 1800]}
+ ]};
+/*<WUNSCHZETTEL*/
 
 
 
@@ -27662,7 +28026,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -27677,7 +28041,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -28027,6 +28391,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     [[12,12,4],[30,8,3],[52,16,3.5],[74,10,4],[88,22,3]].map(([x,y,z])=>`<div class="tp2" style="left:${x}%;top:${y}%;width:${z}vh">${lgnSternSVG()}</div>`).join('')+
     `<div class="tp2 lgnhaus lit" style="left:74%;top:60%;width:30%">${lgnHausSVG('#b8d8f0','#4a7aa8')}</div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="fwd" style="left:34%;top:62%;width:40%"><div class="bb">${eefjeSVG()}<div class="tp2 kid lgnlat lgnhas1 lgnhas2 lgnhas3 lgnganz lgnheld" style="left:84%;top:92%;width:40%;--gl:1">${lgnLaterneSVG()}</div></div></div></div>`+tw;/*<LGNART*/
+  if(id==='wunschzettel') return `<div class="wszartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#2a2a6a 0%,#5a4a9a 50%,#e8b8a8 78%,#f4dcc0 100%)"></div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[86,8,3],[50,4,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div class="tp2 wszz wn1 wn2 wn3 wn4 wn5 wh1 wh2 wh3 wo1 wo2 wo3 whz wgl" style="left:62%;top:58%;width:44%">${wszZettelSVG()}</div>`+
+    `<div class="tp2 chr wszvogel" style="left:76%;top:16%;width:22%"><div class="bb">${wszVogelSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:24%;top:64%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr sck wszglitz" data-mood="happy" style="left:40%;top:86%;width:14%"><div class="bb">${sockeSVG()}</div></div></div>`+tw;/*<WSZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -28331,6 +28701,8 @@ regTale2(VGL2);
 regTale2(BWZ2);
 /* Ehfje und die längste Nacht: after the Badewannen-Zauber, so the older lines keep their order in voice/clips.tsv */
 regTale2(LGN2);
+/* Ehfje und der Wunschzettel: after the längste Nacht, so the older lines keep their order in voice/clips.tsv */
+regTale2(WSZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
