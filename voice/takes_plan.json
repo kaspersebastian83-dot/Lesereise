@@ -5267,6 +5267,21 @@
      "say": "Wasser"
     }
    ]
+  },
+  {
+   "id": "w_x085_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Schaf. Krippe.",
+   "items": [
+    {
+     "key": "wort_schaf",
+     "say": "Schaf"
+    },
+    {
+     "key": "wort_krippe",
+     "say": "Krippe"
+    }
+   ]
   }
  ]
 }
