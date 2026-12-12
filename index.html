@@ -2796,6 +2796,31 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .bowl.mbrwirbel .swirl{animation:spin .35s linear infinite} .bowl.mbrwirbel{animation:mbrwack .18s ease-in-out infinite alternate}
 @keyframes mbrwack{from{rotate:-4deg}to{rotate:4deg}}
 /*<MBRCSS*/
+/*KRPCSS>*/
+.krpk svg,.krpsn svg,.krpst0 svg,.krpsl svg,.krpit svg,.krpki svg,.krpku svg,.krpvh svg{display:block;width:100%;overflow:visible}
+.tp2.kid.krpk{filter:none;z-index:2}
+.krpk-niklas .krpstroh{opacity:0;transition:opacity .4s} .krpstr .krpk-niklas .krpstroh{opacity:1}
+.krpk-peppio .krpblush{opacity:0;transition:opacity .6s} .krprot .krpk-peppio .krpblush{opacity:1}
+.krpsn .krpglow,.krpst0 .krpglow{opacity:calc(var(--gl,0)*.9);transition:opacity .3s}
+.tp2.krpsn,.tp2.krpst0{filter:drop-shadow(0 0 calc(var(--gl,0)*1.8vh) rgba(255,210,90,.95));z-index:3}
+.krpsl .kst1,.krpsl .kst2,.krpsl .kst3{opacity:0;transition:opacity .5s}
+.krpsl.k1 .kst1,.krpsl.k2 .kst2,.krpsl.k3 .kst3{opacity:1}
+.tp2.krpsl,.tp2.krpku{filter:drop-shadow(0 .6vh .8vh rgba(60,30,10,.3))}
+.tp2.krprechts{scale:-1 1}
+.tp2.krpvh{filter:drop-shadow(0 0 1.4vh rgba(60,0,10,.4));z-index:4}
+.krpdim{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s;background:radial-gradient(ellipse 60% 70% at 38% 58%,rgba(18,12,52,.2) 0%,rgba(18,12,52,.74) 70%)}
+.krpdim.an{opacity:1}
+.krpwackel>.bb{animation:krpwk .16s ease-in-out infinite alternate;transform-origin:50% 95%}
+@keyframes krpwk{from{rotate:-1.6deg}to{rotate:1.6deg}}
+.krpnies>.bb{animation:krpns .55s ease-out;transform-origin:50% 90%}
+@keyframes krpns{0%{transform:none}25%{transform:scale(1.06,.9) translateY(4%)}50%{transform:scale(.95,1.1) translateY(-6%) rotate(-4deg)}100%{transform:none}}
+.krpkrabbel>.bb{animation:krpkr .3s ease-in-out infinite alternate;transform-origin:50% 90%}
+@keyframes krpkr{from{rotate:-4deg;translate:0 0}to{rotate:4deg;translate:0 -2%}}
+.krpbow>.bb{animation:krpbw 1.3s ease-in-out;transform-origin:50% 95%}
+@keyframes krpbw{0%,100%{transform:none}40%,60%{transform:rotate(8deg) scaleY(.92)}}
+.krphalm{position:absolute;width:2.6vh;height:.5vh;margin:-.25vh 0 0 -1.3vh;background:#f2cc5a;border-radius:.3vh;box-shadow:0 0 .2vh #b8902a;pointer-events:none}
+.tp2.krpit{filter:drop-shadow(0 .4vh .6vh rgba(60,30,10,.3))}
+/*<KRPCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -28175,6 +28200,392 @@ const MBR2={id:'mondbaer', v2:true, eef:1, dur:{}, title:'Eefje und der Mondkuch
      'Die kleine Maus lächelte und gähnte. Sie hatte keine Angst mehr. Leise winkte Ehfje und flog mit deinem Einhorn nach Hause. Und die kleine Maus schlief ein, mit einem Mond am Himmel und einem an ihrem Fenster. Ende.']}
  ]};
 /*<MONDBAER*/
+/*KRIPPENSPIEL>*/
+/* ================= Ehfje und das Krippenspiel: Christmas play in the Kita. Lotte hands out the costumes (tapall: Mila is Maria, Niklas
+   is Josef, Peppio is the sheep) – Ehfje is the star that shows the way. They build the cardboard stable (drag: straw, crib, doll).
+   At the rehearsal Ehfje gets wobbly knees and only whispers; Lotte: look at your star (trace round it) – her spell "Kribbel, krabbel,
+   Sternenlicht, mit dir wackeln die Knie nicht!" – and she calls out loud. Next day: the parents watch, Janneke shouts "Fefe!"; hold the
+   star till it shines, the light goes out, Ehfje leads Maria and Josef to the stable (trace the way), the sheep comes – and sneezes the
+   loudest "Mäh-tschi!" right into the silence; Peppio freezes, Ehfje strokes the little sheep (streicheln): "Gesundheit, kleines Schaf!
+   Bei uns im Stall darf man niesen." Finale: a star shower (stir), everybody claps.
+   Message: stage fright is normal; when something goes wrong you help each other and laugh together.
+   Running gag: Peppio's woolly sheep hood tickles his nose – "Mäh-tschi!" (1 trying it on, 2 straw flies onto Josef's head,
+   6 in the quietest moment of the play, 7 Janneke says it to every sheep).
+   All classes and helpers start with "krp" (checked: unused before). Cast = MTM2.cast (Kita room, Lotte, the children) + FAM2 (parents).
+   Sounds krp… only play in this tale (krpLate). The star prop is 'krst' (never 'stern': that id is taken by mood()).
+   ================= */
+
+/* ---------- sounds ---------- */
+const krpLate=()=>!tale||!tale.t||tale.t.id!=='krippenspiel'||!taleOn();
+function krpTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||krpLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function krpNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||krpLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+/* a little bleat */
+function krpMaeh(x,dl){ const d=dl||0; for(let i=0;i<4;i++) krpTone(x,420+(i%2)*40,400+(i%2)*40,90,.035,'triangle',d+i*.08); }
+/* the sneeze: "mäh … mäh … tschi!" */
+function krpTschi(x){ krpMaeh(x,0); krpMaeh(x,.45); krpNoise(x,.06,1200,2600,260,'bandpass',.85); krpNoise(x,.16,3200,900,300,'bandpass',1.12); }
+function krpRaschel(x){ for(let i=0;i<3;i++) krpNoise(x,.05,2600,1500,140,'highpass',i*.09); }
+function krpKlatschen(x,n){ for(let i=0;i<(n||16);i++) krpNoise(x+(Math.random()-.5)*400,.05+Math.random()*.04,2200+Math.random()*700,1300,80,'bandpass',i*.07+Math.random()*.05); }
+function krpSchritt(x,n){ for(let i=0;i<(n||4);i++) krpNoise(x,.04,500,240,90,'lowpass',i*.22); }
+function krpKlick(x){ krpNoise(x,.08,1800,900,60,'bandpass'); }
+function krpLied(x){ [523,587,659,523,659,698,784].forEach((f,i)=>krpTone(x,f,f*.998,420,.03,'sine',i*.38)); }
+
+/* ---------- drawn things ---------- */
+/* a five-pointed star path at x,y with radius r */
+function krpSternD(x,y,r,q){ let d=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, s=i%2?r*(q||.45):r; d+=(i?'L':'M')+(x+Math.cos(a)*s).toFixed(1)+' '+(y+Math.sin(a)*s).toFixed(1); } return d+'Z'; }
+/* the costumes, drawn over the children (same viewBox 160×160 as peppioSVG/niklasSVG/milaSVG: head centre 80/50, r 25) */
+function krpMariaSVG(){ return `<svg viewBox="0 0 160 160" style="overflow:visible">
+  <path d="M42 98 Q47 72 46 52 Q46 4 80 4 Q115 4 115 52 Q113 72 118 98 Q102 100 99 88 Q104 62 102 46 Q98 25 80 25 Q62 25 58 46 Q56 62 61 88 Q58 100 44 98Z" fill="#5a9ae8" stroke="#2a5aa8" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M57 47 Q60 26 80 25 Q100 26 103 47" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+  <path d="M52 70 Q54 86 50 94 M108 70 Q106 86 110 94" fill="none" stroke="#3a74c8" stroke-width="2" opacity=".7"/></svg>`; }
+function krpJosefSVG(){ return `<svg viewBox="0 0 160 160" style="overflow:visible">
+  <path d="M104 152 L106 34 Q106 18 119 18 Q130 19 128 32" fill="none" stroke="#5a3414" stroke-width="7" stroke-linecap="round"/>
+  <path d="M104 152 L106 34 Q106 18 119 18 Q130 19 128 32" fill="none" stroke="#a8743a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M46 92 Q50 70 50 52 Q50 12 80 12 Q110 12 110 52 Q110 70 114 92 Q102 94 99 84 Q104 60 102 46 Q98 30 80 30 Q62 30 58 46 Q56 60 61 84 Q58 94 46 92Z" fill="#e8d2a0" stroke="#9a7a3e" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M55 38 Q80 24 105 38" fill="none" stroke="#8a4a1e" stroke-width="6" stroke-linecap="round"/>
+  <g class="krpstroh" fill="none" stroke="#e8b830" stroke-width="2.6" stroke-linecap="round"><path d="M60 16 L74 8"/><path d="M70 10 L88 14"/><path d="M84 6 L98 16"/><path d="M94 12 L106 6"/><path d="M66 6 L80 12"/><path d="M78 18 L92 4"/><path d="M100 18 L112 12"/><path d="M54 22 L66 12"/></g></svg>`; }
+function krpSchafSVG(){ const w=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/>`; let hood='';
+  for(let i=0;i<=10;i++){ const a=Math.PI*(1.06+i*.088); hood+=w(80+Math.cos(a)*27,48+Math.sin(a)*27,9.4); }
+  hood+=w(53,60,8)+w(107,60,8)+w(56,70,7)+w(104,70,7); let col=''; for(let i=0;i<6;i++) col+=w(62+i*7.2,77+(i%2)*2,6.4);
+  return `<svg viewBox="0 0 160 160" style="overflow:visible">
+  <g transform="rotate(-24 46 50)"><ellipse cx="42" cy="50" rx="12" ry="5.6" fill="#f4c8c8" stroke="#a88a8a" stroke-width="2"/></g>
+  <g transform="rotate(24 114 50)"><ellipse cx="118" cy="50" rx="12" ry="5.6" fill="#f4c8c8" stroke="#a88a8a" stroke-width="2"/></g>
+  <g fill="#fbfbf4" stroke="#c4c2b6" stroke-width="2">${hood}${col}</g>
+  <g class="krpblush" fill="#ff5a6a"><ellipse cx="65" cy="60" rx="8" ry="5" opacity=".5"/><ellipse cx="95" cy="60" rx="8" ry="5" opacity=".5"/></g>
+  <g fill="#fff" opacity=".8">${[[66,26],[84,21],[100,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')}</g></svg>`; }
+/* the star on a stick (viewBox 60×110); --gl 0..1 makes it shine */
+function krpSternSVG(){ return `<svg viewBox="0 0 60 110" style="overflow:visible">
+  <circle class="krpglow" cx="30" cy="30" r="34" fill="url(#krpgl)"/>
+  <defs><radialGradient id="krpgl"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+  <path d="M30 52 L30 108" stroke="#7a4a1e" stroke-width="5" stroke-linecap="round"/><path d="M30 52 L30 108" stroke="#c88a4a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="${krpSternD(30,30,27,.48)}" fill="#ffd23a" stroke="#c8901a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="${krpSternD(30,31,17,.48)}" fill="#ffe98a" opacity=".85"/>
+  <g fill="#fff" opacity=".9"><circle cx="22" cy="22" r="2.6"/><circle cx="37" cy="36" r="1.6"/></g>
+  <path d="M8 46 Q12 40 18 44" fill="none" stroke="#fff6c0" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`; }
+/* points round the star (prop fractions fx/fy of the 60×110 box), t 0..1 */
+function krpSternPt(t){ const i=t*10, k=Math.floor(i)%10, f=i-Math.floor(i), P=j=>{ const a=-Math.PI/2+j*Math.PI/5, s=j%2?33*.5:33; return [30+Math.cos(a)*s,30+Math.sin(a)*s]; };
+  const p=P(k), q=P(k+1); return [(p[0]+(q[0]-p[0])*f)/60,(p[1]+(q[1]-p[1])*f)/110]; }
+/* the cardboard stable (viewBox 240×200). Classes k1 straw, k2 crib, k3 doll in the crib */
+function krpStallSVG(){ return `<svg viewBox="0 0 240 200" style="overflow:visible">
+  <rect x="30" y="64" width="180" height="128" fill="#c89a5a" stroke="#7a5228" stroke-width="3"/>
+  <g stroke="#a87a3e" stroke-width="1.6" opacity=".6">${Array.from({length:17},(_,i)=>`<path d="M${40+i*10} 70 V188"/>`).join('')}</g>
+  <path d="M60 96 h36 v30 h-36Z" fill="#2a3a7a" stroke="#7a5228" stroke-width="3"/><path d="M78 96 v30 M60 111 h36" stroke="#7a5228" stroke-width="2.4"/>
+  <path d="${krpSternD(70,104,4)}" fill="#ffe27a"/>
+  <path d="M30 192 V70 M210 192 V70" stroke="#7a4a1e" stroke-width="9" stroke-linecap="round"/>
+  <path d="M6 74 L120 12 L234 74 L218 82 L120 30 L22 82Z" fill="#9a6232" stroke="#5a3414" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#6a3e1a" stroke-width="2" opacity=".7"><path d="M40 62 L120 18 M60 62 L120 28 M180 62 L120 28 M200 62 L120 18"/></g>
+  <path d="M150 56 L176 50" stroke="#e8e0d0" stroke-width="5" stroke-linecap="round"/><path d="M146 46 L170 60" stroke="#e8e0d0" stroke-width="5" stroke-linecap="round"/>
+  <g class="kst1"><path d="M34 190 Q60 168 90 182 Q120 166 150 180 Q180 168 206 190Z" fill="#f2cc5a" stroke="#b8902a" stroke-width="2"/>
+   <g stroke="#c89a2a" stroke-width="2" stroke-linecap="round">${[[44,186,56,174],[66,184,60,170],[84,182,96,172],[112,180,104,168],[132,182,142,170],[160,184,154,170],[180,186,192,176],[100,188,114,176],[146,188,134,178]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}"/>`).join('')}</g></g>
+  <g class="kst2" transform="translate(120 170)">${krpKrippeG()}</g>
+  <g class="kst3" transform="translate(120 156)">${krpPuppeG()}</g></svg>`; }
+function krpKrippeG(){ return `<path d="M-30 -2 L-18 24 M30 -2 L18 24 M-18 -2 L-30 24 M18 -2 L30 24" stroke="#6a3e1a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M-36 -14 L36 -14 L28 6 L-28 6Z" fill="#b87a3e" stroke="#5a3414" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#f2cc5a" stroke-width="2.4" stroke-linecap="round"><path d="M-30 -14 L-24 -22 M-14 -14 L-10 -23 M2 -14 L-2 -22 M14 -14 L20 -22 M28 -14 L24 -21"/></g>`; }
+function krpPuppeG(){ return `<path d="M-22 6 Q-24 -6 -12 -8 L18 -8 Q26 -6 24 4 Q22 12 10 12 L-14 12 Q-22 12 -22 6Z" fill="#fff8f0" stroke="#c8b8a8" stroke-width="2.2"/>
+  <path d="M-8 -6 Q4 4 18 -6" fill="none" stroke="#f4b8c8" stroke-width="2"/>
+  <circle cx="-14" cy="-2" r="8.4" fill="#ffe0cc" stroke="#d09a7e" stroke-width="2"/><path d="M-21 -6 Q-14 -14 -7 -6" fill="#fff8f0" stroke="#c8b8a8" stroke-width="2"/>
+  <path d="M-17 -1 q1.4 1.2 2.8 0 M-12 -1 q1.4 1.2 2.8 0" fill="none" stroke="#2a1a2e" stroke-width="1.3" stroke-linecap="round"/><circle cx="-14" cy="3" r="1.2" fill="#e0909a"/>`; }
+function krpKrippeSVG(){ return `<svg viewBox="-40 -30 80 58" style="overflow:visible">${krpKrippeG()}</svg>`; }
+function krpPuppeSVG(){ return `<svg viewBox="-26 -18 52 34" style="overflow:visible">${krpPuppeG()}</svg>`; }
+/* the costume box (viewBox 120×90): blue cloth, white wool and a golden star tip peeking out */
+function krpKisteSVG(){ return `<svg viewBox="0 0 120 90" style="overflow:visible">
+  <path d="M26 30 Q34 4 52 18 Q56 30 46 34Z" fill="#5a9ae8" stroke="#2a5aa8" stroke-width="2"/>
+  <g fill="#fbfbf4" stroke="#c4c2b6" stroke-width="1.8"><circle cx="64" cy="26" r="8"/><circle cx="74" cy="22" r="8"/><circle cx="82" cy="28" r="7"/></g>
+  <path d="M88 32 L94 6 Q102 0 104 10" fill="none" stroke="#a8743a" stroke-width="4" stroke-linecap="round"/>
+  <path d="${krpSternD(36,24,9)}" fill="#ffd23a" stroke="#c8901a" stroke-width="1.6"/>
+  <path d="M8 30 H112 L106 86 H14Z" fill="#d8a868" stroke="#8a5a2e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 30 L-2 18 L36 16 L44 30 M112 30 L122 18 L84 16 L76 30" fill="#e8bc7c" stroke="#8a5a2e" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M20 50 H100" stroke="#b07e44" stroke-width="2" opacity=".6"/><text x="60" y="74" text-anchor="middle" font-size="14" font-family="Georgia,serif" fill="#8a5a2e" font-weight="bold">★ ★ ★</text></svg>`; }
+/* the painted backdrop: a starry night over little hills and houses (viewBox 300×200) */
+function krpKulisseSVG(){ let st=''; [[30,30,6],[70,18,4],[110,40,5],[160,22,7],[210,36,4],[250,20,6],[280,46,4],[140,60,3.4],[50,64,3.4],[230,64,3.4]].forEach(([x,y,r])=>{ st+=`<path d="${krpSternD(x,y,r)}" fill="#ffe98a"/>`; });
+  return `<svg viewBox="0 0 300 200" style="overflow:visible"><rect x="4" y="4" width="292" height="192" rx="6" fill="#23306a" stroke="#c89a5a" stroke-width="8"/>
+  ${st}<circle cx="252" cy="64" r="14" fill="#fff6c8"/><circle cx="258" cy="60" r="12" fill="#23306a"/>
+  <path d="M8 160 Q60 120 120 150 Q180 118 240 146 Q270 136 292 150 V192 H8Z" fill="#3a5a4a"/>
+  ${[[60,140],[84,146],[200,132],[224,140]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect x="-10" y="-14" width="20" height="18" fill="#e8d0a0"/><path d="M-13 -13 L0 -24 L13 -13Z" fill="#b8643a"/><rect x="-3" y="-8" width="6" height="6" fill="#ffd84a"/></g>`).join('')}
+  <path d="M8 160 Q60 120 120 150 Q180 118 240 146 Q270 136 292 150" fill="none" stroke="#2a4a3a" stroke-width="3"/></svg>`; }
+/* a red velvet curtain with a golden tie (viewBox 120×400) */
+function krpVorhangSVG(){ let f=''; for(let i=0;i<5;i++){ const x=10+i*22; f+=`<path d="M${x} 0 Q${x+6} 200 ${x+18-i*3} 270 Q${x+10} 330 ${x+16} 400" fill="none" stroke="#8a1424" stroke-width="5" opacity=".55"/>`; }
+  return `<svg viewBox="0 0 80 400" style="overflow:visible"><g transform="scale(.667 1)"><path d="M0 0 H120 Q96 160 104 250 Q60 300 74 400 H0Z" fill="#c8243a" stroke="#7a0e1e" stroke-width="3"/>${f}
+  <path d="M0 0 H120 V22 H0Z" fill="#a81a2e"/><path d="M0 22 Q30 34 60 22 Q90 34 120 22" fill="#d8b84a" stroke="#9a7a1a" stroke-width="2"/>
+  <path d="M62 236 Q88 246 106 250" stroke="#e8c050" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="252" r="7" fill="#f0c84a" stroke="#9a7a1a" stroke-width="2"/><path d="M104 258 L100 276 M104 258 L108 276" stroke="#f0c84a" stroke-width="3"/></svg>`; }
+
+Object.assign(SVGP,{KRPSTERN:[krpSternSVG,.55],KRPSTALL:[krpStallSVG,1.2],KRPKRIPPE:[krpKrippeSVG,1.38],KRPPUPPE:[krpPuppeSVG,1.53],KRPKISTE:[krpKisteSVG,1.33],
+  KRPKULISSE:[krpKulisseSVG,1.5],KRPVORHANG:[krpVorhangSVG,.2]});
+Object.assign(TSYL,{SCHAF:TSYL.SCHAF||'SCHAF',KRIPPE:TSYL.KRIPPE||'KRIP-PE',STERN:TSYL.STERN||'STERN',LICHT:TSYL.LICHT||'LICHT',WEG:TSYL.WEG||'WEG',WOLLE:TSYL.WOLLE||'WOL-LE',LIED:TSYL.LIED||'LIED'});
+
+/* ---------- the sets: the Kita group room (rehearsal) and the same room as a stage (the play) ---------- */
+Object.assign(SETS2,{
+  krpraum:{clean:1, sky:'#fff2cc', mtroom:'raum'},
+  krpbuehne:{clean:1, sky:'#fff2cc', mtroom:'raum'}
+});
+/* ---------- helpers ---------- */
+/* costumes over the children (TST.kost: who has one on), straw on Josef's head (TST.nst) */
+function krpKost(){ const C={mila:krpMariaSVG,niklas:krpJosefSVG,peppio:krpSchafSVG}; (TST.kost||[]).forEach(id=>krpAnziehen(id,C[id])); }
+function krpAnziehen(id,fn){ const E=TB&&TB.els[id]; if(!E||E.querySelector('.krpk')) return; fn=fn||{mila:krpMariaSVG,niklas:krpJosefSVG,peppio:krpSchafSVG}[id];
+  const K=el('div','tp2 kid krpk krpk-'+id,fn()); K.style.cssText='left:50%;top:50%;width:100%'; E.querySelector(':scope>.bb').appendChild(K); if(id==='niklas'&&TST.nst) E.classList.add('krpstr'); return K; }
+/* the stable shows what is in it already (TST.ks: list of 1 straw, 2 crib, 3 doll) */
+function krpStall(){ const S=TB&&TB.els.stall; if(!S) return; [1,2,3].forEach(k=>S.classList.toggle('k'+k,(TST.ks||[]).includes(k))); }
+/* the star shines (0..1) */
+function krpGlow(p){ const S=TB&&TB.els.krst; if(S) S.style.setProperty('--gl',p.toFixed(2)); }
+/* the light in the room goes out: a dark veil behind the figures, a soft spotlight on the stage */
+function krpDunkel(on,now){ let D=TB&&TB.els.dunkel; if(!TB) return; if(!D){ D=el('div','krpdim'); const R=TB.els.room; TB.act.insertBefore(D,R?R.nextSibling:TB.act.firstChild); TB.els.dunkel=D; }
+  if(now) D.style.transition='none'; D.classList.toggle('an',!!on); TST.dim=on?1:0; }
+/* Peppio, the sheep, sneezes: "Mäh-tschi!" – the hood shakes, sparkles of wool fly */
+function krpNiest(big){ const P=TB&&TB.els.peppio; if(!P) return; const [x,y]=relEl(P,[.5,.3]), u=vu(); mood('peppio','oh'); krpTschi(x);
+  bLater(()=>bubble('mäh…',x-u*4,y-u*8,3,'#f4f4ec'),60); bLater(()=>bubble('mäh…',x+u*4,y-u*9,3.2,'#f4f4ec'),500);
+  bLater(()=>{ sqs(P); P.classList.remove('krpnies'); void P.offsetWidth; P.classList.add('krpnies'); bubble('Mäh-tschi!',x,y-u*12,big?5:4.2,'#fff');
+    for(let i=0;i<(big?14:8);i++) fxAdd({k:'spark',x,y:y+u*2,vx:(Math.random()-.5)*36*u,vy:-(4+Math.random()*16)*u,life:1.1,s:1.8,c:'rgba(255,255,250,.95)'}); },1100); }
+/* everybody laughs / claps */
+function krpLachen(ids){ (ids||['peppio','mila','niklas']).forEach((id,i)=>bLater(()=>{ if(!TB.els[id]) return; mood(id,'happy'); mtmHops(id,6); },i*140)); }
+function krpApplaus(){ krpKlatschen(innerWidth*.8,22); ['mama','papa'].forEach(id=>{ if(TB.els[id]){ famArm(id,'up'); mood(id,'laugh'); bLater(()=>famArm(id,'dn'),1600); } }); if(TB.els.janneke) mood('janneke','laugh'); }
+/* a figure walks to x,y (world %) */
+function krpHin(id,x,y,ms,cb){ const E=TB&&TB.els[id]; if(!E) return; krpSchritt(ctr(E)[0],Math.round((ms||1200)/300)); mtmFlug(E,x,y,ms||1200,2,0,cb); }
+
+/* ---------- the tale ---------- */
+const KRP2={id:'krippenspiel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das Krippenspiel', vtitle:'Ehfje und das Krippenspiel', icon:'⭐', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#1e2a66 0%,#3a3a8a 38%,#c8243a 70%,#ffd27a 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  MTM2.cast.call(this,sc);
+  krpKost(); krpStall(); krpGlow(TST.gl||0);
+  if(TB.els.vr) TB.els.vr.classList.add('krprechts');
+  if(TST.dim) krpDunkel(1,1);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='krst'){ sqs(b); glitterBurst(x,y,10,10); chimeAt([1318,1760],x); return true; }
+  if(id==='stall'||id==='kulisse'){ sqs(b); glitterBurst(x,y,8,8); chimeAt([784,988],x); return true; }
+  if(id==='kiste'){ sqs(b); krpRaschel(x); return true; }
+  if(id==='vl'||id==='vr'){ sqs(b); krpRaschel(x); return true; }
+  if(id==='peppio'&&(TST.kost||[]).includes('peppio')){ sqs(b); mtmHops(id,8); bubble('mäh!',x,y-u*12,3.4,'#f4f4ec'); krpMaeh(x); return true; }
+  if(['peppio','niklas','mila','lotte'].includes(id)) return MTM2.react(id,b,x,y);
+  if(id==='janneke'){ sqs(b); bubble(rnd(['Fefe!','gugu!','hihi!']),x,y-u*5,3.2,'#ffe0ea'); famGiggle(x,3); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the group room: Lotte brings a big box – tomorrow the parents come to see the Krippenspiel! Tap the children (tapall): Mila is
+    Maria (blue veil), Niklas is Josef (headcloth and staff), Peppio is the sheep (woolly hood). "Und ich?" – Ehfje is the star that shows
+    the way. Running gag 1: the wool tickles Peppio's nose – "Mäh-tschi!" */
+ {set:'krpraum', dark:0, u:[24,60,8], ef:[12,66,25,'st'], lotte:[86,61,25],
+  kids:[['peppio',38,72,23],['mila',52,70,23],['niklas',66,72,23]],
+  p:[['kiste','KRPKISTE',75,87,13,'krpki']],
+  st:{efm:'happy',efa:'dn',lom:'happy',loa:'dn',peppioM:'happy',milaM:'happy',niklasM:'smile',kost:[],ks:[],nst:0,gl:0,dim:0,halt:0},
+  enter(){ onPh('ganz aufgeregt',()=>{ krpLachen(); chime([659,784,988]); });
+    onPh('große Kiste',()=>{ const K=TB.els.kiste; sqs(K); krpRaschel(ctr(K)[0]); glitterBurst(...relEl(K,[.4,.2]),10,10); famArm('lotte','up'); bLater(()=>famArm('lotte','dn'),900); });
+    talk('lotte','Morgen kommen','In der Kiste'); onPh('Morgen kommen',()=>{ mood('lotte','laugh'); });
+    onPh('das Krippenspiel',()=>{ mood('hexe','laugh'); efArm('up'); ['peppio','mila','niklas'].forEach(id=>{ mood(id,'oh'); mtmArm(id,'up'); }); chime([784,988,1175,1568]);
+      bLater(()=>{ efArm('dn'); ['peppio','mila','niklas'].forEach(id=>{ mtmArm(id,'dn'); mood(id,'happy'); }); },1200); });
+    onPh('Kostüme',()=>{ const K=TB.els.kiste; sqs(K); glitterBurst(...relEl(K,[.5,.15]),12,12); }); onPh('Tipp',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'tapall',ids:['mila','niklas','peppio'],w:'SCHAF'},
+  x:[['w1','Mila ist Maria!'],['w2','Niklas ist Josef!'],['w3','Peppio ist das Schaf!']],
+  h:'Tipp die Kinder an, dann bekommen sie ihre Kostüme!',
+  s:'In der Kita waren heute alle ganz aufgeregt. Lotte stellte eine große Kiste auf den Teppich. Morgen kommen eure Mamas und Papas, sagte Lotte. Dann spielen wir für sie das Krippenspiel! In der Kiste sind die Kostüme. Tipp die Kinder an!',
+  item(id,b){ const k=['mila','niklas','peppio'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1))); const K=TB.els.kiste;
+    TST.kost=[...(TST.kost||[]),id]; const C=krpAnziehen(id); if(C){ C.style.opacity=0; C.style.transition='opacity .5s'; requestAnimationFrame(()=>C.style.opacity=1); }
+    const [x,y]=relEl(b,[.5,.25]); glitterBurst(x,y,16,14); if(K){ sqs(K); krpRaschel(ctr(K)[0]); } mood(id,'proud'); mtmHops(id,8); bLater(()=>mood(id,'happy'),1600);
+    if(id==='peppio') bLater(()=>{ krpMaeh(x); bubble('mäh!',x,y-vu()*8,3.4,'#f4f4ec'); },700); },
+  done(){ mood('lotte','happy'); mood('hexe','oh'); },
+  d:[()=>{ talk('hexe','Und ich','fragte Ehfje','d1'); onPh('Und ich',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1');
+       onPh('goldenen Stern',()=>{ const K=TB.els.kiste, L=TB.els.lotte; famArm('lotte','up'); const S=el('div','tp2 krpst0',krpSternSVG()); const [px,py]=wpos(...relEl(K,[.4,.2]));
+         S.style.cssText=`left:${px}%;top:${py}%;height:4vh;width:2.2vh;opacity:0`; S.style.setProperty('--gl','.8'); TB.act.appendChild(S); TB.els.st0=S;
+         const [lx,ly]=wpos(...relEl(L,[.74,.08])); S.style.transition='opacity .3s'; requestAnimationFrame(()=>S.style.opacity=1); mtmFlug(S,lx,ly,900,10,360,()=>{ S.style.transition='height .5s,width .5s'; S.style.height='14vh'; S.style.width='7.7vh'; glitterBurst(...ctr(S),20,16); chime([988,1318,1568,2093]); }); },'d1');
+       talk('lotte','Du bist unser Stern','Ehfje strahlte','d1'); onPh('Du bist unser Stern',()=>{ mood('lotte','laugh'); },'d1');
+       onPh('den Weg zum Stall',()=>{ const S=TB.els.st0, [x,y]=wpos(...relEl(TB.els.hexe,[.86,.3])); if(S) mtmFlug(S,x,y,1100,14,-360,()=>{ glitterBurst(...ctr(S),16,14); efArm('up'); }); famArm('lotte','dn'); },'d1');
+       onPh('Ehfje strahlte',()=>{ mood('hexe','laugh'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.05]),3); },'d1'); },
+     'Und ich? fragte Ehfje. Da holte Lotte einen großen goldenen Stern aus der Kiste. Du bist unser Stern, Ehfje! Du zeigst Maria und Josef den Weg zum Stall. Ehfje strahlte.',
+     ()=>{ onPh('Schafsmütze',()=>{ const P=TB.els.peppio; sqs(P); mood('peppio','proud'); efArm('dn'); },'d2');
+       onPh('kitzelte an seiner Nase',()=>{ mood('peppio','oh'); },'d2');
+       onPh('Mäh-tschi',()=>{ krpNiest(); },'d2');
+       onPh('Alle lachten',()=>{ krpLachen(['mila','niklas']); mood('hexe','laugh'); mood('lotte','laugh'); },'d2');
+       talk('niklas','Ein Schaf, das niest','rief Niklas','d2'); onPh('Ein Schaf, das niest',()=>{ mood('niklas','happy'); mtmArm('niklas','up'); bLater(()=>{ mtmArm('niklas','dn'); mood('peppio','happy'); },1200); },'d2'); },
+     'Peppio setzte sich die Schafsmütze auf. Aber die Wolle kitzelte an seiner Nase. Mäh … mäh … Mäh-tschi! Alle lachten. Ein Schaf, das niest! rief Niklas.', 700]},
+
+ /* 2 – the stable: Niklas made it from a big cardboard box. Drag the straw, the crib and the doll in (drag). Mila lays the doll in the
+    crib: "Das ist das Jesuskind." Running gag 2: the sheep crawls into the straw – "Mäh-tschi!" – straw lands on Josef's head. */
+ {set:'krpraum', dark:0, u:[90,58,8], ef:[10,66,25,'st'],
+  kids:[['mila',78,73,22],['niklas',91,73,22],['peppio',30,72,22]],
+  p:[['stall','KRPSTALL',58,62,34,'krpsl'],['k1','🌾',22,90,7,'tp2 krpit'],['k2','KRPKRIPPE',36,90,7,'tp2 krpit'],['k3','KRPPUPPE',48,91,5.4,'tp2 krpit']],
+  st:{efm:'happy',efa:'dn',peppioM:'happy',milaM:'happy',niklasM:'happy',kost:['mila','niklas','peppio'],ks:[],nst:0,gl:0},
+  enter(){ onPh('den Stall',()=>{ const S=TB.els.stall; sqs(S); glitterBurst(...relEl(S,[.5,.3]),14,14); chime([659,784,988]); });
+    onPh('großen Karton',()=>{ mood('niklas','proud'); mtmHops('niklas',8); });
+    onPh('Was fehlt noch',()=>{ mood('hexe','oh'); }); onPh('Stroh',()=>{ wiggle(TB.els.k1); krpRaschel(ctr(TB.els.k1)[0]); });
+    onPh('die Krippe',()=>{ wiggle(TB.els.k2); }); onPh('die Puppe',()=>{ wiggle(TB.els.k3); mood('mila','happy'); }); onPh('Zieh',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'drag',ids:['k1','k2','k3'],to:'stall',w:'KRIPPE'},
+  h:'Zieh das Stroh, die Krippe und die Puppe in den Stall!',
+  s:'Dann bauten alle zusammen den Stall. Niklas hatte ihn aus einem großen Karton gemacht. Was fehlt noch? Stroh, die Krippe und die Puppe. Zieh die Sachen in den Stall!',
+  item(id,b){ const k=+id.slice(1); bLater(()=>{ b.style.transition='opacity .3s,scale .3s'; b.style.opacity=0; b.style.scale=.5; TST.ks=[...(TST.ks||[]),k]; krpStall();
+      const S=TB.els.stall, [x,y]=relEl(S,[.5,[.88,.82,.76][k-1]]); glitterBurst(x,y,12,12); if(k===1) krpRaschel(x); else chimeAt([784+k*120],x); },420);
+    mood('hexe',k===2?'laugh':'happy'); if(k===3) bLater(()=>{ mood('mila','proud'); mtmHops('mila',6); },600); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('ganz vorsichtig',()=>{ mood('mila','smile'); const S=TB.els.stall; glitterBurst(...relEl(S,[.5,.76]),10,10); },'d1');
+       talk('mila','Das ist das Jesuskind','flüsterte sie','d1'); onPh('Das ist das Jesuskind',()=>{ hearts(...relEl(TB.els.stall,[.5,.7]),3); chime([784,988,1175]); },'d1');
+       onPh('Ehfje nickte',()=>{ mood('hexe','smile'); efArm('hug'); },'d1'); },
+     'Mila legte die Puppe ganz vorsichtig in die Krippe. Das ist das Jesuskind, flüsterte sie. Ehfje nickte.',
+     ()=>{ onPh('kroch ins Stroh',()=>{ efArm('dn'); const S=TB.els.stall; const [x,y]=wpos(...relEl(S,[.3,.86])); krpHin('peppio',x,y-6,1400,()=>{ sqs(TB.els.peppio); krpRaschel(innerWidth*.5); }); },'d2');
+       onPh('Mäh-tschi',()=>{ krpNiest(); },'d2');
+       onPh('flog durch die Luft',()=>{ const P=TB.els.peppio, N=TB.els.niklas, [x0,y0]=relEl(P,[.5,.4]), [x1,y1]=relEl(N,[.5,.12]), u=vu();
+         for(let i=0;i<18;i++){ const S=el('div','krphalm'); S.style.cssText=`left:${x0}px;top:${y0}px;rotate:${Math.random()*180}deg`; $('fx').appendChild(S);
+           try{ S.animate([{translate:'0 0'},{translate:`${(x1-x0)/2+(Math.random()-.5)*u*20}px ${-u*24}px`},{translate:`${x1-x0+(Math.random()-.5)*u*6}px ${y1-y0+(Math.random()-.5)*u*3}px`}],{duration:1100,easing:'ease-out',fill:'forwards'}).onfinish=()=>S.remove(); }catch(e){ S.remove(); } }
+         krpRaschel(x0); },'d2');
+       onPh('mitten auf Josefs Kopf',()=>{ TST.nst=1; const N=TB.els.niklas; N.classList.add('krpstr'); sqs(N); mood('niklas','oh'); },'d2');
+       onPh('einen Strohhut',()=>{ mood('niklas','happy'); krpLachen(['mila','peppio']); mood('hexe','laugh'); },'d2'); },
+     'Peppio, das Schaf, kroch ins Stroh. Das kitzelte! Mäh … mäh … Mäh-tschi! Das Stroh flog durch die Luft und landete mitten auf Josefs Kopf. Jetzt hatte Josef einen Strohhut! Alle kicherten.', 700]},
+
+ /* 3 – the rehearsal: Ehfje should call "Kommt mit, ich zeige euch den Weg!" – but everybody looks at her, her knees wobble, she only
+    whispers. Lotte: when you are excited, look at your star – trace round the star (trace, pearl): it shines. Her spell: "Kribbel,
+    krabbel, Sternenlicht, mit dir wackeln die Knie nicht!" – then she calls out loud. Lotte: everybody has stage fright sometimes. */
+ {set:'krpraum', dark:0, u:[34,58,8], ef:[44,68,27,'st'], lotte:[88,61,25],
+  kids:[['peppio',8,74,21],['mila',17,72,21],['niklas',26,73,21]],
+  p:[['krst','KRPSTERN',60,60,40,'krpsn']],
+  st:{efm:'worry',efa:'dn',lom:'smile',loa:'dn',peppioM:'smile',milaM:'smile',niklasM:'smile',kost:['mila','niklas','peppio'],nst:0,gl:0},
+  enter(){ this.a.path=[]; for(let i=0;i<=30;i++) this.a.path.push(eikAt(TB.els.krst,...krpSternPt(i/30)));
+    onPh('Dann probten sie',()=>{ mood('lotte','happy'); famArm('lotte','up'); bLater(()=>famArm('lotte','dn'),900); });
+    onPh('Kommt mit, ich zeige',()=>{ efArm('fwd'); mood('hexe','happy'); });
+    onPh('schauten alle sie an',()=>{ ['peppio','mila','niklas'].forEach(id=>mood(id,'oh')); mood('hexe','oh'); efArm('dn'); });
+    onPh('ganz wackelig',()=>{ const E=TB.els.hexe; E.classList.add('krpwackel'); mood('hexe','worry'); });
+    onPh('ganz leise',()=>{ const [x,y]=relEl(TB.els.hexe,[.6,.05]); bubble('kommt mit …',x,y,2.4,'#fff'); });
+    onPh('kniete sich',()=>{ zhsHin('lotte',78,63,1400); mood('lotte','smile'); });
+    talk('lotte','Weißt du was','Fahr'); onPh('schau auf deinen Stern',()=>{ famArm('lotte','up'); const S=TB.els.krst; sqs(S); krpGlow(.3); glitterBurst(...relEl(S,[.5,.27]),10,10); chime([988,1318]); });
+    onPh('Fahr',()=>{ famArm('lotte','dn'); mood('hexe','oh'); }); },
+  ready(){ efReady(); const E=TB.els.hexe; E.classList.add('krpwackel'); mood('hexe','worry'); krpGlow(.3); if(TB.els.lotte){ TB.els.lotte.style.left='78%'; TB.els.lotte.style.top='63%'; } },
+  a:{t:'trace',path:[[50,50],[52,52]],pearl:1,w:'STERN'},
+  h:'Fahr mit dem Finger um den Stern herum!',
+  s:'Dann probten sie. Ehfje sollte rufen: Kommt mit, ich zeige euch den Weg! Aber da schauten alle sie an. Ehfjes Knie wurden ganz wackelig. Und sie flüsterte nur ganz leise. Lotte kniete sich zu ihr. Weißt du was? Wenn du aufgeregt bist, schau auf deinen Stern. Fahr mit dem Finger um den Stern herum!',
+  done(){ TST.gl=1; krpGlow(1); bLater(()=>{ if(TB.rbw){ TB.rbw.style.transition='opacity .6s'; TB.rbw.style.opacity=0; } },300); const S=TB.els.krst; glitterBurst(...relEl(S,[.5,.27]),22,18); chime([988,1318,1568,2093]); mood('hexe','oh'); },
+  d:[()=>{ onPh('ganz warm und golden',()=>{ const S=TB.els.krst; sqs(S); mood('hexe','smile'); },'d1');
+       talk('hexe','Kribbel','Und Ehfjes','d1'); onPh('Kribbel',()=>{ efArm('up'); efSpell(16); mood('hexe','happy'); },'d1');
+       onPh('Knie nicht',()=>{ const E=TB.els.hexe; E.classList.remove('krpwackel'); efArm('dn'); glitterBurst(...relEl(E,[.5,.8]),12,12); chime([784,988,1175]); },'d1');
+       onPh('stillhalten',()=>{ mood('hexe','laugh'); uniHop(); },'d1'); },
+     'Da leuchtete der Stern, ganz warm und golden. Ehfje zauberte leise: Kribbel, krabbel, Sternenlicht, mit dir wackeln die Knie nicht! Und Ehfjes Knie konnten wieder stillhalten.',
+     ()=>{ talk('hexe','Kommt mit','Alle klatschten','d2'); onPh('ganz laut',()=>{ efArm('fwd'); mood('hexe','laugh'); },'d2');
+       onPh('Kommt mit',()=>{ const [x,y]=relEl(TB.els.hexe,[.6,0]); bubble('Kommt mit!',x,y,4.4,'#fff6c8'); },'d2');
+       onPh('Alle klatschten',()=>{ mtmKlatschen(innerWidth*.5,6); ['peppio','mila','niklas'].forEach(mtmKlatschAnim); krpLachen(); efArm('dn'); },'d2');
+       talk('lotte','Siehst du','Sogar ich','d2'); onPh('Siehst du',()=>{ mood('lotte','laugh'); famArm('lotte','up'); },'d2');
+       onPh('Sogar ich',()=>{ famArm('lotte','dn'); mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.05]),3); },'d2'); },
+     'Und dann rief Ehfje ganz laut: Kommt mit, ich zeige euch den Weg! Alle klatschten. Siehst du? sagte Lotte. Lampenfieber hat jeder mal. Sogar ich.', 700]},
+
+ /* 4 – the next day: the room full of chairs, Mama and Papa in the first row, Janneke on Papa's arm shouts "Fefe! Fefe!". Wobbly knees
+    again – hold the finger on the star (hold) till it shines; the spell works. Lotte switches the light off: only the star shines. */
+ {set:'krpbuehne', dark:0, u:[60,88,7], ef:[13,70,24,'st'], mama:[80,79,24], papa:[93,77,27], jn:'papa',
+  p:[['kulisse','KRPKULISSE',36,40,46,'krpku'],['stall','KRPSTALL',45,66,30,'krpsl'],['vl','KRPVORHANG',3,50,100,'krpvh'],['vr','KRPVORHANG',71,50,100,'krpvh'],
+     ['krst','KRPSTERN',21,57,15,'krpsn']],
+  front:['stall','vl','vr','mama','papa'],
+  st:{efm:'worry',efa:'dn',mam:'happy',maa:'dn',pam:'happy',paa:'carry',jam:'happy',milaM:'smile',niklasM:'smile',kost:['mila','niklas','peppio'],ks:[1,2,3],nst:0,gl:.3,dim:0},
+  enter(){ onPh('voller Stühle',()=>{ krpSchritt(innerWidth*.8,6); });
+    onPh('in der ersten Reihe',()=>{ mood('mama','laugh'); famArm('mama','up'); mood('papa','laugh'); bLater(()=>famArm('mama','dn'),1100); });
+    onPh('auf Papas Arm',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); });
+    onPh('Fefe',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,0]); mood('janneke','laugh'); bubble('Fefe!',x,y-vu()*2,4,'#ffe0ea'); famGiggle(x,3); bLater(()=>bubble('Fefe!',x+vu()*4,y-vu()*6,3.6,'#ffe0ea'),600); mood('hexe','laugh'); });
+    onPh('Alle lachten',()=>{ krpLachen(['mila','niklas']); mood('mama','laugh'); });
+    onPh('wackelige Knie',()=>{ const E=TB.els.hexe; E.classList.add('krpwackel'); mood('hexe','worry'); });
+    onPh('Halt',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); TB.els.hexe.classList.add('krpwackel'); mood('hexe','worry'); efArm('fwd'); },
+  a:{t:'hold',id:'krst',ms:2000,grow:.001,pc:'rgba(255,220,120,.9)',w:'LICHT'},
+  h:'Halt den Finger lange auf den Stern!',
+  s:'Am nächsten Tag war der Gruppenraum voller Stühle. Mama und Papa saßen in der ersten Reihe. Janneke saß auf Papas Arm. Als sie Ehfje sah, rief sie: Fefe! Fefe! Alle lachten. Gleich ging es los. Und Ehfje hatte wieder wackelige Knie. Halt den Finger lange auf den Stern!',
+  done(){ TST.gl=1; krpGlow(1); mood('hexe','oh'); },
+  d:[()=>{ onPh('leuchtete hell',()=>{ const S=TB.els.krst; glitterBurst(...relEl(S,[.5,.27]),16,14); },'d1');
+       talk('hexe','Kribbel','Und Ehfjes','d1'); onPh('Kribbel',()=>{ efArm('up'); efSpell(12); mood('hexe','happy'); },'d1');
+       onPh('Knie nicht',()=>{ TB.els.hexe.classList.remove('krpwackel'); efArm('dn'); chime([784,988,1175]); },'d1');
+       onPh('wackelten nicht mehr',()=>{ mood('hexe','laugh'); uniHop(); },'d1'); },
+     'Der Stern leuchtete hell. Kribbel, krabbel, Sternenlicht, mit dir wackeln die Knie nicht! Und Ehfjes Knie wackelten nicht mehr.',
+     ()=>{ onPh('machte das Licht aus',()=>{ krpKlick(innerWidth*.5); krpDunkel(1); },'d2');
+       onPh('Nur Ehfjes Stern',()=>{ const S=TB.els.krst; sqs(S); glitterBurst(...relEl(S,[.5,.27]),14,12); chime([1318,1760]); },'d2');
+       onPh('ganz still',()=>{ ['mama','papa'].forEach(id=>mood(id,'oh')); mood('janneke','oh'); },'d2'); },
+     'Dann machte Lotte das Licht aus. Nur Ehfjes Stern leuchtete. Und im Raum wurde es ganz still.', 700]},
+
+ /* 5 – the play: Maria and Josef look for a place to sleep – "Kein Platz mehr!" Ehfje: "Kommt mit, ich zeige euch den Weg!" Trace the
+    way to the stable (trace). Maria and Josef follow; Ehfje holds the star high above the stable. Mama wipes away a little tear. */
+ {set:'krpbuehne', dark:0, u:[60,88,7], ef:[24,70,24,'st'], mama:[80,79,24], papa:[93,77,27], jn:'papa',
+  kids:[['mila',5,75,20],['niklas',12,75,20]],
+  p:[['kulisse','KRPKULISSE',36,40,46,'krpku'],['stall','KRPSTALL',45,66,30,'krpsl'],['vl','KRPVORHANG',3,50,100,'krpvh'],['vr','KRPVORHANG',71,50,100,'krpvh'],
+     ['krst','KRPSTERN',31,57,15,'krpsn']],
+  front:['stall','mila','niklas','vl','vr','mama','papa'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'carry',jam:'smile',milaM:'worry',niklasM:'worry',kost:['mila','niklas','peppio'],ks:[1,2],nst:0,gl:1,dim:1},
+  enter(){ onPh('Platz zum Schlafen',()=>{ krpHin('mila',9,75,900); krpHin('niklas',16,75,900); });
+    onPh('Kein Platz mehr',()=>{ const [x,y]=relEl(TB.els.niklas,[.6,0]); bubble('kein Platz!',x,y,3.2,'#fff'); mood('mila','worry'); mood('niklas','worry'); });
+    talk('hexe','Kommt mit','Fahr'); onPh('Kommt mit',()=>{ efArm('up'); mood('hexe','laugh'); const S=TB.els.krst; sqs(S); glitterBurst(...relEl(S,[.5,.27]),12,12); });
+    onPh('Fahr',()=>{ efArm('dn'); mood('mila','oh'); mood('niklas','oh'); }); },
+  ready(){ efReady(); },
+  a:{t:'trace',path:[[32,45],[36,37],[41,34],[45,39],[45,50]],w:'WEG'},
+  h:'Fahr mit dem Finger den Weg zum Stall!',
+  s:'Maria und Josef suchten einen Platz zum Schlafen. Aber überall hieß es: Kein Platz mehr! Da rief Ehfje: Kommt mit, ich zeige euch den Weg! Fahr mit dem Finger den Weg zum Stall!',
+  done(){ mood('hexe','laugh'); mood('mila','happy'); mood('niklas','happy'); },
+  d:[()=>{ onPh('ging mit ihrem Stern voran',()=>{ krpHin('hexe',45,54,1800); const S=TB.els.krst; mtmFlug(S,45,31,1800,8,0,()=>{ glitterBurst(...relEl(S,[.5,.27]),18,16); chime([1318,1568,2093]); }); },'d1');
+       onPh('liefen hinterher',()=>{ krpHin('mila',32,76,1800); krpHin('niklas',57,77,2000); },'d1');
+       onPh('in die Krippe',()=>{ TST.ks=[1,2,3]; krpStall(); const S=TB.els.stall; glitterBurst(...relEl(S,[.5,.76]),14,12); chime([784,988,1175]); mood('mila','smile'); },'d1'); },
+     'Ehfje ging mit ihrem Stern voran. Maria und Josef liefen hinterher, bis zum Stall. Dort legte Maria das Jesuskind in die Krippe.',
+     ()=>{ onPh('über den Stall',()=>{ efArm('up'); const S=TB.els.krst; sqs(S); glitterBurst(...relEl(S,[.5,.27]),16,14); },'d2');
+       onPh('eine kleine Träne',()=>{ mood('mama','oh'); famArm('mama','up'); hearts(...relEl(TB.els.mama,[.5,.1]),2); },'d2');
+       onPh('So schön',()=>{ famArm('mama','dn'); mood('mama','smile'); mood('papa','happy'); },'d2'); },
+     'Ehfje hielt den Stern ganz hoch über den Stall. Mama wischte sich eine kleine Träne weg. So schön war das.', 700]},
+
+ /* 6 – the sheep comes, crawls to the crib, says a soft "Mäh". Silence – and then the wool tickles again: the loudest "Mäh-tschi!" ever
+    (gag 3). Peppio freezes, his face goes red. Stroke the little sheep (streicheln) – Ehfje: "Gesundheit, kleines Schaf! Bei uns im Stall
+    darf man niesen." Everybody laughs warmly, Peppio laughs too; Janneke claps and calls "Mäh-tschi!" */
+ {set:'krpbuehne', dark:0, u:[60,88,7], ef:[45,54,24,'st'], mama:[80,79,24], papa:[93,77,27], jn:'papa',
+  kids:[['mila',32,76,20],['niklas',57,77,20],['peppio',3,83,18]],
+  p:[['kulisse','KRPKULISSE',36,40,46,'krpku'],['stall','KRPSTALL',45,66,30,'krpsl'],['vl','KRPVORHANG',3,50,100,'krpvh'],['vr','KRPVORHANG',71,50,100,'krpvh'],
+     ['krst','KRPSTERN',45,31,15,'krpsn']],
+  front:['stall','mila','niklas','peppio','vl','vr','mama','papa'],
+  st:{efm:'happy',efa:'up',mam:'smile',maa:'dn',pam:'smile',paa:'carry',jam:'smile',milaM:'smile',niklasM:'smile',peppioM:'happy',kost:['mila','niklas','peppio'],ks:[1,2,3],nst:0,gl:1,dim:1},
+  enter(){ onPh('Dann kam das Schaf',()=>{ krpHin('peppio',22,83,2200); TB.els.peppio.classList.add('krpkrabbel'); });
+    onPh('ganz leise',()=>{ const P=TB.els.peppio, [x,y]=relEl(P,[.5,.2]); bubble('mäh',x,y-vu()*6,2.6,'#f4f4ec'); krpMaeh(x); TB.els.peppio.classList.remove('krpkrabbel'); });
+    onPh('ganz still',()=>{ ['mama','papa'].forEach(id=>mood(id,'smile')); });
+    onPh('Mäh-tschi',()=>{ krpNiest(1); });
+    onPh('lauteste Nieser',()=>{ ['mila','niklas'].forEach(id=>mood(id,'oh')); mood('hexe','oh'); efArm('dn'); ['mama','papa'].forEach(id=>mood(id,'oh')); });
+    onPh('ganz rot',()=>{ const P=TB.els.peppio; mood('peppio','worry'); P.classList.add('krprot'); });
+    onPh('was zu tun war',()=>{ mood('hexe','smile'); TB.act.appendChild(TB.els.hexe); efArm('dn'); krpHin('hexe',12,72,1400); }); onPh('Streichel',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); const P=TB.els.peppio; P.style.left='22%'; P.classList.add('krprot'); mood('peppio','worry'); if(TB.els.hexe){ TB.act.appendChild(TB.els.hexe); TB.els.hexe.style.left='12%'; TB.els.hexe.style.top='72%'; } efArm('fwd'); },
+  a:{t:'streicheln',id:'peppio',n:4,w:'WOLLE'},
+  h:'Streichel das kleine Schaf!',
+  s:'Dann kam das Schaf. Peppio krabbelte zur Krippe und sagte ganz leise: Mäh. Es war ganz still. Und da kitzelte die Wolle wieder an seiner Nase. Mäh … mäh … Mäh-tschi! Das war der lauteste Nieser der Welt! Peppio erschrak. Sein Gesicht wurde ganz rot. Aber Ehfje wusste, was zu tun war. Streichel das kleine Schaf!',
+  stroked(k){ if(k>=2){ TB.els.peppio.classList.remove('krprot'); mood('peppio','smile'); } },
+  done(){ mood('peppio','smile'); TB.els.peppio.classList.remove('krprot'); mood('hexe','happy'); },
+  d:[()=>{ talk('hexe','Gesundheit','Da lachten','d1'); onPh('Gesundheit',()=>{ efArm('up'); mood('hexe','laugh'); },'d1');
+       onPh('darf man niesen',()=>{ efArm('dn'); glitterBurst(...relEl(TB.els.peppio,[.5,.2]),12,12); },'d1');
+       onPh('Da lachten alle',()=>{ krpKlatschen(innerWidth*.8,8); mood('mama','laugh'); mood('papa','laugh'); krpLachen(['mila','niklas']); },'d1');
+       onPh('Peppio lachte mit',()=>{ mood('peppio','happy'); mtmHops('peppio',10); hearts(...relEl(TB.els.peppio,[.5,.1]),3); },'d1'); },
+     'Gesundheit, kleines Schaf! sagte Ehfje laut. Bei uns im Stall darf man niesen. Da lachten alle Leute, ganz warm und freundlich. Und Peppio lachte mit.',
+     ()=>{ onPh('klatschte in die Hände',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','laugh'); famGiggle(ctr(J)[0],3); },'d2');
+       onPh('Mäh-tschi',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,0]); bubble('Mäh-tschi!',x,y-vu()*2,3.6,'#ffe0ea'); },'d2');
+       onPh('sogar Maria und Josef',()=>{ krpLachen(['mila','niklas','peppio']); mood('hexe','laugh'); uniHop(); },'d2'); },
+     'Janneke klatschte in die Hände und rief: Mäh-tschi! Mäh-tschi! Da mussten sogar Maria und Josef lachen.', 700]},
+
+ /* 7 – finale: they all sing a Christmas song, Ehfje holds the star high – a bit of star magic: draw circles round the star (stir), golden
+    stars trickle over everyone; the children bow, everybody claps louder than ever. Papa: "Das war das schönste Krippenspiel der Welt!"
+    Peppio: "Und das einzige mit einem niesenden Schaf!" Since then Janneke says to every sheep: Mäh-tschi! */
+ {set:'krpbuehne', dark:0, u:[60,88,7], ef:[45,54,24,'st'], mama:[80,79,24], papa:[93,77,27], jn:'papa',
+  kids:[['mila',32,76,20],['niklas',57,77,20],['peppio',22,83,18]],
+  p:[['kulisse','KRPKULISSE',36,40,46,'krpku'],['stall','KRPSTALL',45,66,30,'krpsl'],['vl','KRPVORHANG',3,50,100,'krpvh'],['vr','KRPVORHANG',71,50,100,'krpvh'],
+     ['krst','KRPSTERN',45,30,17,'krpsn']],
+  front:['stall','mila','niklas','peppio','vl','vr','mama','papa'],
+  st:{efm:'happy',efa:'up',mam:'happy',maa:'dn',pam:'happy',paa:'carry',jam:'happy',milaM:'happy',niklasM:'happy',peppioM:'happy',kost:['mila','niklas','peppio'],ks:[1,2,3],nst:0,gl:1,dim:1},
+  enter(){ onPh('ein Weihnachtslied',()=>{ krpLied(innerWidth*.4); ['mila','niklas','peppio'].forEach(id=>mood(id,'happy')); });
+    onPh('ganz hoch',()=>{ const S=TB.els.krst; sqs(S); glitterBurst(...relEl(S,[.5,.27]),14,12); });
+    onPh('Sternenzauber',()=>{ mood('hexe','laugh'); efSpell(8); }); onPh('Mal',()=>{ efArm('up'); }); },
+  ready(){ efReady(); },
+  a:{t:'stir',id:'krst',turns:1.5,pc:'rgba(255,226,122,.9)',w:'LIED'},
+  h:'Mal mit dem Finger Kreise um den Stern!',
+  s:'Zum Schluss sangen alle zusammen ein Weihnachtslied. Ehfje hielt ihren Stern ganz hoch. Und jetzt noch ein bisschen Sternenzauber! Mal mit dem Finger Kreise um den Stern!',
+  stirring(p){ krpGlow(1+p*.5); },
+  done(){ const S=TB.els.krst, [x,y]=relEl(S,[.5,.27]), u=vu(); fxBurst(x,y,30,['rgba(255,226,122,.95)','rgba(255,255,255,.95)']); chime([1047,1318,1568,2093]);
+    for(let i=0;i<36;i++) bLater(()=>fxAdd({k:'spark',x:Math.random()*innerWidth,y:-u*2,vx:(Math.random()-.5)*4*u,vy:(10+Math.random()*10)*u,life:3.4,s:2,c:rnd(['rgba(255,226,122,.95)','rgba(255,246,190,.95)','rgba(255,255,255,.9)'])}),i*70);
+    mood('hexe','laugh'); ['mama','papa','janneke'].forEach(id=>mood(id,'oh')); },
+  d:[()=>{ onPh('goldene Sternchen',()=>{ krpDunkel(0); glitterBurst(innerWidth*.5,innerHeight*.3,20,30); },'d1');
+       onPh('verbeugten sich',()=>{ ['mila','niklas','peppio','hexe'].forEach(id=>{ const E=TB.els[id]; if(E){ E.classList.remove('krpbow'); void E.offsetWidth; E.classList.add('krpbow'); } }); efArm('dn'); },'d1');
+       onPh('alle klatschten',()=>{ krpApplaus(); krpLachen(['mila','niklas','peppio']); hearts(innerWidth*.85,innerHeight*.55,4); },'d1'); },
+     'Da rieselten goldene Sternchen auf alle Leute. Die Kinder verbeugten sich. Und alle klatschten, so laut wie noch nie.',
+     ()=>{ onPh('ganz fest in den Arm',()=>{ TB.act.appendChild(TB.els.hexe); krpHin('hexe',86,77,1600,()=>{ efArm('hug'); hearts(...relEl(TB.els.hexe,[.6,.1]),4); }); mood('papa','laugh'); },'d2');
+       talk('papa','Das war','Peppio grinste','d2');
+       onPh('Peppio grinste',()=>{ mood('peppio','proud'); mtmHops('peppio',8); },'d2'); talk('peppio','Und das einzige','Seitdem','d2');
+       onPh('niesenden Schaf',()=>{ krpLachen(['mila','niklas']); mood('hexe','laugh'); mood('mama','laugh'); },'d2');
+       onPh('zu jedem Schaf',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,0]); mood('janneke','laugh'); bubble('Mäh-tschi!',x,y-vu()*2,3.8,'#ffe0ea'); famGiggle(x,3); uniHop(); },'d2'); },
+     'Papa nahm Ehfje ganz fest in den Arm. Das war das schönste Krippenspiel der Welt! Peppio grinste. Und das einzige mit einem niesenden Schaf! Und seitdem sagt Janneke zu jedem Schaf: Mäh-tschi!', 1800]}
+ ]};
+/*<KRIPPENSPIEL*/
 
 
 
@@ -28202,7 +28613,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -28217,7 +28628,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -28579,6 +28990,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr bear" data-mood="joy" style="left:66%;top:66%;width:34%"><div class="bb">${bearSVG()}<div class="chr mouse onhat" data-mood="happy"><div class="bb">${mouseSVG()}</div></div></div></div>`+
     `<div class="tp2 glow cake" style="left:46%;top:44%;width:20%">${cakeSVG()}</div>`+
     `<div class="tp2 chr eef ride" data-mood="laugh" data-arm="fwd" style="left:26%;top:56%;width:42%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<MBRART*/
+  if(id==='krippenspiel') return `<div class="krpartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#1e2a66 0%,#3a3a8a 45%,#7a4a8a 70%,#e8b088 100%)"></div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div class="tp2 krpsl k1 k2 k3" style="left:62%;top:58%;width:52%">${krpStallSVG()}</div>`+
+    `<div class="tp2 krpsn" style="left:62%;top:16%;width:12%;--gl:1">${krpSternSVG()}</div>`+
+    `<div class="tp2 chr pepc pepp" data-mood="happy" data-arm="dn" style="left:76%;top:80%;width:28%"><div class="bb">${peppioSVG()}<div class="tp2 kid krpk krpk-peppio" style="left:50%;top:50%;width:100%">${krpSchafSVG()}</div></div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<KRPART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -28887,6 +29304,8 @@ regTale2(LGN2);
 regTale2(WSZ2);
 /* Ehfje und der Mondkuchen-Bär: after the Wunschzettel, so the older lines keep their order in voice/clips.tsv */
 regTale2(MBR2);
+/* Ehfje und das Krippenspiel: after the Mondkuchen-Bär, so the older lines keep their order in voice/clips.tsv */
+regTale2(KRP2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
