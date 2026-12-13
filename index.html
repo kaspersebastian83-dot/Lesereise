@@ -2821,6 +2821,23 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .krphalm{position:absolute;width:2.6vh;height:.5vh;margin:-.25vh 0 0 -1.3vh;background:#f2cc5a;border-radius:.3vh;box-shadow:0 0 .2vh #b8902a;pointer-events:none}
 .tp2.krpit{filter:drop-shadow(0 .4vh .6vh rgba(60,30,10,.3))}
 /*<KRPCSS*/
+/*WPZCSS>*/
+.wpzka svg,.wpzjk svg,.wpzbf svg,.wpzks svg,.wpzbr svg,.wpzto svg,.wpzds svg,.wpzmk svg,.wpzit svg,.wpzgr svg,.wpzkl svg{display:block;width:100%;overflow:visible}
+.wpzka .wpzt1,.wpzka .wpzt2,.wpzka .wpzt3{opacity:0;transition:opacity .6s} .wpzka.t1 .wpzt1,.wpzka.t2 .wpzt2,.wpzka.t3 .wpzt3{opacity:1}
+.wpzjk .wph1,.wpzjk .wph2,.wpzjk .wph3,.wpzjk .wpzhs{opacity:0;transition:opacity .25s} .wpzjk.h1 .wph1,.wpzjk.h2 .wph2,.wpzjk.h3 .wph3,.wpzjk.hs .wpzhs{opacity:1}
+.wpzbf .wpzm1,.wpzbf .wpzm2,.wpzbf .wpzm3,.wpzbf .wpzgl{opacity:0;transition:opacity .4s} .wpzbf.m1 .wpzm1,.wpzbf.m2 .wpzm2,.wpzbf.m3 .wpzm3,.wpzbf.gl .wpzgl{opacity:1}
+.wpzbf.gl{filter:drop-shadow(0 0 1.4vh rgba(255,216,90,.85))}
+.wpzbf .wpzgl path{animation:wpzfunkel 1.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes wpzfunkel{from{opacity:.3;transform:scale(.5)}to{opacity:1;transform:scale(1.2)}}
+.wpzks .wpzhp{opacity:0;transition:opacity .25s} .wpzks.hp .wpzhp{opacity:1}
+.wpzbr .wpzlasche{opacity:0;transition:opacity .3s} .wpzbr.auf .wpzlasche{opacity:1} .wpzbr.auf .wpzzu{opacity:0}
+.tp2.wpzka,.tp2.wpzjk,.tp2.wpzbf,.tp2.wpzit,.tp2.wpzmk,.tp2.wpzbr,.tp2.wpzto{filter:drop-shadow(0 .6vh .8vh rgba(80,50,30,.25))}
+.tp2.wpzmk,.tp2.wpzbr{z-index:2}
+.tp2.wpzds{z-index:3;filter:drop-shadow(0 0 1.2vh rgba(220,180,255,.8))}
+.tp2.wpzks{filter:drop-shadow(0 .6vh .8vh rgba(40,40,60,.25))}
+.tp2.wpzgr{z-index:6;filter:drop-shadow(0 .8vh 1vh rgba(60,30,10,.3))}
+.tp2.kid.wpzkl{z-index:3;filter:none;opacity:.92}
+/*<WPZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -28586,6 +28603,401 @@ const KRP2={id:'krippenspiel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und d
      'Papa nahm Ehfje ganz fest in den Arm. Das war das schönste Krippenspiel der Welt! Peppio grinste. Und das einzige mit einem niesenden Schaf! Und seitdem sagt Janneke zu jedem Schaf: Mäh-tschi!', 1800]}
  ]};
 /*<KRIPPENSPIEL*/
+/*WEIHPOST>*/
+/* ================= Ehfje und die Weihnachtspost: shortly before Christmas the whole family writes Christmas post at the big table.
+   Mama unpacks cards, envelopes and stamps (tapall). Ehfje draws a Christmas tree for Oma and Opa (dots). Janneke is too small to draw –
+   Mama paints her hand green and she stamps a "Janneke-Baum" (pat: 1, 2, 3 hands in a row). Papa puts the cards in the envelopes,
+   Ehfje sticks on the stamps (drag); Papa licks an envelope – "Bäh, Kleber!". With the glitter shaker and Ehfje's spell
+   "Funkel, funkel, Sternenpost, flieg geschwind durch Schnee und Frost!" the letters sparkle (shake). Next morning in the snow the
+   family takes them to the yellow post box (drag), and a few days later the answers come (tapall: Oma and Opa, Peppio and Niklas –
+   with a sneezing sheep, "Mäh-tschi!" – and Lotte).
+   Message: writing post makes the others happy – and you too; what a stamp is for.
+   Running gag: Janneke's green paint hand – "Patsch!" (3 Papa's nose, 4 Boris's back, 6 the yellow post box, 7 Oma asks who made
+   the green tree, and Papa still has a green spot on his nose).
+   All classes and helpers start with "wpz" (checked: unused before). Cast = LWL2.cast (living room, evening, tree) and FAM2.cast in the
+   snowy garden (set wpzschnee = copy of vglgarten). Sounds wpz… only play in this tale (wpzLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* a little five-pointed star path */
+function wpzStern(x,y,r){ let d=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, q=i%2?r*.45:r; d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1); } return d+'Z'; }
+/* a child's hand print at x,y (palm centre), turned by r degrees, size s (1 ≈ 50 units tall); fingers point up at r=0 */
+function wpzHand(x,y,r,s,col,cls){ const c=col||'#3ab84a';
+  return `<g class="${cls||''}" transform="translate(${x} ${y}) rotate(${r||0}) scale(${s||1})"><g fill="${c}" stroke="${c}" stroke-linecap="round" stroke-linejoin="round">
+   <ellipse cx="0" cy="6" rx="12.5" ry="13" stroke="none"/>
+   <path d="M-10 8 L-20 -3 M-6 -3 L-9 -19 M0 -5 L0 -23 M6 -4 L8 -20 M10 1 L15 -12" fill="none" stroke-width="7.4"/></g>
+   <ellipse cx="-3" cy="3" rx="5" ry="4" fill="#fff" opacity=".18"/></g>`; }
+/* ---- Ehfje's card for Oma and Opa (viewBox 200×260): the tree drawn by the dots (sheet units below). Classes on the prop:
+   t1 the tree, t2 balls and star, t3 the writing ---- */
+const WPZTP=[[100,30],[60,100],[80,100],[38,176],[162,176],[120,100],[140,100]];
+function wpzKarteSVG(){ const pts=WPZTP.map(p=>p.join(' ')).join(' L');
+  return `<svg viewBox="0 0 200 260" style="overflow:visible">
+  <path d="M8 8 L192 6 L194 252 L6 254Z" fill="#fffaf0" stroke="#c8a888" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M16 16 L184 14 L186 244 L14 246Z" fill="none" stroke="#e0344a" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round"/>
+  <g class="wpzt1"><path d="M${pts}Z" fill="#3aa84a" stroke="#1e6a2a" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M88 60 Q70 92 64 96 M84 124 Q60 160 50 170" fill="none" stroke="#7ad07a" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+   <rect x="88" y="176" width="24" height="26" rx="3" fill="#a8743a" stroke="#6a4418" stroke-width="3"/></g>
+  <g class="wpzt2"><g stroke-width="2.2">${[[90,80,'#e8344a','#9a1a2a'],[110,112,'#ffd24a','#c8961a'],[78,134,'#4a9aff','#2a5ab8'],[124,152,'#e8344a','#9a1a2a'],[96,160,'#a86af0','#6a34b8'],[66,160,'#ffd24a','#c8961a'],[132,96,'#ff8ac8','#c84a8a']].map(([x,y,f,s])=>`<circle cx="${x}" cy="${y}" r="7" fill="${f}" stroke="${s}"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".8"/>`).join('')}</g>
+   <path d="${wpzStern(100,26,15)}" fill="#ffd83a" stroke="#c8961a" stroke-width="2.6" stroke-linejoin="round"/></g>
+  <g class="wpzt3" fill="none" stroke-linecap="round" stroke-width="3.4">
+   <path d="M34 222 q6 -8 12 0 t12 0 t12 0 t12 0 M98 222 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0" stroke="#3a4a9a"/>
+   <g stroke-width="4"><path d="M70 236 H60 V250 H70 M60 243 H68" stroke="#ff4a5a"/><path d="M86 236 H76 V250 H86 M76 243 H84" stroke="#ff9a3a"/><path d="M102 236 H92 V250 M92 243 H100" stroke="#3aa84a"/><path d="M114 236 V246 Q114 251 109 250" stroke="#4a9aff"/><path d="M132 236 H122 V250 H132 M122 243 H130" stroke="#a86af0"/></g></g>
+  </svg>`; }
+/* ---- Janneke's card (viewBox 200×260): hand prints, fingers down, in three rows = a fir tree. h1 top hand, h2 middle row,
+   h3 bottom row, hs trunk and star (Mama) ---- */
+function wpzJKarteSVG(){ const H=(x,y,k)=>wpzHand(x,y,180,1.25,'#3ab84a','wph'+k);
+  return `<svg viewBox="0 0 200 260" style="overflow:visible">
+  <path d="M8 8 L192 6 L194 252 L6 254Z" fill="#fff6f8" stroke="#c8a8a8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M16 16 L184 14 L186 244 L14 246Z" fill="none" stroke="#3aa84a" stroke-width="4" stroke-dasharray="10 6" stroke-linejoin="round"/>
+  <g class="wpzhs"><rect x="88" y="200" width="24" height="30" rx="3" fill="#a8743a" stroke="#6a4418" stroke-width="3"/>
+   <path d="${wpzStern(100,38,16)}" fill="#ffd83a" stroke="#c8961a" stroke-width="2.6" stroke-linejoin="round"/></g>
+  ${H(100,80,1)}${H(70,132,2)}${H(130,132,2)}${H(44,184,3)}${H(100,184,3)}${H(156,184,3)}
+  </svg>`; }
+/* a jar of green finger paint (viewBox 60×56) */
+function wpzTopfSVG(){ return `<svg viewBox="0 0 60 56" style="overflow:visible">
+  <path d="M8 16 H52 L48 52 Q30 56 12 52Z" fill="#dff4ff" stroke="#6a9ab8" stroke-width="2.4" stroke-linejoin="round" opacity=".92"/>
+  <path d="M10 24 H50 L48 50 Q30 54 12 50Z" fill="#3ab84a"/><path d="M10 24 Q20 20 30 24 T50 24" fill="#5ad86a"/>
+  <rect x="6" y="10" width="48" height="8" rx="3" fill="#ffd24a" stroke="#c8961a" stroke-width="2"/>
+  <path d="M16 32 Q14 42 18 48" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/></svg>`; }
+/* the stack of cards, the stack of envelopes, the sheet of stamps (scene 1) */
+function wpzKartenSVG(){ return `<svg viewBox="0 0 110 80" style="overflow:visible">
+  <g transform="rotate(-10 55 40)"><rect x="14" y="10" width="70" height="56" rx="3" fill="#e8344a" stroke="#9a1a2a" stroke-width="2.4"/><path d="${wpzStern(49,38,14)}" fill="#ffd83a"/></g>
+  <g transform="rotate(6 55 40)"><rect x="26" y="12" width="70" height="56" rx="3" fill="#3aa84a" stroke="#1e6a2a" stroke-width="2.4"/>
+   <path d="M61 22 L48 52 H74Z" fill="#fff" opacity=".9"/><circle cx="61" cy="22" r="3" fill="#ffd83a"/></g>
+  <g transform="rotate(-2 55 40)"><rect x="20" y="18" width="70" height="56" rx="3" fill="#fffaf0" stroke="#c8a888" stroke-width="2.4"/>
+   <circle cx="55" cy="40" r="11" fill="#fff" stroke="#9ab8d8" stroke-width="2"/><circle cx="55" cy="26" r="7" fill="#fff" stroke="#9ab8d8" stroke-width="2"/><path d="M58 26 l5 1" stroke="#ff8a3a" stroke-width="2.4" stroke-linecap="round"/>
+   <path d="M30 64 q5 -5 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#e0344a" stroke-width="2.4" stroke-linecap="round"/></g></svg>`; }
+function wpzUmschlD(x,y,w,h){ return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/><path d="M${x} ${y+2} L${x+w/2} ${y+h*.56} L${x+w} ${y+2}" fill="none"/>`; }
+function wpzUmschlSVG(){ return `<svg viewBox="0 0 110 80" style="overflow:visible"><g stroke-width="2.4" stroke-linejoin="round">
+  <g transform="rotate(-8 55 40)" fill="#ffe6a8" stroke="#c8a050">${wpzUmschlD(14,14,76,50)}</g>
+  <g transform="rotate(5 55 40)" fill="#d8ecff" stroke="#6a9ac8">${wpzUmschlD(22,16,76,50)}</g>
+  <g fill="#fffaf0" stroke="#c8a888">${wpzUmschlD(18,22,76,50)}</g></g></svg>`; }
+/* a stamp picture (k 1 star, 2 tree, 3 heart) in a box at x,y with size s (40 units) */
+function wpzMotiv(k,x,y,s){ const g=`transform="translate(${x} ${y}) scale(${s/40})"`;
+  const bg=['#3a5ac8','#c8344a','#3aa84a'][k-1], pic=k===1?`<path d="${wpzStern(20,22,11)}" fill="#ffd83a"/>`:k===2?`<path d="M20 9 L10 30 H30Z" fill="#7ad07a"/><rect x="18" y="30" width="4" height="5" fill="#a8743a"/>`:`<path d="M20 33 C8 24 9 14 15 14 C18 14 20 17 20 19 C20 17 22 14 25 14 C31 14 32 24 20 33Z" fill="#ff8aa8"/>`;
+  return `<g ${g}><path d="M0 0 H40 V44 H0Z" fill="#fff" stroke="#c8c0b0" stroke-width="1.4" stroke-dasharray="3 2.4"/><rect x="4" y="4" width="32" height="36" fill="${bg}"/>${pic}</g>`; }
+function wpzBogenSVG(){ return `<svg viewBox="0 0 100 70" style="overflow:visible"><rect x="4" y="4" width="92" height="62" rx="2" fill="#fff" stroke="#c8c0b0" stroke-width="2"/>
+  ${wpzMotiv(1,10,10,24)}${wpzMotiv(2,38,10,24)}${wpzMotiv(3,66,10,24)}<path d="M10 52 H90" stroke="#d8d0c0" stroke-width="2" stroke-dasharray="3 3"/></svg>`; }
+/* one stamp to drag (viewBox 40×44) */
+const wpzMarkeSVG=k=>()=>`<svg viewBox="0 0 40 44" style="overflow:visible">${wpzMotiv(k,0,0,40)}</svg>`;
+/* the three envelopes (viewBox 260×190), fanned out, with the names. m1–m3 their stamps, gl glitter, zu closed (the flap down) */
+const WPZNAMEN=['Oma + Opa','Peppio + Niklas','Lotte'];
+function wpzBriefeSVG(){ const E=(k,x,y,r,f,s)=>`<g transform="rotate(${r} ${x+60} ${y+38})"><g fill="${f}" stroke="${s}" stroke-width="2.6" stroke-linejoin="round">${wpzUmschlD(x,y,120,76)}</g>
+   <text x="${x+16}" y="${y+60}" font-family="Comic Sans MS,Chalkboard SE,Marker Felt,cursive" font-size="${k===2?11:14}" font-weight="700" fill="#2a3a8a">${WPZNAMEN[k-1]}</text>
+   <rect x="${x+90}" y="${y+6}" width="24" height="26" fill="none" stroke="#b8a888" stroke-width="1.6" stroke-dasharray="3 3"/>
+   <g class="wpzm${k}">${wpzMotiv(k,x+90,y+6,24)}</g>
+   <g class="wpzgl" fill="#ffd83a">${[[18,20],[44,12],[70,24],[30,40],[100,46],[84,64],[56,66],[12,62]].map(([a,b],i)=>`<path d="${wpzStern(x+a,y+b,3.4)}" style="animation-delay:${(-i*.31-k*.17).toFixed(2)}s"/>`).join('')}</g></g>`;
+  return `<svg viewBox="0 0 260 190" style="overflow:visible">${E(1,10,26,-9,'#ffe6a8','#c8a050')}${E(3,130,30,8,'#d8ecff','#6a9ac8')}${E(2,70,96,-2,'#fffaf0','#c8a888')}</svg>`; }
+/* the glitter shaker (viewBox 50×100), holes at the bottom */
+function wpzDoseSVG(){ return `<svg viewBox="0 0 50 100" style="overflow:visible">
+  <rect x="8" y="8" width="34" height="72" rx="8" fill="#a86af0" stroke="#6a34b8" stroke-width="2.6"/>
+  <rect x="12" y="14" width="8" height="58" rx="4" fill="#fff" opacity=".25"/>
+  ${[[26,26],[32,44],[22,52],[34,64],[24,36]].map(([x,y])=>`<path d="${wpzStern(x,y,4.6)}" fill="#ffd83a"/>`).join('')}
+  <rect x="6" y="78" width="38" height="14" rx="4" fill="#ffd24a" stroke="#c8961a" stroke-width="2.4"/>
+  <g fill="#8a6a1a">${[14,22,30,38].map(x=>`<circle cx="${x-2}" cy="88" r="1.6"/>`).join('')}</g></svg>`; }
+/* the yellow post box on its post (viewBox 120×220). hp: Janneke's green hand print on it */
+function wpzKastenSVG(){ return `<svg viewBox="0 0 120 220" style="overflow:visible">
+  <rect x="52" y="120" width="16" height="96" rx="3" fill="#8a929a" stroke="#4a525a" stroke-width="2.4"/>
+  <ellipse cx="60" cy="216" rx="30" ry="5" fill="rgba(0,0,0,.14)"/>
+  <path d="M10 46 Q10 14 60 14 Q110 14 110 46 V126 Q110 132 104 132 H16 Q10 132 10 126Z" fill="#ffd21a" stroke="#b8920a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M18 46 Q18 22 60 22 Q102 22 102 46" fill="none" stroke="#ffe680" stroke-width="4" stroke-linecap="round"/>
+  <rect x="26" y="50" width="68" height="12" rx="6" fill="#3a3a3a" stroke="#b8920a" stroke-width="2.4"/>
+  <rect x="30" y="74" width="60" height="44" rx="5" fill="#ffe14a" stroke="#c8a01a" stroke-width="2.2"/>
+  <g fill="#fffaf0" stroke="#b8920a" stroke-width="2.2" stroke-linejoin="round">${wpzUmschlD(42,84,36,24)}</g>
+  <path d="M14 30 Q30 4 60 6 Q92 6 106 30 Q96 18 60 16 Q26 16 14 30Z" fill="#fff" stroke="#c8d8ec" stroke-width="1.6"/>
+  <g class="wpzhp">${wpzHand(78,98,-12,.7,'#3ab84a')}</g></svg>`; }
+/* one envelope (viewBox 100×66) in a colour with a stamp; open (.auf): the flap stands up */
+function wpzBriefD(f,s,k){ return `<svg viewBox="0 0 100 66" style="overflow:visible"><g stroke-width="2.4" stroke-linejoin="round">
+  <path class="wpzlasche" d="M4 6 L50 -28 L96 6Z" fill="${f}" stroke="${s}"/>
+  <rect x="4" y="6" width="92" height="56" rx="3" fill="${f}" stroke="${s}"/><path class="wpzzu" d="M4 8 L50 40 L96 8" fill="none" stroke="${s}"/></g>
+  ${wpzMotiv(k,74,10,17)}<path d="M14 46 q5 -5 10 0 t10 0 t10 0 M14 54 q5 -5 10 0 t10 0" fill="none" stroke="#3a4a9a" stroke-width="2.2" stroke-linecap="round"/></svg>`; }
+const WPZBC=[['#ffe6a8','#c8a050'],['#d8ecff','#6a9ac8'],['#ffd8e4','#c87a98']];
+const wpzBriefSVG=k=>()=>wpzBriefD(...WPZBC[k-1],k);
+/* the answers (viewBox 140×100): 1 from Oma and Opa (a snowman, two hearts), 2 from Peppio and Niklas (a sheep: "Mäh-tschi!"),
+   3 from Lotte (a big star) */
+function wpzGrussSVG(k){ const fr=['#4a9aff','#3aa84a','#e8344a'][k-1], T=(t,x,y,z,c)=>`<text x="${x}" y="${y}" font-family="Comic Sans MS,Chalkboard SE,Marker Felt,cursive" font-size="${z}" font-weight="700" fill="${c||'#2a3a8a'}" text-anchor="middle">${t}</text>`;
+  const pic=k===1?`<circle cx="70" cy="66" r="17" fill="#fff" stroke="#9ab8d8" stroke-width="2.2"/><circle cx="70" cy="40" r="11" fill="#fff" stroke="#9ab8d8" stroke-width="2.2"/>
+     <circle cx="66" cy="38" r="1.6" fill="#2a2a2a"/><circle cx="74" cy="38" r="1.6" fill="#2a2a2a"/><path d="M70 42 l7 2 l-7 1Z" fill="#ff8a3a"/><path d="M60 50 H80" stroke="#e8344a" stroke-width="4" stroke-linecap="round"/>
+     <path d="M32 46 C24 40 25 33 29 33 C31 33 32 35 32 36 C32 35 33 33 35 33 C39 33 40 40 32 46Z M108 46 C100 40 101 33 105 33 C107 33 108 35 108 36 C108 35 109 33 111 33 C115 33 116 40 108 46Z" fill="#ff5a6e"/>`+T('Danke!',70,94,13)
+   :k===2?`<g transform="translate(36 22)"><ellipse cx="34" cy="34" rx="28" ry="20" fill="#fff" stroke="#a8a8a0" stroke-width="2.2"/>${[[12,24],[24,16],[38,16],[52,22],[56,38],[14,44],[30,52],[46,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#a8a8a0" stroke-width="2"/>`).join('')}
+     <ellipse cx="62" cy="30" rx="10" ry="12" fill="#3a3a3a"/><circle cx="65" cy="27" r="1.8" fill="#fff"/><path d="M22 52 V62 M44 52 V62" stroke="#3a3a3a" stroke-width="4" stroke-linecap="round"/></g>`+T('Mäh-tschi!',70,94,13,'#c8344a')
+   :`<path d="${wpzStern(70,50,32)}" fill="#ffd83a" stroke="#c8961a" stroke-width="2.6" stroke-linejoin="round"/><circle cx="62" cy="46" r="2.4" fill="#5a3a1a"/><circle cx="78" cy="46" r="2.4" fill="#5a3a1a"/><path d="M63 56 Q70 62 77 56" fill="none" stroke="#5a3a1a" stroke-width="2.4" stroke-linecap="round"/>`+T('Frohe Weihnachten!',70,95,10);
+  return `<svg viewBox="0 0 140 100" style="overflow:visible"><rect x="3" y="3" width="134" height="94" rx="4" fill="#fffaf0" stroke="${fr}" stroke-width="4"/>${pic}</svg>`; }
+/* the green paint on Papa's nose and on Boris's back (hand print) */
+function wpzKlecksSVG(){ return `<svg viewBox="-24 -30 48 54" style="overflow:visible">${wpzHand(0,0,0,.9,'#3ab84a')}</svg>`; }
+Object.assign(SVGP,{WPZKARTE:[wpzKarteSVG,200/260],WPZJKARTE:[wpzJKarteSVG,200/260],WPZTOPF:[wpzTopfSVG,60/56],WPZKARTEN:[wpzKartenSVG,110/80],WPZUMSCHL:[wpzUmschlSVG,110/80],
+  WPZBOGEN:[wpzBogenSVG,100/70],WPZMARKE1:[wpzMarkeSVG(1),40/44],WPZMARKE2:[wpzMarkeSVG(2),40/44],WPZMARKE3:[wpzMarkeSVG(3),40/44],WPZBRIEFE:[wpzBriefeSVG,260/190],
+  WPZDOSE:[wpzDoseSVG,50/100],WPZKASTEN:[wpzKastenSVG,120/220],WPZBRIEF1:[wpzBriefSVG(1),100/66],WPZBRIEF2:[wpzBriefSVG(2),100/66],WPZBRIEF3:[wpzBriefSVG(3),100/66]});
+Object.assign(TSYL,{POST:TSYL.POST||'POST',BAUM:TSYL.BAUM||'BAUM',HAND:TSYL.HAND||'HAND',MARKE:TSYL.MARKE||'MAR-KE',GLITZER:TSYL.GLITZER||'GLIT-ZER',BRIEF:TSYL.BRIEF||'BRIEF',KARTE:TSYL.KARTE||'KAR-TE'});
+
+/* ---------- the sets: the living room in the evening (tree with lights), the snowy garden with the house ---------- */
+Object.assign(SETS2,{
+  wpzabend:{clean:1, sky:'#e8f4e4', lroom:'abend'},
+  wpzschnee:Object.assign({},SETS2.vglgarten)
+});
+
+/* ---------- sounds: paper, the paint "patsch", the post box, the door bell ---------- */
+const wpzLate=()=>!tale||!tale.t||tale.t.id!=='weihpost'||!taleOn();
+function wpzTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||wpzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function wpzNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||wpzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function wpzRaschel(x){ wpzNoise(x,.07,3800,2200,240,'highpass'); wpzNoise(x,.04,3000,2000,160,'highpass',.12); }
+function wpzKritzel(x){ for(let i=0;i<3;i++) wpzNoise(x,.06,2400+i*300,1600,110,'bandpass',i*.12); }
+function wpzPatsch(x){ wpzNoise(x,.18,900,300,120,'lowpass'); wpzNoise(x,.06,2200,900,90,'bandpass',.02); }
+function wpzPlumps(x){ wpzTone(x,220,90,220,.09,'sine'); wpzNoise(x,.06,600,200,180,'lowpass',.02); }
+function wpzKlingel(x){ wpzTone(x,1319,1312,900,.06,'sine'); wpzTone(x,1047,1040,1200,.06,'sine',.55); }
+function wpzKlebe(x){ wpzNoise(x,.05,1400,700,180,'bandpass'); }
+function wpzBimmel(x){ [2637,3136,2794,3520].forEach((f,i)=>wpzTone(x,f,f*.995,400,.026,'sine',i*.09)); }
+/* ---------- helpers ---------- */
+/* the cards and the envelopes show what is on them already: TST.kt (Ehfje's card 0..3), TST.jh (Janneke's rows 0..3), TST.js (trunk
+   and star on Janneke's card), TST.mk (stamps on the envelopes), TST.gl (glitter), TST.kh (hand print on the post box) */
+function wpzZeigen(){ const K=TB&&TB.els.karte, J=TB&&TB.els.jkarte, B=TB&&TB.els.briefe, P=TB&&TB.els.kasten;
+  if(K) [1,2,3].forEach(i=>K.classList.toggle('t'+i,(TST.kt||0)>=i));
+  if(J){ [1,2,3].forEach(i=>J.classList.toggle('h'+i,(TST.jh||0)>=i)); J.classList.toggle('hs',!!TST.js); }
+  if(B){ [1,2,3].forEach(i=>B.classList.toggle('m'+i,(TST.mk||[]).includes(i))); B.classList.toggle('gl',!!TST.gl); }
+  if(P) P.classList.toggle('hp',!!TST.kh); }
+/* a point on a card (sheet units 200×260) in stage % */
+function wpzAt(id,x,y){ return eikAt(TB.els[id],x/200,y/260); }
+/* green paint: on Papa's nose (TST.gn) and on Boris's back (TST.bg) */
+function wpzKleckse(){ const add=(id,cls,css)=>{ const E=TB&&TB.els[id]; if(!E) return; const b=E.querySelector(':scope>.bb'); if(!b||b.querySelector('.'+cls)) return;
+    const K=el('div','tp2 kid wpzkl '+cls,wpzKlecksSVG()); K.style.cssText=css; b.appendChild(K); return K; };
+  if(TST.gn) add('papa','wpznase','left:50%;top:18.6%;width:9%');
+  if(TST.bg) add('boris','wpzfleck','left:58%;top:40%;width:17%'); }
+/* Janneke's hand goes "Patsch!" at x,y: a green splash, a giggle */
+function wpzPatschFx(x,y,big){ const u=vu(); wpzPatsch(x); bubble('Patsch!',x,y-u*6,big?4.4:3.8,'#d8ffd8');
+  for(let i=0;i<(big?12:7);i++) fxAdd({k:'spark',x,y,vx:(Math.random()-.5)*26*u,vy:-(4+Math.random()*14)*u,life:.9,s:1.4,c:rnd(['rgba(80,200,90,.95)','rgba(150,240,150,.9)'])});
+  if(TB.els.janneke) jnkLach(2); }
+/* a card from the answer pile pops up big */
+function wpzGruss(k,x,y){ const R=TB.els['r'+k], G=el('div','tp2 wpzgr',wpzGrussSVG(k)); const [px,py]=R?wpos(...ctr(R)):[x,y];
+  G.style.cssText=`left:${px}%;top:${py}%;width:6vh;opacity:0`; TB.act.appendChild(G); TB.els['g'+k]=G;
+  requestAnimationFrame(()=>{ G.style.transition='left .7s ease-out,top .7s ease-out,width .7s ease-out,opacity .3s'; G.style.opacity=1; G.style.left=x+'%'; G.style.top=y+'%'; G.style.width='22vh'; });
+  bLater(()=>{ glitterBurst(...ctr(G),14,12); },700); }
+/* Papa licks the envelope: "Bäh!" */
+function wpzBaeh(){ const P=TB&&TB.els.papa; if(!P) return; const [x,y]=relEl(P,[.5,.12]); mood('papa','oh'); sqs(P); bubble('bäh!',x,y-vu()*4,4,'#fff0d8'); wpzKlebe(x); }
+
+/* ---------- the tale ---------- */
+const WPZ2={id:'weihpost', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Weihnachtspost', vtitle:'Ehfje und die Weihnachtspost', icon:'✉️', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#8a1e2e 0%,#c8344a 40%,#ffd8a8 74%,#fff3d8 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.draussen){ FAM2.cast.call(this,sc); tuiDress(TB.els.hexe); vglMuetze(); } else LWL2.cast.call(this,sc);
+  const T=TB.els.baum; if(T){ wbmHung(T); T.classList.add('star'); if(sc.blink) T.classList.add('lights'); }
+  wpzZeigen(); wpzKleckse();
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(['karte','jkarte','briefe','k1','k2','k3','kiste'].includes(id)){ sqs(b); wpzRaschel(x); glitterBurst(x,y,6,8); return true; }
+  if(/^[mbr]\d$/.test(id)||/^g\d$/.test(id)){ sqs(b); wpzRaschel(x); return true; }
+  if(id==='topf'){ sqs(b); wpzPatsch(x); return true; }
+  if(id==='dose'){ sqs(b); wpzBimmel(x); glitterBurst(x,y,10,10); return true; }
+  if(id==='kasten'){ sqs(b); wpzPlumps(x); return true; }
+  if(id==='baum'){ wiggle(b); glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(/^hk\d$/.test(id)){ sqs(b); chime([1568+Math.random()*400]); return true; }
+  if(id==='janneke'){ sqs(b); bubble(rnd(['Fefe!','patsch!','hihi!']),x,y-u*5,3.2,'#ffe0ea'); famGiggle(x,3); return true; }
+  if(id==='papa'&&TST.gn){ sqs(b); bubble(rnd(['meine Nase!','hoho!']),x,y-u*14,3.4,'#e0ffd8'); chime([392,523]); return true; }
+  if(TB.sc.draussen) return FAM2.react(id,b,x,y);
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – shortly before Christmas: Mama puts a box on the table – "Heute schreiben wir alle zusammen Weihnachtspost!" Tap what comes
+    out (tapall): cards, envelopes, stamps. For whom? Oma and Opa, Peppio and Niklas, Lotte. Janneke smacks the table – she wants to
+    help too. */
+ {set:'wpzabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], papa:[64,60,25], jn:'papa', mama:[84,62,24], sk:[74,93,6.5], blink:1,
+  p:[['baum','WBMBAUM',96,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['kiste','KRPKISTE',53,75,12],
+     ['k1','WPZKARTEN',27,80,9,'wpzit'],['k2','WPZUMSCHL',39,82,9,'wpzit'],['k3','WPZBOGEN',70,81,8,'wpzit']],
+  front:['tisch','kiste','k1','k2','k3'],
+  st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',pam:'smile',jam:'smile',skm:'smile',bk:GSKBK,kt:0,jh:0,js:0,mk:[],gl:0,kh:0,gn:0,bg:0},
+  enter(){ onPh('kurz vor Weihnachten',()=>{ const T=TB.els.baum; glitterBurst(...relEl(T,[.5,.3]),12,14); chime([1175,1568]); });
+    onPh('eine Kiste',()=>{ const K=TB.els.kiste; sqs(K); wpzRaschel(ctr(K)[0]); famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); });
+    talk('mama','Heute schreiben','sagte Mama'); onPh('Weihnachtspost',()=>{ mood('hexe','laugh'); efArm('up'); chime([784,988,1175]); bLater(()=>efArm('dn'),1100); });
+    onPh('Was ist alles',()=>{ mood('hexe','oh'); }); onPh('Tipp',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['k1','k2','k3'],w:'POST'},
+  x:[['w1','Bunte Karten!'],['w2','Umschläge!'],['w3','Und Briefmarken!']],
+  h:'Tipp die Sachen aus der Kiste an!',
+  s:'Es war kurz vor Weihnachten. Mama stellte eine Kiste auf den großen Tisch. Heute schreiben wir alle zusammen Weihnachtspost! sagte Mama. Was ist alles in der Kiste? Tipp die Sachen an!',
+  item(id,b){ const k=+id.slice(1); if(!TB.autoing) say(TB.n('w'+k)); const [x,y]=relEl(b,[.5,.2]); wpzRaschel(x); glitterBurst(x,y,12,12);
+    bubble(['Karten!','Umschläge!','Marken!'][k-1],x,y-vu()*6,3.4,'#fff6dc'); mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); mood('mama','happy'); },
+  d:[()=>{ talk('hexe','Wer bekommt','fragte Ehfje','d1'); onPh('Wer bekommt',()=>{ mood('hexe','oh'); efArm('up'); },'d1');
+       talk('papa','Oma und Opa','Und Lotte','d1'); onPh('Oma und Opa',()=>{ mood('papa','happy'); efArm('dn'); },'d1');
+       onPh('Peppio und Niklas',()=>{ mood('hexe','laugh'); uniHop(); },'d1');
+       talk('mama','Und Lotte',null,'d1'); onPh('Und Lotte',()=>{ mood('mama','laugh'); hearts(...relEl(TB.els.hexe,[.5,.05]),2); },'d1'); },
+     'Wer bekommt denn Post von uns? fragte Ehfje. Oma und Opa, sagte Papa. Und deine Freunde Peppio und Niklas. Und Lotte aus der Kita, sagte Mama.',
+     ()=>{ onPh('patschte',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,.6]); wpzPatsch(x); bLater(()=>wpzPatsch(x),260); sqs(J); mood('janneke','laugh'); },'d2');
+       onPh('Da, da',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,0]); bubble('da, da!',x,y,3.4,'#ffe0ea'); famGiggle(x,3); },'d2');
+       onPh('auch mitmachen',()=>{ mood('hexe','happy'); },'d2');
+       talk('papa','Na klar',null,'d2'); onPh('Na klar',()=>{ mood('papa','laugh'); jnkLach(3); },'d2'); },
+     'Janneke patschte mit beiden Händen auf den Tisch. Da, da! Sie wollte auch mitmachen. Na klar, sagte Papa. Bei uns schreibt die ganze Familie!', 700]},
+
+ /* 2 – Ehfje's card for Oma and Opa: a Christmas tree – connect the dots (dots); she colours it, balls and a star, and writes her name. */
+ {set:'wpzabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], papa:[72,60,25], jn:'papa', mama:[87,62,24], sk:[80,93,6.5], blink:1,
+  p:[['baum','WBMBAUM',99,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['karte','WPZKARTE',44,48,50,'wpzka']],
+  front:['tisch','karte'],
+  st:{efm:'happy',efa:'fwd',mam:'smile',maa:'dn',pam:'smile',jam:'smile',kt:0},
+  enter(){ this.a.pts=WPZTP.map(([x,y])=>wpzAt('karte',x,y));
+    onPh('Ehfje durfte',()=>{ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('fwd'),900); });
+    onPh('für Oma und Opa',()=>{ const K=TB.els.karte; sqs(K); wpzRaschel(ctr(K)[0]); glitterBurst(...ctr(K),8,10); });
+    onPh('Einen Weihnachtsbaum',()=>{ mood('hexe','happy'); chime([988,1175,1568]); }); onPh('Verbinde',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'dots',pts:[[30,30],[40,30],[50,30],[60,30],[70,30],[80,30],[90,30]],sz:4.6,r:8,w:'BAUM'},
+  h:'Verbinde die Punkte, einen nach dem anderen!',
+  s:'Ehfje durfte anfangen. Sie malte eine Karte für Oma und Opa. Und was malt sie? Einen Weihnachtsbaum! Verbinde die Punkte!',
+  dotStep(k,s){ const [x,y]=ctr(s); wpzKritzel(x); glitterBurst(x,y,8,6); mood('hexe',k%2?'happy':'laugh'); },
+  done(){ TST.kt=1; wpzZeigen(); if(TB.dsv){ TB.dsv.style.transition='opacity .5s'; TB.dsv.style.opacity=0; } (TB.dst||[]).forEach(s=>{ s.style.transition='opacity .5s'; s.style.opacity=0; });
+    const K=TB.els.karte; glitterBurst(...ctr(K),16,16); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('rote Kugeln',()=>{ TST.kt=2; wpzZeigen(); const K=TB.els.karte; glitterBurst(...relEl(K,[.5,.45]),14,14); chime([988,1318,1568]); efArm('dn'); },'d1');
+       onPh('Frohe Weihnachten',()=>{ TST.kt=3; wpzZeigen(); wpzKritzel(ctr(TB.els.karte)[0]); famArm('mama','up'); bLater(()=>famArm('mama','dn'),1000); },'d1');
+       onPh('ganz allein',()=>{ mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.05]),2); mood('mama','happy'); },'d1'); },
+     'Dann malte Ehfje den Baum grün an, mit roten Kugeln und einem goldenen Stern. Mama schrieb darunter: Frohe Weihnachten! Und Ehfje schrieb ihren Namen dazu, ganz allein.',
+     ()=>{ onPh('Jetzt du',()=>{ mood('papa','happy'); famArm('papa','up'); bLater(()=>famArm('papa','carry'),900); },'d2'); talk('papa','Jetzt du','sagte Papa','d2');
+       onPh('Janneke',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','laugh'); },'d2');
+       onPh('noch zu klein',()=>{ mood('hexe','worry'); },'d2'); talk('hexe','Aber Janneke','sagte Ehfje','d2');
+       onPh('Mama lächelte',()=>{ mood('mama','laugh'); mood('hexe','oh'); },'d2'); },
+     'Jetzt du, Janneke! sagte Papa. Aber Janneke kann doch noch gar nicht malen, sagte Ehfje. Sie ist noch zu klein. Mama lächelte. Ich habe eine Idee!', 700]},
+
+ /* 3 – Janneke's card: Mama paints her hand with green finger paint – tap the card (pat): one hand, two, three in a row = a fir tree,
+    the "Janneke-Baum". Running gag 1: one more "Patsch!" – right on Papa's nose. */
+ {set:'wpzabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], papa:[63,60,25], jn:'papa', mama:[80,62,24], sk:[88,93,6.5], blink:1,
+  p:[['baum','WBMBAUM',99,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['jkarte','WPZJKARTE',40,50,44,'wpzjk'],['topf','WPZTOPF',64,80,6.5,'wpzto']],
+  front:['tisch','topf','jkarte'],
+  st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',pam:'smile',jam:'smile',kt:3,jh:0,js:0},
+  enter(){ onPh('grüne Fingerfarbe',()=>{ const T=TB.els.topf; sqs(T); famArm('mama','up'); wpzPatsch(ctr(T)[0]); bLater(()=>famArm('mama','dn'),900); });
+    onPh('Jannekes Hand',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.3,.6]); sqs(J); mood('janneke','oh'); fxBurst(x,y,8,['rgba(80,200,90,.95)']); });
+    onPh('kitzelte',()=>{ jnkLach(3); }); onPh('Klopf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('janneke','happy'); },
+  a:{t:'pat',id:'jkarte',at:[.5,.5],n:3,wait:1300,w:'HAND'},
+  x:[['w1','Patsch!'],['w2','Patsch, patsch!'],['w3','Patsch, patsch, patsch!']],
+  h:'Klopf auf die Karte, dann macht Janneke einen Stempel!',
+  s:'Mama machte Jannekes Hand mit grüner Fingerfarbe an. Das kitzelte! Janneke quietschte. Klopf auf die Karte, dann macht Janneke einen Stempel!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); TST.jh=k; wpzZeigen(); const J=TB.els.jkarte, [hx,hy]=relEl(J,[.5,[.3,.5,.7][k-1]]);
+    wpzPatschFx(hx,hy,k===3); mood('hexe',k%2?'laugh':'happy'); if(k===3) chime([988,1318,1568]); },
+  done(){ mood('hexe','laugh'); efArm('up'); jnkLach(3); },
+  d:[()=>{ onPh('Lauter grüne Hände',()=>{ const J=TB.els.jkarte; glitterBurst(...relEl(J,[.5,.5]),16,14); efArm('dn'); },'d1');
+       onPh('wie ein Tannenbaum',()=>{ chime([784,988,1175,1568]); mood('hexe','oh'); },'d1');
+       talk('hexe','Das ist ja','rief Ehfje','d1'); onPh('Janneke-Baum',()=>{ mood('hexe','laugh'); uniHop(); efArm('up'); },'d1');
+       onPh('einen Stamm',()=>{ TST.js=1; wpzZeigen(); const J=TB.els.jkarte; glitterBurst(...relEl(J,[.5,.15]),12,12); famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); efArm('dn'); },'d1'); },
+     'Lauter grüne Hände! Und zusammen sahen sie aus wie ein Tannenbaum. Das ist ja ein Janneke-Baum! rief Ehfje. Mama malte noch einen Stamm und einen Stern dazu.',
+     ()=>{ onPh('noch einmal',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','laugh'); },'d2');
+       onPh('Papas Nase',()=>{ TST.gn=1; wpzKleckse(); const P=TB.els.papa, [x,y]=relEl(P,[.5,.19]); wpzPatschFx(x,y,1); mood('papa','oh'); },'d2');
+       onPh('eine grüne Nase',()=>{ mood('papa','laugh'); },'d2');
+       onPh('Alle lachten',()=>{ mood('hexe','laugh'); mood('mama','laugh'); efArm('up'); jnkLach(4); bLater(()=>efArm('dn'),1200); },'d2'); },
+     'Da patschte Janneke noch einmal zu. Mitten auf Papas Nase! Jetzt hatte Papa eine grüne Nase. Alle lachten.', 700]},
+
+ /* 4 – Papa puts the cards into the envelopes, Ehfje sticks on the stamps – drag them on (drag); without a stamp the post doesn't go.
+    Papa licks the flap: "Bäh! Das schmeckt ja nach Kleber!" Running gag 2: Boris comes to sniff – Patsch! – a green spot on his back. */
+ {set:'wpzabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], papa:[74,60,25], jn:'papa', boris:[92,92,13,'lie'], sk:[82,93,6.5], blink:1,
+  p:[['baum','WBMBAUM',99,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['briefe','WPZBRIEFE',44,52,34,'wpzbf'],
+     ['m1','WPZMARKE1',27,81,7,'wpzmk'],['m2','WPZMARKE2',36,84,7,'wpzmk'],['m3','WPZMARKE3',62,82,7,'wpzmk']],
+  front:['tisch','briefe','m1','m2','m3'],
+  st:{efm:'happy',efa:'fwd',pam:'smile',jam:'smile',bom:'smile',gn:1,mk:[]},
+  enter(){ onPh('in die Umschläge',()=>{ const B=TB.els.briefe; sqs(B); wpzRaschel(ctr(B)[0]); famArm('papa','up'); bLater(()=>famArm('papa','carry'),900); });
+    onPh('Briefmarken',()=>{ ['m1','m2','m3'].forEach((id,i)=>bLater(()=>wiggle(TB.els[id]),i*200)); mood('hexe','happy'); });
+    onPh('nämlich nicht an',()=>{ mood('hexe','oh'); }); onPh('Zieh',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'drag',ids:['m1','m2','m3'],to:'briefe',w:'MARKE'},
+  h:'Zieh die Briefmarken auf die Umschläge!',
+  s:'Papa steckte die Karten in die Umschläge. Und Ehfje klebte die Briefmarken drauf. Ohne Briefmarke kommt ein Brief nämlich nicht an. Zieh die Briefmarken auf die Umschläge!',
+  item(id,b){ const k=+id.slice(1); bLater(()=>{ b.style.transition='opacity .3s,scale .3s'; b.style.opacity=0; b.style.scale=.5; TST.mk=[...(TST.mk||[]),k]; wpzZeigen();
+      const B=TB.els.briefe, [x,y]=relEl(B,[[.4,.26],[.71,.6],[.86,.3]][k-1]); glitterBurst(x,y,10,10); wpzKlebe(x); bubble('klebt!',x,y-vu()*5,3.2,'#fff6dc'); },420);
+    mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('leckte',()=>{ const P=TB.els.papa; sqs(P); mood('papa','happy'); },'d1');
+       onPh('Bäh',()=>{ wpzBaeh(); },'d1'); talk('papa','Bäh','Ehfje kicherte','d1');
+       onPh('Ehfje kicherte',()=>{ mood('papa','laugh'); mood('hexe','laugh'); jnkLach(2); },'d1'); },
+     'Papa leckte am Umschlag, damit er zuklebt. Bäh! rief Papa. Das schmeckt ja nach Kleber! Ehfje kicherte.',
+     ()=>{ onPh('kam Boris',()=>{ const B=TB.els.boris; B.classList.remove('lie'); famWag(1); famTrot(80,1400); },'d2');
+       onPh('ein bisschen grüne Farbe',()=>{ const J=TB.els.janneke; sqs(J); mood('janneke','happy'); },'d2');
+       onPh('Patsch',()=>{ TST.bg=1; wpzKleckse(); const B=TB.els.boris, [x,y]=relEl(B,[.58,.35]); wpzPatschFx(x,y,1); },'d2');
+       onPh('Wuff',()=>{ const B=TB.els.boris, [x,y]=relEl(B,[.85,0]); bubble('wuff?',x,y,3.6,'#fff0d8'); famWoof(x); mood('boris','happy'); },'d2');
+       onPh('Alle lachten',()=>{ mood('papa','laugh'); mood('hexe','laugh'); famWag(1); },'d2'); },
+     'Da kam Boris und wollte schnuppern. Janneke hatte noch ein bisschen grüne Farbe an der Hand. Patsch! Jetzt hatte Boris einen grünen Fleck auf dem Rücken. Wuff? Alle lachten.', 700]},
+
+ /* 5 – a bit of Christmas magic: shake the glitter shaker over the letters (shake); Ehfje's spell "Funkel, funkel, Sternenpost,
+    flieg geschwind durch Schnee und Frost!" – the letters sparkle like little stars. */
+ {set:'wpzabend', dark:0, u:[8,84,11], ef:[18,72,26,'st'], papa:[74,60,25], jn:'papa', boris:[90,92,13,'lie'], sk:[80,93,6.5], blink:1,
+  p:[['baum','WBMBAUM',99,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['briefe','WPZBRIEFE',44,58,30,'wpzbf'],['dose','WPZDOSE',44,27,20,'wpzds']],
+  front:['tisch','briefe','dose'],
+  st:{efm:'happy',efa:'dn',pam:'smile',jam:'smile',bom:'smile',gn:1,bg:1,mk:[1,2,3],gl:0},
+  enter(){ onPh('Dein Einhorn',()=>{ uniHop(); const D=TB.els.dose; sqs(D); glitterBurst(...ctr(D),10,10); wpzBimmel(ctr(D)[0]); });
+    onPh('Weihnachtszauber',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(6); }); onPh('Schüttel',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'shake',id:'dose',n:10,up:12,w:'GLITZER'},
+  h:'Schüttel die Glitzerdose über den Briefen hin und her!',
+  s:'Dein Einhorn brachte eine Dose mit Glitzer. Ein bisschen Weihnachtszauber muss auf die Post! Schüttel die Glitzerdose über den Briefen hin und her!',
+  shaking(p){ if(p>.5&&!TST.gl){ TST.gl=1; wpzZeigen(); } },
+  done(){ TST.gl=1; wpzZeigen(); const B=TB.els.briefe; glitterBurst(...ctr(B),20,18); mood('hexe','laugh'); },
+  d:[()=>{ talk('hexe','Funkel','Da glitzerten','d1'); onPh('Funkel',()=>{ efArm('up'); efSpell(16); mood('hexe','happy'); },'d1');
+       onPh('Schnee und Frost',()=>{ const B=TB.els.briefe; fxBurst(...ctr(B),26,['rgba(255,226,122,.95)','rgba(255,255,255,.95)']); chime([1047,1319,1568,2093]); efArm('dn'); },'d1');
+       onPh('wie kleine Sterne',()=>{ mood('hexe','laugh'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.05]),2); },'d1'); },
+     'Ehfje zauberte: Funkel, funkel, Sternenpost, flieg geschwind durch Schnee und Frost! Da glitzerten die Briefe wie kleine Sterne.',
+     ()=>{ talk('papa','Fertig','Ehfje konnte','d2'); onPh('Fertig',()=>{ mood('papa','laugh'); famArm('papa','up'); bLater(()=>famArm('papa','carry'),900); },'d2');
+       onPh('zum Briefkasten',()=>{ mood('hexe','happy'); },'d2');
+       onPh('Ehfje konnte',()=>{ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),1200); },'d2'); },
+     'Fertig! sagte Papa. Morgen bringen wir die Briefe zum Briefkasten. Ehfje konnte es kaum erwarten.', 700]},
+
+ /* 6 – next morning, snow: the whole family takes the letters to the yellow post box (drag) – plumps! Running gag 3: Janneke leaves
+    a green hand print on the post box. "Jetzt weiß jeder: Hier war Janneke!" */
+ {set:'wpzschnee', draussen:1, dark:0, u:[7,82,12], ef:[19,70,26,'st'], mama:[63,60,24], papa:[79,61,25], jn:'papa', boris:[90,86,15], fx:{snow:.2},
+  p:[['kasten','WPZKASTEN',44,61,32,'wpzks'],['b1','WPZBRIEF1',29,85,5.6,'wpzbr'],['b2','WPZBRIEF2',35,90,5.6,'wpzbr'],['b3','WPZBRIEF3',28,93,5.6,'wpzbr']],
+  front:['b1','b2','b3'],
+  st:{efm:'happy',efa:'fwd',tw:'m s b',mam:'happy',maa:'dn',pam:'smile',jam:'smile',bom:'happy',gn:1,bg:1,kh:0},
+  enter(){ onPh('lag Schnee',()=>{ glitterBurst(innerWidth*.5,innerHeight*.3,14,30); chime([1568,2093]); });
+    onPh('stapfte',()=>{ famWag(1); });
+    onPh('gelben Briefkasten',()=>{ const K=TB.els.kasten; sqs(K); glitterBurst(...relEl(K,[.5,.3]),12,12); chime([784,988]); });
+    onPh('grüne Nase',()=>{ const P=TB.els.papa; sqs(P); mood('papa','laugh'); mood('hexe','laugh'); });
+    onPh('Zieh',()=>{ efArm('fwd'); famWag(0); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'drag',ids:['b1','b2','b3'],to:'kasten',w:'BRIEF'},
+  h:'Zieh die Briefe in den Briefkasten!',
+  s:'Am nächsten Morgen lag Schnee. Die ganze Familie stapfte zum gelben Briefkasten an der Ecke. Papa hatte immer noch eine grüne Nase. Zieh die Briefe in den Briefkasten!',
+  item(id,b){ const k=+id.slice(1); bLater(()=>{ b.style.transition='opacity .3s,scale .3s'; b.style.opacity=0; b.style.scale=.3;
+      const K=TB.els.kasten, [x,y]=relEl(K,[.5,.25]); sqs(K); wpzPlumps(x); bubble('plumps!',x,y-vu()*6,3.4,'#fff6c8'); glitterBurst(x,y,10,10); },380);
+    mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('Alle Briefe',()=>{ const K=TB.els.kasten; glitterBurst(...relEl(K,[.5,.3]),16,14); chime([784,988,1175]); },'d1');
+       talk('mama','Jetzt holt',null,'d1'); onPh('Jetzt holt',()=>{ mood('mama','happy'); famArm('mama','up'); },'d1');
+       onPh('zu Oma und Opa',()=>{ famArm('mama','dn'); mood('hexe','laugh'); uniHop(); },'d1'); },
+     'Plumps, plumps, plumps! Alle Briefe waren drin. Jetzt holt die Post sie ab, sagte Mama. Und bringt sie zu Oma und Opa, zu Peppio und Niklas und zu Lotte.',
+     ()=>{ onPh('streckte',()=>{ zhsHin('papa',55,61,1400); const J=TB.els.janneke; mood('janneke','happy'); sqs(J); },'d2');
+       onPh('Patsch',()=>{ TST.kh=1; wpzZeigen(); const K=TB.els.kasten, [x,y]=relEl(K,[.65,.45]); wpzPatschFx(x,y,1); },'d2');
+       onPh('Papa lachte',()=>{ mood('papa','laugh'); mood('mama','laugh'); },'d2'); talk('papa','Jetzt weiß',null,'d2');
+       onPh('Hier war Janneke',()=>{ mood('hexe','laugh'); efArm('up'); jnkLach(4); bLater(()=>efArm('dn'),1200); },'d2'); },
+     'Und Janneke? Die streckte ihre kleine Hand aus. Patsch! Jetzt war ein grüner Janneke-Stempel auf dem gelben Briefkasten. Papa lachte. Jetzt weiß jeder: Hier war Janneke!', 700]},
+
+ /* 7 – a few days later the bell rings: Papa brings a whole pile of letters – tap them (tapall): from Oma and Opa (a snowman), from
+    Peppio and Niklas (a sheep: "Mäh-tschi!"), from Lotte (a star). Ehfje hangs all cards in the window: "Post bekommen ist schön. Aber
+    Post schreiben ist fast noch schöner!" And Papa still has a little green spot on his nose. */
+ {set:'wpzabend', dark:0, u:[6,84,11], ef:[17,72,26,'st'], papa:[75,60,25], mama:[90,62,24], jn:[82,91,10], boris:[94,94,13,'lie'], blink:1,
+  p:[['baum','WBMBAUM',99,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],
+     ['r1','WPZBRIEF1',31,82,7,'wpzbr'],['r2','WPZBRIEF2',45,84,7,'wpzbr'],['r3','WPZBRIEF3',59,82,7,'wpzbr']],
+  front:['tisch','r1','r2','r3'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'happy',paa:'dn',jam:'smile',bom:'smile',gn:1,bg:1},
+  enter(){ const P=TB.els.papa; P.style.left='112%';
+    onPh('klingelte',()=>{ wpzKlingel(innerWidth*.9); mood('hexe','oh'); mood('janneke','oh'); });
+    onPh('Papa kam',()=>{ zhsHin('papa',75,60,1600); });
+    talk('papa','Post für uns','rief Papa'); onPh('Post für uns',()=>{ mood('papa','laugh'); famArm('papa','up'); ['r1','r2','r3'].forEach((id,i)=>bLater(()=>wiggle(TB.els[id]),i*200)); bLater(()=>famArm('papa','dn'),1000); });
+    onPh('Tipp',()=>{ efArm('fwd'); mood('hexe','laugh'); }); },
+  ready(){ efReady(); efArm('fwd'); const P=TB.els.papa; P.getAnimations().forEach(q=>q.cancel()); P.style.left='75%'; P.style.top='60%'; },
+  a:{t:'tapall',ids:['r1','r2','r3'],w:'KARTE'},
+  x:[['w1','Von Oma und Opa!'],['w2','Von Peppio und Niklas!'],['w3','Und von Lotte!']],
+  h:'Tipp die Briefe an, dann macht Ehfje sie auf!',
+  s:'Ein paar Tage später klingelte es an der Tür. Papa kam mit einem ganzen Stapel Briefe herein. Post für uns! rief Papa. Tipp die Briefe an, dann macht Ehfje sie auf!',
+  item(id,b){ const k=+id.slice(1); if(!TB.autoing) say(TB.n('w'+k)); b.classList.add('auf'); wpzRaschel(ctr(b)[0]); wpzGruss(k,[27,45,63][k-1],[44,35,44][k-1]); mood('hexe',k===2?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ onPh('Danke für die schönen Bäume',()=>{ const G=TB.els.g1; if(G){ sqs(G); glitterBurst(...ctr(G),10,10); } mood('hexe','laugh'); },'d1');
+       onPh('Mäh-tschi',()=>{ const G=TB.els.g2; if(G){ sqs(G); const [x,y]=relEl(G,[.5,.1]); bubble('Mäh-tschi!',x,y,4,'#fff'); } chime([784,988]); },'d1');
+       onPh('mein kleiner Stern',()=>{ const G=TB.els.g3; if(G){ sqs(G); glitterBurst(...ctr(G),16,14); } chime([1318,1568,2093]); hearts(...relEl(TB.els.hexe,[.5,.05]),3); },'d1'); },
+     'Oma und Opa schrieben: Danke für die schönen Bäume! Peppio und Niklas hatten ein Schaf gemalt, mit einem großen Mäh-tschi! Und Lotte schrieb: Frohe Weihnachten, mein kleiner Stern!',
+     ()=>{ onPh('ans Fenster',()=>{ [1,2,3].forEach((k,i)=>{ const G=TB.els['g'+k]; if(!G) return; const [tx,ty]=[[9,24],[17,29],[25,24]][i];
+           bLater(()=>{ G.style.transition='left 1s ease-in-out,top 1s ease-in-out,width 1s ease-in-out'; G.style.left=tx+'%'; G.style.top=ty+'%'; G.style.width='11vh'; bLater(()=>{ glitterBurst(...ctr(G),8,8); chime([1175+i*200]); },1000); },i*350); }); efArm('up'); },'d2');
+       talk('hexe','Post bekommen','Und Papa','d2'); onPh('Post bekommen',()=>{ efArm('dn'); mood('hexe','happy'); },'d2');
+       onPh('noch schöner',()=>{ mood('hexe','laugh'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.05]),3); mood('mama','laugh'); },'d2');
+       onPh('Und Papa',()=>{ const P=TB.els.papa; sqs(P); mood('papa','laugh'); },'d2');
+       onPh('Patsch',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,0]); bubble('Patsch!',x,y,4,'#d8ffd8'); jnkLach(4); mood('hexe','laugh'); },'d2'); },
+     'Ehfje hängte alle Karten ans Fenster. Post bekommen ist schön, sagte Ehfje. Aber Post schreiben ist fast noch schöner! Und Papa? Der hatte immer noch einen kleinen grünen Fleck auf der Nase. Patsch! machte Janneke und lachte.', 1800]}
+ ]};
+/*<WEIHPOST*/
 
 
 
@@ -28613,7 +29025,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -28628,7 +29040,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -28996,6 +29408,11 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 krpsn" style="left:62%;top:16%;width:12%;--gl:1">${krpSternSVG()}</div>`+
     `<div class="tp2 chr pepc pepp" data-mood="happy" data-arm="dn" style="left:76%;top:80%;width:28%"><div class="bb">${peppioSVG()}<div class="tp2 kid krpk krpk-peppio" style="left:50%;top:50%;width:100%">${krpSchafSVG()}</div></div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<KRPART*/
+  if(id==='weihpost') return `<div class="wpzartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#8a1e2e 0%,#c8344a 42%,#f0b090 74%,#fff3d8 100%)"></div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div class="tp2 wpzbf m1 m2 m3 gl" style="left:66%;top:40%;width:52%">${wpzBriefeSVG()}</div>`+
+    `<div class="tp2 wpzjk h1 h2 h3 hs" style="left:80%;top:72%;width:26%;rotate:8deg">${wpzJKarteSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:28%;top:64%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<WPZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -29306,6 +29723,8 @@ regTale2(WSZ2);
 regTale2(MBR2);
 /* Ehfje und das Krippenspiel: after the Mondkuchen-Bär, so the older lines keep their order in voice/clips.tsv */
 regTale2(KRP2);
+/* Ehfje und die Weihnachtspost: after the Krippenspiel, so the older lines keep their order in voice/clips.tsv */
+regTale2(WPZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');

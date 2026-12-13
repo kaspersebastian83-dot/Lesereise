@@ -5282,6 +5282,25 @@
      "say": "Krippe"
     }
    ]
+  },
+  {
+   "id": "w_x086_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Post. Marke. Glitzer.",
+   "items": [
+    {
+     "key": "wort_post",
+     "say": "Post"
+    },
+    {
+     "key": "wort_marke",
+     "say": "Marke"
+    },
+    {
+     "key": "wort_glitzer",
+     "say": "Glitzer"
+    }
+   ]
   }
  ]
 }
