@@ -5301,6 +5301,25 @@
      "say": "Glitzer"
     }
    ]
+  },
+  {
+   "id": "w_x087_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Helm. Knie. Gleiten.",
+   "items": [
+    {
+     "key": "wort_helm",
+     "say": "Helm"
+    },
+    {
+     "key": "wort_knie",
+     "say": "Knie"
+    },
+    {
+     "key": "wort_gleiten",
+     "say": "Gleiten"
+    }
+   ]
   }
  ]
 }
