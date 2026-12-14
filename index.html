@@ -2865,6 +2865,28 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .eszsd .eszfrag{display:none} .eszsd.eszzu .eszfrag{display:inline} .eszsd.eszzu .eszfrei{display:none}
 .tp2.eszsd:not(.eszzu){filter:drop-shadow(0 0 1.4vh rgba(140,255,160,.75))}
 /*<ESZCSS*/
+/*LBHCSS>*/
+.lbhhaus svg,.lbhteil svg,.lbhhd svg,.lbhsieb svg,.lbhrest svg{display:block;width:100%;overflow:visible}
+.tp2.lbhhaus,.tp2.lbhteil,.tp2.lbhsieb,.tp2.lbhrest{filter:drop-shadow(0 .6vh .8vh rgba(90,50,20,.22))}
+.lbhhaus .lw1,.lbhhaus .lw2,.lbhhaus .lw3,.lbhhaus .lw4,.lbhhaus .lr1,.lbhhaus .lr2,.lbhhaus .lbhgd,.lbhhaus .lbhgr,.lbhhaus .lbhgs,.lbhhaus .lbhkr,.lbhhaus .lrbt,.lbhhaus .lbhfl{display:none}
+.lbhhaus.w1 .lw1,.lbhhaus.w2 .lw2,.lbhhaus.w3 .lw3,.lbhhaus.w4 .lw4,.lbhhaus.r1 .lr1,.lbhhaus.r2 .lr2,.lbhhaus.gd .lbhgd,.lbhhaus.gr .lbhgr,.lbhhaus.w4 .lbhgs{display:inline}
+.lbhhaus.biss .lrc,.lbhhaus.biss .lrok,.lbhhaus.biss .lrpc{display:none} .lbhhaus.biss .lrbt,.lbhhaus.biss .lbhkr{display:inline}
+.lbhhaus.lbhkl .lbhfl,.lbhhaus.flick .lbhfl{display:inline} .lbhhaus:not(.flick) .lfs{display:none}
+.lbhhaus .lbhsn{opacity:var(--sn,0);transition:opacity .4s}
+.lbhhaus .lr1,.lbhhaus .lr2{transition:transform .9s ease-in}
+.lbhhaus.rutsch .lr1{transform:translate(0,12px)} .lbhhaus.rutsch .lr2{transform:translate(0,6px)}
+.lbhhaus.lbhwack svg{animation:lbhwk .5s ease-in-out infinite;transform-origin:50% 92%}
+@keyframes lbhwk{0%,100%{rotate:-2.5deg}50%{rotate:2.5deg}}
+.tp2.lbhck{filter:drop-shadow(0 .3vh .4vh rgba(90,50,20,.3));line-height:1}
+.tp2.lbhhd{filter:drop-shadow(0 0 .8vh rgba(255,255,255,.8))}
+.lbhbk{position:absolute;inset:0;pointer-events:none} .lbhbk svg{display:block;width:100%;height:100%;overflow:visible}
+.pepc:not(.lbhvoll) .lbhbk{display:none} .pepc.lbhvoll .pepm-s,.pepc.lbhvoll .pepm-o,.pepc.lbhvoll .pepm-w,.pepc.lbhvoll .pepm-g{display:none!important}
+.pepc.lbhkau .lbhbk{animation:lbhkau .32s ease-in-out infinite;transform-origin:50% 38%}
+@keyframes lbhkau{0%,100%{scale:1 1}50%{scale:1.05 .96}}
+.pepc.lbhjuck>.bb{animation:lbhjuck .18s ease-in-out 7;transform-origin:50% 90%}
+@keyframes lbhjuck{0%,100%{rotate:0deg}50%{rotate:4deg}}
+.famdog.lbhschief>.bb{rotate:-10deg;transition:rotate .3s;transform-origin:70% 80%}
+/*<LBHCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -29358,6 +29380,390 @@ const ESZ2={id:'eissee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Eis
      'Auf dem Heimweg sagte Ehfje: Hinfallen ist gar nicht schlimm. Man muss nur wieder aufstehen. Und wenn das Eis nicht geschmolzen ist, dann dreht sich Boris noch heute auf dem See im Kreis.', 1800]}
  ]};
 /*<EISSEE*/
+/*LEBKUCHEN>*/
+/* ================= Ehfje und das Lebkuchenhaus: an Advent afternoon, Peppio is visiting. Mama baked the gingerbread plates yesterday;
+   today Ehfje and Peppio build a gingerbread house. Tap what they need (tapall: plates, icing, candy jar); the walls go onto the board
+   (drag, the icing is the glue) and wobble – together they hold them ("Zu zweit geht es besser"); the roof goes on (drag) and slides,
+   Papa: the icing is still soft – hold it (hold, a long one: waiting) while Papa counts to ten; decorate it (drag candies onto the house).
+   Then a corner of the roof is missing: everybody looks at Boris, but Peppio says "Das war ich. Es tut mir leid." and makes it good
+   again with a big icing star (pat). In the evening powdered sugar snow (shake), and the leftovers are for eating.
+   Message: building something together takes teamwork and patience; when you did something wrong, say so and make it good again.
+   Running gag: Peppio – "Nur ein klitzekleines Stückchen!" (1 a candy from the jar, 5 his round cheeks, 6 the bitten roof,
+   7 "today you may take a big piece").
+   Safety/facts: no oven, no knives – Mama baked the plates the day before; gingerbread is nothing for dogs, Boris gets a dog biscuit.
+   All classes and helpers start with "lbh" (checked: unused before). Cast = the kitchen of the cookie tale (wkkRoomSVG) + FAM2.cast +
+   Peppio (mtmKind). Sounds lbh… only play in this tale (lbhLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the gingerbread house on its board, seen from the front and a little from above (viewBox 200×200). It shows only what is built:
+   .w1 back wall, .w2 left wall, .w3 right wall, .w4 front wall, .r1 left roof, .r2 right roof, .gd the dashed guides, .biss the bitten
+   corner, .flick the icing star over it, --sn the powdered sugar snow (0..1) */
+const LBHP={ F:'M40 176 L40 136 L160 136 L160 176Z', B:'M58 128 L58 94 L142 94 L142 128Z',
+  L:'M40 176 L40 136 L49 82 L58 94 L58 128Z', R:'M160 176 L160 136 L151 82 L142 94 L142 128Z',
+  RF:'M32 140 L168 140 L155 94 L45 94Z', RB:'M45 95 L155 95 L146 82 L54 82Z',
+  BITE:'M163.6 124.6 Q158.5 117.5 155 124.5 Q147.5 128 152 140' };
+function lbhHausSVG(){ const P=LBHP, gs='#7a4418', ic='#fffdf6';
+  const pearls=(d,w)=>`<path d="${d}" fill="none" stroke="${ic}" stroke-width="${w||4}" stroke-linecap="round" stroke-dasharray=".1 6.5"/>`;
+  const line=d=>`<path d="${d}" fill="none" stroke="${ic}" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`;
+  return `<svg viewBox="0 0 200 200" style="overflow:visible">
+  <path d="M12 188 L188 188 L170 108 L30 108Z" fill="#eef0f8" stroke="#a8b0c8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M12 188 L188 188 L188 194 L12 194Z" fill="#c8d0e0" stroke="#a8b0c8" stroke-width="2" stroke-linejoin="round"/>
+  <g class="lbhgd" fill="none" stroke="#b07a44" stroke-width="2.2" stroke-dasharray="5 5" stroke-linejoin="round" opacity=".85">
+   <path d="${P.B}"/><path d="${P.L}"/><path d="${P.R}"/><path d="${P.F}"/></g>
+  <g class="lbhgr" fill="none" stroke="#b07a44" stroke-width="2.2" stroke-dasharray="5 5" stroke-linejoin="round" opacity=".85"><path d="${P.RF}"/><path d="${P.RB}"/></g>
+  <g class="lbhkr" fill="#c47c3c" stroke="#7a4418" stroke-width="1.2"><path d="M164 180 l4 -3 3 2 -1 4 -5 1Z"/><path d="M175 176 l3 -2 2 3 -3 2Z"/><circle cx="158" cy="183" r="1.8"/><circle cx="180" cy="183" r="1.4"/></g>
+  <g class="lw1"><path d="${P.B}" fill="#9a5824" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>
+   <circle cx="100" cy="111" r="8" fill="#ffd86a" stroke="${ic}" stroke-width="2.6"/>${pearls('M60 98 H140',3.4)}</g>
+  <g class="lw2"><path d="${P.L}" fill="#b46c30" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>${pearls('M41 136 L49 84 L57 95',3)}</g>
+  <g class="lw3"><path d="${P.R}" fill="#b46c30" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>${pearls('M159 136 L151 84 L143 95',3)}</g>
+  <g class="lw4"><path d="${P.F}" fill="#c47c3c" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="M90 176 L90 158 Q100 145 110 158 L110 176Z" fill="#7a3e16" stroke="${ic}" stroke-width="2.6" stroke-linejoin="round"/><circle cx="105.5" cy="166" r="1.8" fill="#ffd86a"/>
+   <g fill="#ffd86a" stroke="${ic}" stroke-width="2.6"><rect x="54" y="146" width="18" height="16" rx="2"/><rect x="128" y="146" width="18" height="16" rx="2"/></g>
+   <path d="M63 146 V162 M54 154 H72 M137 146 V162 M128 154 H146" stroke="${ic}" stroke-width="2"/>${pearls('M43 172 H157',3.6)}</g>
+  <g class="lbhgs" fill="none" stroke="${ic}" stroke-width="2.4" stroke-linecap="round"><path d="M41 174 V138"/><path d="M159 174 V138"/></g>
+  <g class="lr2"><path d="${P.RB}" fill="#a8622a" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>${pearls('M55 83 H145',4)}</g>
+  <g class="lr1"><path class="lrm" d="M32 140 L45 94 L155 94 L163.6 124.6 Q158.5 117.5 155 124.5 Q147.5 128 152 140Z" fill="#c07834"/>
+   <path class="lrc" d="${P.BITE} L168 140Z" fill="#c07834"/>
+   <g class="lrrow">${line('M36.3 124.7 H163.7')}${line('M40.7 109.3 H159.3')}</g>
+   <path class="lrok" d="${P.RF}" fill="none" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>
+   <g class="lrbt"><path d="M152 140 L32 140 L45 94 L155 94 L163.6 124.6" fill="none" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="${P.BITE}" fill="none" stroke="#e8b070" stroke-width="5" stroke-linecap="round"/><path d="${P.BITE}" fill="none" stroke="${gs}" stroke-width="2" stroke-linecap="round"/></g>
+   <g class="lrpe">${pearls('M34 139 H150',4.4)}</g><g class="lrpc">${pearls('M152 139 H166',4.4)}</g>${pearls('M46 94 H154',4.4)}</g>
+  <g class="lbhfl"><circle cx="159" cy="131" r="15" fill="${ic}"/><g class="lfs"><path d="${lbhStern(159,131,12.5)}" fill="#ffd84a" stroke="#c8961a" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="155.5" cy="128" r="2.4" fill="#fff6c0"/><g fill="#ff5a8a"><circle cx="146" cy="123" r="1.6"/><circle cx="171" cy="137" r="1.6"/></g><g fill="#5ab4ff"><circle cx="151" cy="141" r="1.6"/><circle cx="168" cy="121" r="1.6"/></g></g></g>
+  <g class="lbhsn" fill="#fff" stroke="none">
+   <path d="M31 141 Q40 134 50 139 Q60 132 70 138 Q80 132 90 138 Q100 132 110 138 Q120 132 130 138 Q140 132 150 138 Q160 132 169 141" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M44 94 Q60 88 76 93 Q92 87 108 92 Q124 87 140 92 Q150 89 156 94" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M55 82 H145" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+   ${(()=>{ const r=seeded(7711); let s=''; for(let i=0;i<70;i++){ const x=30+r()*140, y=64+r()*120; s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.8+r()*1.4).toFixed(1)}" opacity="${(.6+r()*.4).toFixed(2)}"/>`; } return s; })()}
+   <path d="M16 187 Q36 179 56 184 Q76 178 96 183 Q116 177 136 183 Q156 178 184 187Z"/></g></svg>`; }
+/* a five-pointed star path */
+function lbhStern(x,y,r){ let d=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, q=i%2?r*.45:r; d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1); } return d+'Z'; }
+/* one building part lying on the table: k 1 back wall, 2/3 the gable walls, 4 front wall with door, 5 front roof, 6 back roof (viewBox 100×80) */
+function lbhTeilSVG(k){ const ic='#fffdf6', gs='#7a4418', pe=d=>`<path d="${d}" fill="none" stroke="${ic}" stroke-width="3.4" stroke-linecap="round" stroke-dasharray=".1 6"/>`;
+  const out={1:'M8 30 H92 V74 H8Z',2:'M22 76 L22 36 L50 8 L78 36 L78 76Z',3:'M22 76 L22 36 L50 8 L78 36 L78 76Z',4:'M4 30 H96 V76 H4Z',5:'M4 72 L18 18 L82 18 L96 72Z',6:'M10 64 L24 30 L76 30 L90 64Z'}[k];
+  const body={1:`<circle cx="50" cy="52" r="9" fill="#ffd86a" stroke="${ic}" stroke-width="2.6"/>${pe('M12 36 H88')}`,
+    2:`${pe('M24 36 L50 11 L76 36')}`, 3:`${pe('M24 36 L50 11 L76 36')}`,
+    4:`<path d="M42 76 L42 62 Q50 52 58 62 L58 76Z" fill="#7a3e16" stroke="${ic}" stroke-width="2.4"/><g fill="#ffd86a" stroke="${ic}" stroke-width="2.4"><rect x="12" y="44" width="14" height="13" rx="2"/><rect x="74" y="44" width="14" height="13" rx="2"/></g>${pe('M8 72 H38 M62 72 H92')}`,
+    5:`<path d="M10 54 H90 M14 36 H86" stroke="${ic}" stroke-width="2.4" stroke-linecap="round"/>${pe('M7 70 H93')}`,
+    6:`<path d="M17 47 H83" stroke="${ic}" stroke-width="2.4" stroke-linecap="round"/>${pe('M12 62 H88')}`}[k];
+  const fill={1:'#9a5824',2:'#b46c30',3:'#b46c30',4:'#c47c3c',5:'#c07834',6:'#a8622a'}[k];
+  return `<svg viewBox="0 0 100 80" style="overflow:visible"><ellipse cx="50" cy="78" rx="44" ry="4" fill="rgba(0,0,0,.14)"/><path d="${out}" fill="${fill}"/>${body}<path d="${out}" fill="none" stroke="${gs}" stroke-width="3" stroke-linejoin="round"/></svg>`; }
+/* the stack of baked plates (viewBox 120×70) */
+function lbhPlattenSVG(){ const pl=(y,f)=>`<path d="M10 ${y+14} L26 ${y} L110 ${y} L94 ${y+14}Z" fill="${f}" stroke="#7a4418" stroke-width="2.6" stroke-linejoin="round"/><path d="M10 ${y+14} L94 ${y+14} L94 ${y+20} L10 ${y+20}Z" fill="#8a4c1c" stroke="#7a4418" stroke-width="2.4" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 120 70" style="overflow:visible"><ellipse cx="60" cy="66" rx="54" ry="5" fill="rgba(0,0,0,.14)"/>${pl(40,'#b8702e')}${pl(26,'#c07834')}${pl(12,'#c47c3c')}
+  <g fill="#e0a060"><circle cx="44" cy="18" r="1.6"/><circle cx="70" cy="22" r="1.4"/><circle cx="88" cy="16" r="1.6"/></g></svg>`; }
+/* the bowl of white icing with a spoon (viewBox 100×70) */
+function lbhGussSVG(){ return `<svg viewBox="0 0 100 70" style="overflow:visible"><ellipse cx="50" cy="66" rx="40" ry="4" fill="rgba(0,0,0,.14)"/>
+  <path d="M60 30 L84 2" stroke="#c08a4a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M8 28 Q12 66 50 66 Q88 66 92 28Z" fill="#ff8ab0" stroke="#b8406a" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 40 Q50 52 84 40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" opacity=".8"/>
+  <ellipse cx="50" cy="28" rx="42" ry="9" fill="#fffdf6" stroke="#b8406a" stroke-width="2.6"/><path d="M30 26 Q44 20 58 26 Q66 30 74 24" fill="none" stroke="#e8e2d8" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="62" cy="27" rx="6" ry="3" fill="#d8a060" stroke="#8a5a2a" stroke-width="1.6"/></svg>`; }
+/* the candy jar (viewBox 70×90) */
+function lbhGlasSVG(){ const r=seeded(7733); let c=''; for(let i=0;i<18;i++){ const x=16+r()*38, y=42+r()*36; c+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(4+r()*2.4).toFixed(1)}" fill="${['#ff5a8a','#5ab4ff','#ffd84a','#6ad87a','#c87aff','#ff8a3a'][i%6]}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>`; }
+  return `<svg viewBox="0 0 70 90" style="overflow:visible"><ellipse cx="35" cy="88" rx="28" ry="3.6" fill="rgba(0,0,0,.14)"/>
+  <path d="M12 26 Q8 30 8 40 L8 78 Q8 86 18 86 L52 86 Q62 86 62 78 L62 40 Q62 30 58 26Z" fill="rgba(220,240,255,.45)" stroke="#8ab0d0" stroke-width="2.6" stroke-linejoin="round"/>${c}
+  <path d="M16 36 Q14 56 16 74" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <rect x="10" y="14" width="50" height="13" rx="4" fill="#e8344a" stroke="#8a1a2a" stroke-width="2.6"/><g fill="#fff"><circle cx="20" cy="20.5" r="2"/><circle cx="35" cy="20.5" r="2"/><circle cx="50" cy="20.5" r="2"/></g></svg>`; }
+/* the sieve with powdered sugar (viewBox 110×60) */
+function lbhSiebSVG(){ return `<svg viewBox="0 0 110 60" style="overflow:visible"><path d="M70 22 L106 12" stroke="#8a8aa0" stroke-width="5" stroke-linecap="round"/><circle cx="106" cy="12" r="4" fill="none" stroke="#8a8aa0" stroke-width="2.6"/>
+  <path d="M4 22 Q8 54 38 54 Q68 54 72 22Z" fill="#d8dce8" stroke="#7a7a90" stroke-width="2.6" stroke-linejoin="round"/>
+  <g stroke="#9a9ab0" stroke-width="1" opacity=".8"><path d="M14 30 L62 30 M16 38 L60 38 M22 46 L54 46 M22 24 L22 50 M34 24 L34 54 M46 24 L46 53 M58 24 L58 46"/></g>
+  <ellipse cx="38" cy="22" rx="34" ry="7" fill="#fff" stroke="#7a7a90" stroke-width="2.6"/><path d="M18 21 Q38 15 58 21" fill="none" stroke="#eef0f6" stroke-width="3" stroke-linecap="round"/></svg>`; }
+/* two children's hands pressing on the roof (viewBox 90×50) */
+function lbhHaendeSVG(){ const H=(x,r)=>`<g transform="translate(${x} 26) rotate(${r})"><ellipse cx="0" cy="6" rx="11" ry="10" fill="#ffe0c8" stroke="#d49478" stroke-width="2.4"/>
+   ${[-8,-3,2,7].map((fx,i)=>`<ellipse cx="${fx}" cy="${-8+Math.abs(i-1.5)*1.6}" rx="2.8" ry="6" fill="#ffe0c8" stroke="#d49478" stroke-width="2"/>`).join('')}<ellipse cx="${r<0?11:-11}" cy="4" rx="5" ry="2.8" fill="#ffe0c8" stroke="#d49478" stroke-width="2" transform="rotate(${r<0?-30:30} ${r<0?11:-11} 4)"/></g>`;
+  return `<svg viewBox="0 0 90 50" style="overflow:visible">${H(24,-14)}${H(66,14)}</svg>`; }
+/* Peppio's round, full cheeks (over peppioSVG, viewBox 160×160, head centre 80/50) */
+function lbhBackenSVG(){ return `<svg viewBox="0 0 160 160" style="overflow:visible"><g fill="#ffd8c0" stroke="#d49478" stroke-width="1.6"><circle cx="67" cy="62" r="7.5"/><circle cx="93" cy="62" r="7.5"/></g>
+  <g fill="#ff9aa0" opacity=".6"><circle cx="67" cy="63" r="4"/><circle cx="93" cy="63" r="4"/></g><path d="M74 66 Q80 69 86 66" fill="none" stroke="#a83a3a" stroke-width="2.2" stroke-linecap="round"/></svg>`; }
+
+Object.assign(SVGP,{LBHHAUS:[lbhHausSVG,1],LBHPLATTEN:[lbhPlattenSVG,1.71],LBHGUSS:[lbhGussSVG,1.43],LBHGLAS:[lbhGlasSVG,.78],LBHSIEB:[lbhSiebSVG,1.83],LBHHAENDE:[lbhHaendeSVG,1.8],
+  LBHT1:[()=>lbhTeilSVG(1),1.25],LBHT2:[()=>lbhTeilSVG(2),1.25],LBHT3:[()=>lbhTeilSVG(3),1.25],LBHT4:[()=>lbhTeilSVG(4),1.25],LBHT5:[()=>lbhTeilSVG(5),1.25],LBHT6:[()=>lbhTeilSVG(6),1.25]});
+
+/* ---------- the set: the kitchen of the cookie tale ---------- */
+Object.assign(SETS2,{ lbhkueche:{clean:1, sky:'#fff4dc'} });
+Object.assign(TSYL,{HAUS:TSYL.HAUS||'HAUS',WAND:TSYL.WAND||'WAND',DACH:TSYL.DACH||'DACH',WARTEN:TSYL.WARTEN||'WAR-TEN',BUNT:TSYL.BUNT||'BUNT'});
+
+/* ---------- sounds: the plates go clack, crunch, sliding, powder, the counting ---------- */
+const lbhLate=()=>!tale||!tale.t||tale.t.id!=='lebkuchen'||!taleOn();
+function lbhTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||lbhLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function lbhNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||lbhLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function lbhKlack(x){ lbhTone(x,420,200,110,.09,'triangle'); lbhNoise(x,.04,1200,600,80,'bandpass'); }
+function lbhKnusper(x){ for(let i=0;i<3;i++) lbhNoise(x,.07,3200,1800,70,'highpass',i*.11); }
+function lbhRutsch(x){ lbhNoise(x,.06,900,300,900,'bandpass'); lbhTone(x,520,260,800,.03,'sine'); }
+function lbhRiesel(x){ lbhNoise(x,.035,5200,3800,260,'highpass'); }
+function lbhPlopp(x){ lbhTone(x,620,220,140,.1,'sine'); }
+function lbhZaehl(x,k){ lbhTone(x,660+k*44,660+k*44,160,.05,'sine'); }
+/* ---------- helpers ---------- */
+/* the house as far as it is built: TST.lw walls (0..4), TST.ld roof plates (0..2), TST.bs bitten corner, TST.fl the star over it,
+   TST.sn snow (0..1), TST.gd dashed guides, TST.dk the candies on it */
+function lbhHaus(){ const H=TB&&TB.els.haus; if(!H) return; const w=TST.lw||0, r=TST.ld||0;
+  [1,2,3,4].forEach(i=>H.classList.toggle('w'+i,w>=i)); [1,2].forEach(i=>H.classList.toggle('r'+i,r>=i));
+  H.classList.toggle('gd',TST.gd===1); H.classList.toggle('gr',TST.gd===2); H.classList.toggle('biss',!!TST.bs); H.classList.toggle('flick',!!TST.fl); H.style.setProperty('--sn',TST.sn||0); }
+/* where things sit on the house (fractions of the 200×200 house) */
+const LBHAT={t1:[.5,.555],t2:[.245,.65],t3:[.755,.65],t4:[.5,.78],t5:[.5,.59],t6:[.5,.44],c1:[.36,.61],c2:[.5,.45],c3:[.4,.82],c4:[.64,.61]};
+const LBHBISS=[.795,.655];
+const LBHC={c1:'🍬',c2:'⭐',c3:'🍭',c4:'🍫'};
+/* the candies that are already on the house (scenes 6 and 7) */
+function lbhDeko(){ const H=TB&&TB.els.haus; if(!H) return; (TST.dk||[]).forEach(id=>{ if(TB.els[id]) return; const [x,y]=eikAt(H,...LBHAT[id]);
+  const C=prop(LBHC[id],x,y,parseFloat(H.style.width)/LBHHZ,'tp2 lbhck'); TB.act.appendChild(C); TB.els[id]=C; }); }
+const LBHHZ=10.5;
+/* Peppio's round cheeks (a candy in his mouth) */
+function lbhBacken(on){ const P=TB&&TB.els.peppio; if(!P) return; const b=P.querySelector(':scope>.bb'); if(!b) return; let K=b.querySelector('.lbhbk');
+  if(on&&!K){ K=el('div','lbhbk',lbhBackenSVG()); b.appendChild(K); } P.classList.toggle('lbhvoll',!!on); }
+/* a candy pops into Peppio's mouth */
+function lbhNasch(id){ const C=TB.els[id], P=TB.els.peppio; if(!C||!P) return; const [x,y]=wpos(...relEl(P.querySelector(':scope>.bb')||P,[.5,.38]));
+  kiPath(C,[[(parseFloat(C.style.left)+x)/2,Math.min(parseFloat(C.style.top),y)-10],[x,y]],700,()=>{ C.style.transition='opacity .25s,scale .25s'; C.style.opacity=0; C.style.scale=.3; lbhPlopp(ctr(P)[0]); lbhBacken(1); sqs(P); }); }
+/* the house wobbles (walls only, scene 2) */
+function lbhWack(on){ const H=TB&&TB.els.haus; if(H) H.classList.toggle('lbhwack',!!on); }
+
+/* ---------- the new gesture: bauen (like drag, but every part has its own place on the house). a:{ids, to:'haus'} ---------- */
+G2.lbhbau=Object.assign(Object.create(G2.drag),{ slot(id){ return wpx(...eikAt(TB.els[TB.a.to],...LBHAT[id])); } });
+
+/* ---------- the tale ---------- */
+const LBH2={id:'lebkuchen', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das Lebkuchenhaus', vtitle:'Ehfje und das Lebkuchenhaus', icon:'🏠', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#6a3a2a 0%,#a8622a 40%,#e8b070 72%,#fff3e0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  const R=el('div','eikroom wkkroom',wkkRoomSVG()); A.insertBefore(R,A.firstChild); TB.els.room=R;
+  FAM2.cast.call(this,sc);
+  (sc.kids||[]).forEach(([id,x,y,z])=>mtmKind(id,peppioSVG,x,y,z));
+  if(sc.abend) wkkAbend(1);
+  lbhHaus(); lbhDeko(); lbhBacken(TST.bk);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); });
+  (TST.dk||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='peppio'){ sqs(b); mtmHops(id,8); bubble(rnd(TST.bk?['mmpf!','mmh!']:['hihi!','lecker!','juhu!']),x,y-u*12,3.2,'#fff0d8'); chimeAt([659,784],x); return true; }
+  if(id==='haus'){ sqs(b); lbhKnusper(x); glitterBurst(x,y,8,10); return true; }
+  if(/^t\d$/.test(id)||id==='platten'){ sqs(b); lbhKlack(x); return true; }
+  if(/^c\d$/.test(id)||id==='glas'){ sqs(b); lbhKnusper(x); glitterBurst(x,y,6,6); return true; }
+  if(id==='guss'||id==='sieb'||id==='haende'){ sqs(b); lbhPlopp(x); return true; }
+  if(id==='tisch'){ chime([784]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – an Advent afternoon, snow outside, Peppio is visiting. Mama baked the plates yesterday: "Heute bauen wir ein Lebkuchenhaus!"
+    Tap what they need (tapall): the plates, the icing (the glue) and the candy jar. Running gag 1: Peppio pops a candy into his mouth –
+    "Nur ein klitzekleines Stückchen!" – Mama: the candies are for the house, nibbling when it is finished */
+ {set:'lbhkueche', dark:0, u:[7,84,12], ef:[16,66,26,'st'], kids:[['peppio',31,68,22]], mama:[85,57,24], boris:[95,91,15,'lie'],
+  p:[['tisch','EIKTISCH',54,88,100],['platten','LBHPLATTEN',45,78,9],['guss','LBHGUSS',59,78,9],['glas','LBHGLAS',71,75,13],['c9','🍬',66,83,3.4,'tp2 lbhck']],
+  front:['tisch','platten','guss','glas','c9'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',bom:'sleepy',peppioM:'happy',lw:0,ld:0,bs:0,fl:0,sn:0,gd:0,dk:[],bk:0},
+  enter(){ onPh('schneite es',()=>{ glitterBurst(innerWidth*.8,innerHeight*.3,10,14); chime([1318,1175,988]); });
+    onPh('Peppio war',()=>{ mtmHops('peppio',10); mood('peppio','happy'); pepArmSet('peppio','up'); bLater(()=>pepArmSet('peppio','dn'),900); });
+    onPh('dein Einhorn',()=>uniHop());
+    onPh('große braune Platten',()=>{ const P=TB.els.platten; sqs(P); glitterBurst(...ctr(P),8,10); lbhKlack(ctr(P)[0]); mood('hexe','oh'); });
+    onPh('gestern gebacken',()=>{ mood('mama','happy'); famArm('mama','up'); });
+    talk('mama','Heute bauen','sagte Mama'); onPh('Lebkuchenhaus',()=>{ famArm('mama','wide'); mood('hexe','laugh'); efArm('up'); mood('peppio','proud'); });
+    onPh('Tipp auf alles',()=>{ famArm('mama','dn'); efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); famArm('mama','dn'); },
+  a:{t:'tapall',ids:['platten','guss','glas'],w:'HAUS'},
+  h:'Tipp auf die Platten, den Zuckerguss und das Glas!',
+  s:'Es war ein Nachmittag im Advent. Draußen schneite es, und Peppio war zu Besuch. Und dein Einhorn war natürlich auch dabei. Auf dem Küchentisch lagen große braune Platten. Die hatte Mama gestern gebacken. Heute bauen wir ein Lebkuchenhaus! sagte Mama. Tipp auf alles, was wir zum Bauen brauchen!',
+  item(id,b){ const [x,y]=ctr(b), t={platten:'Lebkuchen!',guss:'Zuckerguss!',glas:'Süßigkeiten!'}[id]; bubble(t,x,y-vu()*8,3.4,'#fff6e0');
+    if(id==='platten') lbhKlack(x); if(id==='guss') lbhPlopp(x); if(id==='glas'){ lbhKnusper(x); mood('peppio','proud'); } mood('hexe',id==='glas'?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ talk('mama','Der Zuckerguss','sagte Mama','d1'); onPh('Der Zuckerguss',()=>{ mood('mama','happy'); famArm('mama','up'); const G=TB.els.guss; sqs(G); glitterBurst(...relEl(G,[.5,.3]),8,8); },'d1');
+       onPh('Süßigkeiten machen',()=>{ const G=TB.els.glas; sqs(G); glitterBurst(...relEl(G,[.5,.4]),10,10); chime([1175,1568]); famArm('mama','dn'); },'d1'); },
+     'Der Zuckerguss ist unser Kleber, sagte Mama. Und mit den Süßigkeiten machen wir das Haus bunt.',
+     ()=>{ onPh('schaute in das Glas',()=>{ mood('peppio','oh'); pepArmSet('peppio','point'); },'d2');
+       onPh('steckte es',()=>{ pepArmSet('peppio','dn'); lbhNasch('c9'); },'d2'); talk('peppio','Nur ein','sagte Peppio','d2');
+       onPh('Nur ein',()=>{ mood('peppio','happy'); mood('hexe','oh'); },'d2'); onPh('sagte Peppio',()=>{ lbhBacken(0); },'d2');
+       onPh('Mama lachte',()=>{ mood('mama','laugh'); mood('hexe','laugh'); },'d2'); talk('mama','Die Süßigkeiten',null,'d2');
+       onPh('wenn das Haus fertig',()=>{ mood('mama','happy'); famArm('mama','up'); mood('peppio','smile'); bLater(()=>famArm('mama','dn'),1200); },'d2'); },
+     'Peppio schaute in das Glas. Schnell nahm er ein Bonbon und steckte es in den Mund. Nur ein klitzekleines Stückchen! sagte Peppio. Mama lachte. Die Süßigkeiten sind fürs Haus. Naschen dürfen wir, wenn das Haus fertig ist.', 700]},
+
+ /* 2 – the walls: Mama puts icing on the edges; drag the four walls onto the board (lbhbau): back, left, right, front. They stand – and
+    wobble! "Hilfe, das Haus fällt um!" – Ehfje holds one side, Peppio the other: "Zu zweit geht es viel besser." */
+ {set:'lbhkueche', dark:0, u:[94,84,11], ef:[12,58,40,'st'], kids:[['peppio',88,60,36]],
+  p:[['tisch','EIKTISCH',50,93,150],['haus','LBHHAUS',50,60,46,'tp2 lbhhaus'],['t1','LBHT1',27,88,10,'tp2 lbhteil'],['t2','LBHT2',39,91,10,'tp2 lbhteil'],['t3','LBHT3',61,91,10,'tp2 lbhteil'],['t4','LBHT4',73,88,10,'tp2 lbhteil']],
+  front:['tisch','haus','t1','t2','t3','t4'],
+  st:{efm:'happy',efa:'dn',peppioM:'happy',lw:0,ld:0,gd:1},
+  enter(){ onPh('die Wände',()=>{ ['t1','t2','t3','t4'].forEach((id,i)=>bLater(()=>{ const T=TB.els[id]; sqs(T); glitterBurst(...ctr(T),6,6); lbhKlack(ctr(T)[0]); },i*200)); mood('hexe','laugh'); });
+    onPh('Zuckerguss an die Kanten',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.78]),10,12); chime([988,1175]); mood('peppio','proud'); });
+    onPh('Zieh die',()=>{ efArm('fwd'); pepArmSet('peppio','point'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); pepArmSet('peppio','dn'); },
+  a:{t:'lbhbau',ids:['t1','t2','t3','t4'],to:'haus',w:'WAND'},
+  h:'Zieh eine Wand auf das Brett!',
+  s:'Zuerst kommen die Wände. Mama strich Zuckerguss an die Kanten. Zieh die vier Wände auf das Brett: hinten, links, rechts und vorne!',
+  item(id,b){ const k=+id[1]; TST.lw=Math.max(TST.lw||0,k); bLater(()=>{ b.style.transition='opacity .25s'; b.style.opacity=0; lbhHaus(); const H=TB.els.haus; sqs(H); lbhKlack(ctr(H)[0]); glitterBurst(...relEl(H,LBHAT[id]),10,10); },420);
+    mood('hexe',k%2?'happy':'laugh'); mood('peppio',k%2?'proud':'happy'); },
+  done(){ TST.gd=0; lbhHaus(); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('standen',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.6]),14,16); chime([784,988,1175]); efArm('dn'); },'d1');
+       onPh('wackelten sie',()=>{ lbhWack(1); mood('hexe','oh'); mood('peppio','oh'); },'d1'); talk('peppio','Hilfe','rief Peppio','d1');
+       onPh('Hilfe',()=>{ pepArmSet('peppio','up'); },'d1'); },
+     'Die Wände standen! Aber dann wackelten sie hin und her. Hilfe, das Haus fällt um! rief Peppio.',
+     ()=>{ onPh('hielt Ehfje',()=>{ efArm('fwd'); mood('hexe','worry'); },'d2'); onPh('und Peppio die rechte',()=>{ pepArmSet('peppio','point'); lbhWack(0); const H=TB.els.haus; sqs(H); },'d2');
+       onPh('Das Haus wackelte nicht mehr',()=>{ mood('hexe','happy'); mood('peppio','happy'); },'d2'); talk('hexe','Zu zweit','sagte Ehfje','d2');
+       onPh('Zu zweit',()=>{ mood('hexe','laugh'); mood('peppio','proud'); hearts(...relEl(TB.els.haus,[.5,.3]),2); },'d2'); },
+     'Schnell hielt Ehfje die linke Seite fest, und Peppio die rechte. Das Haus wackelte nicht mehr. Zu zweit geht es viel besser, sagte Ehfje.', 700]},
+
+ /* 3 – the roof: drag the two roof plates onto the house (lbhbau). Then it slides – rutsch, rutsch! Papa comes in with Janneke: the icing is
+    still soft, you have to hold the roof until it gets firm. That takes a little time */
+ {set:'lbhkueche', dark:0, u:[95,84,11], ef:[12,58,40,'st'], kids:[['peppio',29,63,30]], papa:[106,50,36], jn:'papa',
+  p:[['tisch','EIKTISCH',50,93,150],['haus','LBHHAUS',57,60,46,'tp2 lbhhaus'],['t5','LBHT5',33,89,11,'tp2 lbhteil'],['t6','LBHT6',79,89,11,'tp2 lbhteil']],
+  front:['tisch','haus','t5','t6'],
+  st:{efm:'happy',efa:'dn',peppioM:'happy',pam:'smile',paa:'carry',jam:'smile',lw:4,ld:0,gd:2},
+  enter(){
+    onPh('fehlt noch das Dach',()=>{ mood('hexe','oh'); const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.4]),10,12); });
+    onPh('Zwei große Platten',()=>{ ['t5','t6'].forEach((id,i)=>bLater(()=>{ const T=TB.els[id]; sqs(T); glitterBurst(...ctr(T),6,6); lbhKlack(ctr(T)[0]); },i*250)); mood('hexe','happy'); mood('peppio','proud'); });
+    onPh('Zieh die',()=>{ efArm('fwd'); pepArmSet('peppio','point'); }); },
+  ready(){ efReady(); efArm('fwd'); pepArmSet('peppio','dn'); },
+  a:{t:'lbhbau',ids:['t5','t6'],to:'haus',w:'DACH'},
+  h:'Zieh die Dachplatten auf das Haus!',
+  s:'Jetzt fehlt noch das Dach. Zwei große Platten liegen schon bereit. Zieh die Dachplatten auf das Haus!',
+  item(id,b){ TST.ld=(TST.ld||0)+1; bLater(()=>{ b.style.transition='opacity .25s'; b.style.opacity=0; lbhHaus(); const H=TB.els.haus; sqs(H); lbhKlack(ctr(H)[0]); glitterBurst(...relEl(H,LBHAT[id]),10,10); },420);
+    mood('hexe','laugh'); mood('peppio','happy'); },
+  done(){ TST.gd=0; lbhHaus(); mood('hexe','laugh'); efArm('up'); mood('peppio','proud'); },
+  d:[()=>{ onPh('Das Dach war drauf',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.4]),14,16); chime([784,988,1175]); efArm('dn'); },'d1');
+       onPh('rutschte es',()=>{ const H=TB.els.haus; H.classList.add('rutsch'); lbhRutsch(ctr(H)[0]); mood('hexe','oh'); mood('peppio','oh'); },'d1');
+       onPh('Rutsch, rutsch',()=>{ const H=TB.els.haus; bubble('rutsch!',...relEl(H,[.75,.45]),3.6,'#fff6e0'); },'d1');
+       talk('hexe','Oh nein','rief Ehfje','d1'); onPh('Oh nein',()=>{ efArm('up'); pepArmSet('peppio','up'); mood('hexe','worry'); },'d1'); },
+     'Das Dach war drauf! Aber auf einmal rutschte es langsam nach unten. Rutsch, rutsch! Oh nein! rief Ehfje.',
+     ()=>{ onPh('Da kam Papa',()=>{ const P=TB.els.papa; kiPath(P,[[89,50]],1400); mood('papa','happy'); },'d2');
+       onPh('hielten das Dach',()=>{ const H=TB.els.haus; H.classList.remove('rutsch'); sqs(H); efArm('fwd'); pepArmSet('peppio','point'); },'d2');
+       talk('papa','Der Zuckerguss ist','sagte Papa','d2'); onPh('Der Zuckerguss ist',()=>{ mood('papa','smile'); mood('hexe','oh'); },'d2'); talk('papa','Ihr müsst',null,'d2');
+       onPh('ein bisschen Zeit',()=>{ mood('papa','happy'); mood('hexe','smile'); mood('peppio','smile'); },'d2'); },
+     'Da kam Papa mit Janneke in die Küche. Schnell hielten Ehfje und Peppio das Dach fest. Der Zuckerguss ist noch ganz weich, sagte Papa. Ihr müsst das Dach festhalten, bis der Guss fest wird. Das braucht ein bisschen Zeit.', 700]},
+
+ /* 4 – waiting: both children put their hands on the roof; hold the finger on the hands for a long time (hold) while Papa counts to ten.
+    "Warten ist ganz schön schwer!" – Peppio's nose itches. Then they let go carefully, and the roof stays up. The icing dries for a while */
+ {set:'lbhkueche', dark:0, u:[95,84,11], ef:[12,58,40,'st'], kids:[['peppio',29,63,30]], papa:[89,50,36], jn:'papa', boris:[76,95,12,'lie'],
+  p:[['tisch','EIKTISCH',50,93,150],['haus','LBHHAUS',57,60,46,'tp2 lbhhaus'],['haende','LBHHAENDE',57,62,8,'tp2 lbhhd']],
+  front:['tisch','haus','haende'],
+  st:{efm:'smile',efa:'fwd',peppioM:'smile',pam:'smile',paa:'carry',jam:'smile',bom:'sleepy',lw:4,ld:2,gd:0},
+  enter(){ onPh('legten ihre Hände',()=>{ const H=TB.els.haende; sqs(H); glitterBurst(...ctr(H),8,8); efArm('fwd'); pepArmSet('peppio','point'); });
+    onPh('heißt es warten',()=>{ mood('hexe','worry'); mood('peppio','worry'); });
+    talk('papa','Ich zähle','sagte Papa'); onPh('Ich zähle',()=>{ mood('papa','happy'); });
+    onPh('Halte den Finger',()=>{ mood('hexe','smile'); mood('peppio','smile'); }); },
+  ready(){ efReady(); efArm('fwd'); pepArmSet('peppio','point'); const sc=TB.sc, P=TB.els.papa; let q=0;
+    FX.dr.push(()=>{ if(!TB||TB.sc!==sc) return false; const k=Math.min(10,Math.floor((TB.hp||0)*10+.001)); if(k>q){ q=k; const [x,y]=relEl(P,[.35,.08]); bubble(String(k),x,y,3.6,'#fff6c8'); lbhZaehl(x,k);
+      if(k===4) mood('peppio','worry'); if(k===6){ mood('hexe','worry'); } if(k===8){ mood('hexe','smile'); mood('peppio','smile'); } } if(TB.done) return false; }); },
+  a:{t:'hold',id:'haende',ms:5000,grow:.03,pc:'rgba(255,250,235,.9)',w:'WARTEN'},
+  h:'Halte den Finger lange auf die Hände!',
+  s:'Ehfje und Peppio legten ihre Hände auf das Dach. Jetzt heißt es warten. Ich zähle bis zehn, sagte Papa. Halte den Finger lange auf die Hände!',
+  done(){ mood('papa','happy'); mood('hexe','happy'); },
+  d:[()=>{ talk('papa','Zehn','sagte Papa','d1'); onPh('Zehn',()=>{ famArm('papa','carry'); },'d1');
+       onPh('ließen Ehfje und Peppio',()=>{ const H=TB.els.haende; H.style.transition='opacity .5s'; H.style.opacity=0; efArm('dn'); pepArmSet('peppio','dn'); mood('hexe','oh'); mood('peppio','oh'); },'d1');
+       onPh('Das Dach blieb oben',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.35]),18,20); chime([784,988,1175,1568]); mood('hexe','laugh'); mood('peppio','proud'); efArm('up'); pepArmSet('peppio','up'); },'d1');
+       talk('hexe','Es hält','jubelten','d1'); onPh('jubelten',()=>{ mtmHops('peppio',10); uniHop(); },'d1'); },
+     'Zehn! sagte Papa. Ganz vorsichtig ließen Ehfje und Peppio los. Und das Dach? Das Dach blieb oben! Es hält! jubelten die beiden.',
+     ()=>{ talk('peppio','Warten ist','stöhnte Peppio','d2'); onPh('Warten ist',()=>{ mood('peppio','worry'); efArm('dn'); pepArmSet('peppio','dn'); },'d2');
+       onPh('Meine Nase',()=>{ const P=TB.els.peppio; P.classList.add('lbhjuck'); bLater(()=>P.classList.remove('lbhjuck'),1400); mood('hexe','laugh'); },'d2');
+       talk('papa','Manchmal muss',null,'d2'); onPh('Papa lachte',()=>{ mood('papa','laugh'); mood('peppio','happy'); },'d2');
+       onPh('dann klappt es',()=>{ mood('papa','happy'); },'d2'); onPh('Jetzt trocknet',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.5]),10,10); },'d2'); },
+     'Warten ist ganz schön schwer, stöhnte Peppio. Meine Nase hat die ganze Zeit gejuckt! Papa lachte. Manchmal muss man warten, dann klappt es. Jetzt trocknet der Guss noch eine Weile, dann ist das Haus ganz fest.', 700]},
+
+ /* 5 – decorating: drag the candies onto the house (lbhbau). A red candy is left on the table – and then it is gone: Peppio has round,
+    full cheeks. "Peppio, hast du genascht?" – "Mmpf, nur ein klitzekleines Stückchen!" Later Ehfje fetches Mama – and a corner of the
+    roof is missing */
+ {set:'lbhkueche', dark:0, u:[94,84,11], ef:[12,58,40,'st'], kids:[['peppio',88,60,36]],
+  p:[['tisch','EIKTISCH',50,93,150],['haus','LBHHAUS',50,60,46,'tp2 lbhhaus'],['c1','🍬',27,89,5,'tp2 lbhck'],['c2','⭐',38,92,5,'tp2 lbhck'],['c3','🍭',62,92,5,'tp2 lbhck'],['c4','🍫',73,89,5,'tp2 lbhck'],['c9','🍬',80,82,3.6,'tp2 lbhck lbhrot']],
+  front:['tisch','haus','c1','c2','c3','c4','c9'],
+  st:{efm:'happy',efa:'dn',peppioM:'happy',lw:4,ld:2,gd:0,dk:[],bk:0},
+  enter(){ onPh('Der Guss war fest',()=>{ const H=TB.els.haus; sqs(H); glitterBurst(...relEl(H,[.5,.4]),10,12); chime([988,1175]); });
+    onPh('geschmückt',()=>{ ['c1','c2','c3','c4'].forEach((id,i)=>bLater(()=>{ const C=TB.els[id]; sqs(C); glitterBurst(...ctr(C),6,6); chimeAt([1175+i*130],ctr(C)[0]); },i*180)); mood('hexe','laugh'); mood('peppio','proud'); });
+    onPh('Zieh die',()=>{ efArm('fwd'); pepArmSet('peppio','point'); }); },
+  ready(){ efReady(); efArm('fwd'); pepArmSet('peppio','dn'); },
+  a:{t:'lbhbau',ids:['c1','c2','c3','c4'],to:'haus',w:'BUNT'},
+  h:'Zieh eine Süßigkeit auf das Haus!',
+  s:'Der Guss war fest. Jetzt wird das Haus geschmückt! Zieh die Süßigkeiten auf das Haus!',
+  item(id,b){ TST.dk=(TST.dk||[]).concat([id]); const H=TB.els.haus, z=parseFloat(H.style.width)/LBHHZ; bLater(()=>{ b.style.transition='font-size .3s'; b.style.fontSize=z+'vh'; lbhKnusper(ctr(b)[0]); },420);
+    mood('hexe',TST.dk.length%2?'happy':'laugh'); mood('peppio',TST.dk.length%2?'proud':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('peppio','happy'); },
+  d:[()=>{ onPh('kunterbunt',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.45]),18,20); chime([1175,1568,2093]); efArm('dn'); },'d1');
+       onPh('Aber nanu',()=>{ mood('hexe','oh'); const C=TB.els.c9; if(C){ C.style.transition='opacity .4s'; C.style.opacity=0; } },'d1');
+       onPh('schaute Peppio an',()=>{ lbhBacken(1); TST.bk=1; mood('peppio','smile'); const P=TB.els.peppio; sqs(P); },'d1');
+       onPh('dicke Backen',()=>{ const P=TB.els.peppio; P.classList.add('lbhkau'); },'d1'); },
+     'Das Haus war kunterbunt! Aber nanu? Wo war das rote Bonbon? Ehfje schaute Peppio an. Peppio hatte ganz runde, dicke Backen.',
+     ()=>{ talk('hexe','Peppio, hast','fragte Ehfje','d2'); onPh('Peppio, hast',()=>{ efArm('fwd'); mood('hexe','smile'); },'d2');
+       talk('peppio','Mmpf','nuschelte','d2'); onPh('Mmpf',()=>{ const P=TB.els.peppio; bubble('mmpf!',...relEl(P,[.5,.05]),3.4,'#fff0d8'); },'d2');
+       onPh('Da mussten',()=>{ const P=TB.els.peppio; P.classList.remove('lbhkau'); lbhBacken(0); TST.bk=0; mood('peppio','happy'); mood('hexe','laugh'); efArm('dn'); },'d2'); },
+     'Peppio, hast du genascht? fragte Ehfje. Mmpf, nur ein klitzekleines Stückchen, nuschelte Peppio. Da mussten beide lachen.',
+     ()=>{ onPh('holte Ehfje Mama',()=>{ efArm('up'); mood('hexe','happy'); mood('peppio','worry'); pepArmSet('peppio','dn'); },'d3');
+       onPh('Doch was war das',()=>{ TST.bs=1; lbhHaus(); const H=TB.els.haus; lbhKnusper(ctr(H)[0]); glitterBurst(...relEl(H,LBHBISS),10,10); mood('hexe','oh'); efArm('fwd'); },'d3');
+       onPh('fehlte ein Stück',()=>{ mood('hexe','worry'); },'d3'); },
+     'Später holte Ehfje Mama, damit sie das schöne Haus anschaut. Doch was war das? An einer Ecke vom Dach fehlte ein Stück!', 700]},
+
+ /* 6 – who nibbled the roof? Ehfje looks at Boris, Boris tilts his head. Then Peppio says quietly: "Das war nicht Boris. Das war ich. Es tut
+    mir leid." He makes it good again: tap the hole three times (pat) – a blob of icing, a big icing star, glitter. Mama: it was brave to
+    tell the truth. Friends again – and Boris gets a sorry too */
+ {set:'lbhkueche', dark:0, u:[95,84,11], ef:[12,58,40,'st'], kids:[['peppio',29,63,30]], mama:[89,50,36], boris:[77,95,12],
+  p:[['tisch','EIKTISCH',50,93,150],['haus','LBHHAUS',57,60,46,'tp2 lbhhaus']],
+  front:['tisch','haus','boris'],
+  st:{efm:'worry',efa:'dn',peppioM:'worry',mam:'smile',maa:'dn',bom:'happy',lw:4,ld:2,gd:0,bs:1,fl:0,dk:['c1','c2','c3','c4'],bk:0},
+  enter(){ talk('mama','Wer hat','fragte Mama'); onPh('Wer hat',()=>{ mood('mama','oh'); famArm('mama','up'); });
+    onPh('schaute Boris an',()=>{ famArm('mama','dn'); mood('hexe','smile'); efArm('fwd'); }); talk('hexe','Boris, warst','Boris legte');
+    onPh('legte den Kopf schief',()=>{ const B=TB.els.boris; B.classList.add('lbhschief'); mood('boris','oh'); bubble('wuff?',...relEl(B,[.7,.1]),3.4,'#fff0d8'); famWoof(ctr(B)[0]); efArm('dn'); });
+    onPh('ganz leise',()=>{ mood('peppio','worry'); mood('hexe','oh'); }); talk('peppio','Das war nicht','Tipp dreimal');
+    onPh('Das war ich',()=>{ pepArmSet('peppio','point'); }); onPh('Es tut mir leid',()=>{ pepArmSet('peppio','dn'); mood('mama','smile'); });
+    onPh('Ich mach es wieder gut',()=>{ mood('peppio','smile'); pepArmSet('peppio','up'); }); onPh('Tipp dreimal',()=>{ pepArmSet('peppio','point'); efArm('fwd'); }); },
+  ready(){ efReady(); pepArmSet('peppio','point'); const B=TB.els.boris; if(B) B.classList.remove('lbhschief'); mood('boris','happy'); },
+  a:{t:'pat',id:'haus',at:LBHBISS,n:3,wait:1300,w:'STERN'},
+  x:[['w1','Ein Klecks Zuckerguss.'],['w2','Ein großer Zuckerstern.'],['w3','Und Glitzer drauf!']],
+  h:'Tipp dreimal auf das Loch im Dach!',
+  s:'Wer hat vom Dach geknabbert? fragte Mama. Ehfje schaute Boris an. Boris, warst du das? Boris legte den Kopf schief. Da sagte Peppio ganz leise: Das war nicht Boris. Das war ich. Es tut mir leid. Ich mach es wieder gut! Tipp dreimal auf das Loch, dann hilft Peppio!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); const H=TB.els.haus;
+    if(k===1){ H.classList.add('lbhkl'); lbhPlopp(x); mood('peppio','happy'); }
+    if(k===2){ TST.fl=1; lbhHaus(); lbhKlack(x); mood('hexe','smile'); mood('peppio','proud'); }
+    if(k===3){ H.classList.remove('lbhkl'); glitterBurst(...relEl(H,LBHBISS),18,16); chime([1175,1568,2093]); mood('hexe','laugh'); mood('mama','happy'); } },
+  done(){ mood('hexe','laugh'); mood('peppio','proud'); pepArmSet('peppio','up'); },
+  d:[()=>{ onPh('leuchtete jetzt',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,LBHBISS),14,14); chime([1568,2093]); pepArmSet('peppio','dn'); },'d1');
+       onPh('Ehfje staunte',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1'); talk('hexe','Das sieht','Ehfje staunte','d1');
+       onPh('schöner aus als vorher',()=>{ mood('hexe','laugh'); efArm('up'); mood('peppio','happy'); },'d1'); },
+     'Wo das Loch war, leuchtete jetzt ein goldener Stern. Das sieht ja noch schöner aus als vorher! Ehfje staunte.',
+     ()=>{ onPh('Mama strich',()=>{ famArm('mama','hug'); mood('mama','happy'); hearts(...relEl(TB.els.peppio,[.5,.1]),2); efArm('dn'); },'d2');
+       talk('mama','Es war mutig','sagte Mama','d2'); talk('mama','Und etwas','Ehfje gab','d2'); onPh('Und etwas',()=>{ famArm('mama','dn'); },'d2');
+       onPh('gab Peppio die Hand',()=>{ efArm('fwd'); pepArmSet('peppio','point'); mood('hexe','happy'); },'d2'); talk('hexe','Wieder Freunde','Klar','d2');
+       talk('peppio','Klar','rief Peppio','d2'); onPh('rief Peppio',()=>{ mtmHops('peppio',10); mood('peppio','proud'); pepArmSet('peppio','up'); hearts(...relEl(TB.els.hexe,[.5,.1]),2); },'d2'); },
+     'Mama strich Peppio über den Kopf. Es war mutig, die Wahrheit zu sagen, sagte Mama. Und etwas wieder gutmachen ist das Allerbeste. Ehfje gab Peppio die Hand. Wieder Freunde? Klar! rief Peppio.',
+     ()=>{ onPh('Und Boris',()=>{ pepArmSet('peppio','dn'); efArm('dn'); },'d3'); talk('hexe','Entschuldigung','riefen','d3'); talk('peppio','Entschuldigung','riefen','d3');
+       onPh('Entschuldigung',()=>{ efArm('fwd'); pepArmSet('peppio','point'); },'d3');
+       onPh('Wuff',()=>{ const B=TB.els.boris; famWoof(ctr(B)[0]); famWag(1); sqs(B); bubble('wuff!',...relEl(B,[.7,.1]),3.8,'#fff0d8'); mood('hexe','laugh'); mood('peppio','happy'); efArm('dn'); pepArmSet('peppio','dn'); },'d3'); },
+     'Und Boris? Alle hatten ihn angeschaut, dabei war er es gar nicht. Entschuldigung, Boris! riefen Ehfje und Peppio. Wuff! machte Boris und wedelte mit dem Schwanz.', 700]},
+
+ /* 7 – evening: the snow is missing – shake the sieve with powdered sugar over the house (shake). The house glitters in the lamplight.
+    The leftovers are for eating: "Ein klitzekleines Stückchen?" – "Heute darfst du ein großes nehmen!" Gingerbread is nothing for dogs,
+    Boris gets a dog biscuit. Ending: the house stands on the window sill until Christmas – only one corner misses a tiny little bit */
+ {set:'lbhkueche', dark:0, abend:1, u:[6,84,11], ef:[14,66,26,'st'], kids:[['peppio',29,68,22]], mama:[69,57,24], papa:[86,57,25], jn:'papa', boris:[95,91,14,'lie'],
+  p:[['tisch','EIKTISCH',50,88,100],['haus','LBHHAUS',50,64,34,'tp2 lbhhaus'],['sieb','LBHSIEB',51,43,8,'tp2 lbhsieb'],['reste','LBHPLATTEN',70,80,5,'tp2 lbhrest']],
+  front:['tisch','haus','sieb','reste'],
+  st:{efm:'happy',efa:'dn',peppioM:'happy',mam:'smile',maa:'dn',pam:'smile',paa:'carry',jam:'smile',bom:'sleepy',lw:4,ld:2,gd:0,bs:1,fl:1,sn:0,dk:['c1','c2','c3','c4'],bk:0,abend:1},
+  enter(){ const R=TB.els.reste; R.style.opacity=0;
+    onPh('Am Abend',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.4]),12,14); chime([988,1175,1318]); mood('hexe','happy'); });
+    onPh('Es fehlte noch',()=>{ mood('hexe','oh'); mood('peppio','oh'); });
+    onPh('ein Sieb',()=>{ const S=TB.els.sieb; sqs(S); glitterBurst(...ctr(S),10,10); famArm('mama','up'); mood('mama','happy'); });
+    onPh('Schüttel',()=>{ famArm('mama','dn'); efArm('fwd'); mood('hexe','happy'); mood('peppio','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'shake',id:'sieb',n:10,up:14,pcs:['rgba(255,255,255,.98)','rgba(250,250,255,.95)'],w:'SCHNEE'},
+  h:'Schüttel das Sieb über dem Haus hin und her!',
+  s:'Am Abend war das Lebkuchenhaus fertig. Fast! Es fehlte noch der Schnee. Mama gab Ehfje ein Sieb mit Puderzucker. Schüttel das Sieb über dem Haus!',
+  shaking(p){ TST.sn=Math.min(1,p*1.1); lbhHaus(); const q=Math.floor(p*8); if(q>(TB.lq||0)){ TB.lq=q; lbhRiesel(ctr(TB.els.sieb)[0]); if(q===3) mood('hexe','laugh'); if(q===5) mood('peppio','proud'); } },
+  done(){ TST.sn=1; lbhHaus(); mood('hexe','laugh'); efArm('up'); const S=TB.els.sieb; bLater(()=>{ S.style.transition='opacity .6s'; S.style.opacity=0; },500); },
+  d:[()=>{ onPh('rieselte',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.3]),16,20); efArm('dn'); },'d1');
+       onPh('wie echter Schnee',()=>{ const H=TB.els.haus; light({el:H,oy:.1,r0:4,rT:22,k0:.2,kT:.7,warm:1}); chime([1568,1318,1175,1568,2093]); mood('mama','happy'); mood('papa','happy'); },'d1');
+       talk('hexe','Unser Lebkuchenhaus','riefen','d1'); talk('peppio','Unser Lebkuchenhaus','riefen','d1');
+       onPh('Unser Lebkuchenhaus',()=>{ efArm('up'); pepArmSet('peppio','up'); uniHop(); mtmHops('peppio',10); mood('hexe','laugh'); mood('peppio','proud'); },'d1'); },
+     'Leise rieselte der Puderzucker auf das Dach, wie echter Schnee. Unser Lebkuchenhaus! riefen Ehfje und Peppio.',
+     ()=>{ onPh('einen Teller',()=>{ const R=TB.els.reste; R.style.transition='opacity .5s'; R.style.opacity=1; sqs(R); glitterBurst(...ctr(R),10,10); efArm('dn'); pepArmSet('peppio','dn'); famArm('mama','fwd'); },'d2');
+       talk('mama','Die dürfen','sagte Mama','d2'); onPh('Die dürfen',()=>{ mood('mama','happy'); },'d2');
+       talk('peppio','Ein klitzekleines','fragte Peppio','d2'); onPh('Ein klitzekleines',()=>{ mood('peppio','smile'); pepArmSet('peppio','point'); famArm('mama','dn'); },'d2');
+       onPh('Mama lachte',()=>{ mood('mama','laugh'); mood('hexe','laugh'); mood('papa','laugh'); },'d2'); talk('mama','Heute darfst',null,'d2');
+       onPh('ein großes nehmen',()=>{ mood('peppio','proud'); pepArmSet('peppio','up'); mtmHops('peppio',12); const R=TB.els.reste; lbhKnusper(ctr(R)[0]); },'d2'); },
+     'Mama brachte einen Teller mit den Resten. Die dürfen wir jetzt essen, sagte Mama. Ein klitzekleines Stückchen? fragte Peppio. Mama lachte. Heute darfst du ein großes nehmen!',
+     ()=>{ onPh('Boris bekam',()=>{ const B=TB.els.boris; B.classList.remove('lie'); mood('boris','happy'); famWag(1); pepArmSet('peppio','dn'); },'d3');
+       onPh('nichts für Hunde',()=>{ famArm('papa','up'); mood('papa','smile'); },'d3');
+       onPh('Hundekeks',()=>{ const B=TB.els.boris; sqs(B); bubble('wuff!',...relEl(B,[.6,.1]),3.6,'#fff0d8'); famWoof(ctr(B)[0]); famArm('papa','carry'); },'d3');
+       onPh('Fensterbrett',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,[.5,.3]),14,16); mood('hexe','happy'); },'d3');
+       onPh('Nur an einer Ecke',()=>{ const H=TB.els.haus; glitterBurst(...relEl(H,LBHBISS),10,10); chime([1568,2093]); },'d3');
+       onPh('klitzekleines Stückchen',()=>{ mood('peppio','happy'); mood('hexe','laugh'); efArm('up'); uniHop(); },'d3'); },
+     'Boris bekam keinen Lebkuchen, denn der ist nichts für Hunde. Er bekam einen Hundekeks. Und das Lebkuchenhaus stand bis Weihnachten auf dem Fensterbrett. Nur an einer Ecke, da fehlte ein klitzekleines Stückchen.', 1800]}
+ ]};
+/*<LEBKUCHEN*/
 
 
 
@@ -29385,7 +29791,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -29400,7 +29806,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -29779,6 +30185,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#ffffff;animation-delay:${-k*.5}s">✦</span>`).join('')+
     `<div class="tp2 chr famdog eszdreh" data-mood="happy" style="left:74%;top:80%;width:26%"><div class="bb">${borisSVG()}</div></div>`+
     `<div class="tp2 chr eef esz-h esz-l esz-r tw-s" data-mood="laugh" data-arm="up" style="left:34%;top:62%;width:42%;rotate:-6deg"><div class="bb">${eefjeSVG()}<div class="tuiwear">${tuiWearSVG()}</div><div class="eszwear">${eszWearSVG()}</div></div></div></div>`+tw;/*<ESZART*/
+  if(id==='lebkuchen') return `<div class="lbhartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#6a3a2a 0%,#a8622a 40%,#e8b070 72%,#fff3e0 100%)"></div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div class="tp2 lbhhaus w1 w2 w3 w4 r1 r2 biss flick" style="left:62%;top:56%;width:62%;--sn:1">${lbhHausSVG()}</div>`+
+    [['🍬',.36,.61],['⭐',.5,.45],['🍭',.4,.82],['🍫',.64,.61]].map(([c,fx,fy])=>`<span style="position:absolute;left:${31+fx*62}%;top:${25+fy*62}%;translate:-50% -50%;font-size:3.6vh;line-height:1">${c}</span>`).join('')+
+    `<div class="tp2 chr pepc pepp mtmkind" data-mood="happy" data-arm="up" style="left:84%;top:78%;width:30%"><div class="bb">${peppioSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:22%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<LBHART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -30093,6 +30505,8 @@ regTale2(KRP2);
 regTale2(WPZ2);
 /* Ehfje und der Eissee: after the Weihnachtspost, so the older lines keep their order in voice/clips.tsv */
 regTale2(ESZ2);
+/* Ehfje und das Lebkuchenhaus: after the Eissee, so the older lines keep their order in voice/clips.tsv */
+regTale2(LBH2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
