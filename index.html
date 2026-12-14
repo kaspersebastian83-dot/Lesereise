@@ -2838,6 +2838,33 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .tp2.wpzgr{z-index:6;filter:drop-shadow(0 .8vh 1vh rgba(60,30,10,.3))}
 .tp2.kid.wpzkl{z-index:3;filter:none;opacity:.92}
 /*<WPZCSS*/
+/*ESZCSS>*/
+.eszwear,.eszpwear{position:absolute;inset:0;pointer-events:none} .eszwear svg,.eszpwear svg{display:block;width:100%;height:100%;overflow:visible}
+.eszwear .eszhm,.eszwear .eszsl,.eszwear .eszsr{display:none}
+.eef.esz-h .eszhm,.eef.esz-l .eszsl,.eef.esz-r .eszsr{display:inline}
+.eef .eszsi,.eef.sitb .eszst{display:none} .eef.sitb .eszsi{display:inline}
+.eszsd svg,.eszit svg,.eszhd svg,.eszlo svg{display:block;width:100%;overflow:visible}
+.tp2.eszsd,.tp2.eszit{filter:drop-shadow(0 .6vh .8vh rgba(40,60,90,.25))}
+.tp2.eszlo{filter:drop-shadow(0 0 .8vh rgba(255,255,255,.6))}
+.eszlo.eszlook{filter:drop-shadow(0 0 1.6vh rgba(255,250,200,.95))}
+.eszlo .eszfi{animation:eszfi 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.eszlo.eszwink .eszfi{animation:eszfi 3.2s ease-in-out infinite,eszwk .35s ease-in-out 6}
+@keyframes eszfi{0%,100%{translate:-6px 0}50%{translate:6px 1px}}
+@keyframes eszwk{0%,100%{rotate:0deg}50%{rotate:-10deg}}
+.tp2.kid.eszhd{z-index:3;filter:drop-shadow(0 0 .8vh rgba(255,255,255,.8))}
+.tp2.eszcar{pointer-events:none;filter:none}
+.famdog.eszdreh>.bb{animation:eszdreh .55s linear infinite}
+.famdog.eszdreh .famlg path{transform-box:fill-box;transform-origin:50% 0;animation:famleg .16s ease-in-out infinite alternate}
+@keyframes eszdreh{to{rotate:360deg}}
+.eef.eszwack>.bb{animation:eszwack .55s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes eszwack{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+.eef.eszsitz>.bb{translate:0 9%;transition:translate .25s ease-in}
+.eef.eszknie>.bb{translate:0 11%;scale:1 .86;transform-origin:50% 100%;transition:translate .3s,scale .3s}
+.eef.eszhalb>.bb{translate:0 4%;scale:1 .95;transform-origin:50% 100%;transition:translate .3s,scale .3s}
+.eef:not(.eszsitz):not(.eszknie):not(.eszhalb)>.bb{transition:translate .35s cubic-bezier(.3,1.5,.5,1),scale .35s}
+.eszsd .eszfrag{display:none} .eszsd.eszzu .eszfrag{display:inline} .eszsd.eszzu .eszfrei{display:none}
+.tp2.eszsd:not(.eszzu){filter:drop-shadow(0 0 1.4vh rgba(140,255,160,.75))}
+/*<ESZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -28998,6 +29025,339 @@ const WPZ2={id:'weihpost', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die W
      'Ehfje hängte alle Karten ans Fenster. Post bekommen ist schön, sagte Ehfje. Aber Post schreiben ist fast noch schöner! Und Papa? Der hatte immer noch einen kleinen grünen Fleck auf der Nase. Patsch! machte Janneke und lachte.', 1800]}
  ]};
 /*<WEIHPOST*/
+/*EISSEE>*/
+/* ================= Ehfje und der Eissee: on a sparkling winter morning Ehfje, Papa and Boris go to the frozen lake. First they knock
+   on the official sign at the shore (pat) and it shows "EIS FREI": the town has cleared the ice (knocking on the ice is no test) –
+   never go on the ice alone. Ehfje puts on her helmet and her new
+   skates (tapall); she wants to magic the skating – "Manche Sachen kann man nicht zaubern. Die muss man üben." Holding Papa's hand
+   she glides (hold), then lets go – plumps! Papa shows her how to get up (pat on Ehfje: knees, one foot, up). Then she glides
+   alone (sleigh along the glowing way), finds a leaf, air bubbles and a resting fish under clear ice (tapall) and at sunset
+   scratches a heart into the ice with her skates (trace).
+   Message: falling down is part of learning – what matters is getting up again; ice only with a grown-up.
+   Running gag: Boris slides on all four paws and spins like a top – "Eiskreisel" (1 on the ice, 4 he knocks Papa over,
+   7 he wants to do a pirouette and plumps right into the heart).
+   All classes and helpers start with "esz" (checked: unused before). Cast = FAM2.cast (Papa with his bobble hat, Boris,
+   the unicorn) + the ice as a band (famBand) + skates and helmet as overlays. Sounds esz… only play in this tale (eszLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+let ESZN=0;
+/* the frozen lake: a band over the snowy ground (viewBox 1000×300, stretched); abend = pink evening light */
+function eszEisSVG(abend){ const id='eszg'+(++ESZN), c=abend?['#f4dce8','#d8c4e4','#b8b0dc']:['#d6eefa','#aed8f0','#8cc0e6'];
+  return `<svg viewBox="0 0 1000 300" preserveAspectRatio="none" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient></defs>
+  <path d="M-20 22 Q240 6 500 16 T1020 18 V320 H-20Z" fill="url(#${id})"/>
+  <path d="M-20 22 Q240 6 500 16 T1020 18 V34 Q760 28 500 31 T-20 38Z" fill="#fff" opacity=".95"/>
+  <g fill="#fff" opacity=".3"><ellipse cx="250" cy="120" rx="190" ry="18"/><ellipse cx="720" cy="190" rx="240" ry="22"/><ellipse cx="420" cy="255" rx="200" ry="16"/></g>
+  <g stroke="#fff" stroke-linecap="round" fill="none" opacity=".7" stroke-width="3"><path d="M90 70 L230 62"/><path d="M600 84 L780 76"/><path d="M300 160 L420 154"/><path d="M820 236 L960 228"/><path d="M60 214 L170 208"/></g>
+  <g stroke="${abend?'#a898c8':'#7ab0d8'}" fill="none" opacity=".55" stroke-width="1.6"><path d="M520 120 l40 18 l30 -6 M560 138 l12 26"/><path d="M140 250 l36 -10 l20 12"/></g></svg>`; }
+/* the far shore behind the lake: snowy hills and fir trees (viewBox 1000×400, stretched) */
+function eszUferSVG(abend){ return `<svg viewBox="0 0 1000 400" preserveAspectRatio="none" style="overflow:visible">${hills(8121,250,60,abend?'#ecdff0':'#e2ebf8')+pines(8123,22,170,abend?'#7a7898':'#6a8aa4',40)+pines(8127,30,110,abend?'#8a86a8':'#7c9ab2',26)+hills(8129,352,24,abend?'#f8f0f6':'#f6f9fd')}</svg>`; }
+/* the wooden sign at the shore: EIS FREI (viewBox 100×130) */
+function eszSchildSVG(){ return `<svg viewBox="0 0 100 130" style="overflow:visible"><rect x="44" y="50" width="12" height="78" rx="3" fill="#8a5a2a" stroke="#4a2e10" stroke-width="2.4"/>
+  <path d="M6 10 L94 8 L96 60 L4 62Z" fill="#c8904a" stroke="#6a4218" stroke-width="3" stroke-linejoin="round"/><path d="M8 26 H92 M8 44 H92" stroke="#a8743a" stroke-width="1.6" opacity=".6"/>
+  <path d="M6 10 Q30 2 50 8 Q72 2 94 8 L94 14 Q72 9 50 14 Q30 9 6 16Z" fill="#fff"/>
+  <g class="eszfrei"><text x="50" y="34" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#2a4a8a">EIS</text>
+  <text x="50" y="54" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#1e8a3a">FREI ✓</text></g>
+  <g class="eszfrag"><text x="50" y="44" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="26" fill="#6a4218">?</text></g></svg>`; }
+/* the helmet lying on the ice (viewBox 80×60) */
+function eszHelmSVG(){ return `<svg viewBox="0 0 80 60" style="overflow:visible"><path d="M6 48 Q4 8 40 6 Q76 8 74 48 Q58 40 40 40 Q22 40 6 48Z" fill="#4ab0f0" stroke="#24689e" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M14 30 Q40 18 66 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M28 14 V22 M40 11 V20 M52 14 V22" stroke="#24689e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M40 26 l2.4 5 5.4 .6 -4 3.6 1.1 5.4 -4.9 -2.7 -4.9 2.7 1.1 -5.4 -4 -3.6 5.4 -.6Z" fill="#ffd84a" stroke="#c8961a" stroke-width="1"/>
+  <path d="M10 46 Q16 58 30 56 M70 46 Q64 58 50 56" fill="none" stroke="#3a3a4a" stroke-width="2.4" stroke-linecap="round"/></svg>`; }
+/* one skate lying on the ice (viewBox 90×70); flip mirrors it */
+function eszSchuhSVG(flip){ return `<svg viewBox="0 0 90 70" style="overflow:visible"><g ${flip?'transform="translate(90 0) scale(-1 1)"':''}>
+  <path d="M20 6 L46 6 L48 34 Q76 36 78 48 Q78 54 70 54 L22 54 Q16 54 16 46Z" fill="#fffaf4" stroke="#8a8aa8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M26 16 L42 16 M26 24 L42 24 M28 32 L44 32" stroke="#e8445a" stroke-width="2.6" stroke-linecap="round"/><path d="M18 8 Q33 2 48 8" fill="none" stroke="#e8445a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 54 V62 M66 54 V62" stroke="#a8b0c0" stroke-width="3"/><path d="M10 64 L80 64 Q88 64 86 56" fill="none" stroke="#c8d0e0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M12 64 L78 64" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/></g></svg>`; }
+/* two hands in mittens holding each other (viewBox 60×50) */
+function eszHandSVG(){ return `<svg viewBox="0 0 60 50" style="overflow:visible">
+  <path d="M4 22 Q4 10 16 10 L30 12 Q38 14 36 24 Q34 34 24 36 L12 36 Q4 34 4 22Z" fill="#e8344a" stroke="#8a1a2a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M56 26 Q56 40 44 40 L30 38 Q22 36 24 26 Q26 16 36 14 L48 14 Q56 16 56 26Z" fill="#4e8f5a" stroke="#2e5e3a" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M26 20 Q30 14 36 16" fill="none" stroke="#8a1a2a" stroke-width="2.2" stroke-linecap="round"/><path d="M4 30 H12 M56 22 H48" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>`; }
+/* a clear window in the ice with something below: 1 a leaf, 2 air bubbles, 3 a resting fish (viewBox 120×70) */
+function eszLochSVG(k){ const id='eszl'+(++ESZN);
+  const inner=k===1?`<g transform="translate(60 36) rotate(-18)"><path d="M0 -20 Q6 -10 16 -12 Q12 -4 20 2 Q10 4 10 12 Q4 8 0 18 Q-4 8 -10 12 Q-10 4 -20 2 Q-12 -4 -16 -12 Q-6 -10 0 -20Z" fill="#e88a2a" stroke="#a8541a" stroke-width="2" stroke-linejoin="round"/><path d="M0 -14 V22" stroke="#a8541a" stroke-width="2"/></g>`
+   :k===2?`<g fill="#e8fbff" stroke="#fff" stroke-width="1.4" opacity=".9">${[[40,44,7],[56,30,5],[70,46,9],[82,28,4],[50,54,4],[64,20,3.4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill-opacity=".35"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.28}" fill="#fff" stroke="none"/>`).join('')}</g>`
+   :`<g class="eszfi"><path d="M34 36 Q52 18 76 30 L92 20 Q90 36 92 50 L76 42 Q52 56 34 36Z" fill="#f0a040" stroke="#a8601a" stroke-width="2.2" stroke-linejoin="round"/>
+     <path d="M54 26 Q60 20 66 26" fill="none" stroke="#a8601a" stroke-width="2"/><circle cx="44" cy="34" r="3" fill="#2a1a10"/><circle cx="45" cy="33" r="1" fill="#fff"/><path d="M58 32 Q62 36 58 42 M66 31 Q70 36 66 43" fill="none" stroke="#ffd080" stroke-width="2" stroke-linecap="round"/></g>`;
+  return `<svg viewBox="0 0 120 70" style="overflow:visible"><defs><radialGradient id="${id}" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a7ab0"/><stop offset="1" stop-color="#1e4a7a"/></radialGradient></defs>
+  <ellipse cx="60" cy="35" rx="58" ry="32" fill="url(#${id})" stroke="#e8f8ff" stroke-width="3"/>${inner}
+  <path d="M22 22 Q40 10 60 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><ellipse cx="86" cy="52" rx="14" ry="4" fill="#fff" opacity=".18"/></svg>`; }
+/* what Ehfje wears (over eefjeSVG, viewBox 160×160): the helmet (eszhm), the skates standing (eszst: eszsl, eszsr) and sitting (eszsi) */
+function eszWearSVG(){ const B='#fffaf4', BS='#8a8aa8', L='#e8445a', K='#c8d0e0';
+  const blade=(x0,x1,y,toe)=>`<path d="M${x0} ${y} L${x1} ${y}" stroke="${K}" stroke-width="3.4" stroke-linecap="round"/><path d="M${toe>0?x1:x0} ${y} q${toe*4} 0 ${toe*3} -4" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M${x0+1} ${y} L${x1-1} ${y}" stroke="#fff" stroke-width="1" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 160 160" style="overflow:visible">
+  <g class="eszhm"><path d="M53 52 Q50 18 80 17 Q110 18 107 52 Q96 45 80 45 Q64 45 53 52Z" fill="#4ab0f0" stroke="#24689e" stroke-width="2.6" stroke-linejoin="round"/>
+   <path d="M60 34 Q80 24 100 34" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".8"/><path d="M70 22 V28 M80 20 V27 M90 22 V28" stroke="#24689e" stroke-width="2.4" stroke-linecap="round"/>
+   <path d="M80 30 l2 4.2 4.6 .5 -3.4 3.1 .9 4.6 -4.1 -2.3 -4.1 2.3 .9 -4.6 -3.4 -3.1 4.6 -.5Z" fill="#ffd84a" stroke="#c8961a" stroke-width=".9"/>
+   <path d="M56 50 Q58 70 80 76 Q102 70 104 50" fill="none" stroke="#3a3a4a" stroke-width="1.8" stroke-linecap="round"/></g>
+  <g class="eszst">
+   <g class="eszsl"><path d="M63 127 L79 127 L79 140 Q88 141 88 147 Q88 152 80 152 L66 152 Q61 152 62 146Z" fill="${B}" stroke="${BS}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M66 132 H76 M66 138 H77" stroke="${L}" stroke-width="2" stroke-linecap="round"/><path d="M66 152 V156 M84 152 V156" stroke="#a8b0c0" stroke-width="2.4"/>${blade(60,90,157,1)}</g>
+   <g class="eszsr"><path d="M97 127 L81 127 L81 140 Q72 141 72 147 Q72 152 80 152 L94 152 Q99 152 98 146Z" fill="${B}" stroke="${BS}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M94 132 H84 M94 138 H83" stroke="${L}" stroke-width="2" stroke-linecap="round"/><path d="M94 152 V156 M76 152 V156" stroke="#a8b0c0" stroke-width="2.4"/>${blade(70,100,157,-1)}</g></g>
+  <g class="eszsi">
+   <g class="eszsl"><path d="M88 128 Q86 144 98 143 L108 143 Q113 141 109 135 Q101 135 99 129Z" fill="${B}" stroke="${BS}" stroke-width="2" stroke-linejoin="round"/><path d="M92 143 V147 M106 143 V147" stroke="#a8b0c0" stroke-width="2.2"/>${blade(86,112,148,1)}</g>
+   <g class="eszsr"><path d="M100 124 Q99 140 111 139 L121 138 Q126 136 122 130 Q114 130 112 124Z" fill="${B}" stroke="${BS}" stroke-width="2" stroke-linejoin="round"/><path d="M104 139 V143 M118 138 V142" stroke="#a8b0c0" stroke-width="2.2"/>${blade(98,124,143,1)}</g></g>
+  </svg>`; }
+/* Papa's black skates (over papaSVG, viewBox 160×260) */
+function eszPapaSVG(){ const B='#2e2e40', BS='#14141e', K='#c8d0e0';
+  const one=`<path d="M56 222 L78 222 L80 252 L62 252 Q49 252 50 244 Q51 238 56 236Z" fill="${B}" stroke="${BS}" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M60 228 H74 M60 234 H75" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/><path d="M58 252 V258 M76 252 V258" stroke="#a8b0c0" stroke-width="2.8"/>
+   <path d="M48 259 L86 259" stroke="${K}" stroke-width="3.6" stroke-linecap="round"/><path d="M48 259 q-5 0 -4 -5" fill="none" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 160 260" style="overflow:visible"><g>${one}</g><g transform="translate(160 0) scale(-1 1)">${one}</g></svg>`; }
+
+Object.assign(SVGP,{ESZSCHILD:[eszSchildSVG,100/130],ESZHELM:[eszHelmSVG,80/60],ESZSCHUHL:[()=>eszSchuhSVG(0),90/70],ESZSCHUHR:[()=>eszSchuhSVG(1),90/70],
+  ESZHAND:[eszHandSVG,60/50],ESZLOCH1:[()=>eszLochSVG(1),120/70],ESZLOCH2:[()=>eszLochSVG(2),120/70],ESZLOCH3:[()=>eszLochSVG(3),120/70]});
+Object.assign(TSYL,{EIS:TSYL.EIS||'EIS',HELM:TSYL.HELM||'HELM',HAND:TSYL.HAND||'HAND',KNIE:TSYL.KNIE||'KNIE',GLEITEN:TSYL.GLEITEN||'GLEI-TEN',FISCH:TSYL.FISCH||'FISCH',HERZ:TSYL.HERZ||'HERZ'});
+
+/* ---------- the sets: the frozen lake in the morning sun and at sunset (the ice itself is a band laid on by the cast) ---------- */
+Object.assign(SETS2,{
+  eszsee:{clean:1, sky:'linear-gradient(180deg,#86b6ea 0%,#bcd8f4 46%,#eef4fb 100%)', sun:[80,14], farp:[['CLD',24,14,7],['CLD',62,10,6]],
+    far:sil(hills(8101,236,64,'#dfe8f6')+pines(8103,26,84,'#6a8aa0',96)+hills(8107,290,40,'#eef3fb'),58), gnd:'linear-gradient(180deg,#ffffff 0%,#eef4fc 45%,#d2e2f4 100%)',
+    mid:[['SPINE',5,50,20],['SPINE',95,49,22],['SPINE',88,52,14]], fore:[['SMOUND',3,99,11],['SMOUND',97,100,10]]},
+  eszabend:{clean:1, sky:'linear-gradient(180deg,#6a7ad0 0%,#c8a0d0 40%,#ffc8b0 72%,#fff0e0 100%)', sun:[18,34],
+    far:sil(hills(8101,236,64,'#e8dcea')+pines(8103,26,84,'#7a7a9a',96)+hills(8107,290,40,'#f4ecf2'),58), gnd:'linear-gradient(180deg,#fff8f4 0%,#f2eaf2 45%,#dcd4ea 100%)',
+    mid:[['SPINE',5,50,20],['SPINE',95,49,22],['SPINE',88,52,14]], fore:[['SMOUND',3,99,11],['SMOUND',97,100,10]]}
+});
+
+/* ---------- sounds: knocking on ice, skates scratching, a plumps, Boris whizzing round ---------- */
+const eszLate=()=>!tale||!tale.t||tale.t.id!=='eissee'||!taleOn();
+function eszTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||eszLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function eszNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||eszLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function eszKlopf(x){ eszTone(x,210,120,160,.12,'sine'); eszNoise(x,.05,900,400,90,'lowpass'); }
+function eszKratz(x,v){ eszNoise(x,.05*(v||1),5200,3400,260,'highpass'); }
+function eszPlumps(x){ eszTone(x,200,80,260,.12,'sine'); eszNoise(x,.07,700,200,220,'lowpass',.02); }
+function eszWui(x){ eszTone(x,520,1100,350,.05,'triangle'); eszTone(x,1100,480,450,.05,'triangle',.35); }
+function eszKlick(x){ eszTone(x,1600,1500,60,.05,'square'); }
+/* ---------- helpers ---------- */
+/* helmet and skates: TST.hm (helmet), TST.sl / TST.sr (Ehfje's skates), TST.ps (Papa's skates); TST.tw keeps the winter things */
+function eszDress(){ const E=TB&&TB.els.hexe;
+  if(E){ const b=E.querySelector(':scope>.bb'); if(b&&!b.querySelector('.eszwear')) b.appendChild(el('div','eszwear',eszWearSVG()));
+    E.classList.toggle('esz-h',!!TST.hm); E.classList.toggle('esz-l',!!TST.sl); E.classList.toggle('esz-r',!!TST.sr); }
+  const P=TB&&TB.els.papa; if(P&&TST.ps){ const b=P.querySelector(':scope>.bb'); if(b&&!b.querySelector('.eszpwear')) b.appendChild(el('div','eszpwear',eszPapaSVG())); } }
+/* Boris whizzes over the ice on all four paws and spins like a top, then (if lie) lands flat on his tummy */
+function eszKreisel(x,y,ms,lie,cb){ const B=TB&&TB.els.boris; if(!B) return; B.classList.remove('lie'); B.classList.add('eszdreh'); mood('boris','oh'); eszWui(ctr(B)[0]);
+  bubble('wuiii!',...relEl(B,[.5,0]),3.6,'#e8f6ff');
+  kiPath(B,[[x,y]],ms||1600,()=>{ bLater(()=>{ if(!TB||!B.isConnected) return; B.classList.remove('eszdreh'); if(lie) B.classList.add('lie'); mood('boris','happy'); sqs(B); eszPlumps(ctr(B)[0]); if(cb) cb(); },lie?300:700); }); }
+/* Ehfje falls on her bottom (sitb pose, a bit lower) or gets up again in steps: 0 sitting, 1 knees, 2 one foot, 3 standing */
+function eszSitz(k){ const E=TB&&TB.els.hexe; if(!E) return; E.classList.toggle('sitb',k===0); E.classList.toggle('eszsitz',k===0); E.classList.toggle('eszknie',k===1); E.classList.toggle('eszhalb',k===2); E.classList.remove('eszwack'); }
+function eszPlumpsE(){ const E=TB&&TB.els.hexe; if(!E) return; eszSitz(0); mood('hexe','oh'); efArm('dn'); sqs(E); const [x,y]=relEl(E,[.5,.9]); eszPlumps(x); bubble('plumps!',x,y-vu()*4,3.8,'#fff6c8');
+  for(let i=0;i<10;i++) fxAdd({k:'spark',x,y,vx:(Math.random()-.5)*30*vu(),vy:-(4+Math.random()*10)*vu(),life:.8,s:1.2,c:'rgba(255,255,255,.95)'}); }
+/* Papa plumps down and gets up */
+function eszPapaFall(on){ const P=TB&&TB.els.papa; if(!P) return; P.classList.toggle('snwfall',!!on); if(on){ mood('papa','oh'); const [x,y]=relEl(P,[.5,.95]); eszPlumps(x); bubble('plumps!',x,y-vu()*6,3.8,'#fff6c8'); } else sqs(P); }
+/* Ehfje's feet stand on a little carrier (TB.els.car) in scenes 5 and 7, so the skate marks are drawn where her skates are */
+function eszCar(x,y){ const C=el('div','tp2 eszcar'); C.style.cssText=`left:${x}%;top:${y}%;width:4vh;height:4vh`; TB.act.appendChild(C); TB.els.car=C; return C; }
+
+/* ---------- the tale ---------- */
+const ESZ2={id:'eissee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Eissee', vtitle:'Ehfje und der Eissee', icon:'⛸️', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#86b6ea 0%,#bcd8f4 40%,#d6eefa 70%,#8cc0e6 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  TB.els.eis=famBand(eszEisSVG(sc.set==='eszabend'),56,46,'eszeis'); famBand(eszUferSVG(sc.set==='eszabend'),37,23,'eszufer');
+  if(sc.car) eszCar(sc.car[0],sc.car[1]);
+  FAM2.cast.call(this,sc); tuiDress(TB.els.hexe); vglMuetze(); eszDress();
+  const E=TB.els.hexe; if(E&&sc.car){ E.style.width='24vh'; E.style.top=`calc(50% - ${.44*24}vh)`; }
+  if(sc.sitz!=null) eszSitz(sc.sitz);
+  if(sc.hand&&E){ const P=TB.els.papa; if(P){ P.style.left=`calc(${sc.ef[0]}% + 11.6vh)`; P.style.top=`calc(${sc.ef[1]}% - 6.45vh)`; }
+    const H=el('div','tp2 kid eszhd',eszHandSVG()); H.style.cssText='left:80%;top:33%;width:28%'; E.querySelector(':scope>.bb').appendChild(H); TB.els.hand=H; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='schild'){ wiggle(b); chime([784,988]); return true; }
+  if(id==='helm'||/^s[lr]$/.test(id)){ sqs(b); eszKlick(x); return true; }
+  if(/^l\d$/.test(id)){ sqs(b); eszKlopf(x); glitterBurst(x,y,6,8); return true; }
+  if(id==='hand'){ sqs(b); hearts(x,y,1); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the frozen lake on a sparkling morning. May we go on the ice? Only the official sign at the shore can say so: knock three times
+    on the sign (pat) and it shows EIS FREI – the town has cleared the ice. Knocking on the ice is NOT a test (DLRG: wait for the official
+    clearance), so the taps go on the sign. Never alone on the ice. Running gag 1: Boris runs onto the ice, his paws slip, he spins like a top */
+ {set:'eszsee', dark:0, u:[8,80,12], ef:[22,70,26,'st'], papa:[38,61,25], boris:[84,87,15],
+  p:[['schild','ESZSCHILD',62,59,24,'eszsd']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'m s b',hm:0,sl:0,sr:0,ps:0},
+  enter(){ const S=TB.els.schild; S.classList.add('eszzu');
+    onPh('glitzerte',()=>{ glitterBurst(innerWidth*.5,innerHeight*.62,16,40); chime([1568,2093]); });
+    onPh('stapften',()=>{ famWag(1); mood('hexe','happy'); });
+    onPh('dein Einhorn',()=>uniHop());
+    onPh('ganz zugefroren',()=>{ mood('hexe','laugh'); efArm('up'); });
+    talk('hexe','Darf ich','fragte Ehfje'); onPh('Darf ich',()=>{ efArm('fwd'); famWag(0); });
+    talk('papa','Das sagt uns','sagte Papa'); onPh('Das sagt uns',()=>{ mood('papa','happy'); famArm('papa','up'); wiggle(S); glitterBurst(...relEl(S,[.5,.3]),10,10); });
+    onPh('Klopf dreimal',()=>{ famArm('papa','dn'); efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); famArm('papa','dn'); famWag(0); },
+  a:{t:'pat',id:'schild',at:[.5,.27],n:3,wait:1300,w:'EIS'},
+  x:[['w1','Klopf!'],['w2','Klopf, klopf!'],['w3','Klopf, klopf, klopf!']],
+  h:'Tipp dreimal auf das Schild!',
+  s:'Es war ein klirrend kalter Wintermorgen. Die Sonne glitzerte auf dem Schnee. Ehfje, Papa und Boris stapften zum großen See. Und dein Einhorn kam natürlich auch mit. Der See war ganz zugefroren! Darf ich aufs Eis? fragte Ehfje. Das sagt uns das Schild am Ufer, sagte Papa. Klopf dreimal auf das Schild!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); eszKlick(x); mood('hexe',k%2?'laugh':'happy');
+    if(k===3){ const S=TB.els.schild; S.classList.remove('eszzu'); glitterBurst(...relEl(S,[.5,.3]),16,14); chime([784,988,1175]); mood('papa','happy'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Auf dem Schild stand',()=>{ const S=TB.els.schild; wiggle(S); glitterBurst(...relEl(S,[.5,.3]),12,12); efArm('dn'); mood('hexe','happy'); },'d1');
+       talk('papa','Die Stadt','sagte Papa','d1'); onPh('Die Stadt',()=>{ mood('papa','happy'); famArm('papa','up'); },'d1');
+       talk('papa','Jetzt gehen wir',null,'d1'); onPh('Jetzt gehen wir',()=>{ mood('hexe','laugh'); },'d1');
+       onPh('Geh nie',()=>{ mood('papa','smile'); famArm('papa','dn'); mood('hexe','oh'); },'d1');
+       onPh('ein Erwachsener dabei',()=>{ mood('hexe','happy'); },'d1'); },
+     'Klick! Auf dem Schild stand: Eis frei! Die Stadt hat das Eis freigegeben, sagte Papa. Jetzt gehen wir zusammen. Aber merk dir: Geh nie allein aufs Eis. Nur, wenn es freigegeben ist und ein Erwachsener dabei ist.',
+     ()=>{ onPh('sauste Boris',()=>{ famWag(1); famWoof(ctr(TB.els.boris)[0]); },'d2');
+       onPh('alle vier Pfoten',()=>{ eszKreisel(50,84,1800,0); mood('hexe','oh'); efArm('fwd'); },'d2');
+       onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); mood('papa','laugh'); },'d2'); talk('hexe','Boris, du bist',null,'d2');
+       onPh('Eiskreisel',()=>{ efArm('up'); uniHop(); bLater(()=>efArm('dn'),1200); },'d2'); },
+     'Da sauste Boris schon los. Er rannte aufs Eis, und dann rutschten ihm alle vier Pfoten weg. Wuiii! Boris drehte sich im Kreis, wie ein Kreisel. Ehfje lachte. Boris, du bist ja ein Eiskreisel!', 700]},
+
+ /* 2 – at the shore Papa unpacks the new skates and a helmet: tap them (tapall) and Ehfje puts them on. Why a helmet? Papa puts on his
+    skates too. Ehfje wants to magic the skating – "Manche Sachen kann man nicht zaubern. Die muss man üben." */
+ {set:'eszsee', dark:0, u:[8,80,12], ef:[24,70,26,'st'], papa:[80,61,25], boris:[71,89,13,'lie'],
+  p:[['helm','ESZHELM',40,86,7,'eszit'],['sl','ESZSCHUHL',48,89,7,'eszit'],['sr','ESZSCHUHR',58,88,7,'eszit'],['schild','ESZSCHILD',94,56,15,'eszsd']],
+  front:['helm','sl','sr'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',tw:'m s b',hm:0,sl:0,sr:0,ps:0},
+  enter(){ onPh('packte Papa',()=>{ mood('papa','happy'); famArm('papa','up'); });
+    onPh('neuen Schlittschuhe',()=>{ ['sl','sr'].forEach((id,i)=>bLater(()=>{ const S=TB.els[id]; sqs(S); glitterBurst(...ctr(S),8,8); eszKlick(ctr(S)[0]); },i*300)); mood('hexe','laugh'); efArm('up'); });
+    onPh('Und ein Helm',()=>{ const H=TB.els.helm; sqs(H); glitterBurst(...ctr(H),8,8); famArm('papa','dn'); efArm('dn'); });
+    onPh('Tipp auf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); famArm('papa','dn'); },
+  a:{t:'tapall',ids:['helm','sl','sr'],w:'HELM'},
+  h:'Tipp auf den Helm und auf die Schlittschuhe!',
+  s:'Am Ufer packte Papa die Tasche aus. Da waren Ehfjes neue Schlittschuhe drin! Und ein Helm. Tipp auf den Helm und die Schlittschuhe, dann zieht Ehfje sie an!',
+  item(id,b){ b.style.transition='opacity .4s,scale .4s'; b.style.opacity=0; b.style.scale=.4; const E=TB.els.hexe;
+    if(id==='helm'){ TST.hm=1; TST.tw=(TST.tw||'').split(' ').filter(k=>k&&k!=='m').join(' '); tuiDress(); }
+    else { TST[id]=1; if(TST.sl&&TST.sr) TST.tw=(TST.tw||'').split(' ').filter(k=>k&&k!=='b').join(' '); tuiDress(); }
+    eszDress(); sqs(E); glitterBurst(...relEl(E,id==='helm'?[.5,.18]:[.5,.95]),12,10); eszKlick(ctr(E)[0]); mood('hexe',id==='sr'?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ talk('hexe','Warum brauche','fragte Ehfje','d1'); onPh('Warum brauche',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1');
+       talk('papa','Auf dem Eis','Papa zog','d1'); onPh('Auf dem Eis',()=>{ mood('papa','smile'); famArm('papa','up'); },'d1');
+       onPh('schützt deinen Kopf',()=>{ efArm('dn'); mood('hexe','happy'); const E=TB.els.hexe; glitterBurst(...relEl(E,[.5,.15]),10,10); },'d1');
+       onPh('Papa zog',()=>{ famArm('papa','dn'); TST.ps=1; eszDress(); const P=TB.els.papa; sqs(P); glitterBurst(...relEl(P,[.5,.95]),12,12); eszKlick(ctr(P)[0]); },'d1'); },
+     'Warum brauche ich einen Helm? fragte Ehfje. Auf dem Eis fällt man manchmal hin, sagte Papa. Der Helm schützt deinen Kopf. Papa zog auch seine Schlittschuhe an.',
+     ()=>{ onPh('wackelte auf den Kufen',()=>{ TB.els.hexe.classList.add('eszwack'); mood('hexe','oh'); },'d2'); talk('hexe','Hui','Papa lachte','d2');
+       onPh('herzaubern',()=>{ TB.els.hexe.classList.remove('eszwack'); mood('hexe','laugh'); efArm('up'); efSpell(6); },'d2');
+       onPh('Papa lachte',()=>{ mood('papa','laugh'); efArm('dn'); },'d2'); talk('papa','Manche Sachen',null,'d2');
+       onPh('muss man üben',()=>{ mood('papa','happy'); famArm('papa','up'); mood('hexe','happy'); bLater(()=>famArm('papa','dn'),1200); },'d2'); },
+     'Ehfje wackelte auf den Kufen. Hui, die sind ja ganz schön rutschig! Kann ich das Schlittschuhlaufen nicht einfach herzaubern? Papa lachte. Manche Sachen kann man nicht zaubern. Die muss man üben.', 700]},
+
+ /* 3 – on the ice, hand in hand: hold the finger on the hands, and the two glide slowly along (hold). Then Ehfje wants to go alone,
+    lets go – wobble, wobble – plumps! "Hinfallen gehört dazu." */
+ {set:'eszsee', dark:0, u:[6,82,11], ef:[26,72,24,'st'], papa:[36,64,24], boris:[86,87,14], hand:1, front:['hexe'],
+  st:{efm:'oh',efa:'up',pam:'smile',paa:'dn',bom:'happy',tw:'s',hm:1,sl:1,sr:1,ps:1},
+  enter(){ const E=TB.els.hexe; E.classList.add('eszwack');
+    onPh('Vorsichtig',()=>{ eszKratz(ctr(E)[0]); });
+    onPh('hielt ihr die Hand',()=>{ mood('papa','happy'); const H=TB.els.hand; sqs(H); glitterBurst(...ctr(H),8,8); });
+    onPh('Halte Papas Hand',()=>{ E.classList.remove('eszwack'); mood('hexe','happy'); efArm('up'); }); },
+  ready(){ efReady(); efArm('up'); const E=TB.els.hexe, P=TB.els.papa, sc=TB.sc; E.classList.remove('eszwack');
+    [E,P].forEach(X=>{ const [x,y]=wpos(...ctr(X)); X.style.left=x+'%'; X.style.top=y+'%'; }); const x0=parseFloat(E.style.left), p0=parseFloat(P.style.left);
+    let last=0; FX.dr.push(()=>{ if(!TB||TB.sc!==sc||TB.done) return false; const p=TB.hp||0; E.style.left=(x0+p*16)+'%'; P.style.left=(p0+p*16)+'%'; if(p-last>.12){ last=p; eszKratz(ctr(E)[0],.7); } }); },
+  a:{t:'hold',id:'hand',ms:2800,grow:.04,pc:'rgba(255,255,255,.9)',w:'HAND'},
+  h:'Halte den Finger lange auf die Hände!',
+  s:'Vorsichtig gingen sie aufs Eis. Ehfje wackelte hin und her. Papa hielt ihr die Hand hin. Halte Papas Hand ganz fest! Halte den Finger lange auf die Hände.',
+  done(){ mood('hexe','laugh'); mood('papa','happy'); },
+  d:[()=>{ onPh('Zusammen glitten',()=>{ const E=TB.els.hexe, P=TB.els.papa; kiPath(E,[[parseFloat(E.style.left)+14,parseFloat(E.style.top)]],2600); kiPath(P,[[parseFloat(P.style.left)+14,parseFloat(P.style.top)]],2600); eszKratz(ctr(E)[0]); },'d1');
+       onPh('prima',()=>{ mood('hexe','laugh'); },'d1'); talk('hexe','Jetzt will','rief Ehfje','d1'); onPh('Jetzt will',()=>{ efArm('up'); },'d1');
+       onPh('ließ Papas Hand los',()=>{ const H=TB.els.hand; if(H){ H.style.transition='opacity .4s'; H.style.opacity=0; } efArm('dn'); mood('papa','oh'); const E=TB.els.hexe; kiPath(E,[[parseFloat(E.style.left)+12,parseFloat(E.style.top)]],1800); },'d1'); },
+     'Zusammen glitten sie langsam über das Eis. Das ging ja schon prima! Jetzt will ich allein! rief Ehfje und ließ Papas Hand los.',
+     ()=>{ onPh('nach vorne',()=>{ TB.els.hexe.classList.add('eszwack'); mood('hexe','oh'); efArm('fwd'); },'d2'); onPh('nach hinten',()=>{ efArm('up'); },'d2');
+       onPh('Plumps',()=>eszPlumpsE(),'d2'); talk('hexe','Aua','schniefte','d2'); onPh('Aua',()=>{ mood('hexe','worry'); },'d2'); onPh('schniefte',()=>{ mood('papa','smile'); },'d2'); },
+     'Ehfje wackelte nach vorne. Ehfje wackelte nach hinten. Und dann: Plumps! Da saß sie auf dem Eis. Aua! Ich kann das nicht, schniefte Ehfje.',
+     ()=>{ onPh('kniete sich',()=>{ const P=TB.els.papa, E=TB.els.hexe; kiPath(P,[[parseFloat(E.style.left)+13,parseFloat(P.style.top)]],1400); },'d3');
+       talk('papa','Hinfallen gehört','sagte Papa','d3'); talk('papa','Jeder fällt',null,'d3'); onPh('Hinfallen gehört',()=>{ mood('papa','happy'); famArm('papa','up'); },'d3');
+       onPh('Ich zeig dir',()=>{ mood('hexe','smile'); famArm('papa','dn'); },'d3'); },
+     'Papa kniete sich neben sie. Hinfallen gehört dazu, sagte Papa. Jeder fällt hin, wenn er etwas Neues lernt. Ich zeig dir, wie man wieder aufsteht.', 700]},
+
+ /* 4 – getting up, step by step: tap Ehfje three times (pat): first the knees, then one foot on the ice, and up! Running gag 2:
+    Boris comes spinning across the ice right between Papa's legs – plumps, now Papa sits on the ice. "Auch Papas fallen hin." */
+ {set:'eszsee', dark:0, u:[6,82,11], ef:[46,72,24,'st'], papa:[60,61.5,24], boris:[90,87,14], sitz:0,
+  st:{efm:'worry',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'s',hm:1,sl:1,sr:1,ps:1},
+  enter(){ onPh('Papa zeigte',()=>{ mood('papa','happy'); famArm('papa','up'); mood('hexe','smile'); }); onPh('Tipp dreimal',()=>{ famArm('papa','dn'); }); },
+  ready(){ efReady(); mood('hexe','smile'); },
+  a:{t:'pat',id:'hexe',at:[.5,.55],n:3,wait:1300,w:'KNIE'},
+  x:[['w1','Erst auf die Knie.'],['w2','Dann einen Fuß aufs Eis.'],['w3','Und hoch!']],
+  h:'Tipp dreimal auf Ehfje!',
+  s:'Ehfje saß noch auf dem Eis. Papa zeigte ihr, wie es geht. Tipp dreimal auf Ehfje, dann steht sie Schritt für Schritt auf!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); eszSitz(k); eszKratz(x,.6); mood('hexe',k===3?'laugh':'happy'); if(k===3){ efArm('up'); mood('papa','laugh'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Ich bin aufgestanden','rief sie','d1'); onPh('Ich bin aufgestanden',()=>{ efArm('up'); uniHop(); },'d1');
+       onPh('klatschte',()=>{ famArm('papa','up'); chime([784,988,1175]); hearts(...relEl(TB.els.papa,[.5,.1]),2); },'d1'); talk('papa','Super',null,'d1'); onPh('Super',()=>{ famArm('papa','dn'); efArm('dn'); },'d1'); },
+     'Ehfje stand wieder! Ich bin aufgestanden! rief sie stolz. Papa klatschte in die Hände. Super gemacht!',
+     ()=>{ onPh('angeschlittert',()=>{ eszKreisel(62,84,1700,1); mood('hexe','oh'); mood('papa','oh'); },'d2');
+       onPh('Plumps',()=>eszPapaFall(1),'d2'); onPh('Jetzt saß Papa',()=>{ mood('papa','laugh'); },'d2'); },
+     'Da kam Boris angeschlittert. Er drehte sich im Kreis, immer schneller, und rutschte genau zwischen Papas Beine. Plumps! Jetzt saß Papa auf dem Eis.',
+     ()=>{ onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); efArm('up'); },'d3'); talk('hexe','Papa, du bist','Na klar','d3');
+       onPh('Na klar',()=>{ efArm('dn'); mood('papa','laugh'); },'d3'); talk('papa','Auch Papas',null,'d3');
+       onPh('Erst auf die Knie',()=>{ mood('papa','happy'); },'d3'); onPh('und hoch',()=>{ eszPapaFall(0); famArm('papa','up'); mood('papa','laugh'); bLater(()=>famArm('papa','dn'),1200); },'d3'); },
+     'Ehfje lachte. Papa, du bist ja auch hingefallen! Na klar, lachte Papa. Auch Papas fallen hin. Erst auf die Knie, dann einen Fuß aufs Eis, und hoch!', 700]},
+
+ /* 5 – now she skates: put the finger on Ehfje and let her glide along the glowing way (sleigh, Ehfje on a carrier at her feet).
+    "Ich kann Schlittschuh laufen!" – "Erst hinfallen, dann aufstehen, und dann klappt es." */
+ {set:'eszsee', dark:0, u:[6,82,11], car:[14,82], ef:[50,-212,600,'st','car'], papa:[90,61.5,22], boris:[96,92,11,'lie'],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',bom:'sleepy',tw:'s',hm:1,sl:1,sr:1,ps:1},
+  enter(){ onPh('Papa zeigte',()=>{ mood('papa','happy'); famArm('papa','up'); });
+    onPh('gleiten lassen',()=>{ famArm('papa','dn'); efArm('fwd'); mood('hexe','laugh'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'sleigh',id:'car',path:[[14,82],[26,86],[38,81],[50,86],[62,81],[74,85],[82,82]],w:'GLEITEN'},
+  h:'Leg den Finger auf Ehfje und fahr den leuchtenden Weg entlang!',
+  s:'Jetzt wollte Ehfje richtig Schlittschuh laufen. Papa zeigte es ihr: Rechts schieben, links schieben, und gleiten lassen. Leg den Finger auf Ehfje und lass sie über das Eis gleiten!',
+  sledding(p,x,y){ const C=TB.els.car; C.style.rotate=(TB.slA*.35).toFixed(1)+'deg'; const q=Math.floor(p*14); if(q!==TB.eszq){ TB.eszq=q; eszKratz(x,.8); if(q===5) mood('hexe','laugh'); if(q===10) efArm('up'); if(q===12) efArm('fwd'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); TB.els.car.style.rotate=''; },
+  d:[()=>{ onPh('über das ganze Eis',()=>{ const C=TB.els.car; kiPath(C,[[76,80],[66,84]],2600); eszKratz(ctr(C)[0]); },'d1');
+       talk('hexe','Ich kann es','jubelte','d1'); onPh('Ich kann es',()=>{ efArm('up'); uniHop(); glitterBurst(...relEl(TB.els.hexe,[.5,.2]),16,16); chime([784,988,1175,1568]); },'d1');
+       onPh('Siehst du',()=>{ mood('papa','happy'); famArm('papa','up'); efArm('dn'); },'d1'); talk('papa','Siehst du','sagte Papa','d1'); talk('papa','Erst hinfallen',null,'d1');
+       onPh('dann klappt es',()=>{ famArm('papa','dn'); mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.1]),2); },'d1'); },
+     'Ehfje glitt über das ganze Eis. Schieben und gleiten, schieben und gleiten! Ich kann es! Ich kann Schlittschuh laufen! jubelte Ehfje. Siehst du, sagte Papa. Erst hinfallen, dann aufstehen, und dann klappt es.', 700]},
+
+ /* 6 – the ice is clear like a window here: tap the dark spots (tapall) – a leaf, air bubbles and a fish resting below.
+    Do fish freeze? Under the ice is water, the fish swim very slowly and rest until spring */
+ {set:'eszsee', dark:0, u:[6,82,11], ef:[22,71,24,'st'], papa:[84,61.5,24], boris:[93,88,12,'lie'],
+  p:[['l1','ESZLOCH1',42,83,9,'eszlo'],['l2','ESZLOCH2',58,90,9,'eszlo'],['l3','ESZLOCH3',72,81,10,'eszlo']],
+  st:{efm:'oh',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',tw:'s',hm:1,sl:1,sr:1,ps:1},
+  enter(){ onPh('blieb Ehfje stehen',()=>{ mood('hexe','oh'); eszKratz(ctr(TB.els.hexe)[0]); });
+    onPh('Unter dem Eis',()=>{ ['l1','l2','l3'].forEach((id,i)=>bLater(()=>{ const L=TB.els[id]; sqs(L); glitterBurst(...ctr(L),6,8); },i*300)); efArm('fwd'); });
+    onPh('wie ein Fenster',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['l1','l2','l3'],w:'FISCH'},
+  h:'Tipp auf die dunklen Stellen im Eis!',
+  s:'Auf einmal blieb Ehfje stehen. Unter dem Eis war etwas! Das Eis war hier ganz klar, wie ein Fenster. Tipp auf die dunklen Stellen im Eis. Was ist da unten?',
+  item(id,b){ const [x,y]=ctr(b), t={l1:'Ein Blatt!',l2:'Luftblasen!',l3:'Ein Fisch!'}[id]; bubble(t,x,y-vu()*6,3.4,'#e8f6ff'); eszKlopf(x); b.classList.add('eszlook');
+    mood('hexe',id==='l3'?'laugh':'happy'); if(id==='l2') for(let i=0;i<6;i++) bLater(()=>fxAdd({k:'spark',x:x+(Math.random()-.5)*vu()*6,y,vx:0,vy:-6*vu(),life:.9,s:1,c:'rgba(230,250,255,.9)'}),i*120); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ talk('hexe','Ein Blatt','staunte','d1'); talk('hexe','Frieren die',null,'d1'); onPh('Frieren die',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1');
+       onPh('Papa schüttelte',()=>{ mood('papa','smile'); famArm('papa','up'); },'d1'); talk('papa','Unter dem Eis ist',null,'d1');
+       onPh('ganz langsam',()=>{ const L=TB.els.l3; L.classList.add('eszlook'); sqs(L); },'d1');
+       onPh('bis der Frühling',()=>{ famArm('papa','dn'); mood('hexe','happy'); efArm('dn'); },'d1'); },
+     'Ein Blatt, Luftblasen und ein Fisch! staunte Ehfje. Frieren die Fische nicht? Papa schüttelte den Kopf. Unter dem Eis ist Wasser. Da unten ist es gar nicht so kalt. Die Fische schwimmen ganz langsam und ruhen sich aus, bis der Frühling kommt.',
+     ()=>{ onPh('Flosse',()=>{ const L=TB.els.l3; L.classList.add('eszwink'); glitterBurst(...ctr(L),8,8); chime([1175,1568]); },'d2');
+       onPh('winkte',()=>{ efArm('up'); mood('hexe','laugh'); },'d2'); talk('hexe','Schlaf schön',null,'d2'); onPh('kleiner Fisch',()=>{ hearts(...ctr(TB.els.l3),2); bLater(()=>efArm('dn'),1000); },'d2'); },
+     'Der Fisch wackelte mit der Flosse. Ehfje winkte ihm zu. Schlaf schön, kleiner Fisch!', 700]},
+
+ /* 7 – sunset: Ehfje scratches a heart into the ice with her skates (trace; she rides the leader on her carrier). "Das ist für dich,
+    Papa." Running gag 3: Boris wants to spin beautifully too – and plumps right into the middle of the heart. Ending */
+ {set:'eszabend', dark:.1, u:[6,82,11], car:[54,72], ef:[50,-212,600,'st','car'], papa:[88,61.5,24], boris:[16,88,13],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'s',hm:1,sl:1,sr:1,ps:1},
+  enter(){ onPh('rosa',()=>{ glitterBurst(innerWidth*.2,innerHeight*.35,10,16); chime([1175,988]); });
+    onPh('ganz Besonderes',()=>{ mood('hexe','laugh'); efArm('up'); }); onPh('Ein Herz',()=>{ efArm('dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); const C=TB.els.car, sc=TB.sc; let q=-1;
+    FX.dr.push(()=>{ if(!TB||TB.sc!==sc||TB.done) return false; if(!TB.S) return; const p=TB.S[Math.min(TB.S.length-1,TB.k||0)]; C.style.left=p[0]+'%'; C.style.top=p[1]+'%';
+      const k=Math.floor((TB.k||0)/5); if(k!==q){ q=k; if(k>0) eszKratz(wpx(p[0],p[1])[0],.6); } }); },
+  a:{t:'trace',path:(()=>{ const P=[]; for(let i=0;i<=16;i++){ const t=i/16*Math.PI*2, s=Math.sin(t); P.push([54+16*s*s*s*.85,75-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.85]); } return P; })(),pearl:1,w:'HERZ'},
+  h:'Fahr mit dem Finger den Punkten nach!',
+  s:'Die Sonne ging schon unter, und der Himmel wurde rosa. Ehfje wollte noch etwas ganz Besonderes machen. Ein Herz ins Eis! Fahr mit dem Finger den Punkten nach, dann malt Ehfje mit ihren Kufen ein Herz.',
+  done(){ mood('hexe','laugh'); efArm('up'); const C=TB.els.car; kiPath(C,[[70,82]],1600); glitterBurst(innerWidth*.54,innerHeight*.76,24,30); chime([784,988,1175,1568]); },
+  d:[()=>{ onPh('glitzerndes Herz',()=>{ glitterBurst(innerWidth*.54,innerHeight*.75,20,26); },'d1'); talk('hexe','Das ist für dich','sagte Ehfje','d1');
+       onPh('Das ist für dich',()=>{ efArm('fwd'); },'d1');
+       onPh('in den Arm',()=>{ const P=TB.els.papa; kiPath(P,[[79,61.5]],1200); famArm('papa','hug'); mood('papa','happy'); efArm('hug'); hearts(...relEl(P,[.3,.2]),3); },'d1'); },
+     'Ein glitzerndes Herz! Das ist für dich, Papa, sagte Ehfje. Papa nahm sie ganz fest in den Arm.',
+     ()=>{ onPh('Und Boris',()=>{ famArm('papa','dn'); efArm('dn'); },'d2');
+       onPh('Er drehte sich',()=>{ eszKreisel(54,79,2600,1); },'d2');
+       onPh('mitten ins Herz',()=>{ const B=TB.els.boris; glitterBurst(...ctr(B),16,16); },'d2'); onPh('Wuff',()=>{ const B=TB.els.boris; famWoof(ctr(B)[0]); famWag(1); bubble('wuff!',...relEl(B,[.7,.1]),3.8,'#fff0d8'); },'d2');
+       onPh('lachten',()=>{ mood('hexe','laugh'); mood('papa','laugh'); efArm('up'); },'d2'); },
+     'Und Boris? Der wollte sich auch mal schön drehen. Er drehte sich, und drehte sich, und drehte sich. Und dann plumpste er mitten ins Herz. Wuff! Ehfje und Papa lachten, bis ihnen der Bauch wehtat.',
+     ()=>{ onPh('Heimweg',()=>{ efArm('dn'); mood('hexe','happy'); },'d3'); talk('hexe','Hinfallen ist','Und wenn','d3');
+       onPh('wieder aufstehen',()=>{ efArm('up'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.1]),3); glitterBurst(innerWidth*.5,innerHeight*.35,18,24); },'d3');
+       onPh('noch heute',()=>{ eszKreisel(46,85,2200,1); },'d3'); },
+     'Auf dem Heimweg sagte Ehfje: Hinfallen ist gar nicht schlimm. Man muss nur wieder aufstehen. Und wenn das Eis nicht geschmolzen ist, dann dreht sich Boris noch heute auf dem See im Kreis.', 1800]}
+ ]};
+/*<EISSEE*/
 
 
 
@@ -29025,7 +29385,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -29040,7 +29400,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -29413,6 +29773,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 wpzbf m1 m2 m3 gl" style="left:66%;top:40%;width:52%">${wpzBriefeSVG()}</div>`+
     `<div class="tp2 wpzjk h1 h2 h3 hs" style="left:80%;top:72%;width:26%;rotate:8deg">${wpzJKarteSVG()}</div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:28%;top:64%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<WPZART*/
+  if(id==='eissee') return `<div class="eszartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#86b6ea 0%,#bcd8f4 46%,#eef4fb 100%)"></div>`+
+    `<div style="position:absolute;left:0;right:0;top:34%;height:20%">${eszUferSVG(0).replace('<svg ','<svg style="display:block;width:100%;height:100%" ')}</div>`+
+    `<div style="position:absolute;left:0;right:0;top:52%;bottom:0">${eszEisSVG(0).replace('<svg ','<svg style="display:block;width:100%;height:100%" ')}</div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#ffffff;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div class="tp2 chr famdog eszdreh" data-mood="happy" style="left:74%;top:80%;width:26%"><div class="bb">${borisSVG()}</div></div>`+
+    `<div class="tp2 chr eef esz-h esz-l esz-r tw-s" data-mood="laugh" data-arm="up" style="left:34%;top:62%;width:42%;rotate:-6deg"><div class="bb">${eefjeSVG()}<div class="tuiwear">${tuiWearSVG()}</div><div class="eszwear">${eszWearSVG()}</div></div></div></div>`+tw;/*<ESZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -29725,6 +30091,8 @@ regTale2(MBR2);
 regTale2(KRP2);
 /* Ehfje und die Weihnachtspost: after the Krippenspiel, so the older lines keep their order in voice/clips.tsv */
 regTale2(WPZ2);
+/* Ehfje und der Eissee: after the Weihnachtspost, so the older lines keep their order in voice/clips.tsv */
+regTale2(ESZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
