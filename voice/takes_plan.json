@@ -5320,6 +5320,29 @@
      "say": "Gleiten"
     }
    ]
+  },
+  {
+   "id": "w_x088_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Wand. Dach. Warten. Bunt.",
+   "items": [
+    {
+     "key": "wort_wand",
+     "say": "Wand"
+    },
+    {
+     "key": "wort_dach",
+     "say": "Dach"
+    },
+    {
+     "key": "wort_warten",
+     "say": "Warten"
+    },
+    {
+     "key": "wort_bunt",
+     "say": "Bunt"
+    }
+   ]
   }
  ]
 }
