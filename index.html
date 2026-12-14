@@ -2843,8 +2843,7 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .eszwear .eszhm,.eszwear .eszsl,.eszwear .eszsr{display:none}
 .eef.esz-h .eszhm,.eef.esz-l .eszsl,.eef.esz-r .eszsr{display:inline}
 .eef .eszsi,.eef.sitb .eszst{display:none} .eef.sitb .eszsi{display:inline}
-.eszgl svg,.eszsd svg,.eszit svg,.eszhd svg,.eszlo svg{display:block;width:100%;overflow:visible}
-.tp2.eszgl{filter:drop-shadow(0 0 1.2vh rgba(255,255,255,.9))}
+.eszsd svg,.eszit svg,.eszhd svg,.eszlo svg{display:block;width:100%;overflow:visible}
 .tp2.eszsd,.tp2.eszit{filter:drop-shadow(0 .6vh .8vh rgba(40,60,90,.25))}
 .tp2.eszlo{filter:drop-shadow(0 0 .8vh rgba(255,255,255,.6))}
 .eszlo.eszlook{filter:drop-shadow(0 0 1.6vh rgba(255,250,200,.95))}
@@ -2863,6 +2862,8 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .eef.eszknie>.bb{translate:0 11%;scale:1 .86;transform-origin:50% 100%;transition:translate .3s,scale .3s}
 .eef.eszhalb>.bb{translate:0 4%;scale:1 .95;transform-origin:50% 100%;transition:translate .3s,scale .3s}
 .eef:not(.eszsitz):not(.eszknie):not(.eszhalb)>.bb{transition:translate .35s cubic-bezier(.3,1.5,.5,1),scale .35s}
+.eszsd .eszfrag{display:none} .eszsd.eszzu .eszfrag{display:inline} .eszsd.eszzu .eszfrei{display:none}
+.tp2.eszsd:not(.eszzu){filter:drop-shadow(0 0 1.4vh rgba(140,255,160,.75))}
 /*<ESZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
@@ -29025,8 +29026,9 @@ const WPZ2={id:'weihpost', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die W
  ]};
 /*<WEIHPOST*/
 /*EISSEE>*/
-/* ================= Ehfje und der Eissee: on a sparkling winter morning Ehfje, Papa and Boris go to the frozen lake. First they check
-   the ice (pat: knock, knock, knock) and read the sign "EIS FREI" – never go on the ice alone. Ehfje puts on her helmet and her new
+/* ================= Ehfje und der Eissee: on a sparkling winter morning Ehfje, Papa and Boris go to the frozen lake. First they knock
+   on the official sign at the shore (pat) and it shows "EIS FREI": the town has cleared the ice (knocking on the ice is no test) –
+   never go on the ice alone. Ehfje puts on her helmet and her new
    skates (tapall); she wants to magic the skating – "Manche Sachen kann man nicht zaubern. Die muss man üben." Holding Papa's hand
    she glides (hold), then lets go – plumps! Papa shows her how to get up (pat on Ehfje: knees, one foot, up). Then she glides
    alone (sleigh along the glowing way), finds a leaf, air bubbles and a resting fish under clear ice (tapall) and at sunset
@@ -29051,16 +29053,13 @@ function eszEisSVG(abend){ const id='eszg'+(++ESZN), c=abend?['#f4dce8','#d8c4e4
   <g stroke="${abend?'#a898c8':'#7ab0d8'}" fill="none" opacity=".55" stroke-width="1.6"><path d="M520 120 l40 18 l30 -6 M560 138 l12 26"/><path d="M140 250 l36 -10 l20 12"/></g></svg>`; }
 /* the far shore behind the lake: snowy hills and fir trees (viewBox 1000×400, stretched) */
 function eszUferSVG(abend){ return `<svg viewBox="0 0 1000 400" preserveAspectRatio="none" style="overflow:visible">${hills(8121,250,60,abend?'#ecdff0':'#e2ebf8')+pines(8123,22,170,abend?'#7a7898':'#6a8aa4',40)+pines(8127,30,110,abend?'#8a86a8':'#7c9ab2',26)+hills(8129,352,24,abend?'#f8f0f6':'#f6f9fd')}</svg>`; }
-/* a shiny spot on the ice to knock on (viewBox 100×50) */
-function eszGlanzSVG(){ return `<svg viewBox="0 0 100 50" style="overflow:visible"><ellipse cx="50" cy="25" rx="48" ry="22" fill="#e8f8ff" stroke="#9ad0f0" stroke-width="2.4" opacity=".9"/>
-  <ellipse cx="50" cy="25" rx="30" ry="12" fill="#fff" opacity=".7"/><path d="M28 18 L44 14 M60 34 L74 30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-  <path d="M50 4 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#fff"/></svg>`; }
 /* the wooden sign at the shore: EIS FREI (viewBox 100×130) */
 function eszSchildSVG(){ return `<svg viewBox="0 0 100 130" style="overflow:visible"><rect x="44" y="50" width="12" height="78" rx="3" fill="#8a5a2a" stroke="#4a2e10" stroke-width="2.4"/>
   <path d="M6 10 L94 8 L96 60 L4 62Z" fill="#c8904a" stroke="#6a4218" stroke-width="3" stroke-linejoin="round"/><path d="M8 26 H92 M8 44 H92" stroke="#a8743a" stroke-width="1.6" opacity=".6"/>
   <path d="M6 10 Q30 2 50 8 Q72 2 94 8 L94 14 Q72 9 50 14 Q30 9 6 16Z" fill="#fff"/>
-  <text x="50" y="34" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#2a4a8a">EIS</text>
-  <text x="50" y="54" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#1e8a3a">FREI ✓</text></svg>`; }
+  <g class="eszfrei"><text x="50" y="34" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#2a4a8a">EIS</text>
+  <text x="50" y="54" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="17" fill="#1e8a3a">FREI ✓</text></g>
+  <g class="eszfrag"><text x="50" y="44" text-anchor="middle" font-family="Fredoka,Nunito,Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="26" fill="#6a4218">?</text></g></svg>`; }
 /* the helmet lying on the ice (viewBox 80×60) */
 function eszHelmSVG(){ return `<svg viewBox="0 0 80 60" style="overflow:visible"><path d="M6 48 Q4 8 40 6 Q76 8 74 48 Q58 40 40 40 Q22 40 6 48Z" fill="#4ab0f0" stroke="#24689e" stroke-width="2.6" stroke-linejoin="round"/>
   <path d="M14 30 Q40 18 66 30" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M28 14 V22 M40 11 V20 M52 14 V22" stroke="#24689e" stroke-width="3" stroke-linecap="round"/>
@@ -29110,7 +29109,7 @@ function eszPapaSVG(){ const B='#2e2e40', BS='#14141e', K='#c8d0e0';
    <path d="M48 259 L86 259" stroke="${K}" stroke-width="3.6" stroke-linecap="round"/><path d="M48 259 q-5 0 -4 -5" fill="none" stroke="${K}" stroke-width="3.2" stroke-linecap="round"/>`;
   return `<svg viewBox="0 0 160 260" style="overflow:visible"><g>${one}</g><g transform="translate(160 0) scale(-1 1)">${one}</g></svg>`; }
 
-Object.assign(SVGP,{ESZGLANZ:[eszGlanzSVG,2],ESZSCHILD:[eszSchildSVG,100/130],ESZHELM:[eszHelmSVG,80/60],ESZSCHUHL:[()=>eszSchuhSVG(0),90/70],ESZSCHUHR:[()=>eszSchuhSVG(1),90/70],
+Object.assign(SVGP,{ESZSCHILD:[eszSchildSVG,100/130],ESZHELM:[eszHelmSVG,80/60],ESZSCHUHL:[()=>eszSchuhSVG(0),90/70],ESZSCHUHR:[()=>eszSchuhSVG(1),90/70],
   ESZHAND:[eszHandSVG,60/50],ESZLOCH1:[()=>eszLochSVG(1),120/70],ESZLOCH2:[()=>eszLochSVG(2),120/70],ESZLOCH3:[()=>eszLochSVG(3),120/70]});
 Object.assign(TSYL,{EIS:TSYL.EIS||'EIS',HELM:TSYL.HELM||'HELM',HAND:TSYL.HAND||'HAND',KNIE:TSYL.KNIE||'KNIE',GLEITEN:TSYL.GLEITEN||'GLEI-TEN',FISCH:TSYL.FISCH||'FISCH',HERZ:TSYL.HERZ||'HERZ'});
 
@@ -29169,40 +29168,42 @@ const ESZ2={id:'eissee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Eis
     const H=el('div','tp2 kid eszhd',eszHandSVG()); H.style.cssText='left:80%;top:33%;width:28%'; E.querySelector(':scope>.bb').appendChild(H); TB.els.hand=H; }
   (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
  react(id,b,x,y){ const u=vu();
-  if(id==='glanz'){ sqs(b); eszKlopf(x); return true; }
   if(id==='schild'){ wiggle(b); chime([784,988]); return true; }
   if(id==='helm'||/^s[lr]$/.test(id)){ sqs(b); eszKlick(x); return true; }
   if(/^l\d$/.test(id)){ sqs(b); eszKlopf(x); glitterBurst(x,y,6,8); return true; }
   if(id==='hand'){ sqs(b); hearts(x,y,1); return true; }
   return FAM2.react(id,b,x,y); },
  sc:[
- /* 1 – the frozen lake on a sparkling morning. Is the ice thick enough? Knock three times (pat on the shiny spot). The sign says
-    EIS FREI – Papa: never go on the ice alone. Running gag 1: Boris runs onto the ice, his paws slip away and he spins like a top */
- {set:'eszsee', dark:0, u:[8,80,12], ef:[22,70,26,'st'], papa:[38,61,25], boris:[72,86,15],
-  p:[['glanz','ESZGLANZ',56,83,7,'eszgl'],['schild','ESZSCHILD',88,57,17,'eszsd']],
+ /* 1 – the frozen lake on a sparkling morning. May we go on the ice? Only the official sign at the shore can say so: knock three times
+    on the sign (pat) and it shows EIS FREI – the town has cleared the ice. Knocking on the ice is NOT a test (DLRG: wait for the official
+    clearance), so the taps go on the sign. Never alone on the ice. Running gag 1: Boris runs onto the ice, his paws slip, he spins like a top */
+ {set:'eszsee', dark:0, u:[8,80,12], ef:[22,70,26,'st'], papa:[38,61,25], boris:[84,87,15],
+  p:[['schild','ESZSCHILD',62,59,24,'eszsd']],
   st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'m s b',hm:0,sl:0,sr:0,ps:0},
-  enter(){ onPh('glitzerte',()=>{ glitterBurst(innerWidth*.5,innerHeight*.62,16,40); chime([1568,2093]); });
+  enter(){ const S=TB.els.schild; S.classList.add('eszzu');
+    onPh('glitzerte',()=>{ glitterBurst(innerWidth*.5,innerHeight*.62,16,40); chime([1568,2093]); });
     onPh('stapften',()=>{ famWag(1); mood('hexe','happy'); });
     onPh('dein Einhorn',()=>uniHop());
-    onPh('ganz zugefroren',()=>{ mood('hexe','laugh'); efArm('up'); const G=TB.els.glanz; glitterBurst(...ctr(G),10,12); });
+    onPh('ganz zugefroren',()=>{ mood('hexe','laugh'); efArm('up'); });
     talk('hexe','Darf ich','fragte Ehfje'); onPh('Darf ich',()=>{ efArm('fwd'); famWag(0); });
-    talk('papa','Erst prüfen','sagte Papa'); onPh('Erst prüfen',()=>{ mood('papa','happy'); famArm('papa','up'); });
+    talk('papa','Das sagt uns','sagte Papa'); onPh('Das sagt uns',()=>{ mood('papa','happy'); famArm('papa','up'); wiggle(S); glitterBurst(...relEl(S,[.5,.3]),10,10); });
     onPh('Klopf dreimal',()=>{ famArm('papa','dn'); efArm('fwd'); mood('hexe','happy'); }); },
   ready(){ efReady(); efArm('fwd'); famArm('papa','dn'); famWag(0); },
-  a:{t:'pat',id:'glanz',at:[.5,.5],n:3,wait:1300,w:'EIS'},
+  a:{t:'pat',id:'schild',at:[.5,.27],n:3,wait:1300,w:'EIS'},
   x:[['w1','Klopf!'],['w2','Klopf, klopf!'],['w3','Klopf, klopf, klopf!']],
-  h:'Tipp dreimal auf die glitzernde Stelle!',
-  s:'Es war ein klirrend kalter Wintermorgen. Die Sonne glitzerte auf dem Schnee. Ehfje, Papa und Boris stapften zum großen See. Und dein Einhorn kam natürlich auch mit. Der See war ganz zugefroren! Darf ich aufs Eis? fragte Ehfje. Erst prüfen wir, ob das Eis dick genug ist, sagte Papa. Klopf dreimal aufs Eis!',
-  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); eszKlopf(x); mood('hexe',k%2?'laugh':'happy'); if(k===3) mood('papa','happy'); },
+  h:'Tipp dreimal auf das Schild!',
+  s:'Es war ein klirrend kalter Wintermorgen. Die Sonne glitzerte auf dem Schnee. Ehfje, Papa und Boris stapften zum großen See. Und dein Einhorn kam natürlich auch mit. Der See war ganz zugefroren! Darf ich aufs Eis? fragte Ehfje. Das sagt uns das Schild am Ufer, sagte Papa. Klopf dreimal auf das Schild!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); eszKlick(x); mood('hexe',k%2?'laugh':'happy');
+    if(k===3){ const S=TB.els.schild; S.classList.remove('eszzu'); glitterBurst(...relEl(S,[.5,.3]),16,14); chime([784,988,1175]); mood('papa','happy'); } },
   done(){ mood('hexe','laugh'); efArm('up'); },
-  d:[()=>{ onPh('ganz dumpf',()=>{ efArm('dn'); mood('hexe','happy'); },'d1');
-       onPh('Schild am Ufer',()=>{ const S=TB.els.schild; wiggle(S); glitterBurst(...relEl(S,[.5,.3]),12,12); chime([784,988,1175]); famArm('papa','up'); },'d1');
-       talk('papa','Das Eis ist','Aber merk','d1'); onPh('dick genug',()=>{ mood('papa','happy'); mood('hexe','laugh'); },'d1');
-       talk('papa','Geh nie',null,'d1'); onPh('Geh nie',()=>{ mood('papa','smile'); famArm('papa','dn'); mood('hexe','oh'); },'d1');
-       onPh('dass es sicher ist',()=>{ mood('hexe','happy'); },'d1'); },
-     'Das Eis klang ganz dumpf und fest. Und auf dem Schild am Ufer stand: Eis frei! Das Eis ist dick genug, sagte Papa. Aber merk dir: Geh nie allein aufs Eis. Nur, wenn ein Erwachsener sagt, dass es sicher ist.',
+  d:[()=>{ onPh('Auf dem Schild stand',()=>{ const S=TB.els.schild; wiggle(S); glitterBurst(...relEl(S,[.5,.3]),12,12); efArm('dn'); mood('hexe','happy'); },'d1');
+       talk('papa','Die Stadt','sagte Papa','d1'); onPh('Die Stadt',()=>{ mood('papa','happy'); famArm('papa','up'); },'d1');
+       talk('papa','Jetzt gehen wir',null,'d1'); onPh('Jetzt gehen wir',()=>{ mood('hexe','laugh'); },'d1');
+       onPh('Geh nie',()=>{ mood('papa','smile'); famArm('papa','dn'); mood('hexe','oh'); },'d1');
+       onPh('ein Erwachsener dabei',()=>{ mood('hexe','happy'); },'d1'); },
+     'Klick! Auf dem Schild stand: Eis frei! Die Stadt hat das Eis freigegeben, sagte Papa. Jetzt gehen wir zusammen. Aber merk dir: Geh nie allein aufs Eis. Nur, wenn es freigegeben ist und ein Erwachsener dabei ist.',
      ()=>{ onPh('sauste Boris',()=>{ famWag(1); famWoof(ctr(TB.els.boris)[0]); },'d2');
-       onPh('alle vier Pfoten',()=>{ eszKreisel(54,82,1800,0); mood('hexe','oh'); efArm('fwd'); },'d2');
+       onPh('alle vier Pfoten',()=>{ eszKreisel(50,84,1800,0); mood('hexe','oh'); efArm('fwd'); },'d2');
        onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); mood('papa','laugh'); },'d2'); talk('hexe','Boris, du bist',null,'d2');
        onPh('Eiskreisel',()=>{ efArm('up'); uniHop(); bLater(()=>efArm('dn'),1200); },'d2'); },
      'Da sauste Boris schon los. Er rannte aufs Eis, und dann rutschten ihm alle vier Pfoten weg. Wuiii! Boris drehte sich im Kreis, wie ein Kreisel. Ehfje lachte. Boris, du bist ja ein Eiskreisel!', 700]},
