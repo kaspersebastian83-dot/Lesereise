@@ -5343,6 +5343,25 @@
      "say": "Bunt"
     }
    ]
+  },
+  {
+   "id": "w_x089_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Spur. Freude. Danke.",
+   "items": [
+    {
+     "key": "wort_spur",
+     "say": "Spur"
+    },
+    {
+     "key": "wort_freude",
+     "say": "Freude"
+    },
+    {
+     "key": "wort_danke",
+     "say": "Danke"
+    }
+   ]
   }
  ]
 }
