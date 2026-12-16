@@ -2910,6 +2910,35 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .famdog.wtzsnf>.bb{animation:wtzsnf .25s ease-in-out 6;transform-origin:30% 70%}
 @keyframes wtzsnf{0%,100%{rotate:0deg}50%{rotate:-4deg}}
 /*<WTZCSS*/
+/*RNTCSS>*/
+.tp2.rntp svg{display:block;width:100%;overflow:visible}
+.tp2.rntp{filter:drop-shadow(0 .5vh .8vh rgba(30,20,60,.25))}
+.rntren .rntez,.rntren .rntbr{display:none}
+.rntren[data-mood=laugh] .rnteo,.rntren[data-mood=sleepy] .rnteo{display:none}
+.rntren[data-mood=laugh] .rntez,.rntren[data-mood=sleepy] .rntez,.rntren[data-mood=sad] .rntbr{display:inline}
+.rntren>svg{animation:rntatm 3.2s ease-in-out infinite;transform-origin:50% 96%}
+@keyframes rntatm{50%{scale:1.012 .985}}
+.rntren.zitter>svg{animation:rntzit .14s linear infinite}
+@keyframes rntzit{0%,100%{translate:0 0}50%{translate:.8% 0}}
+.rntren.rntfly>svg{animation:rntschweb 2.4s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes rntschweb{50%{translate:0 -7%}}
+.rntren .rntbv{transform-box:fill-box;transition:rotate .5s}
+.rntfly .rntbf{transform-origin:50% 0;rotate:40deg} .rntfly .rntbh{transform-origin:50% 0;rotate:-36deg} .rntfly .rntsch{display:none}
+.rntren.talking .rntmund{transform-box:fill-box;transform-origin:50% 0;scale:1 calc(1 + var(--mo,0)*2.4)}
+.rntren.ohne .rntbell{display:none}
+.rntren.rntflip>svg{transform:scaleX(-1)}
+.tp2.rntmini{filter:drop-shadow(0 0 1.2vh rgba(255,240,190,.9))}
+.rntwerk .rntwm{opacity:0;transition:opacity .7s .2s} .rntwerk.auf .rntwm{opacity:1} .rntwerk.auf .rntwkreuz{opacity:0;transition:opacity .4s}
+.rntwerk .rntrauch{animation:rntrauch 4s ease-in-out infinite} @keyframes rntrauch{50%{translate:5px -7px;opacity:.55}}
+.rntwerk .rntlk circle{animation:rntlk 1.6s ease-in-out infinite alternate} .rntwerk .rntlk circle:nth-child(2n){animation-delay:-.8s} @keyframes rntlk{to{opacity:.35}}
+.famband.rntnordb,.famband.rntstadtb{pointer-events:none}
+.famband.rntnordb{opacity:.55;transition:opacity 2s} .famband.rntnordb.hell{opacity:1}
+.rntnl{animation:rntnl 7s ease-in-out infinite alternate} .rntnl2{animation-duration:9s;animation-delay:-3s} .rntnl3{animation-duration:11s;animation-delay:-5s}
+@keyframes rntnl{0%{translate:-3% 0;opacity:.6}100%{translate:3% 3%;opacity:1}}
+.famband.rntstadtb{filter:saturate(.9)} .famband.rntstadtb.glanz{filter:saturate(1.2) brightness(1.15);transition:filter 1.2s}
+.tp2.rntpolar{filter:drop-shadow(0 0 2.2vh rgba(255,250,200,.95))} .rntpolar>svg{animation:rntpul 1.6s ease-in-out infinite alternate} @keyframes rntpul{to{scale:1.15}}
+.tp2.rntgl{filter:drop-shadow(0 0 1.4vh rgba(255,220,120,.8))} .rntgl>svg{transform-origin:50% 6%;animation:rntgl 2.6s ease-in-out infinite} @keyframes rntgl{0%,100%{rotate:-6deg}50%{rotate:6deg}}
+/*<RNTCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -30233,6 +30262,381 @@ const WTZ2={id:'wichtel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Wi
      'Papa lachte. Na gut. Den darf Flitz bis Weihnachten behalten. Und Ehfje? Die freute sich schon auf den nächsten Brief.', 1800]}
  ]};
 /*<WICHTEL*/
+/*RENTIER>*/
+/* ================= Ehfje und das verlorene Rentier: an Advent evening in the snowy garden something whooshes down from the sky and lands
+   in the snow heap – plumps! Brush the snow away (rub): a little reindeer calf with a golden bell, shivering. Feed it (drag: a carrot, an
+   apple and some moss – reindeer love moss and lichen, in winter they scrape it out from under the snow with their hooves). Stroke it
+   (streicheln): it is Lumi, practising to fly for the Weihnachtsmann, lost in the snow storm. Ehfje takes her broom and flies Lumi home:
+   through the star rings above the snowy roofs (fliegen), then she finds the way north with the stars (dots: the Big Dipper – the two
+   stars at the back of the cart point to the Pole Star, which always stands in the north). At the North Pole the Northern Lights shimmer;
+   which reindeer is Lumi's Mama? (tapall seq: Onkel Bruno, Tante Flocke, Mama). The Weihnachtsmann laughs "Ho, ho, ho!" from the
+   workshop window; Lumi gives Ehfje his golden bell. At home in bed she rings it (shake) – far away past the moon a little reindeer flies by.
+   Message: helping someone find their way home; you are never too small to help.
+   Running gag: Lumi's hiccups ("Hicks!" – he hops up into the air): 1 in the snow heap, 2 when Boris sniffs, 4 a somersault in the air,
+   7 past the moon. All classes and helpers start with "rnt" (checked: unused before). Sounds rnt… only play in this tale (rntLate).
+   ================= */
+
+/* ---------- the reindeer (viewBox 200×190, facing left). o: c body, d dark, b belly, spots (calf), big (adult antlers), bell, lash, scarf ---------- */
+function rntRenSVG(o){ o=o||{}; const c=o.c||'#a8723e', d=o.d||'#6e4420', b=o.b||'#e8cca0', A=o.ant||'#dcc090', H='#3a2414';
+  const leg=(x,y0,y1,col,cls)=>`<g class="rntbv ${cls||''}"><path d="M${x} ${y0} L${x+1} ${y1}" stroke="${col}" stroke-width="12" stroke-linecap="round"/><rect x="${x-6}" y="${y1-3}" width="13" height="9" rx="3" fill="${H}"/></g>`;
+  const ant=o.big?`<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M78 40 Q74 18 84 0 Q90 -10 100 -12 M80 20 Q92 14 98 4 M84 4 Q80 -6 82 -16" stroke="${d}" stroke-width="6" opacity=".75"/>
+     <path d="M62 42 Q52 20 60 0 Q66 -12 78 -14 M58 24 Q44 20 38 6 M60 4 Q54 -6 54 -18 M56 14 Q48 8 46 -2" stroke="${A}" stroke-width="6.5"/></g>`:
+    `<g fill="none" stroke-linecap="round"><path d="M76 42 Q76 32 82 24" stroke="${d}" stroke-width="5" opacity=".7"/><path d="M62 42 Q58 30 62 20 M60 31 Q53 28 51 21" stroke="${A}" stroke-width="5.5"/></g>`;
+  return `<svg viewBox="0 0 200 190" style="overflow:visible"><ellipse class="rntsch" cx="112" cy="182" rx="64" ry="6" fill="rgba(40,30,60,.22)"/>
+   ${leg(88,120,172,d,'rntbh')}${leg(152,120,172,d,'rntbh')}
+   <ellipse cx="168" cy="98" rx="10" ry="7" fill="#fffaf0" stroke="${d}" stroke-width="2"/>
+   <ellipse cx="118" cy="110" rx="54" ry="31" fill="${c}" stroke="${d}" stroke-width="2.4"/>
+   <ellipse cx="116" cy="125" rx="38" ry="13" fill="${b}" opacity=".9"/>
+   ${o.spots?`<g fill="#f6e6c8" opacity=".85">${[[108,94,4.4],[126,90,4],[144,98,4.4],[118,104,3.4],[136,108,3.6],[154,108,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>`:''}
+   ${leg(76,118,174,c,'rntbf')}${leg(140,120,174,c,'rntbf')}
+   <path d="M78 116 Q64 98 62 74 L88 70 Q92 94 104 104Z" fill="${c}" stroke="${d}" stroke-width="2.4" stroke-linejoin="round"/>
+   ${o.scarf?`<path d="M60 82 Q76 92 92 80 L94 90 Q76 102 58 92Z" fill="${o.scarf}" stroke="rgba(0,0,0,.25)" stroke-width="2"/><path d="M86 88 L96 112 L86 114 L80 92Z" fill="${o.scarf}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>`:''}
+   ${o.bell?`<path d="M60 84 Q76 94 92 82" fill="none" stroke="#d8343a" stroke-width="7" stroke-linecap="round"/><g class="rntbell"><circle cx="75" cy="98" r="7.5" fill="#ffd24a" stroke="#b8861a" stroke-width="2"/><path d="M70 99 H80" stroke="#8a5a10" stroke-width="2"/><circle cx="72.5" cy="95" r="2" fill="#fff6c0"/></g>`:''}
+   ${ant}
+   <path d="M82 50 Q98 32 108 38 Q102 54 86 58Z" fill="${c}" stroke="${d}" stroke-width="2.2" stroke-linejoin="round"/><path d="M88 51 Q98 42 102 44 Q98 52 90 55Z" fill="#f4b8b0"/>
+   <ellipse cx="66" cy="60" rx="27" ry="22" fill="${c}" stroke="${d}" stroke-width="2.4"/>
+   <ellipse cx="43" cy="71" rx="19" ry="13.5" fill="${b}" stroke="${d}" stroke-width="2.2"/>
+   <ellipse cx="31" cy="67" rx="7.5" ry="5.8" fill="${H}"/><ellipse cx="29" cy="65" rx="2.4" ry="1.6" fill="#fff" opacity=".6"/>
+   <path class="rntmund" d="M34 80 Q42 85 50 80" fill="none" stroke="${H}" stroke-width="2.6" stroke-linecap="round"/>
+   <circle cx="62" cy="70" r="5.5" fill="#ff9a9a" opacity=".45"/>
+   <g class="rnteo"><ellipse cx="56" cy="55" rx="6" ry="7" fill="#2a1a10"/><circle cx="54" cy="52" r="2.3" fill="#fff"/>${o.lash?`<path d="M58 48 L63 44 M55 47 L57 42 M52 48 L50 43" stroke="#2a1a10" stroke-width="2" stroke-linecap="round"/>`:''}</g>
+   <path class="rntez" d="M49 57 Q56 49 63 57" fill="none" stroke="#2a1a10" stroke-width="3.2" stroke-linecap="round"/>
+   <path class="rntbr" d="M48 45 Q55 44 63 49" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/></svg>`; }
+const RNTLUMI={c:'#b07a44',d:'#6e4420',b:'#ecd2a8',spots:1,bell:1}, RNTMAMA={c:'#9a6a3a',d:'#5a3818',b:'#e4c8a0',big:1,bell:1,lash:1},
+  RNTONKEL={c:'#8a7a6a',d:'#4a3e34',b:'#d8ccbc',big:1,ant:'#e8d8b0'}, RNTTANTE={c:'#c09060',d:'#7a5430',b:'#f2dcc0',big:1,scarf:'#3a8ad8'};
+
+/* ---------- the Weihnachtsmann's workshop (viewBox 320×260): red wooden house, snowy roof, warm windows; .rntwf = the big window, .auf = he looks out ---------- */
+function rntWerkSVG(){ const id='rnt'+(++LANC);
+  return `<svg viewBox="0 0 320 260" style="overflow:visible"><defs><radialGradient id="${id}l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2a8"/><stop offset="1" stop-color="#ffb84a"/></radialGradient></defs>
+   <ellipse cx="160" cy="252" rx="160" ry="10" fill="rgba(30,40,80,.25)"/>
+   <rect x="228" y="20" width="30" height="64" fill="#8a4a3a" stroke="#4a2a20" stroke-width="3"/><rect x="222" y="14" width="42" height="12" rx="4" fill="#fff" stroke="#b8c8e0" stroke-width="2"/>
+   <g class="rntrauch" fill="#e8eef8" opacity=".85"><circle cx="243" cy="2" r="9"/><circle cx="252" cy="-14" r="12"/><circle cx="246" cy="-34" r="15"/></g>
+   <path d="M30 120 L160 30 L290 120Z" fill="#6a3a2a" stroke="#3a2018" stroke-width="3" stroke-linejoin="round"/>
+   <rect x="44" y="116" width="232" height="134" fill="#c8403a" stroke="#7a1e1a" stroke-width="3"/>
+   <g stroke="#a8302a" stroke-width="2">${[136,156,176,196,216,236].map(y=>`<path d="M46 ${y} H274"/>`).join('')}</g>
+   <path d="M18 124 Q40 112 60 118 Q90 90 120 70 Q150 44 160 34 Q172 46 200 68 Q232 92 262 116 Q282 112 302 124 Q300 132 286 130 Q270 136 258 128 Q236 108 204 84 Q176 64 160 54 Q146 64 118 86 Q86 110 62 128 Q46 136 34 130 Q20 132 18 124Z" fill="#fbfdff" stroke="#b8c8e0" stroke-width="2.4" stroke-linejoin="round"/>
+   <circle cx="160" cy="88" r="16" fill="url(#${id}l)" stroke="#7a4a2a" stroke-width="4"/><path d="M160 72 V104 M144 88 H176" stroke="#7a4a2a" stroke-width="3"/>
+   <g class="rntwf"><rect x="64" y="150" width="62" height="54" rx="4" fill="url(#${id}l)" stroke="#7a4a2a" stroke-width="5"/>
+    <g class="rntwm"><circle cx="95" cy="176" r="12" fill="#f8d0b0"/><path d="M80 178 Q84 206 95 206 Q106 206 110 178 Q102 186 95 186 Q88 186 80 178Z" fill="#fff" stroke="#d8dce8" stroke-width="1.6"/>
+     <path d="M80 172 Q84 152 100 154 Q114 158 116 172Z" fill="#d8343a"/><rect x="78" y="168" width="36" height="7" rx="3.5" fill="#fff"/><circle cx="117" cy="170" r="4.4" fill="#fff"/>
+     <circle cx="90" cy="177" r="1.8" fill="#3a2414"/><circle cx="100" cy="177" r="1.8" fill="#3a2414"/><circle cx="95" cy="182" r="2.6" fill="#f09a8a"/><path class="rntwmund" d="M90 190 Q95 194 100 190" fill="none" stroke="#9a5a4a" stroke-width="1.8" stroke-linecap="round"/></g>
+    <path class="rntwkreuz" d="M95 152 V202 M66 177 H124" stroke="#7a4a2a" stroke-width="3.4"/>
+    <rect class="rntwl" x="40" y="150" width="22" height="54" fill="#2e7a4a" stroke="#1a4a2a" stroke-width="2.4"/><rect class="rntwr" x="128" y="150" width="22" height="54" fill="#2e7a4a" stroke="#1a4a2a" stroke-width="2.4"/></g>
+   <rect x="198" y="150" width="50" height="44" rx="4" fill="url(#${id}l)" stroke="#7a4a2a" stroke-width="5"/><path d="M223 152 V192 M200 172 H246" stroke="#7a4a2a" stroke-width="3"/>
+   <path d="M144 250 V180 Q160 164 176 180 V250Z" fill="#2e7a4a" stroke="#1a4a2a" stroke-width="3"/><circle cx="170" cy="216" r="3" fill="#ffd24a"/>
+   <circle cx="160" cy="194" r="11" fill="none" stroke="#2a8a3a" stroke-width="6"/><path d="M156 205 L152 212 M164 205 L168 212" stroke="#d8343a" stroke-width="3" stroke-linecap="round"/>
+   <g class="rntlk">${[60,90,120,150,180,210,240,262].map((x,i)=>`<circle cx="${x}" cy="${128+((i%2)?5:0)}" r="4.4" fill="${['#ff5a6a','#ffd84a','#5ab4ff','#6ad87a'][i%4]}"/>`).join('')}</g>
+   <path d="M30 250 Q90 238 160 246 Q230 238 300 250 L300 258 H30Z" fill="#fbfdff"/></svg>`; }
+/* the Northern Lights: soft green and violet curtains (viewBox 1600×500, stretched) */
+function rntNordSVG(){ const id='rnt'+(++LANC);
+  const cur=(k,d,c1,c2)=>`<path class="rntnl rntnl${k}" d="${d}" fill="url(#${id}${k})"/><linearGradient id="${id}${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c2}" stop-opacity="0"/><stop offset=".45" stop-color="${c1}" stop-opacity=".55"/><stop offset=".8" stop-color="${c1}" stop-opacity=".9"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></linearGradient>`;
+  return `<svg viewBox="0 0 1600 500" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible">
+   ${cur(1,'M-300 60 Q300 0 700 90 T1700 40 T2100 60 L2100 300 Q1700 340 1300 300 T500 280 T-300 330Z','#5affb0','#a8ffe0')}
+   ${cur(2,'M-300 150 Q200 90 600 140 T1400 130 T2100 150 L2100 360 Q1700 420 1300 350 T500 360 T-300 380Z','#4ae8a0','#b0ffd8')}
+   ${cur(3,'M-300 210 Q200 150 600 230 T1400 210 T2100 220 L2100 420 Q1700 470 1300 410 T500 420 T-300 440Z','#b87aff','#e0c8ff')}</svg>`; }
+/* the snowy town far below (viewBox 1600×300, bottom aligned): roofs with snow, warm windows, a church tower, firs */
+function rntStadtSVG(){ const r=seeded(6101); let h='', w='', s='';
+  for(let i=0;i<16;i++){ const x=i*104-20+r()*20, hw=70+r()*30, hh=70+r()*60, y=300-hh;
+    h+=`<path d="M${x} 300 V${y} L${x+hw/2} ${y-34-r()*16} L${x+hw} ${y} V300Z"/>`;
+    s+=`<path d="M${x-4} ${y+2} L${x+hw/2} ${y-36-r()*12} L${x+hw+4} ${y+2} L${x+hw-6} ${y+8} L${x+hw/2} ${y-22} L${x+6} ${y+8}Z"/>`;
+    for(let k=0;k<2;k++) if(r()<.8) w+=`<rect x="${x+12+k*(hw-34)}" y="${y+18+r()*20}" width="12" height="14" rx="2"/>`; }
+  return `<svg viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" style="width:100%;height:100%;display:block">
+   <path d="M0 220 Q400 170 800 210 T1600 200 V300 H0Z" fill="#3a4a86"/>
+   <g fill="#2a3468">${h}<path d="M760 300 V120 L790 60 L820 120 V300Z"/></g><path d="M756 122 L790 56 L824 122 L814 126 L790 76 L766 126Z" fill="#f4f8ff"/>
+   <g fill="#f4f8ff">${s}</g><g fill="#ffd87a">${w}<rect x="782" y="150" width="16" height="22" rx="8"/></g>
+   <path d="M0 290 Q400 270 800 286 T1600 282 V300 H0Z" fill="#e8f0fc"/></svg>`; }
+/* small props: moss (viewBox 60×40), the Pole Star (viewBox 100×100), the golden bell (viewBox 80×90) */
+function rntMoosSVG(){ return `<svg viewBox="0 0 60 40" style="overflow:visible"><ellipse cx="30" cy="36" rx="26" ry="4" fill="rgba(40,60,30,.2)"/>
+  <path d="M4 34 Q6 20 16 20 Q18 8 30 10 Q40 4 46 14 Q58 14 56 34Z" fill="#7aa85a" stroke="#4a7a34" stroke-width="2.4" stroke-linejoin="round"/>
+  <g fill="#c8e0a0">${[[14,26],[24,18],[34,22],[44,20],[30,30],[48,28],[20,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g><g fill="#5a8a3e">${[[18,22],[38,14],[42,28],[26,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2"/>`).join('')}</g></svg>`; }
+function rntPolarSVG(){ return `<svg viewBox="0 0 100 100" style="overflow:visible"><circle cx="50" cy="50" r="46" fill="rgba(255,250,210,.22)"/>
+  <path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44Z" fill="#fffbe0"/><path d="M50 22 L54 46 L78 50 L54 54 L50 78 L46 54 L22 50 L46 46Z" fill="#fff" transform="rotate(45 50 50)" opacity=".8"/><circle cx="50" cy="50" r="9" fill="#fff"/></svg>`; }
+function rntGlockeSVG(){ return `<svg viewBox="0 0 80 90" style="overflow:visible"><path d="M40 8 Q30 0 22 6 Q30 10 40 12 Q50 10 58 6 Q50 0 40 8Z" fill="#d8343a" stroke="#8a1a1e" stroke-width="2"/>
+  <path d="M40 10 Q14 12 14 48 Q14 62 6 70 H74 Q66 62 66 48 Q66 12 40 10Z" fill="#ffd24a" stroke="#b8861a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M22 44 Q24 24 36 18" fill="none" stroke="#fff6c0" stroke-width="4" stroke-linecap="round"/><path d="M8 70 H72" stroke="#b8861a" stroke-width="3"/>
+  <circle class="rntklp" cx="40" cy="78" r="7" fill="#e8a830" stroke="#b8861a" stroke-width="2.4"/></svg>`; }
+
+Object.assign(SVGP,{RNTLUMI:[()=>rntRenSVG(RNTLUMI),200/190],RNTMAMA:[()=>rntRenSVG(RNTMAMA),200/190],RNTONKEL:[()=>rntRenSVG(RNTONKEL),200/190],RNTTANTE:[()=>rntRenSVG(RNTTANTE),200/190],
+  RNTWERK:[rntWerkSVG,320/260],RNTMOOS:[rntMoosSVG,1.5],RNTPOLAR:[rntPolarSVG,1],RNTGLOCKE:[rntGlockeSVG,80/90]});
+
+/* ---------- the sets: the garden at dusk, high above the snowy town, among the stars, the North Pole ---------- */
+Object.assign(SETS2,{
+  rntgarten:{clean:1, sky:'linear-gradient(180deg,#3a3c8a 0%,#7a62a8 40%,#d896b0 72%,#ffd0b0 100%)', moon:[80,14], moonc:'frost', stars:24, dcol:'20,18,60',
+    far:sil(hills(7311,236,70,'#c8b4d4')+pines(7313,24,80,'#6a6a96',96)+hills(7317,292,40,'#e6dcec'),58), gnd:'linear-gradient(180deg,#fbf6fa 0%,#e8e2f2 45%,#c8c4e2 100%)',
+    act:[['haus','SNWHAUS',92,47,40,'snwhs']], mid:[['SPINE',6,52,22],['SPINE',14,56,14]], fore:[['SMOUND',3,98,12]]},
+  rntflug:{sky:'linear-gradient(180deg,#0a0e34 0%,#1c2468 45%,#3a4a96 80%,#5a6ab0 100%)', moon:[84,16], moonc:'frost', stars:90, dcol:'8,10,40'},
+  rntsterne:{sky:'linear-gradient(180deg,#03041a 0%,#0a0e3a 50%,#18226a 100%)', stars:120, dcol:'4,4,26',
+    mid:[['CLD',8,96,18],['CLD',92,94,18]], fore:[['CLD',4,108,30],['CLD',38,112,28],['CLD',72,110,30],['CLD',100,106,26]]},
+  rntpol:{clean:1, sky:'linear-gradient(180deg,#050a26 0%,#0e1c4c 45%,#1e3a6e 80%,#3a5a8a 100%)', stars:80, dcol:'6,10,34',
+    far:sil(hills(6131,250,60,'#8aa4cc')+hills(6137,296,40,'#c4d4ec'),56), gnd:'linear-gradient(180deg,#f4f8ff 0%,#dce8f8 40%,#b4c8e8 100%)',
+    mid:[['SPINE',5,52,24],['SPINE',95,50,26]], fore:[['SMOUND',3,98,12],['SMOUND',97,99,11]]}
+});
+Object.assign(TSYL,{RENTIER:TSYL.RENTIER||'REN-TIER',MOOS:TSYL.MOOS||'MOOS',FELL:TSYL.FELL||'FELL',HIMMEL:TSYL.HIMMEL||'HIM-MEL',STERN:TSYL.STERN||'STERN',MAMA:TSYL.MAMA||'MA-MA',GLOCKE:TSYL.GLOCKE||'GLO-CKE'});
+
+/* ---------- sounds: the hiccup, the little bell, plumps into the snow, munching, a whoosh, Ho ho ho ---------- */
+const rntLate=()=>!tale||!tale.t||tale.t.id!=='rentier'||!taleOn();
+function rntTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||rntLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function rntNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||rntLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function rntHicksTon(x){ rntTone(x,420,980,90,.12,'triangle'); rntNoise(x,.05,1800,3200,80,'bandpass'); }
+function rntGlocke(x,n){ for(let k=0;k<(n||1);k++) [2349,2793,2349,3136].forEach((f,i)=>rntTone(x,f,f*.985,520,.04,'sine',k*.5+i*.12)); }
+function rntPlumps(x){ rntNoise(x,.16,900,180,520,'lowpass'); rntTone(x,170,70,260,.12,'triangle'); }
+function rntMampf(x){ for(let i=0;i<4;i++) rntNoise(x,.06,700,300,90,'bandpass',i*.2); }
+function rntWusch(x){ rntNoise(x,.07,500,2600,600,'bandpass'); }
+function rntHoho(x){ [0,.32,.64].forEach(d=>rntTone(x,150,120,260,.09,'triangle',d)); }
+function rntScharr(x){ for(let i=0;i<3;i++) rntNoise(x,.06,3000,1800,110,'highpass',i*.14); }
+/* ---------- helpers ---------- */
+/* Lumi's hiccup: "Hicks!" – he hops up into the air, the little bell rings */
+function rntHicks(id){ const E=TB&&TB.els[id||'lumi']; if(!E) return; const s=E.querySelector(':scope>svg'), [x,y]=relEl(E,[.3,.05]);
+  bubble('Hicks!',x,y,3.4,'#fff3c8'); rntHicksTon(x); rntGlocke(x);
+  if(s) try{ s.animate([{translate:'0 0'},{translate:'0 -38%',offset:.35},{translate:'0 0'}],{duration:640,easing:'cubic-bezier(.3,.7,.4,1)'}); }catch(e){} }
+/* … and a somersault in the air */
+function rntPurzel(id){ const E=TB&&TB.els[id||'lumi']; if(!E) return; const s=E.querySelector(':scope>svg'), [x,y]=relEl(E,[.3,.05]);
+  bubble('Hicks!',x,y,3.4,'#fff3c8'); rntHicksTon(x); rntGlocke(x); glitterBurst(...ctr(E),10,10);
+  if(s) try{ s.animate([{rotate:'0deg',translate:'0 0'},{rotate:'-180deg',translate:'0 -45%',offset:.5},{rotate:'-360deg',translate:'0 0'}],{duration:1000,easing:'ease-in-out'}); }catch(e){} }
+/* Lumi flies along beside Ehfje (scenes 4, 5): every frame he drifts towards a point next to her */
+function rntFolge(dx,dy){ const sc=TB.sc; FX.dr.push(()=>{ if(!TB||TB.sc!==sc) return false; const H=TB.els.hexe, L=TB.els.lumi; if(!H||!L) return;
+  const u=vu(), [hx,hy]=ctr(H), [lx,ly]=ctr(L), tx=hx+u*dx, ty=hy+u*dy; putAt(L,lx+(tx-lx)*.07,ly+(ty-ly)*.07); }); }
+/* everyone flies off on the broom (end of scene 3) */
+function rntAbflug(){ ['hexe','uni','lumi'].forEach((k,i)=>{ const e=TB.els[k]; if(!e) return; const [x,y]=wpos(...ctr(e)); kiPath(e,[[x+8,y-16],[72+i*4,18],[116,-14]],2400); trail(e,2200); }); rntWusch(innerWidth*.6); }
+/* the snow heap is blown apart a little while she brushes */
+function rntSchnee(x,y,n){ const u=vu(); for(let i=0;i<(n||1);i++) fxAdd({k:'fall',x,y,vx:(Math.random()-.5)*40*u,vy:-(10+Math.random()*16)*u,g:60*u,yEnd:y+u*8,life:1.1,s:.8+Math.random()*.6,ph:Math.random()*6,c:'rgba(255,255,255,.95)'}); }
+
+/* ---------- the tale ---------- */
+const RNTRINGE=[[44,52],[63,32],[82,52]], RNTWAGEN=[[24,48],[33,42],[42,46],[51,52],[53,66],[67,68],[70,52],[75,20]];
+const RNT2={id:'rentier', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das verlorene Rentier', vtitle:'Ehfje und das verlorene Rentier', icon:'🦌', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#0a0e34 0%,#3a3c8a 40%,#b88ab8 75%,#ffd8c0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.nord) TB.els.nord=famBand(rntNordSVG(),0,52,'rntnordb');
+  if(sc.stadt) TB.els.stadt=famBand(rntStadtSVG(),sc.stadt[0],sc.stadt[1],'rntstadtb');
+  if(sc.fe) WRT2.cast.call(this,sc); else FAM2.cast.call(this,sc);
+  if(sc.mz) vglMuetze();
+  const E=TB.els.hexe; if(E){ tuiDress(E); E.classList.toggle('betpj',!!TST.pj); }
+  ['lumi','mama','onkel','tante','flieger'].forEach(k=>{ const R=TB.els[k]; if(R) R.dataset.mood=TST['rnt'+k]||'smile'; });
+  if(TST.lohne&&TB.els.lumi) TB.els.lumi.classList.add('ohne');
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='lumi'||id==='flieger'){ sqs(b); bubble(rnd(['hihi!','hallo!','bimmel!']),x,y-u*8,3.2,'#fff3c8'); rntGlocke(x); return true; }
+  if(id==='mama'){ sqs(b); bubble(rnd(['hallo!','danke!']),x,y-u*12,3.4,'#fff0d8'); rntGlocke(x); return true; }
+  if(id==='onkel'){ sqs(b); bubble('brumm!',x,y-u*12,3.4,'#f0e8dc'); rntHoho(x); return true; }
+  if(id==='tante'){ sqs(b); bubble('huhu!',x,y-u*12,3.4,'#e0f0ff'); chime([988,1318]); return true; }
+  if(id==='werk'){ sqs(b); rntGlocke(x); glitterBurst(x,y,8,10); return true; }
+  if(id==='haufen'){ sqs(b); rntSchnee(x,y,8); return true; }
+  if(id==='glocke'){ sqs(b); rntGlocke(x); glitterBurst(x,y,6,6); return true; }
+  if(/^(moehre|apfel|moos)$/.test(id)){ sqs(b); chime([1175]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – an Advent evening in the snowy garden: something whooshes down from the sky – plumps, into the snow heap! Brush the snow away (rub):
+    a little reindeer with a golden bell, shivering. Running gag 1: "Hicks!" – he hops up into the air, he has hiccups */
+ {set:'rntgarten', dark:.12, u:[8,80,12], ef:[20,72,26,'st'], papa:[38,62,25], mz:1, fx:{snow:.2},
+  p:[['lumi','RNTLUMI',64,80,20,'tp2 rntp rntren zitter'],['haufen','HEAP',64,82,22,'tp2 rntp rnthauf']],
+  front:['haufen'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',tw:'m s',pj:0,rntlumi:'sad',lohne:0},
+  enter(){ const L=TB.els.lumi; L.style.opacity=0;
+    onPh('Abend im Advent',()=>{ chime([1318,1175,988]); });
+    onPh('dein Einhorn',()=>uniHop());
+    onPh('sauste etwas',()=>{ const [x,y]=ctr(TB.els.haufen), u=vu(); rntWusch(x); mood('hexe','oh'); efArm('up');
+      for(let i=0;i<24;i++) bLater(()=>fxAdd({k:'streak',x:x+u*40-i*u*1.6,y:y-u*48+i*u*1.9,vx:-u*34,vy:u*40,len:-u*5,life:.5}),i*30); });
+    onPh('Plumps',()=>{ const H=TB.els.haufen, [x,y]=ctr(H); sqs(H); rntPlumps(x); rntSchnee(x,y-vu()*4,16); mood('papa','oh'); efArm('fwd'); });
+    onPh('Was ist das',()=>{ mood('hexe','oh'); }); onPh('Wisch den Schnee',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'rub',id:'haufen',snow:1,w:'RENTIER'},
+  h:'Wisch mit dem Finger über den Schnee, hin und her!',
+  s:'Es war ein Abend im Advent. Ehfje und Papa waren draußen im verschneiten Garten, und dein Einhorn tobte im Schnee. Da sauste etwas vom Himmel herunter. Plumps! Mitten in den Schneehaufen. Was ist das? Wisch den Schnee weg!',
+  rubbing(x,y){ if(Math.random()<.6) rntSchnee(x,y,1); },
+  rubStep(cl){ const H=TB.els.haufen; H.querySelector('svg').style.opacity=Math.max(0,1-cl*1.1).toFixed(2); TB.els.lumi.style.opacity=Math.min(1,cl*1.6).toFixed(2); },
+  done(){ const H=TB.els.haufen, L=TB.els.lumi; H.style.transition='opacity .8s'; H.style.opacity=0; L.style.opacity=1; mood('hexe','oh'); efArm('up'); },
+  d:[()=>{ onPh('ein kleines Rentier',()=>{ const L=TB.els.lumi; sqs(L); glitterBurst(...ctr(L),12,12); chime([1175,1568]); },'d1');
+       onPh('goldenes Glöckchen',()=>{ const L=TB.els.lumi; rntGlocke(ctr(L)[0]); glitterBurst(...relEl(L,[.37,.52]),8,6); },'d1');
+       onPh('zitterte',()=>{ mood('hexe','worry'); efArm('dn'); },'d1');
+       talk('hexe','Ein Rentier','staunte Ehfje','d1'); onPh('Ein Rentier',()=>{ mood('hexe','laugh'); efArm('up'); },'d1'); onPh('staunte Ehfje',()=>efArm('fwd'),'d1'); },
+     'Im Schnee saß ein kleines Rentier. Es hatte ein goldenes Glöckchen um den Hals und zitterte vor Kälte. Ein Rentier! staunte Ehfje.',
+     ()=>{ onPh('Papa beugte sich',()=>{ famArm('papa','up'); mood('papa','smile'); },'d2'); talk('papa','Hallo, du Kleiner','Doch das Rentier','d2');
+       onPh('Doch das Rentier',()=>{ famArm('papa','dn'); },'d2');
+       onPh('Hicks',()=>{ const L=TB.els.lumi; L.classList.remove('zitter'); rntHicks(); mood('lumi','oh'); mood('hexe','oh'); },'d2');
+       onPh('Schluckauf',()=>{ mood('hexe','laugh'); mood('papa','laugh'); famGiggle(ctr(TB.els.hexe)[0],3); },'d2'); },
+     'Papa beugte sich vor. Hallo, du Kleiner. Wo kommst du denn her? Doch das Rentier machte nur: Hicks! Und es hüpfte vor Schreck in die Luft. Es hatte Schluckauf!', 700]},
+
+ /* 2 – the little reindeer must be hungry: a carrot, an apple – and Papa scrapes some moss out from under the snow with his boot (drag to
+    the reindeer). Reindeer eat moss and lichen in winter, they scrape it out with their hooves. Running gag 2: Boris sniffs – "Hicks!" */
+ {set:'rntgarten', dark:.12, u:[8,80,12], ef:[20,72,26,'st'], papa:[38,62,25], mz:1, boris:[112,90,15], fx:{snow:.12},
+  p:[['lumi','RNTLUMI',68,80,20,'tp2 rntp rntren zitter'],['moehre','🥕',28,92,7],['apfel','🍎',41,94,6.5],['moos','RNTMOOS',53,93,5.5,'tp2 rntp']],
+  front:['moehre','apfel','moos'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',rntlumi:'sad'},
+  enter(){ const M=TB.els.moos; M.style.opacity=0;
+    onPh('bestimmt Hunger',()=>{ mood('hexe','worry'); });
+    onPh('eine Möhre',()=>{ const F=TB.els.moehre; sqs(F); glitterBurst(...ctr(F),8,8); chime([1175]); mood('hexe','happy'); });
+    onPh('einen Apfel',()=>{ const F=TB.els.apfel; sqs(F); glitterBurst(...ctr(F),8,8); chime([1318]); });
+    onPh('scharrte',()=>{ famArm('papa','up'); const [x,y]=relEl(TB.els.papa,[.5,.95]); rntScharr(x); rntSchnee(x,y,10); });
+    onPh('grünes Moos',()=>{ const M=TB.els.moos; M.style.transition='opacity .6s'; M.style.opacity=1; sqs(M); glitterBurst(...ctr(M),8,8); famArm('papa','dn'); });
+    onPh('Zieh das Essen',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); TB.els.moos.style.opacity=1; },
+  a:{t:'drag',ids:['moehre','apfel','moos'],to:'lumi',w:'MOOS'},
+  h:'Zieh die Möhre, den Apfel und das Moos zum Rentier!',
+  s:'Das kleine Rentier hatte bestimmt Hunger. Ehfje holte eine Möhre und einen Apfel. Papa scharrte mit dem Stiefel im Schnee, und darunter kam grünes Moos hervor. Zieh das Essen zum Rentier!',
+  item(id,b){ const L=TB.els.lumi, n=3-TB.left.length; L.classList.remove('zitter'); mood('lumi',n===3?'laugh':'happy'); sqs(L);
+    bLater(()=>{ b.style.transition='opacity .5s,scale .5s'; b.style.opacity=0; b.style.scale=.3; rntMampf(ctr(L)[0]); },500);
+    mood('hexe',n%2?'happy':'laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('lumi','laugh'); },
+  d:[()=>{ onPh('das Moos fraß',()=>{ const L=TB.els.lumi; sqs(L); hearts(...relEl(L,[.3,.1]),2); },'d1');
+       onPh('Mampf',()=>{ const L=TB.els.lumi; rntMampf(ctr(L)[0]); bubble('mampf!',...relEl(L,[.25,.05]),3.2,'#e8ffd8'); efArm('dn'); },'d1');
+       talk('papa','Rentiere fressen','erklärte Papa','d1'); talk('papa','Die scharren',null,'d1');
+       onPh('Rentiere fressen',()=>{ famArm('papa','up'); mood('papa','happy'); mood('hexe','smile'); },'d1');
+       onPh('mit den Hufen',()=>{ const L=TB.els.lumi; rntScharr(ctr(L)[0]); rntSchnee(...relEl(L,[.4,.92]),8); sqs(L); },'d1');
+       onPh('unter dem Schnee',()=>famArm('papa','dn'),'d1'); },
+     'Das Rentier mochte alles, aber das Moos fraß es am liebsten. Mampf, mampf! Rentiere fressen im Winter Moos und Flechten, erklärte Papa. Die scharren sie mit den Hufen unter dem Schnee hervor.',
+     ()=>{ onPh('Da kam Boris',()=>{ const B=TB.els.boris; kiPath(B,[[84,90]],1300); famWag(1); mood('boris','happy'); },'d2');
+       onPh('schnüffelte',()=>{ const B=TB.els.boris; B.classList.add('famsnf'); bubble('schnüffel!',...relEl(B,[.3,.05]),3.2,'#fff0d8'); bLater(()=>B.classList.remove('famsnf'),1400); },'d2');
+       onPh('Hicks',()=>{ rntHicks(); mood('lumi','oh'); mood('boris','oh'); mood('hexe','oh'); },'d2');
+       onPh('verdutzt',()=>{ const B=TB.els.boris; B.classList.add('lie'); sqs(B); },'d2');
+       onPh('musste lachen',()=>{ mood('hexe','laugh'); mood('papa','laugh'); mood('lumi','laugh'); famGiggle(ctr(TB.els.hexe)[0],3); },'d2'); },
+     'Da kam Boris angelaufen und schnüffelte neugierig am Rentier. Hicks! Schon hüpfte das Rentier wieder in die Luft. Boris legte sich verdutzt hin, und Ehfje musste lachen.', 700]},
+
+ /* 3 – it still shivers a little: stroke its fur (streicheln). It is Lumi, practising to fly for the Weihnachtsmann, lost in the snow
+    storm, and cannot find home to the North Pole. "Ich bringe dich nach Hause, auf meinem Besen!" – Papa: fly carefully. Off they go */
+ {set:'rntgarten', dark:.14, u:[8,80,12], ef:[20,72,26,'st'], papa:[38,62,25], mz:1, boris:[86,90,15,'lie'], fx:{snow:.1},
+  p:[['lumi','RNTLUMI',64,80,21,'tp2 rntp rntren zitter']],
+  st:{efm:'smile',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',rntlumi:'sad'},
+  enter(){ onPh('zitterte immer noch',()=>{ mood('hexe','worry'); sqs(TB.els.lumi); });
+    onPh('Streichel',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'streicheln',id:'lumi',n:4,w:'FELL'},
+  h:'Streichel das Rentier, hin und her!',
+  s:'Das kleine Rentier zitterte immer noch ein bisschen. Streichel ihm ganz sanft über das Fell!',
+  stroked(k){ const L=TB.els.lumi; if(k===2){ L.classList.remove('zitter'); mood('lumi','smile'); } if(k>=3) mood('lumi','laugh'); mood('hexe',k%2?'happy':'laugh'); },
+  done(){ const L=TB.els.lumi; L.classList.remove('zitter'); mood('lumi','laugh'); mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ onPh('hörte das Zittern auf',()=>{ const L=TB.els.lumi; hearts(...relEl(L,[.35,.1]),3); chime([1175,1568]); },'d1');
+       onPh('feinen Stimme',()=>{ mood('lumi','smile'); mood('hexe','oh'); },'d1'); talk('lumi','Ich heiße Lumi',null,'d1');
+       onPh('für den Weihnachtsmann',()=>{ mood('lumi','happy'); glitterBurst(...relEl(TB.els.lumi,[.3,.2]),8,8); },'d1');
+       onPh('Schneesturm',()=>{ mood('lumi','sad'); mood('hexe','worry'); },'d1');
+       onPh('nicht mehr nach Hause',()=>{ const L=TB.els.lumi; sqs(L); rntGlocke(ctr(L)[0]); },'d1'); },
+     'Da hörte das Zittern auf. Und dann sprach das Rentier mit einer feinen Stimme: Ich heiße Lumi. Ich übe fliegen, für den Weihnachtsmann. Aber im Schneesturm habe ich mich verflogen. Jetzt finde ich nicht mehr nach Hause, zum Nordpol.',
+     ()=>{ onPh('überlegte nicht lange',()=>{ mood('hexe','happy'); efArm('up'); },'d2'); talk('hexe','Ich bringe dich','Papa nickte','d2');
+       onPh('Ich bringe dich',()=>{ mood('hexe','laugh'); mood('lumi','oh'); },'d2');
+       onPh('Papa nickte',()=>{ efArm('dn'); mood('papa','smile'); famArm('papa','up'); mood('lumi','laugh'); },'d2'); talk('papa','Na gut','Ehfje setzte','d2');
+       onPh('Ehfje setzte',()=>{ famArm('papa','dn'); const E=TB.els.hexe; E.classList.add('ride'); E.dataset.arm='fwd'; uniFly(true); TB.els.lumi.classList.add('rntfly','rntflip'); sqs(E); glitterBurst(...ctr(E),12,12); chime([988,1318,1568]); },'d2');
+       onPh('schwupp',()=>{ rntAbflug(); mood('papa','laugh'); famArm('papa','wide'); },'d2'); },
+     'Ehfje überlegte nicht lange. Ich bringe dich nach Hause, auf meinem Besen! Papa nickte. Na gut. Aber flieg vorsichtig, und komm bald wieder. Ehfje setzte sich auf ihren Besen, und schwupp, flogen sie los.', 1400]},
+
+ /* 4 – high above the snowy roofs through the night: fly through the star rings (fliegen), Lumi flies alongside.
+    Running gag 3: "Hicks!" – a somersault in the air */
+ {set:'rntflug', dark:0, u:[8,46,11], flyU:1, ef:[20,40,20,'ride'], stadt:[64,36],
+  p:[['lumi','RNTLUMI',34,28,12,'tp2 rntp rntren rntfly rntflip']],
+  st:{efm:'laugh',efa:'fwd',tw:'m s',rntlumi:'laugh'},
+  enter(){ efRings(RNTRINGE,9); rntFolge(15,-10);
+    onPh('Schwupp',()=>{ rntWusch(innerWidth*.3); glitterBurst(...ctr(TB.els.hexe),10,10); });
+    onPh('verschneiten Dächern',()=>{ mood('hexe','laugh'); uniHop(); });
+    onPh('dicht neben',()=>{ const L=TB.els.lumi; sqs(L); rntGlocke(ctr(L)[0]); });
+    onPh('Flieg mit',()=>{ mood('hexe','happy'); TB.rings.forEach((g,i)=>bLater(()=>{ g.classList.add('show'); const [x,y]=ctr(g); glitterBurst(x,y,8,10); chime([1568+i*220]); },i*380)); }); },
+  ready(){ efReady(); mood('hexe','happy'); },
+  a:{t:'fliegen',id:'hexe',rings:RNTRINGE,r:9,w:'HIMMEL'},
+  h:'Flieg mit dem Finger durch die Sternenringe!',
+  s:'Schwupp! Hoch über den verschneiten Dächern flogen sie durch die Nacht. Lumi flog dicht neben Ehfje her. Flieg mit Ehfje durch die Sternenringe!',
+  ringPass(k){ mood('hexe','laugh'); const L=TB.els.lumi; if(L){ rntGlocke(ctr(L)[0]); mood('lumi','laugh'); } },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ talk('hexe','Hui','rief Ehfje','d1'); onPh('Hui',()=>{ mood('hexe','laugh'); efArm('up'); },'d1'); onPh('rief Ehfje',()=>efArm('fwd'),'d1');
+       onPh('kleine Lichter',()=>{ const S=TB.els.stadt; if(S) S.classList.add('glanz'); for(let i=0;i<6;i++) bLater(()=>glitterBurst(innerWidth*(.15+Math.random()*.7),innerHeight*(.78+Math.random()*.12),4,6),i*160); },'d1');
+       onPh('plötzlich',()=>{ mood('hexe','oh'); },'d1');
+       onPh('Hicks',()=>{ rntPurzel(); mood('lumi','oh'); },'d1');
+       onPh('Ehfje kicherte',()=>{ mood('hexe','laugh'); mood('lumi','laugh'); famGiggle(ctr(TB.els.hexe)[0],3); },'d1'); talk('hexe','Dein Schluckauf',null,'d1'); },
+     'Hui, ist das schön! rief Ehfje. Unten leuchteten die Fenster wie viele kleine Lichter. Doch plötzlich: Hicks! Lumi schlug einen Purzelbaum in der Luft. Ehfje kicherte. Dein Schluckauf ist ja lustig!', 900]},
+
+ /* 5 – where is the North Pole? Only stars all around. Papa showed her: connect the Big Dipper and on to the Pole Star (dots) – the two
+    stars at the back of the cart point to it, and it always stands in the north */
+ {set:'rntsterne', dark:0, u:[8,82,9], flyU:1, ef:[12,78,17,'ride'],
+  p:[['lumi','RNTLUMI',22,70,11,'tp2 rntp rntren rntfly rntflip'],['polar','RNTPOLAR',75,20,10,'tp2 rntp rntpolar']],
+  st:{efm:'oh',efa:'fwd',rntlumi:'oh'},
+  enter(){ TB.els.polar.style.opacity=0; rntFolge(13,-9);
+    onPh('nur Sterne',()=>{ mood('hexe','worry'); mood('lumi','sad'); for(let i=0;i<5;i++) bLater(()=>glitterBurst(innerWidth*(.3+Math.random()*.6),innerHeight*(.1+Math.random()*.5),4,6),i*150); });
+    onPh('fiel Ehfje ein',()=>{ mood('hexe','happy'); efArm('up'); });
+    onPh('Großen Wagen',()=>{ mood('hexe','laugh'); efArm('fwd'); });
+    onPh('Fahr die Sterne',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'dots',pts:RNTWAGEN,sz:4.2,r:8,w:'STERN'},
+  h:'Fahr mit dem Finger von Stern zu Stern, bis zum Polarstern!',
+  s:'Doch wo war der Nordpol? Rundherum waren nur Sterne. Da fiel Ehfje ein, was Papa ihr gezeigt hatte. Die Sterne vom Großen Wagen zeigen den Weg! Fahr die Sterne nach, bis zum Polarstern!',
+  dotStep(k,s){ mood('hexe',k%2?'happy':'laugh'); if(k===7) mood('lumi','oh');
+    if(k===8){ const P=TB.els.polar; P.style.transition='opacity .6s'; P.style.opacity=1; sqs(P); glitterBurst(...ctr(P),16,16); chime([1568,2093,2637]); mood('lumi','laugh'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('zwei hinteren Sterne',()=>{ [5,6].forEach((i,k)=>bLater(()=>{ const s=TB.els['st'+i]; if(s){ s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); glitterBurst(...ctr(s),8,8); chime([1318+k*262]); } },k*350)); efArm('fwd'); },'d1');
+       onPh('auf den Polarstern',()=>{ const P=TB.els.polar; sqs(P); glitterBurst(...ctr(P),14,14); },'d1');
+       onPh('immer im Norden',()=>{ mood('hexe','happy'); chime([1175,1568]); },'d1');
+       talk('lumi','Da müssen wir hin','rief Lumi','d1'); onPh('Da müssen wir hin',()=>{ const L=TB.els.lumi; mood('lumi','laugh'); sqs(L); rntGlocke(ctr(L)[0]); },'d1'); },
+     'Die zwei hinteren Sterne vom Wagen zeigen genau auf den Polarstern. Und der Polarstern steht immer im Norden. Da müssen wir hin! rief Lumi.',
+     ()=>{ onPh('flogen dem Polarstern',()=>{ ['hexe','uni','lumi'].forEach((k,i)=>{ const e=TB.els[k]; if(!e) return; const [x,y]=wpos(...ctr(e)); kiPath(e,[[x+14,y-20],[78+i*3,16],[112,-12]],2600); trail(e,2400); }); rntWusch(innerWidth*.5); },'d2');
+       onPh('alles weiß',()=>{ glitterBurst(innerWidth*.8,innerHeight*.2,14,16); },'d2'); },
+     'Sie flogen dem Polarstern nach, immer weiter nach Norden. Und bald war unter ihnen alles weiß.', 1200]},
+
+ /* 6 – the North Pole: the Northern Lights shimmer green over the sky. In front of the Weihnachtsmann's workshop stand three big reindeer.
+    Which one is Lumi's Mama? (tapall seq: Onkel Bruno, Tante Flocke, Mama). Then the Weihnachtsmann laughs from the window: "Ho, ho, ho!" –
+    Lumi gives Ehfje his golden bell */
+ {set:'rntpol', dark:0, u:[7,82,11], ef:[13,72,24,'st'], nord:1,
+  p:[['werk','RNTWERK',64,49,34,'tp2 rntp rntwerk'],['onkel','RNTONKEL',37,82,19,'tp2 rntp rntren'],['tante','RNTTANTE',59,85,18,'tp2 rntp rntren'],
+     ['mama','RNTMAMA',83,84,20,'tp2 rntp rntren'],['lumi','RNTLUMI',25,86,13,'tp2 rntp rntren']],
+  st:{efm:'oh',efa:'dn',tw:'m s',rntlumi:'oh',rntonkel:'smile',rnttante:'smile',rntmama:'sad'},
+  enter(){ const E=TB.els.hexe; E.classList.remove('ride');
+    onPh('Am Nordpol',()=>{ chime([1568,1318,1047,1318]); glitterBurst(innerWidth*.5,innerHeight*.15,14,30); });
+    onPh('Das Nordlicht',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); const N=TB.els.nord; if(N) N.classList.add('hell'); });
+    onPh('Werkstatt',()=>{ const W=TB.els.werk; sqs(W); glitterBurst(...ctr(W),10,14); efArm('dn'); });
+    onPh('drei große Rentiere',()=>{ ['onkel','tante','mama'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*300)); mood('hexe','oh'); });
+    onPh('Lumis Mama',()=>{ const L=TB.els.lumi; sqs(L); mood('lumi','sad'); });
+    onPh('Tipp auf',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); const N=TB.els.nord; if(N) N.classList.add('hell'); },
+  a:{t:'tapall',ids:['onkel','tante','mama'],seq:1,w:'MAMA'},
+  h:'Tipp auf die Rentiere, eins nach dem anderen!',
+  s:'Am Nordpol tanzte ein grünes Licht über den Himmel. Das Nordlicht! Vor der Werkstatt vom Weihnachtsmann standen drei große Rentiere. Welches ist Lumis Mama? Tipp auf die Rentiere, eins nach dem anderen!',
+  item(id,b){ const [x,y]=relEl(b,[.35,0]), u=vu();
+    if(id==='onkel'){ bubble('Brumm! Ich bin Onkel Bruno.',x,y-u*2,2.6,'#f0e8dc'); rntHoho(x); mood('onkel','laugh'); mood('hexe','smile'); }
+    if(id==='tante'){ bubble('Ich bin Tante Flocke!',x,y-u*2,2.6,'#e0f0ff'); chime([988,1318]); mood('tante','laugh'); mood('hexe','happy'); }
+    if(id==='mama'){ bubble('Lumi!',x,y-u*2,3.6,'#fff0d8'); rntGlocke(x,2); mood('mama','laugh'); mood('lumi','laugh'); mood('hexe','laugh'); } },
+  done(){ efArm('up'); },
+  d:[()=>{ onPh('rief die Rentier-Mama',()=>{ const L=TB.els.lumi; L.classList.add('rntflip'); kiPath(L,[[48,74],[71,86]],1500,()=>{ hearts(...relEl(L,[.4,0]),3); rntGlocke(ctr(L)[0]); }); efArm('dn'); },'d1');
+       onPh('kuschelte sich',()=>{ const M=TB.els.mama; sqs(M); hearts(...relEl(M,[.3,.1]),4); chime([1175,1568,2093]); },'d1');
+       talk('mama','Mein Kleiner',null,'d1');
+       onPh('nach Hause gebracht',()=>{ mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.1]),2); },'d1'); },
+     'Lumi! rief die Rentier-Mama, und Lumi kuschelte sich ganz fest an sie. Mein Kleiner! Ich habe dich überall gesucht. Danke, Ehfje, dass du ihn nach Hause gebracht hast!',
+     ()=>{ onPh('ein Fenster auf',()=>{ const W=TB.els.werk; W.classList.add('auf'); glitterBurst(...relEl(W,[.3,.68]),12,10); chime([988,1318]); mood('hexe','oh'); },'d2');
+       onPh('Ho, ho, ho',()=>{ const W=TB.els.werk; rntHoho(ctr(W)[0]); sqs(W); },'d2');
+       onPh('Danke, Ehfje',()=>{ const [x,y]=relEl(TB.els.werk,[.3,.5]); bubble('Danke!',x,y-vu()*4,3.2,'#fff0d8'); mood('hexe','laugh'); efArm('up'); },'d2');
+       onPh('Zum Abschied',()=>{ efArm('dn'); mood('hexe','happy'); },'d2');
+       onPh('goldenes Glöckchen',()=>{ const L=TB.els.lumi, [x,y]=wpos(...relEl(L,[.37,.52])), G=el('div','tp2 rntp rntgl',rntGlockeSVG()); G.style.cssText=`left:${x}%;top:${y}%;width:${3*80/90}vh`;
+         TB.act.appendChild(G); L.classList.add('ohne'); TST.lohne=1; const [hx,hy]=wpos(...relEl(TB.els.hexe,[.72,.5])); kiPath(G,[[(x+hx)/2,Math.min(y,hy)-14],[hx,hy]],1400,()=>{ glitterBurst(...ctr(G),10,10); rntGlocke(ctr(G)[0]); });
+         G.style.transition='width 1.4s'; requestAnimationFrame(()=>G.style.width=(6*80/90)+'vh'); efArm('fwd'); },'d2'); },
+     'Da ging in der Werkstatt ein Fenster auf. Ho, ho, ho! lachte eine tiefe Stimme. Der Weihnachtsmann winkte und rief: Danke, Ehfje! Zum Abschied schenkte Lumi ihr sein goldenes Glöckchen.', 1800]},
+
+ /* 7 – late in the evening at home, in her pyjamas, with Lumi's golden bell: ring it (shake). Far away past the moon a little reindeer
+    flies by – Running gag 4: "Hicks!", a somersault, it waves. Papa: "Der Schluckauf ist wohl wieder da!" – "Gute Nacht, Lumi!" */
+ {set:'wrtnacht', dark:0, u:[8,82,12], fe:[40,42,50], ef:[20,74,30,'st'], papa:[85,64,30], boris:[64,90,17,'lie'],
+  p:[['glocke','RNTGLOCKE',26,73,6.5,'tp2 rntp rntgl'],['flieger','RNTLUMI',29,34,6,'tp2 rntp rntren rntfly rntflip rntmini']],
+  front:['glocke'],
+  st:{efm:'happy',efa:'fwd',tw:'',pj:1,pam:'smile',paa:'dn',bom:'sleepy',rntflieger:'laugh'},
+  enter(){ TB.els.flieger.style.opacity=0;
+    onPh('wieder zu Hause',()=>{ chime([1175,988,784]); });
+    onPh('Schlafanzug',()=>{ mood('hexe','smile'); });
+    onPh('goldenes Glöckchen',()=>{ const G=TB.els.glocke; sqs(G); glitterBurst(...ctr(G),8,8); rntGlocke(ctr(G)[0]); mood('hexe','happy'); });
+    onPh('Schüttel',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'shake',id:'glocke',n:8,up:14,w:'GLOCKE',pcs:['rgba(255,226,122,.95)','rgba(255,255,255,.95)','rgba(255,200,120,.9)']},
+  h:'Wackel mit dem Finger über dem Glöckchen schnell hin und her!',
+  s:'Spät am Abend war Ehfje wieder zu Hause. Sie hatte schon ihren Schlafanzug an und hielt Lumis goldenes Glöckchen in der Hand. Schüttel das Glöckchen!',
+  shaking(p){ const t=now(); if(!TB.rntGt||t-TB.rntGt>420){ TB.rntGt=t; const G=TB.els.glocke; rntGlocke(ctr(G)[0]); mood('hexe',p>.5?'laugh':'happy'); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Kling, kling',()=>{ const G=TB.els.glocke; rntGlocke(ctr(G)[0],2); glitterBurst(...ctr(G),12,12); efArm('fwd'); },'d1');
+       onPh('vor dem Mond',()=>{ const F=TB.els.flieger; F.style.transition='opacity .5s'; F.style.opacity=1; kiPath(F,[[40,30],[47,27]],1700); mood('hexe','oh'); },'d1');
+       onPh('Hicks',()=>{ rntPurzel('flieger'); },'d1');
+       onPh('winkte',()=>{ const F=TB.els.flieger; glitterBurst(...ctr(F),10,10); kiPath(F,[[53,24]],1400); },'d1');
+       onPh('Das war Lumi',()=>{ mood('hexe','laugh'); efArm('up'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); const F=TB.els.flieger; bLater(()=>{ F.style.transition='opacity 1s'; F.style.opacity=0; },900); },'d1'); },
+     'Kling, kling! machte das Glöckchen. Da flog draußen vor dem Mond ein kleines Rentier vorbei. Hicks! Es schlug einen Purzelbaum und winkte. Das war Lumi!',
+     ()=>{ onPh('Papa lachte',()=>{ mood('papa','laugh'); famArm('papa','wide'); efArm('dn'); },'d2'); talk('papa','Der Schluckauf','Gute Nacht','d2');
+       onPh('Gute Nacht',()=>{ famArm('papa','dn'); mood('papa','happy'); mood('hexe','smile'); },'d2'); talk('hexe','Gute Nacht','flüsterte Ehfje','d2');
+       onPh('Bis Weihnachten',()=>{ const G=TB.els.glocke; rntGlocke(ctr(G)[0]); glitterBurst(innerWidth*.4,innerHeight*.3,14,16); chime([1568,1318,1175,1568,2093]); mood('hexe','happy'); uniHop(); },'d2'); },
+     'Papa lachte. Der Schluckauf ist wohl wieder da! Gute Nacht, Lumi, flüsterte Ehfje. Bis Weihnachten!', 1800]}
+ ]};
+/*<RENTIER*/
 
 
 
@@ -30260,7 +30664,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -30275,7 +30679,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -30669,6 +31073,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 wtzp" style="left:56%;top:73%;width:20%">${wtzMatteSVG()}</div>`+
     `<div class="tp2 wtzp" style="left:56%;top:71%;width:7%">${wtzEssenSVG(2)}</div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="fwd" style="left:22%;top:68%;width:42%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<WTZART*/
+  if(id==='rentier') return `<div class="rntartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#0a0e34 0%,#3a3c8a 42%,#b88ab8 70%,#ffd8c0 100%)"></div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2],[20,26,1.8]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div style="position:absolute;left:72%;top:8%;width:11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fffbe8,#f2e6b8);box-shadow:0 0 3vh rgba(255,246,200,.8)"></div>`+
+    `<div style="position:absolute;left:0;right:0;top:70%;bottom:0;background:linear-gradient(180deg,#fbf6fa,#d8d4ec);border-radius:50% 50% 0 0/14% 14% 0 0"></div>`+
+    `<div class="tp2 rntp rntren" data-mood="laugh" style="left:64%;top:72%;width:36%">${rntRenSVG(RNTLUMI)}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="fwd" style="left:28%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<RNTART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -30987,6 +31397,8 @@ regTale2(ESZ2);
 regTale2(LBH2);
 /* Ehfje und die Wichteltür: after the Lebkuchenhaus, so the older lines keep their order in voice/clips.tsv */
 regTale2(WTZ2);
+/* Ehfje und das verlorene Rentier: after the Wichteltür, so the older lines keep their order in voice/clips.tsv */
+regTale2(RNT2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
