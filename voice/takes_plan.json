@@ -5362,6 +5362,21 @@
      "say": "Danke"
     }
    ]
+  },
+  {
+   "id": "w_x090_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Moos. Fell.",
+   "items": [
+    {
+     "key": "wort_moos",
+     "say": "Moos"
+    },
+    {
+     "key": "wort_fell",
+     "say": "Fell"
+    }
+   ]
   }
  ]
 }
