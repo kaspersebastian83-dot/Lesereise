@@ -2887,6 +2887,29 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 @keyframes lbhjuck{0%,100%{rotate:0deg}50%{rotate:4deg}}
 .famdog.lbhschief>.bb{rotate:-10deg;transition:rotate .3s;transform-origin:70% 80%}
 /*<LBHCSS*/
+/*WTZCSS>*/
+.tp2.wtzp svg{display:block;width:100%;overflow:visible}
+.tp2.wtzp{filter:drop-shadow(0 .4vh .6vh rgba(80,50,20,.2))}
+.wtztuer .wtzlicht{opacity:0;transition:opacity .6s} .wtztuer .wtzblatt{transform-box:fill-box;transform-origin:0% 50%;transition:transform .9s ease-in-out}
+.wtztuer.spalt .wtzlicht{opacity:1} .wtztuer.spalt .wtzblatt{transform:scaleX(.72) skewY(-4deg)}
+.wtzfen .wtzfl{opacity:0;transition:opacity .5s} .wtzfen.an .wtzfl{opacity:1}
+.tp2.wtzfen.an{filter:drop-shadow(0 0 2.4vh rgba(255,220,110,.95))}
+.wtzlat .wtzlg,.wtzlat .wtzfl2{opacity:0;transition:opacity .4s} .wtzlat.an .wtzlg,.wtzlat.an .wtzfl2{opacity:1}
+.wtzlat.an .wtzfl2{animation:wtzflk .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wtzflk{0%{scale:1 1}100%{scale:.86 1.12}}
+.wtzlat>svg{animation:wtzpend 3.2s ease-in-out infinite;transform-origin:55% 6%}
+@keyframes wtzpend{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+.wtztopf .wtzschuh{display:none} .wtztopf.schuh .wtzschuh{display:inline}
+.wtzschuhb .wtzbett{display:none} .wtzschuhb.bett .wtzbett{display:inline}
+.tp2.wtzbrief{filter:drop-shadow(0 1vh 1.6vh rgba(80,50,20,.3))}
+.tp2.wtzspur{filter:none;opacity:.9} .tp2.wtzspur.glow{filter:drop-shadow(0 0 1vh rgba(255,230,140,.95))}
+.tp2.wtzlupe{filter:drop-shadow(0 .8vh 1vh rgba(40,30,20,.3))}
+.wtzlampe{position:absolute;left:62%;top:42%;width:34%;pointer-events:none;rotate:-8deg} .wtzlampe svg{display:block;width:100%;overflow:visible}
+.eef.wtzzeh>.bb{animation:wtzzeh .5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wtzzeh{0%,100%{translate:0 0}50%{translate:0 -3%}}
+.famdog.wtzsnf>.bb{animation:wtzsnf .25s ease-in-out 6;transform-origin:30% 70%}
+@keyframes wtzsnf{0%,100%{rotate:0deg}50%{rotate:-4deg}}
+/*<WTZCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -29764,6 +29787,452 @@ const LBH2={id:'lebkuchen', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das 
      'Boris bekam keinen Lebkuchen, denn der ist nichts für Hunde. Er bekam einen Hundekeks. Und das Lebkuchenhaus stand bis Weihnachten auf dem Fensterbrett. Nur an einer Ecke, da fehlte ein klitzekleines Stückchen.', 1800]}
  ]};
 /*<LEBKUCHEN*/
+/*WICHTEL>*/
+/* ================= Ehfje und die Wichteltür: one Advent morning there is a tiny door at the bottom of the living room wall, with a
+   little window and a lantern (tapall). Mama: a Wichtel has moved in – Wichtel are shy, you hardly ever see them. The next morning a
+   tiny letter lies on the mat; the writing is so small that Papa fetches his magnifying glass (hold): "Ich bin Flitz … ich habe Hunger."
+   Ehfje lays out a Wichtel breakfast on the mat (drag: oats in a bottle cap, a piece of apple, a thimble of water); Boris sniffs.
+   At night Ehfje sneaks in with her torch (torch): the plates are empty, tiny footprints, a tiny red cap – and the little window lights up.
+   In the morning she follows the footprints across the living room (dots) to the Christmas tree, where Papa's slipper hangs, with a new
+   letter in it: "Weißt du, was Wichtel am liebsten machen? Heimlich jemandem eine Freude machen." So Ehfje becomes a Wichtel herself
+   (tapall seq): Janneke's teddy, Boris's ball, a heart picture for Mama – "Psst!". In the evening she lays a thank-you picture in front
+   of the door and knocks softly three times (pat): the window lights up, the door opens a crack, a tiny bell rings.
+   Message: secretly making someone happy feels warm inside; giving is as nice as getting.
+   Running gag: Papa's slipper (1 in the flower pot, 5 on top of the Christmas tree, 7 in front of the tiny door – Flitz's new bed).
+   Flitz himself is never seen. Food for Flitz: no raisins or chocolate anywhere near Boris (both are poisonous for dogs).
+   All classes and helpers start with "wtz" (checked: unused before). Cast = own close-up of the wall (wtzRoomSVG) or the living room of
+   the boredom tale (LWL2.cast); sounds wtz… only play in this tale (wtzLate).
+   ================= */
+
+/* ---------- the close-up set: wallpaper, a white skirting board, the wooden floor (viewBox 1600×1000, the wall ends at y 640) ---------- */
+function wtzRoomSVG(kind){ const id='wtz'+(++LANC), r=seeded(5150);
+  let dots=''; for(let y=40;y<560;y+=80) for(let x=(y/80%2)*60;x<1600;x+=120) dots+=`<path d="${wtzSternD(x,y,9)}"/>`;
+  let pl=''; for(let i=0;i<16;i++) pl+=`<path d="M${i*130-200} 642 L${i*190-700} 1000"/>`;
+  let gr=''; for(let i=0;i<5;i++){ const y=700+i*70+i*i*6; gr+=`<path d="M0 ${y} H1600" opacity="${.3+i*.06}"/>`; }
+  const night=kind==='nacht', eve=kind==='abend';
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs>
+   <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2f0e2"/><stop offset="1" stop-color="#cfe6d2"/></linearGradient>
+   <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c88e56"/><stop offset="1" stop-color="#a86c38"/></linearGradient>
+   <radialGradient id="${id}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c0" stop-opacity=".75"/><stop offset="1" stop-color="#fff2c0" stop-opacity="0"/></radialGradient></defs>
+   <rect width="1600" height="1000" fill="url(#${id}w)"/>
+   <g fill="#fff" opacity=".55">${dots}</g>
+   <g transform="translate(1180 120)"><rect width="230" height="180" rx="8" fill="#fffef6" stroke="#c89a5a" stroke-width="12"/>
+    <path d="M30 150 L80 80 L115 120 L150 70 L200 150Z" fill="#8ad0a0"/><circle cx="170" cy="50" r="20" fill="#ffd84a"/></g>
+   <g transform="translate(140 90)"><rect width="170" height="210" rx="8" fill="#fffef6" stroke="#c89a5a" stroke-width="12"/>
+    <path d="${wtzSternD(85,95,46)}" fill="#ffcf4a" stroke="#d89a2a" stroke-width="5" stroke-linejoin="round"/><path d="M50 170 H120" stroke="#ff8aa8" stroke-width="8" stroke-linecap="round"/></g>
+   <path d="M0 330 Q200 300 400 336 T800 330 T1200 336 T1600 330" fill="none" stroke="#3a8a4a" stroke-width="14" stroke-linecap="round"/>
+   ${[120,330,560,800,1040,1270,1500].map((x,i)=>`<circle cx="${x}" cy="${330+((i%2)?6:-2)}" r="15" fill="${['#ff5a6a','#ffd84a','#5ab4ff','#ff8a3a','#c87aff','#6ad87a','#ff5a8a'][i]}" stroke="rgba(0,0,0,.2)" stroke-width="3"/>`).join('')}
+   <rect y="548" width="1600" height="94" fill="#fffdf6"/><rect y="548" width="1600" height="12" fill="#ffffff"/><rect y="628" width="1600" height="14" fill="#e2dccc"/>
+   <path d="M0 560 H1600" stroke="#d8d0c0" stroke-width="3"/>
+   <rect y="640" width="1600" height="360" fill="url(#${id}f)"/>
+   <g stroke="#9a5e2c" stroke-width="3" opacity=".5">${pl}</g><g stroke="#9a5e2c" stroke-width="2">${gr}</g>
+   <ellipse cx="800" cy="660" rx="760" ry="34" fill="rgba(80,40,10,.12)"/>
+   ${eve?`<rect width="1600" height="1000" fill="#3a1e40" opacity=".22"/><circle cx="1500" cy="140" r="420" fill="url(#${id}g)"/>`:''}
+   ${night?`<rect width="1600" height="1000" fill="#0e1430" opacity=".35"/>`:''}</svg>`; }
+/* a five-pointed star path */
+function wtzSternD(x,y,r){ let d=''; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, q=i%2?r*.45:r; d+=(i?'L':'M')+(x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1); } return d+'Z'; }
+
+/* ---------- drawn things ---------- */
+/* the Wichtel door in its stone arch (viewBox 100×140): .spalt opens it a crack (warm light inside), the little wreath and the knob */
+function wtzTuerSVG(){ const st='#8a8a98';
+  let stones=''; const r=seeded(5151); for(let i=0;i<11;i++){ const a=Math.PI-i*Math.PI/10, x=50+Math.cos(a)*41, y=58-Math.sin(a)*41; stones+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(7+r()*1.6).toFixed(1)}" ry="6.4" transform="rotate(${(90-i*18).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#c8c8d4','#b8b8c8','#d4d4de'][i%3]}" stroke="${st}" stroke-width="2"/>`; }
+  for(let i=0;i<4;i++){ stones+=`<rect x="3" y="${62+i*19}" width="13" height="17" rx="4" fill="${['#c8c8d4','#d4d4de'][i%2]}" stroke="${st}" stroke-width="2"/><rect x="84" y="${62+i*19}" width="13" height="17" rx="4" fill="${['#d4d4de','#c8c8d4'][i%2]}" stroke="${st}" stroke-width="2"/>`; }
+  return `<svg viewBox="0 0 100 140" style="overflow:visible"><ellipse cx="50" cy="138" rx="50" ry="4" fill="rgba(60,30,10,.18)"/>
+  <path d="M16 138 L16 58 A34 34 0 0 1 84 58 L84 138Z" fill="#ffe7a0"/>
+  <g class="wtzlicht"><path d="M16 138 L16 58 A34 34 0 0 1 84 58 L84 138Z" fill="#fff4c0"/><path d="M30 138 L0 160 L100 160 L70 138Z" fill="#fff0b0" opacity=".55"/></g>
+  <g class="wtzblatt"><path d="M18 138 L18 58 A32 32 0 0 1 82 58 L82 138Z" fill="#c8343a" stroke="#7a1a1e" stroke-width="3" stroke-linejoin="round"/>
+   <g stroke="#9a2228" stroke-width="2.4" opacity=".8"><path d="M34 34 V136 M50 26 V136 M66 34 V136"/></g>
+   <path d="M18 92 H82" stroke="#7a1a1e" stroke-width="2.4" opacity=".5"/>
+   <g fill="#3a2a1a"><rect x="22" y="70" width="10" height="4" rx="2"/><rect x="22" y="112" width="10" height="4" rx="2"/></g>
+   <circle cx="70" cy="96" r="4.2" fill="#ffd84a" stroke="#a8781a" stroke-width="2"/>
+   <g transform="translate(50 58)"><circle r="12" fill="none" stroke="#2e7a3a" stroke-width="6"/><circle r="12" fill="none" stroke="#5ab05a" stroke-width="2.6" stroke-dasharray="3 4"/>
+    <g fill="#ff3a4a"><circle cx="-9" cy="-7" r="2.2"/><circle cx="10" cy="-5" r="2.2"/><circle cx="0" cy="12" r="2.2"/></g><path d="M-5 10 L0 16 L5 10 L0 13Z" fill="#ff3a4a"/></g></g>
+  ${stones}<path d="M14 138 H86" stroke="${st}" stroke-width="3" stroke-linecap="round"/></svg>`; }
+/* the round window with little curtains (viewBox 60×60): .an = warm light behind it */
+function wtzFensterSVG(){ return `<svg viewBox="0 0 60 60" style="overflow:visible">
+  <circle cx="30" cy="30" r="27" fill="#d4d4de" stroke="#8a8a98" stroke-width="3"/><circle cx="30" cy="30" r="20" fill="#3a4a6a"/>
+  <circle class="wtzfl" cx="30" cy="30" r="20" fill="#ffe27a"/>
+  <path d="M10 22 Q18 30 14 46 Q11 40 10 30Z M50 22 Q42 30 46 46 Q49 40 50 30Z" fill="#ff8ab0" stroke="#c84a7a" stroke-width="1.6"/>
+  <path d="M30 10 V50 M10 30 H50" stroke="#7a4a2a" stroke-width="3"/><circle cx="30" cy="30" r="20" fill="none" stroke="#7a4a2a" stroke-width="3.4"/>
+  <path d="M17 18 Q22 13 28 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>`; }
+/* the tiny lantern on its hook (viewBox 40×70): .an = lit */
+function wtzLaterneSVG(){ return `<svg viewBox="0 0 40 70" style="overflow:visible">
+  <path d="M4 4 H22 V12" fill="none" stroke="#3a3a48" stroke-width="3" stroke-linecap="round"/>
+  <circle class="wtzlg" cx="22" cy="42" r="20" fill="#fff0a0" opacity=".55"/>
+  <path d="M14 22 L30 22 L26 16 L18 16Z" fill="#3a3a48"/><path d="M22 12 V16" stroke="#3a3a48" stroke-width="2.4"/>
+  <rect x="13" y="22" width="18" height="26" rx="3" fill="#ffe8a0" stroke="#3a3a48" stroke-width="3"/>
+  <path class="wtzfl2" d="M22 30 Q27 37 22 43 Q17 37 22 30Z" fill="#ff9a2a"/><path d="M22 23 V47" stroke="#3a3a48" stroke-width="1.6" opacity=".5"/>
+  <path d="M11 48 H33 L30 54 H14Z" fill="#3a3a48"/></svg>`; }
+/* the doormat (viewBox 100×26) */
+function wtzMatteSVG(){ let f=''; for(let i=0;i<13;i++) f+=`<path d="M${10+i*6.7} 23 v4"/>`;
+  return `<svg viewBox="0 0 100 26" style="overflow:visible"><path d="M8 22 L16 4 L84 4 L92 22Z" fill="#c8963a" stroke="#7a5418" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M18 8 L82 8 L87 18 L13 18Z" fill="none" stroke="#e8ba5a" stroke-width="2" stroke-dasharray="3 3"/><path d="${wtzSternD(50,13,4.5)}" fill="#ff5a6a"/>
+  <g stroke="#7a5418" stroke-width="1.8" stroke-linecap="round">${f}</g></svg>`; }
+/* the flower pot (viewBox 100×150): .schuh = Papa's slipper sticks out of it */
+function wtzTopfSVG(){ return `<svg viewBox="0 0 100 150" style="overflow:visible"><ellipse cx="50" cy="146" rx="34" ry="5" fill="rgba(60,30,10,.18)"/>
+  <g fill="#4aa85a" stroke="#2a6a34" stroke-width="2.4" stroke-linejoin="round">
+   <path d="M50 92 Q30 60 8 52 Q30 50 50 86Z"/><path d="M50 92 Q72 56 94 50 Q72 48 50 86Z"/><path d="M50 92 Q40 40 46 6 Q60 40 52 90Z"/>
+   <path d="M50 92 Q18 76 2 84 Q24 70 50 88Z"/><path d="M50 92 Q84 74 98 82 Q76 68 50 88Z"/></g>
+  <g class="wtzschuh" transform="translate(58 58) rotate(-32)">${wtzSchuhG()}</g>
+  <path d="M18 88 L82 88 L74 144 L26 144Z" fill="#e0703a" stroke="#9a4018" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="84" width="72" height="14" rx="3" fill="#f08a4a" stroke="#9a4018" stroke-width="3"/></svg>`; }
+/* Papa's big slipper as a group (around 0/0, about 64×30) */
+function wtzSchuhG(){ return `<path d="M-30 6 Q-32 -10 -14 -12 L14 -12 Q34 -12 34 4 Q34 14 20 14 L-22 14 Q-30 14 -30 6Z" fill="#4a6ab8" stroke="#2a3a7a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M-4 -12 Q10 -24 30 -6 Q34 0 34 4 Q20 -6 -4 -6Z" fill="#6a8ad8" stroke="#2a3a7a" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M-30 9 Q0 12 34 8" fill="none" stroke="#fffdf6" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="8" cy="-10" r="1.8"/><circle cx="16" cy="-12" r="1.8"/><circle cx="24" cy="-8" r="1.8"/></g>`; }
+/* the slipper alone (viewBox 80×40): .bett = a tiny blanket and pillow in it (Flitz's bed) */
+function wtzSchuhSVG(){ return `<svg viewBox="0 0 80 40" style="overflow:visible"><ellipse cx="40" cy="36" rx="36" ry="3.4" fill="rgba(60,30,10,.18)"/>
+  <g transform="translate(40 21)">${wtzSchuhG()}</g>
+  <g class="wtzbett"><ellipse cx="22" cy="12" rx="9" ry="5" fill="#fffdf6" stroke="#c8b8a8" stroke-width="1.8"/>
+   <path d="M28 12 Q44 4 62 10 Q60 16 46 17 Q34 18 28 14Z" fill="#ff8ab0" stroke="#c84a7a" stroke-width="1.8" stroke-linejoin="round"/>
+   <g fill="#fff"><circle cx="38" cy="11" r="1.3"/><circle cx="46" cy="10" r="1.3"/><circle cx="54" cy="11" r="1.3"/></g></g></svg>`; }
+/* the tiny envelope with a star seal (viewBox 60×40) */
+function wtzBriefchenSVG(){ return `<svg viewBox="0 0 60 40" style="overflow:visible"><rect x="3" y="3" width="54" height="34" rx="3" fill="#fffdf2" stroke="#b89a6a" stroke-width="2.4"/>
+  <path d="M4 5 L30 24 L56 5" fill="none" stroke="#b89a6a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="30" cy="23" r="6" fill="#d8343a"/><path d="${wtzSternD(30,23,3.6)}" fill="#ffd84a"/></svg>`; }
+/* the letter (viewBox 200×150): k 1 = "Ich habe Hunger", k 2 = the thank-you letter. The writing sits in .wtzschrift (scaled by wtzLupe) */
+function wtzBriefSVG(k){ const L=k===2?['Danke für das Essen!','Mach heimlich jemandem','eine Freude!']:['Liebe Eefje!','Ich bin Flitz.','Ich habe Hunger!'];
+  return `<svg viewBox="0 0 200 150" style="overflow:visible"><path d="M8 6 L192 4 L194 144 L6 146Z" fill="#fffdf2" stroke="#b89a6a" stroke-width="3" stroke-linejoin="round"/>
+  <g stroke="#e8dcc0" stroke-width="1.6">${[34,58,82,106].map(y=>`<path d="M20 ${y} H180"/>`).join('')}</g>
+  <g class="wtzschrift" font-family="'Comic Sans MS','Chalkboard SE','Marker Felt',cursive" fill="#5a3a8a" text-anchor="middle">
+   <text x="100" y="${k===2?32:30}" font-size="${k===2?17:19}" font-weight="bold">${L[0]}</text><text x="100" y="${k===2?60:56}" font-size="${k===2?15:18}">${L[1]}</text><text x="100" y="${k===2?84:82}" font-size="${k===2?15:18}">${L[2]}</text>
+   <text x="134" y="120" font-size="15">Dein Flitz</text>
+   <g transform="translate(58 118)"><path d="M-10 10 L0 -16 L10 10Z" fill="#d8343a" stroke="#8a1a1e" stroke-width="1.6" stroke-linejoin="round"/><circle cy="-16" r="3" fill="#fff"/><path d="M-11 10 H11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></g></svg>`; }
+/* Papa's magnifying glass (viewBox 100×100) */
+function wtzLupeSVG(){ return `<svg viewBox="0 0 100 100" style="overflow:visible"><path d="M66 66 L94 94" stroke="#7a4a2a" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="42" cy="42" r="34" fill="rgba(210,236,255,.28)" stroke="#3a3a48" stroke-width="7"/><path d="M22 30 Q28 18 40 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>`; }
+/* the Wichtel breakfast: k 1 oats in a bottle cap, 2 a piece of apple, 3 a thimble of water; e = eaten (viewBox 60×44) */
+function wtzEssenSVG(k,e){ if(k===1) return `<svg viewBox="0 0 60 44" style="overflow:visible"><ellipse cx="30" cy="40" rx="26" ry="3" fill="rgba(60,30,10,.18)"/>
+   <path d="M6 22 L10 38 L50 38 L54 22Z" fill="#d83a3a" stroke="#8a1a1a" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#8a1a1a" stroke-width="1.6">${[14,22,30,38,46].map(x=>`<path d="M${x} 24 V36"/>`).join('')}</g>
+   <ellipse cx="30" cy="22" rx="24" ry="5.4" fill="#f4e0b0" stroke="#8a1a1a" stroke-width="2.4"/>
+   ${e?`<g fill="#e8c890"><ellipse cx="22" cy="21" rx="2.4" ry="1.4"/><ellipse cx="36" cy="23" rx="2" ry="1.2"/></g>`:`<g fill="#e8c890" stroke="#b8945a" stroke-width="1"><ellipse cx="20" cy="17" rx="5" ry="3"/><ellipse cx="30" cy="14" rx="5" ry="3" transform="rotate(20 30 14)"/><ellipse cx="40" cy="17" rx="5" ry="3" transform="rotate(-15 40 17)"/><ellipse cx="25" cy="20" rx="4.6" ry="2.8"/><ellipse cx="36" cy="20" rx="4.6" ry="2.8"/></g>`}</svg>`;
+  if(k===2) return `<svg viewBox="0 0 60 44" style="overflow:visible"><ellipse cx="30" cy="40" rx="24" ry="3" fill="rgba(60,30,10,.18)"/>
+   ${e?`<path d="M24 36 Q22 28 26 22 Q30 28 28 36Z" fill="#fffbe8" stroke="#c8a85a" stroke-width="1.8"/><path d="M26 22 L27 16" stroke="#6a4a2a" stroke-width="2"/>`:
+   `<path d="M6 36 Q8 10 30 8 Q52 10 54 36Z" fill="#fffbe8" stroke="#3a8a3a" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 36 Q8 10 30 8 Q52 10 54 36" fill="none" stroke="#e83a3a" stroke-width="5" stroke-linecap="round"/>
+   <g fill="#5a3a1a"><ellipse cx="25" cy="27" rx="2" ry="3.4"/><ellipse cx="35" cy="27" rx="2" ry="3.4"/></g><path d="M8 36 H52" stroke="#c8a85a" stroke-width="2.4" stroke-linecap="round"/>`}</svg>`;
+  return `<svg viewBox="0 0 60 44" style="overflow:visible"><ellipse cx="30" cy="41" rx="16" ry="3" fill="rgba(60,30,10,.18)"/>
+   <path d="M18 40 L20 12 Q30 2 40 12 L42 40Z" fill="#d8dce8" stroke="#6a6a80" stroke-width="2.4" stroke-linejoin="round"/>
+   <g fill="#a8acc0">${[0,1,2,3].map(r=>[0,1,2].map(c=>`<circle cx="${24+c*6+(r%2)*3}" cy="${18+r*5}" r="1.2"/>`).join('')).join('')}</g>
+   <ellipse cx="30" cy="40" rx="12" ry="3" fill="#b8bcd0" stroke="#6a6a80" stroke-width="2"/>
+   ${e?'':`<ellipse cx="30" cy="12.5" rx="7.4" ry="2.4" fill="#6ac0ff" stroke="#2a7ac8" stroke-width="1.4"/>`}</svg>`; }
+/* tiny footprints (viewBox 40×30): a little pair */
+function wtzSpurSVG(){ const f=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="2" rx="3.6" ry="5.6"/><circle cx="-2.4" cy="-6" r="1.3"/><circle cx="0" cy="-6.8" r="1.3"/><circle cx="2.4" cy="-6" r="1.3"/></g>`;
+  return `<svg viewBox="0 0 40 30" style="overflow:visible"><g fill="#6a3a1a" opacity=".75">${f(13,17,-12)}${f(27,12,12)}</g></svg>`; }
+/* the tiny red Wichtel cap (viewBox 40×40) */
+function wtzMuetzeSVG(){ return `<svg viewBox="0 0 40 40" style="overflow:visible"><path d="M6 32 Q10 12 22 6 Q30 4 34 12 Q28 10 26 16 L32 32Z" fill="#d8343a" stroke="#7a1a1e" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="34" cy="12" r="4" fill="#fff" stroke="#c8c8d8" stroke-width="1.4"/><rect x="4" y="30" width="30" height="7" rx="3.5" fill="#fff" stroke="#c8c8d8" stroke-width="1.6"/></svg>`; }
+/* Ehfje's torch (viewBox 60×30), the light comes out on the right */
+function wtzLampeSVG(){ return `<svg viewBox="0 0 60 30" style="overflow:visible"><rect x="4" y="9" width="34" height="12" rx="4" fill="#5ab4ff" stroke="#2a6ab8" stroke-width="2.4"/>
+  <path d="M38 6 L52 2 L52 28 L38 24Z" fill="#ffd84a" stroke="#a8781a" stroke-width="2.4" stroke-linejoin="round"/><rect x="16" y="12" width="8" height="6" rx="2" fill="#ff5a6a"/></svg>`; }
+/* the thank-you picture for Flitz (viewBox 80×60) and the heart picture for Mama */
+function wtzBildSVG(k){ return `<svg viewBox="0 0 80 60" style="overflow:visible"><path d="M4 4 L76 3 L77 57 L3 57Z" fill="#fffef6" stroke="#c8b898" stroke-width="2.4" stroke-linejoin="round"/>
+  ${k===2?`<path d="M40 50 C14 34 14 14 28 12 C34 11 38 16 40 20 C42 16 46 11 52 12 C66 14 66 34 40 50Z" fill="#ff5a7a" stroke="#c82a4a" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 20 Q30 16 34 17" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`:
+  `<path d="${wtzSternD(26,26,15)}" fill="#ffd84a" stroke="#c8961a" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M56 46 C42 38 42 26 50 25 C53 25 55 27 56 29 C57 27 59 25 62 25 C70 26 70 38 56 46Z" fill="#ff5a7a" stroke="#c82a4a" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M12 50 Q20 46 28 50" fill="none" stroke="#5ab4ff" stroke-width="2.6" stroke-linecap="round"/>`}</svg>`; }
+
+Object.assign(SVGP,{WTZTUER:[wtzTuerSVG,.714],WTZFENSTER:[wtzFensterSVG,1],WTZLATERNE:[wtzLaterneSVG,.571],WTZMATTE:[wtzMatteSVG,3.85],WTZTOPF:[wtzTopfSVG,.667],
+  WTZSCHUH:[wtzSchuhSVG,2],WTZBRIEFCHEN:[wtzBriefchenSVG,1.5],WTZBRIEF:[()=>wtzBriefSVG(1),1.333],WTZBRIEF2:[()=>wtzBriefSVG(2),1.333],WTZLUPE:[wtzLupeSVG,1],
+  WTZFLOCKEN:[()=>wtzEssenSVG(1),1.364],WTZAPFEL:[()=>wtzEssenSVG(2),1.364],WTZHUT:[()=>wtzEssenSVG(3),1.364],
+  WTZFLOCKENL:[()=>wtzEssenSVG(1,1),1.364],WTZAPFELL:[()=>wtzEssenSVG(2,1),1.364],WTZHUTL:[()=>wtzEssenSVG(3,1),1.364],
+  WTZSPUR:[wtzSpurSVG,1.333],WTZMUETZE:[wtzMuetzeSVG,1],WTZLAMPE:[wtzLampeSVG,2],WTZBILD:[()=>wtzBildSVG(1),1.333],WTZHERZ:[()=>wtzBildSVG(2),1.333]});
+
+/* ---------- the sets ---------- */
+const WTZROOM={tag:()=>wtzRoomSVG('tag'), abend:()=>wtzRoomSVG('abend'), nacht:()=>wtzRoomSVG('nacht')};
+Object.assign(SETS2,{
+  wtznah:{clean:1, sky:'#e2f0e2', wtz:'tag'},
+  wtzabend:{clean:1, sky:'#e2f0e2', wtz:'abend'},
+  wtznacht:{clean:1, sky:'#0e1430', wtz:'nacht'},
+  wtzwohn:{clean:1, sky:'#e8f4e4', lroom:'sonne'}
+});
+Object.assign(TSYL,{TÜR:TSYL['TÜR']||'TÜR',LUPE:TSYL.LUPE||'LU-PE',ESSEN:TSYL.ESSEN||'ES-SEN',NACHT:TSYL.NACHT||'NACHT',SPUR:TSYL.SPUR||'SPUR',FREUDE:TSYL.FREUDE||'FREU-DE',DANKE:TSYL.DANKE||'DAN-KE'});
+
+/* ---------- sounds: knocking, the tiny bell, tiny steps, the creaking door, sniffing ---------- */
+const wtzLate=()=>!tale||!tale.t||tale.t.id!=='wichtel'||!taleOn();
+function wtzTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||wtzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function wtzNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||wtzLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function wtzKlopf(x){ wtzTone(x,240,120,90,.12,'triangle'); wtzNoise(x,.05,900,400,70,'bandpass'); }
+function wtzGloeckchen(x){ [2637,3136,2637,3520].forEach((f,i)=>wtzTone(x,f,f*.98,420,.035,'sine',i*.13)); }
+function wtzTapp(x){ for(let i=0;i<4;i++) wtzTone(x,1400+i*90,1100,50,.03,'triangle',i*.12); }
+function wtzKnarz(x){ wtzTone(x,180,260,600,.04,'sawtooth'); wtzNoise(x,.02,600,900,600,'bandpass'); }
+function wtzSchnueffel(x){ for(let i=0;i<3;i++) wtzNoise(x,.06,2400,1600,90,'highpass',i*.16); }
+function wtzRaschel(x){ wtzNoise(x,.05,3600,2200,220,'highpass'); }
+function wtzPlopp(x){ wtzTone(x,620,220,140,.1,'sine'); }
+/* ---------- helpers ---------- */
+/* the writing in the letter grows under the magnifying glass (p 0..1) */
+function wtzLupe(p){ const B=TB&&TB.els.brief; if(!B) return; const g=B.querySelector('.wtzschrift'); if(!g) return; const z=.16+.84*Math.min(1,p);
+  g.setAttribute('transform',`translate(100 70) scale(${z.toFixed(3)}) translate(-100 -70)`); g.setAttribute('opacity',(.55+.45*Math.min(1,p)).toFixed(2)); }
+/* a thing flies (kiPath) to a point of another element and lands there */
+function wtzFlieg(id,to,fx,fy,ms,cb){ const E=TB.els[id], T=TB.els[to]; if(!E||!T) return; const [x,y]=wpos(...relEl(T.querySelector(':scope>.bb')||T,[fx,fy]));
+  const x0=parseFloat(E.style.left), y0=parseFloat(E.style.top); kiPath(E,[[(x0+x)/2,Math.min(y0,y)-12],[x,y]],ms||800,cb); }
+/* the lantern / the window light up */
+function wtzLicht(id,on){ const E=TB&&TB.els[id]; if(E) E.classList.toggle('an',!!on); }
+/* Ehfje's torch in her hand (scene 4) */
+function wtzLampe(){ const E=TB&&TB.els.hexe; if(!E) return; const b=E.querySelector(':scope>.bb'); if(!b||b.querySelector('.wtzlampe')) return; b.appendChild(el('div','wtzlampe',wtzLampeSVG())); }
+
+/* ---------- the new gesture: hinlegen (like drag, but every thing has its own place on the mat). a:{ids, to:'matte'} ---------- */
+const WTZAT={flocken:[.27,.2],apfel:[.5,.12],hut:[.73,.2]};
+G2.wtzlegen=Object.assign(Object.create(G2.drag),{ slot(id){ return wpx(...eikAt(TB.els[TB.a.to],...WTZAT[id])); } });
+
+/* ---------- the tale ---------- */
+const WTZ2={id:'wichtel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Wichteltür', vtitle:'Ehfje und die Wichteltür', icon:'🚪', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#2e6a3e 0%,#5aa86a 38%,#f2d8a8 74%,#fff3e0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  const S=SETS2[sc.set];
+  if(S.wtz){ const R=el('div','eikroom wtzroom',WTZROOM[S.wtz]()); A.insertBefore(R,A.firstChild); TB.els.room=R; FAM2.cast.call(this,sc); }
+  else { LWL2.cast.call(this,sc); const T=TB.els.baum; if(T){ wbmHung(T); T.classList.add('star'); } }
+  if(TST.pj&&TB.els.hexe) TB.els.hexe.classList.add('betpj');
+  if(sc.lampe) wtzLampe();
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='tuer'){ sqs(b); wtzKlopf(x); bubble(rnd(['klopf, klopf!','psst!']),x,y-u*12,3.2,'#fff6e0'); return true; }
+  if(id==='fenster'){ sqs(b); chime([1568,2093]); glitterBurst(x,y,6,6); return true; }
+  if(id==='laterne'){ wiggle(b); chime([1318,1760]); return true; }
+  if(id==='matte'||id==='topf'||id==='sofa'){ sqs(b); wtzRaschel(x); return true; }
+  if(/^(flocken|apfel|hut|e\d|muetze|bild|herz|teddy|ball|briefchen|brief|schuh|lupe)$/.test(id)){ sqs(b); wtzPlopp(x); glitterBurst(x,y,6,6); return true; }
+  if(/^f\d$/.test(id)){ sqs(b); wtzTapp(x); return true; }
+  if(id==='baum'){ wiggle(b); glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(/^hk\d$/.test(id)){ sqs(b); chime([1568+Math.random()*400]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – an Advent morning: at the bottom of the living room wall there is a tiny door! Tap the door, the little window and the lantern
+    (tapall). Mama: a Wichtel has moved in – Wichtel are shy. Running gag 1: Papa comes in with only one slipper – it is in the flower pot */
+ {set:'wtznah', dark:0, u:[7,84,12], ef:[22,72,44,'sitb'], mama:[80,47,46], papa:[114,46,46], boris:[8,92,20,'lie'],
+  p:[['topf','WTZTOPF',68,56,19,'tp2 wtzp wtztopf schuh'],['tuer','WTZTUER',46,52.5,24,'tp2 wtzp wtztuer'],['fenster','WTZFENSTER',57,50,7,'tp2 wtzp wtzfen'],
+     ['laterne','WTZLATERNE',37.5,47,8,'tp2 wtzp wtzlat'],['matte','WTZMATTE',46,66,3.4,'tp2 wtzp']],
+  front:['matte'],
+  st:{efm:'oh',efa:'dn',mam:'smile',maa:'dn',bom:'sleepy',pam:'smile',paa:'dn',pj:0},
+  enter(){ onPh('Morgen im Advent',()=>{ chime([1318,1175,988]); });
+    onPh('dein Einhorn',()=>uniHop());
+    onPh('blieb Ehfje',()=>{ mood('hexe','oh'); efArm('fwd'); });
+    onPh('winzig kleine Tür',()=>{ const T=TB.els.tuer; sqs(T); glitterBurst(...ctr(T),12,14); chime([1568,1975,2349]); mood('hexe','laugh'); efArm('up'); });
+    onPh('Tipp auf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['tuer','fenster','laterne'],w:'TÜR'},
+  h:'Tipp auf die Tür, das Fenster und die Laterne!',
+  s:'Es war ein Morgen im Advent. Ehfje kam ins Wohnzimmer, und dein Einhorn trippelte hinterher. Da blieb Ehfje stehen. Unten an der Wand, gleich über dem Boden, war eine winzig kleine Tür! Tipp auf die Tür, das Fenster und die Laterne!',
+  item(id,b){ const [x,y]=ctr(b), t={tuer:'Eine Tür!',fenster:'Ein Fenster!',laterne:'Eine Laterne!'}[id]; bubble(t,x,y-vu()*(id==='tuer'?15:7),3.4,'#fff6e0');
+    if(id==='tuer') wtzKlopf(x); if(id==='fenster'){ wtzLicht('fenster',1); bLater(()=>wtzLicht('fenster',0),900); } if(id==='laterne') wtzLicht('laterne',1);
+    mood('hexe',id==='laterne'?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); },
+  d:[()=>{ talk('hexe','So eine kleine','staunte Ehfje','d1'); talk('hexe','Wer wohnt',null,'d1');
+       onPh('So eine kleine',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1'); onPh('Wer wohnt',()=>{ mood('hexe','smile'); },'d1');
+       onPh('Mama lächelte',()=>{ mood('mama','happy'); famArm('mama','up'); },'d1'); talk('mama','Da ist wohl','flüsterte Mama','d1'); talk('mama','Wichtel sind',null,'d1');
+       onPh('ein Wichtel',()=>{ mood('hexe','oh'); glitterBurst(...ctr(TB.els.tuer),10,10); },'d1');
+       onPh('ganz schüchtern',()=>{ famArm('mama','dn'); mood('hexe','smile'); },'d1'); onPh('wenn alle schlafen',()=>{ efArm('dn'); },'d1'); },
+     'So eine kleine Tür! staunte Ehfje. Wer wohnt denn da? Mama lächelte. Da ist wohl ein Wichtel eingezogen, flüsterte Mama. Wichtel sind ganz schüchtern. Sie kommen nur, wenn alle schlafen.',
+     ()=>{ onPh('Da kam Papa',()=>{ const P=TB.els.papa; if(P){ P.style.opacity=1; kiPath(P,[[94,46]],1300); } mood('hexe','happy'); },'d2');
+       onPh('nur einen Hausschuh',()=>{ mood('hexe','oh'); },'d2'); talk('papa','Hat jemand','Ehfje schaute','d2');
+       onPh('Hat jemand',()=>{ famArm('papa','up'); mood('papa','oh'); },'d2');
+       onPh('Ehfje schaute',()=>{ famArm('papa','dn'); mood('hexe','smile'); },'d2');
+       onPh('Da!',()=>{ const T=TB.els.topf; sqs(T); glitterBurst(...relEl(T,[.72,.32]),12,12); chime([988,1318]); efArm('fwd'); mood('hexe','laugh'); },'d2');
+       talk('papa','Wie kommt','wunderte sich Papa','d2'); onPh('Wie kommt',()=>{ mood('papa','oh'); famArm('papa','wide'); },'d2');
+       onPh('Ehfje kicherte',()=>{ famArm('papa','dn'); mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],3); },'d2'); talk('hexe','Vielleicht',null,'d2');
+       onPh('der Wichtel',()=>{ mood('papa','laugh'); mood('mama','laugh'); glitterBurst(...ctr(TB.els.tuer),10,10); wtzGloeckchen(ctr(TB.els.tuer)[0]); },'d2'); },
+     'Da kam Papa herein. Er hatte nur einen Hausschuh an. Hat jemand meinen anderen Hausschuh gesehen? Ehfje schaute sich um. Da! Der Hausschuh steckte im Blumentopf! Wie kommt der denn da hin? wunderte sich Papa. Ehfje kicherte. Vielleicht war das der Wichtel!', 700]},
+
+ /* 2 – the next morning a tiny letter lies on the mat. The writing is so small – Papa fetches his magnifying glass: hold the finger on it
+    (hold) and the writing grows. "Liebe Ehfje! Ich bin Flitz … ich habe Hunger." Boris knows the word "Hunger" very well */
+ {set:'wtznah', dark:0, u:[7,84,12], ef:[20,72,44,'sitb'], papa:[88,47,46], boris:[9,92,20,'lie'],
+  p:[['tuer','WTZTUER',46,52.5,24,'tp2 wtzp wtztuer'],['fenster','WTZFENSTER',57,50,7,'tp2 wtzp wtzfen'],['laterne','WTZLATERNE',37.5,47,8,'tp2 wtzp wtzlat an'],
+     ['matte','WTZMATTE',46,66,3.4,'tp2 wtzp'],['briefchen','WTZBRIEFCHEN',46,64.5,3.2,'tp2 wtzp'],
+     ['brief','WTZBRIEF',50,42,36,'tp2 wtzbrief'],['lupe','WTZLUPE',53,44,22,'tp2 wtzlupe']],
+  front:['matte','briefchen','brief','lupe'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy'},
+  enter(){ const B=TB.els.brief, L=TB.els.lupe; B.style.opacity=0; B.style.scale=.15; L.style.opacity=0; wtzLupe(0);
+    onPh('nächsten Morgen',()=>{ chime([1318,1175,988]); });
+    onPh('kleinen Fußmatte',()=>{ const C=TB.els.briefchen; sqs(C); glitterBurst(...ctr(C),10,10); mood('hexe','oh'); efArm('fwd'); });
+    onPh('winziger Brief',()=>{ const C=TB.els.briefchen; C.style.transition='opacity .4s'; C.style.opacity=0; B.style.transition='opacity .5s,scale .7s cubic-bezier(.3,1.4,.5,1)'; B.style.opacity=1; B.style.scale=1; wtzRaschel(ctr(B)[0]); mood('hexe','laugh'); });
+    onPh('niemand sie lesen',()=>{ mood('hexe','worry'); mood('papa','oh'); });
+    onPh('holte seine Lupe',()=>{ L.style.transition='opacity .5s'; L.style.opacity=1; sqs(L); famArm('papa','up'); mood('papa','happy'); chime([988,1318]); });
+    onPh('Halte den Finger',()=>{ famArm('papa','dn'); mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); const B=TB.els.brief, L=TB.els.lupe; B.style.opacity=1; B.style.scale=1; L.style.opacity=1; TB.els.briefchen.style.opacity=0;
+    const sc=TB.sc; FX.dr.push(()=>{ if(!TB||TB.sc!==sc) return false; wtzLupe(TB.hp||0); if(TB.done){ wtzLupe(1); return false; } }); },
+  a:{t:'hold',id:'lupe',ms:2600,grow:.06,pc:'rgba(255,250,220,.9)',w:'LUPE'},
+  h:'Halte den Finger lange auf die Lupe!',
+  s:'Am nächsten Morgen lag etwas auf der kleinen Fußmatte. Ein winziger Brief! Doch die Schrift war so klein, dass niemand sie lesen konnte. Papa holte seine Lupe. Halte den Finger lange auf die Lupe!',
+  done(){ wtzLupe(1); mood('hexe','laugh'); mood('papa','happy'); const L=TB.els.lupe; bLater(()=>{ L.style.transition='opacity .6s,left .6s,top .6s'; L.style.opacity=0; },600); },
+  d:[()=>{ onPh('Jetzt konnten',()=>{ glitterBurst(...ctr(TB.els.brief),12,14); chime([1175,1568]); },'d1');
+       onPh('Papa las vor',()=>{ famArm('papa','up'); mood('papa','smile'); },'d1'); talk('papa','Liebe Ehfje','Dein Flitz','d1');
+       onPh('Ich bin Flitz',()=>{ mood('hexe','oh'); efArm('up'); },'d1'); onPh('Draußen ist es kalt',()=>{ mood('hexe','worry'); efArm('fwd'); },'d1');
+       onPh('Dein Flitz',()=>{ famArm('papa','dn'); const B=TB.els.brief; glitterBurst(...relEl(B,[.67,.8]),10,10); wtzGloeckchen(ctr(B)[0]); },'d1'); },
+     'Jetzt konnten alle die Schrift lesen. Papa las vor: Liebe Ehfje! Ich bin Flitz, der Wichtel. Ich wohne jetzt hinter der kleinen Tür. Draußen ist es kalt, und ich habe Hunger. Dein Flitz.',
+     ()=>{ talk('hexe','Flitz hat Hunger','rief Ehfje','d2'); talk('hexe','Wir müssen',null,'d2');
+       onPh('Flitz hat Hunger',()=>{ mood('hexe','oh'); efArm('up'); },'d2'); onPh('Wir müssen',()=>{ mood('hexe','happy'); efArm('fwd'); },'d2');
+       onPh('Boris spitzte',()=>{ const B=TB.els.boris; B.classList.remove('lie'); mood('boris','oh'); sqs(B); efArm('dn'); },'d2');
+       onPh('kannte er gut',()=>{ const B=TB.els.boris; mood('boris','happy'); famWag(1); famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.7,.1]),3.6,'#fff0d8'); mood('hexe','laugh'); mood('papa','laugh'); },'d2'); },
+     'Flitz hat Hunger! rief Ehfje. Wir müssen ihm helfen. Boris spitzte die Ohren. Hunger? Das Wort kannte er gut!', 700]},
+
+ /* 3 – a Wichtel breakfast: drag the oats (in a bottle cap), a piece of apple and a thimble of water onto the mat (wtzlegen).
+    Boris's nose comes closer: "Das ist für Flitz!" – he will get his own food later */
+ {set:'wtznah', dark:0, u:[7,84,12], ef:[20,72,44,'sitb'], boris:[90,88,22,'lie'],
+  p:[['tuer','WTZTUER',46,52.5,24,'tp2 wtzp wtztuer'],['fenster','WTZFENSTER',57,50,7,'tp2 wtzp wtzfen'],['laterne','WTZLATERNE',37.5,47,8,'tp2 wtzp wtzlat an'],
+     ['matte','WTZMATTE',46,66,3.4,'tp2 wtzp'],['flocken','WTZFLOCKEN',38,86,7,'tp2 wtzp'],['apfel','WTZAPFEL',52,90,7,'tp2 wtzp'],['hut','WTZHUT',66,86,7,'tp2 wtzp']],
+  front:['matte','flocken','apfel','hut'],
+  st:{efm:'happy',efa:'dn',bom:'sleepy'},
+  enter(){ onPh('suchte etwas',()=>{ mood('hexe','happy'); efArm('up'); bLater(()=>efArm('dn'),900); });
+    onPh('Haferflocken',()=>{ const F=TB.els.flocken; sqs(F); glitterBurst(...ctr(F),8,8); wtzPlopp(ctr(F)[0]); });
+    onPh('Stückchen Apfel',()=>{ const F=TB.els.apfel; sqs(F); glitterBurst(...ctr(F),8,8); wtzPlopp(ctr(F)[0]); });
+    onPh('Fingerhut',()=>{ const F=TB.els.hut; sqs(F); glitterBurst(...ctr(F),8,8); chime([1568,2093]); mood('hexe','laugh'); });
+    onPh('Zieh alles',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'wtzlegen',ids:['flocken','apfel','hut'],to:'matte',w:'ESSEN'},
+  h:'Zieh das Essen auf die kleine Matte!',
+  s:'Ehfje suchte etwas für Flitz aus. Ein paar Haferflocken, ein Stückchen Apfel und einen Fingerhut mit Wasser. Zieh alles auf die kleine Matte!',
+  item(id,b){ const n=3-TB.left.length; bLater(()=>{ b.style.transition='width .35s'; b.style.width=(3.4*1.364)+'vh'; wtzPlopp(ctr(b)[0]); },460);
+    mood('hexe',n%2?'happy':'laugh');
+    if(n===2){ const B=TB.els.boris; B.classList.remove('lie'); kiPath(B,[[80,88]],900); mood('boris','oh'); wtzSchnueffel(ctr(B)[0]); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Fertig',()=>{ glitterBurst(...ctr(TB.els.matte),14,14); chime([1175,1568,2093]); efArm('dn'); },'d1');
+       onPh('schob sich',()=>{ const B=TB.els.boris; kiPath(B,[[64,86]],1400); mood('boris','happy'); },'d1');
+       onPh('Schnüffel',()=>{ const B=TB.els.boris; B.classList.add('famsnf'); wtzSchnueffel(ctr(B)[0]); bubble('schnüffel!',...relEl(B,[.3,.05]),3.2,'#fff0d8'); bLater(()=>B.classList.remove('famsnf'),1400); mood('hexe','oh'); },'d1');
+       talk('hexe','Boris!','rief Ehfje','d1'); talk('hexe','Das ist für',null,'d1'); onPh('Boris!',()=>{ efArm('up'); mood('hexe','worry'); },'d1'); onPh('Das ist für',()=>{ efArm('fwd'); },'d1'); },
+     'Fertig! Ein richtiges Wichtel-Frühstück. Doch da schob sich eine Hundenase heran. Schnüffel, schnüffel. Boris! rief Ehfje. Das ist für Flitz!',
+     ()=>{ onPh('legte sich hin',()=>{ const B=TB.els.boris; kiPath(B,[[74,88]],900); B.classList.add('lie'); mood('boris','sleepy'); mood('hexe','smile'); efArm('dn'); },'d2');
+       onPh('seufzte',()=>{ const B=TB.els.boris; bubble('seufz…',...relEl(B,[.6,.1]),3.2,'#fff0d8'); },'d2');
+       onPh('streichelte ihn',()=>{ efArm('fwd'); hearts(...relEl(TB.els.boris,[.5,.2]),2); mood('boris','happy'); famWag(1); },'d2'); talk('hexe','Du bekommst',null,'d2');
+       onPh('versprochen',()=>{ mood('hexe','laugh'); efArm('dn'); },'d2'); },
+     'Boris legte sich hin und seufzte. Ehfje streichelte ihn. Du bekommst nachher dein eigenes Futter, versprochen!', 700]},
+
+ /* 4 – at night Ehfje sneaks in with her torch: shine it around (torch) – the plates are empty, tiny footprints, a tiny red cap. The little
+    window lights up! But Wichtel only come when everyone is asleep: she puts the cap in front of the door – "Gute Nacht, Flitz!" */
+ {set:'wtznacht', dark:.86, u:[7,84,11], ef:[20,72,44,'sitb'], lampe:1,
+  p:[['tuer','WTZTUER',46,52.5,24,'tp2 wtzp wtztuer'],['fenster','WTZFENSTER',57,50,7,'tp2 wtzp wtzfen'],['laterne','WTZLATERNE',37.5,47,8,'tp2 wtzp wtzlat'],
+     ['matte','WTZMATTE',46,66,3.4,'tp2 wtzp'],['e1','WTZFLOCKENL',41,64.4,3.4,'tp2 wtzp'],['e2','WTZAPFELL',46,63.8,3.4,'tp2 wtzp'],['e3','WTZHUTL',51,64.4,3.4,'tp2 wtzp'],
+     ['spur','WTZSPUR',64,72,5,'tp2 wtzspur'],['muetze','WTZMUETZE',78,70,5,'tp2 wtzp']],
+  front:['matte','e1','e2','e3','spur','muetze'],
+  st:{efm:'oh',efa:'fwd',pj:1},
+  enter(){ onPh('wurde Ehfje wach',()=>{ mood('hexe','sleepy'); }); onPh('schon gegessen',()=>{ mood('hexe','oh'); });
+    onPh('Leise schlich',()=>{ const E=TB.els.hexe; E.classList.add('wtzzeh'); bLater(()=>E.classList.remove('wtzzeh'),1800); mood('hexe','smile'); });
+    onPh('Fahr mit',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'torch',ids:['e2','spur','muetze'],r:17,lr:8,w:'NACHT'},
+  h:'Fahr mit dem Finger durch die Dunkelheit!',
+  s:'In der Nacht wurde Ehfje wach. Ob Flitz schon gegessen hat? Leise schlich sie mit der Taschenlampe ins Wohnzimmer. Fahr mit dem Finger durch die Dunkelheit!',
+  item(id,b){ const [x,y]=ctr(b), u=vu();
+    if(id==='e2'){ ['e1','e3'].forEach(k=>light({el:TB.els[k],r0:2,rT:5,k0:.9,kT:.9})); bubble('alles aufgegessen!',x,y-u*7,3,'#fff6e0'); mood('hexe','laugh'); }
+    else if(id==='spur'){ bubble('Fußspuren!',x,y-u*6,3.2,'#fff6e0'); wtzTapp(x); mood('hexe','oh'); }
+    else { bubble('eine Mütze!',x,y-u*6,3.2,'#fff6e0'); mood('hexe','laugh'); } },
+  done(){ mood('hexe','laugh'); },
+  d:[()=>{ onPh('Die Teller',()=>{ mood('hexe','happy'); },'d1'); onPh('winzige rote Mütze',()=>{ const M=TB.els.muetze; sqs(M); glitterBurst(...ctr(M),8,8); },'d1');
+       onPh('ging hinter',()=>{ const F=TB.els.fenster; wtzLicht('fenster',1); light({el:F,r0:2,rT:12,k0:.6,kT:.95,warm:1}); chime([1568,1975,2349]); mood('hexe','oh'); efArm('up'); },'d1');
+       onPh('hielt die Luft an',()=>{ mood('hexe','puff'); },'d1'); },
+     'Die Teller waren leer! Und daneben lag eine winzige rote Mütze. Da ging hinter dem kleinen Fenster ein Licht an. Ehfje hielt die Luft an.',
+     ()=>{ onPh('Wichtel kommen nur',()=>{ mood('hexe','smile'); efArm('dn'); },'d2');
+       onPh('legte die Mütze',()=>{ const M=TB.els.muetze; kiPath(M,[[62,60],[52,63.5]],900); efArm('fwd'); },'d2'); talk('hexe','Gute Nacht','Das Licht','d2');
+       onPh('Gute Nacht',()=>{ mood('hexe','happy'); },'d2');
+       onPh('einmal',()=>{ wtzLicht('fenster',0); bLater(()=>wtzLicht('fenster',1),300); chime([2093]); },'d2');
+       onPh('zweimal',()=>{ wtzLicht('fenster',0); bLater(()=>wtzLicht('fenster',1),300); chime([2349]); mood('hexe','laugh'); hearts(...relEl(TB.els.fenster,[.5,0]),2); },'d2'); },
+     'Doch Wichtel kommen nur, wenn alle schlafen. Das hatte Mama gesagt. Ehfje legte die Mütze vor die Tür. Gute Nacht, Flitz! Das Licht im Fenster blinkte, einmal, zweimal.', 700]},
+
+ /* 5 – the morning: more tiny footprints, right across the living room – follow them (dots) to the Christmas tree. Running gag 2: Papa's
+    slipper hangs on top of the tree! In it a new letter: "Weißt du, was Wichtel am liebsten machen? Heimlich jemandem eine Freude machen." */
+ {set:'wtzwohn', dark:0, u:[6,84,11], ef:[11,72,26,'st'], papa:[56,60,25], jn:'papa', boris:[95,93,12,'lie'],
+  p:[['baum','WBMBAUM',88,55,50,'wbmbm drin'],['schuh','WTZSCHUH',86,31,4,'tp2 wtzp wtzschuhb'],['brief','WTZBRIEF2',50,34,36,'tp2 wtzbrief'],
+     ['f0','WTZSPUR',20,90,4.2,'tp2 wtzspur'],['f1','WTZSPUR',30,86,4.2,'tp2 wtzspur'],['f2','WTZSPUR',40,89,4.2,'tp2 wtzspur'],['f3','WTZSPUR',50,85,4.2,'tp2 wtzspur'],
+     ['f4','WTZSPUR',60,89,4.2,'tp2 wtzspur'],['f5','WTZSPUR',70,85,4.2,'tp2 wtzspur'],['f6','WTZSPUR',79,84,4.2,'tp2 wtzspur']],
+  front:['f0','f1','f2','f3','f4','f5','f6','brief'],
+  st:{efm:'happy',efa:'dn',pam:'smile',jam:'smile',bom:'sleepy',bk:GSKBK,pj:0},
+  enter(){ const B=TB.els.brief; B.style.opacity=0; B.style.scale=.15; TB.els.schuh.style.rotate='28deg';
+    onPh('noch mehr',()=>{ ['f0','f1','f2'].forEach((k,i)=>bLater(()=>{ const F=TB.els[k]; F.classList.add('glow'); wtzTapp(ctr(F)[0]); bLater(()=>F.classList.remove('glow'),500); },i*220)); mood('hexe','oh'); });
+    onPh('quer durch',()=>{ mood('hexe','happy'); efArm('fwd'); });
+    onPh('Folge den Spuren',()=>{ mood('papa','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'dots',pts:[[20,88],[30,84],[40,87],[50,83],[60,87],[70,83],[79,82]],sz:3.6,r:8,w:'SPUR'},
+  h:'Folge den Spuren mit dem Finger!',
+  s:'Am Morgen entdeckte Ehfje noch mehr winzige Fußspuren. Sie führten quer durch das Wohnzimmer. Folge den Spuren mit dem Finger!',
+  dotStep(k,s){ const F=TB.els['f'+(k-1)]; if(F){ F.classList.add('glow'); sqs(F); } wtzTapp(ctr(s)[0]); mood('hexe',k%2?'happy':'laugh'); },
+  done(){ if(TB.dsv){ TB.dsv.style.transition='opacity .5s'; TB.dsv.style.opacity=0; } (TB.dst||[]).forEach(s=>{ s.style.transition='opacity .5s'; s.style.opacity=0; });
+    glitterBurst(...ctr(TB.els.baum),14,14); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('bis zum Weihnachtsbaum',()=>{ const T=TB.els.baum; wiggle(T); chime([988,1318,1568]); efArm('dn'); },'d1');
+       onPh('ganz oben',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1');
+       onPh('Papas Hausschuh',()=>{ const S=TB.els.schuh; sqs(S); glitterBurst(...ctr(S),14,14); chime([1568,2093]); mood('papa','oh'); },'d1');
+       onPh('Papa lachte',()=>{ mood('papa','laugh'); mood('hexe','laugh'); famArm('papa','wide'); },'d1');
+       onPh('mitlachen musste',()=>{ mood('janneke','happy'); famGiggle(ctr(TB.els.papa)[0],3); },'d1'); talk('papa','Schon wieder',null,'d1');
+       onPh('Schon wieder',()=>{ famArm('papa','carry'); },'d1'); },
+     'Die Spuren führten bis zum Weihnachtsbaum. Und was hing da ganz oben, zwischen den Kugeln? Papas Hausschuh! Papa lachte so laut, dass Janneke mitlachen musste. Schon wieder mein Hausschuh!',
+     ()=>{ onPh('steckte ein neuer Brief',()=>{ const S=TB.els.schuh, B=TB.els.brief; glitterBurst(...ctr(S),10,10); wtzRaschel(ctr(S)[0]);
+         const [sx,sy]=wpos(...ctr(S)); B.style.left=sx+'%'; B.style.top=sy+'%'; B.style.transition='opacity .4s,scale .8s cubic-bezier(.3,1.4,.5,1),left .8s,top .8s'; requestAnimationFrame(()=>{ B.style.opacity=1; B.style.scale=1; B.style.left='50%'; B.style.top='34%'; }); mood('hexe','oh'); },'d2');
+       onPh('Papa las vor',()=>{ mood('papa','smile'); },'d2'); talk('papa','Danke für','Dein Flitz','d2');
+       onPh('am liebsten machen',()=>{ mood('hexe','smile'); },'d2'); onPh('Heimlich jemandem',()=>{ glitterBurst(...ctr(TB.els.brief),12,12); chime([1175,1568]); mood('hexe','happy'); },'d2');
+       onPh('Probier es',()=>{ mood('hexe','laugh'); efArm('up'); },'d2'); onPh('Dein Flitz',()=>{ wtzGloeckchen(innerWidth/2); efArm('dn'); },'d2'); },
+     'Im Hausschuh steckte ein neuer Brief. Papa las vor: Danke für das leckere Essen! Weißt du, was Wichtel am liebsten machen? Heimlich jemandem eine Freude machen. Probier es auch mal! Dein Flitz.', 700]},
+
+ /* 6 – Ehfje becomes a Wichtel herself, secretly, on tiptoe (tapall seq): Janneke's teddy back into her arms, Boris's ball to Boris,
+    a heart picture onto Mama's sofa. Mama: "Wer war das denn?" – "Psst! Vielleicht ein Wichtel!" It feels warm in her tummy */
+ {set:'wtzwohn', dark:0, u:[6,84,11], ef:[12,72,26,'st'], jn:[33,85,12], boris:[90,91,14,'lie'], mama:[108,62,24],
+  p:[['sofa','MALSOFA',70,74,40],['teddy','RFMTEDDY',50,91,8,'tp2 rfmtoy'],['ball','BETBALL',66,93,5,'tp2 wtzp'],['herz','WTZHERZ',22,89,6,'tp2 wtzp']],
+  front:['teddy','ball','herz'],
+  st:{efm:'happy',efa:'dn',jam:'cry',bom:'sleepy',mam:'smile',maa:'dn'},
+  enter(){ onPh('auch ein Wichtel',()=>{ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); });
+    onPh('auf Zehenspitzen',()=>{ const E=TB.els.hexe; E.classList.add('wtzzeh'); wtzTapp(ctr(E)[0]); bLater(()=>E.classList.remove('wtzzeh'),1600); mood('hexe','grin'); });
+    onPh('Tipp auf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['teddy','ball','herz'],seq:1,w:'FREUDE'},
+  h:'Tipp auf den Teddy, den Ball und das Bild!',
+  s:'Ehfje wollte auch ein Wichtel sein. Ganz heimlich, auf Zehenspitzen. Tipp auf die Sachen, eine nach der anderen!',
+  item(id,b){ const u=vu();
+    if(id==='teddy'){ wtzFlieg('teddy','janneke',.62,.62,800,()=>{ mood('janneke','happy'); famGiggle(ctr(TB.els.janneke)[0],3); const [x,y]=ctr(TB.els.janneke); bubble('gugu!',x,y-u*8,3.2,'#ffe0ea'); }); mood('hexe','happy'); }
+    if(id==='ball'){ wtzFlieg('ball','boris',.2,.55,800,()=>{ const B=TB.els.boris; mood('boris','happy'); famWag(1); famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.7,.1]),3.4,'#fff0d8'); }); mood('hexe','laugh'); }
+    if(id==='herz'){ const S=TB.els.sofa, H=TB.els.herz, [x,y]=wpos(...relEl(S,[.5,.42])); H.style.transition='width .8s'; H.style.width=(9*1.333)+'vh'; kiPath(H,[[(parseFloat(H.style.left)+x)/2,y-16],[x,y]],900,()=>{ glitterBurst(...ctr(H),10,10); chime([1175,1568]); }); mood('hexe','grin'); } },
+  done(){ mood('hexe','laugh'); efArm('dn'); },
+  d:[()=>{ onPh('drückte ihren Teddy',()=>{ mood('janneke','happy'); famGiggle(ctr(TB.els.janneke)[0],3); },'d1');
+       onPh('Boris wedelte',()=>{ famWag(1); mood('boris','happy'); },'d1');
+       onPh('kam Mama',()=>{ const M=TB.els.mama; kiPath(M,[[88,62]],1400); mood('mama','smile'); },'d1');
+       onPh('Ein Herz auf dem Sofa',()=>{ mood('mama','oh'); famArm('mama','up'); glitterBurst(...ctr(TB.els.herz),12,12); },'d1'); talk('mama','Nanu','fragte Mama','d1');
+       onPh('Wer war das',()=>{ mood('hexe','grin'); },'d1'); },
+     'Janneke drückte ihren Teddy und gluckste. Boris wedelte mit dem Schwanz. Und dann kam Mama ins Zimmer. Nanu? Ein Herz auf dem Sofa! Wer war das denn? fragte Mama.',
+     ()=>{ onPh('Finger auf den Mund',()=>{ efArm('up'); mood('hexe','smile'); },'d2'); talk('hexe','Psst','Mama lächelte','d2');
+       onPh('Psst',()=>{ bubble('psst!',...relEl(TB.els.hexe,[.6,.05]),3.6,'#e8d8ff'); },'d2');
+       onPh('Mama lächelte',()=>{ famArm('mama','hug'); mood('mama','happy'); hearts(...relEl(TB.els.mama,[.5,.2]),3); efArm('dn'); },'d2');
+       onPh('ganz warm im Bauch',()=>{ mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.4]),3); light({el:TB.els.hexe,oy:.1,r0:4,rT:18,k0:.2,kT:.6,warm:1}); },'d2');
+       onPh('ist schön',()=>{ famArm('mama','dn'); uniHop(); chime([1175,1568,2093]); },'d2'); },
+     'Ehfje legte den Finger auf den Mund. Psst! Vielleicht ein Wichtel! Mama lächelte und drückte das Bild an ihr Herz. Da wurde es Ehfje ganz warm im Bauch. Heimlich eine Freude machen ist schön!', 700]},
+
+ /* 7 – the evening: Ehfje painted a picture for Flitz, she lays it in front of the door and knocks softly three times (pat). The window
+    lights up, the door opens a crack, a tiny bell: "Danke, Ehfje!" Running gag 3: Papa's slipper stands next to the door – with a tiny
+    blanket and pillow in it. Flitz has built himself a bed! "Den darf Flitz bis Weihnachten behalten." */
+ {set:'wtzabend', dark:0, u:[7,84,12], ef:[20,72,44,'sitb'], papa:[108,47,46], boris:[8,92,20,'lie'],
+  p:[['tuer','WTZTUER',46,52.5,24,'tp2 wtzp wtztuer'],['fenster','WTZFENSTER',57,50,7,'tp2 wtzp wtzfen'],['laterne','WTZLATERNE',37.5,47,8,'tp2 wtzp wtzlat an'],
+     ['matte','WTZMATTE',46,66,3.4,'tp2 wtzp'],['bild','WTZBILD',46,63.6,4,'tp2 wtzp'],['muetze','WTZMUETZE',33,63,3.2,'tp2 wtzp'],['schuh','WTZSCHUH',66,63,8,'tp2 wtzp wtzschuhb bett']],
+  front:['matte','bild','schuh'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',pj:0},
+  enter(){ const S=TB.els.schuh; S.style.opacity=0; TB.els.muetze.style.opacity=0;
+    onPh('malte Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); bLater(()=>efArm('dn'),900); });
+    onPh('einem Stern',()=>{ const B=TB.els.bild; sqs(B); glitterBurst(...ctr(B),10,10); chime([1318,1568]); });
+    onPh('vor die kleine Tür',()=>{ mood('hexe','happy'); efArm('fwd'); });
+    onPh('ganz leise',()=>{ mood('hexe','smile'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'pat',id:'tuer',at:[.5,.6],n:3,wait:1500,w:'DANKE'},
+  x:[['w1','Klopf.'],['w2','Klopf, klopf.'],['w3','Klopf, klopf, klopf!']],
+  h:'Tipp dreimal an die kleine Tür!',
+  s:'Am Abend malte Ehfje ein Bild für Flitz, mit einem Stern und einem Herz. Sie legte es vor die kleine Tür. Dann klopfte sie ganz leise. Tipp dreimal an die Tür!',
+  patStep(k,x,y){ if(k===3&&!TB.pAuto) say(TB.n('w3')); wtzKlopf(x); mood('hexe',k===3?'oh':'smile');
+    if(k===3){ bLater(()=>{ wtzLicht('fenster',1); chime([1568,1975]); },700); } },
+  done(){ const T=TB.els.tuer; T.classList.add('spalt'); wtzKnarz(ctr(T)[0]); light({el:T,oy:.1,r0:3,rT:16,k0:.3,kT:.75,warm:1}); mood('hexe','oh'); efArm('up'); },
+  d:[()=>{ onPh('Licht im kleinen Fenster',()=>{ wtzLicht('fenster',1); glitterBurst(...ctr(TB.els.fenster),10,10); },'d1');
+       onPh('einen winzigen Spalt',()=>{ glitterBurst(...relEl(TB.els.tuer,[.5,.7]),14,14); },'d1');
+       onPh('klingelte ein Glöckchen',()=>{ wtzGloeckchen(ctr(TB.els.tuer)[0]); fxBurst(...relEl(TB.els.tuer,[.5,.7]),18); mood('hexe','laugh'); },'d1');
+       onPh('Danke, Ehfje',()=>{ const [x,y]=relEl(TB.els.tuer,[.5,.2]); bubble('Danke!',x,y-vu()*4,3,'#fff6c8'); const B=TB.els.bild; B.style.transition='opacity .8s'; B.style.opacity=0; },'d1');
+       onPh('Dann ging die Tür',()=>{ const T=TB.els.tuer; T.classList.remove('spalt'); wtzKnarz(ctr(T)[0]); hearts(...relEl(TB.els.hexe,[.5,.1]),3); efArm('dn'); mood('hexe','happy'); },'d1'); },
+     'Da ging das Licht im kleinen Fenster an. Die Tür öffnete sich einen winzigen Spalt, und ganz leise klingelte ein Glöckchen. Danke, Ehfje! wisperte eine feine Stimme. Dann ging die Tür wieder zu.',
+     ()=>{ onPh('Da kam Papa',()=>{ const P=TB.els.papa; kiPath(P,[[90,47]],1300); },'d2'); talk('papa','Wo ist denn','Ehfje zeigte','d2');
+       onPh('Wo ist denn',()=>{ mood('papa','oh'); famArm('papa','up'); },'d2');
+       onPh('Ehfje zeigte',()=>{ famArm('papa','dn'); efArm('fwd'); const S=TB.els.schuh; S.style.transition='opacity .6s'; S.style.opacity=1; glitterBurst(...ctr(S),12,12); chime([988,1318]); },'d2');
+       onPh('eine winzige Decke',()=>{ const S=TB.els.schuh; sqs(S); glitterBurst(...relEl(S,[.6,.3]),10,10); mood('hexe','laugh'); },'d2');
+       onPh('ein Bett gebaut',()=>{ mood('papa','laugh'); chime([1568,2093]); wtzGloeckchen(ctr(TB.els.schuh)[0]); },'d2'); },
+     'Da kam Papa herein. Nanu? Wo ist denn jetzt schon wieder mein Hausschuh? Ehfje zeigte neben die kleine Tür. Da stand der Hausschuh, und darin lagen eine winzige Decke und ein Kissen. Flitz hatte sich ein Bett gebaut!',
+     ()=>{ onPh('Papa lachte',()=>{ mood('papa','laugh'); famArm('papa','wide'); },'d3'); talk('papa','Na gut',null,'d3');
+       onPh('bis Weihnachten',()=>{ famArm('papa','dn'); mood('papa','happy'); mood('hexe','laugh'); efArm('up'); uniHop(); },'d3');
+       onPh('Und Ehfje',()=>{ efArm('dn'); },'d3');
+       onPh('nächsten Brief',()=>{ glitterBurst(...ctr(TB.els.tuer),14,16); wtzLicht('fenster',1); chime([1568,1318,1175,1568,2093]); hearts(...relEl(TB.els.hexe,[.5,.05]),3); mood('hexe','happy'); },'d3'); },
+     'Papa lachte. Na gut. Den darf Flitz bis Weihnachten behalten. Und Ehfje? Die freute sich schon auf den nächsten Brief.', 1800]}
+ ]};
+/*<WICHTEL*/
 
 
 
@@ -29791,7 +30260,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -29806,7 +30275,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -30191,6 +30660,15 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     [['🍬',.36,.61],['⭐',.5,.45],['🍭',.4,.82],['🍫',.64,.61]].map(([c,fx,fy])=>`<span style="position:absolute;left:${31+fx*62}%;top:${25+fy*62}%;translate:-50% -50%;font-size:3.6vh;line-height:1">${c}</span>`).join('')+
     `<div class="tp2 chr pepc pepp mtmkind" data-mood="happy" data-arm="up" style="left:84%;top:78%;width:30%"><div class="bb">${peppioSVG()}</div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:22%;top:66%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<LBHART*/
+  if(id==='wichtel') return `<div class="wtzartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#2e6a3e 0%,#5aa86a 38%,#f2d8a8 74%,#fff3e0 100%)"></div>`+
+    [[10,10,2.6],[30,6,2],[64,12,2.4],[88,8,3],[48,18,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff6c0;animation-delay:${-k*.5}s">✦</span>`).join('')+
+    `<div style="position:absolute;left:0;right:0;top:66%;height:5%;background:#fffdf6;box-shadow:0 .4vh 0 #e2dccc"></div><div style="position:absolute;left:0;right:0;top:71%;bottom:0;background:linear-gradient(180deg,#c88e56,#a86c38)"></div>`+
+    `<div class="tp2 wtzp wtztuer spalt" style="left:56%;top:56%;width:22%">${wtzTuerSVG()}</div>`+
+    `<div class="tp2 wtzp wtzfen an" style="left:73%;top:52%;width:9%">${wtzFensterSVG()}</div>`+
+    `<div class="tp2 wtzp wtzlat an" style="left:42%;top:47%;width:6%">${wtzLaterneSVG()}</div>`+
+    `<div class="tp2 wtzp" style="left:56%;top:73%;width:20%">${wtzMatteSVG()}</div>`+
+    `<div class="tp2 wtzp" style="left:56%;top:71%;width:7%">${wtzEssenSVG(2)}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="fwd" style="left:22%;top:68%;width:42%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<WTZART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -30507,6 +30985,8 @@ regTale2(WPZ2);
 regTale2(ESZ2);
 /* Ehfje und das Lebkuchenhaus: after the Eissee, so the older lines keep their order in voice/clips.tsv */
 regTale2(LBH2);
+/* Ehfje und die Wichteltür: after the Lebkuchenhaus, so the older lines keep their order in voice/clips.tsv */
+regTale2(WTZ2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
