@@ -5388,6 +5388,37 @@
      "say": "Knoten"
     }
    ]
+  },
+  {
+   "id": "w_x092_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Hallo. Suchen. Fliegen. Laufen. Schlafen. Kuscheln.",
+   "items": [
+    {
+     "key": "wort_hallo",
+     "say": "Hallo"
+    },
+    {
+     "key": "wort_suchen",
+     "say": "Suchen"
+    },
+    {
+     "key": "wort_fliegen",
+     "say": "Fliegen"
+    },
+    {
+     "key": "wort_laufen",
+     "say": "Laufen"
+    },
+    {
+     "key": "wort_schlafen",
+     "say": "Schlafen"
+    },
+    {
+     "key": "wort_kuscheln",
+     "say": "Kuscheln"
+    }
+   ]
   }
  ]
 }
