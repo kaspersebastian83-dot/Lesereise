@@ -3032,6 +3032,33 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .lktgross .lktgg{animation:lktgg 1.4s ease-in-out infinite alternate} @keyframes lktgg{from{opacity:.2}to{opacity:.55}}
 .lktgross.twk{filter:drop-shadow(0 0 2vh rgba(255,240,180,1))}
 /*<LKTCSS*/
+/*KBUCSS>*/
+.tp2.kbup svg,.tp2.kbusch svg,.kbuhaufen svg{display:block;width:100%;overflow:visible}
+.tp2.kbup{filter:drop-shadow(0 .5vh .8vh rgba(20,16,60,.22))}
+.kbuburg .kbm1,.kbuburg .kbm2,.kbuburg .kbm3,.kbuburg .kbdach,.kbuburg .kbfahne{opacity:0;transition:opacity .45s}
+.kbuburg.m1 .kbm1,.kbuburg.m2 .kbm2,.kbuburg.m3 .kbm3,.kbuburg.dach .kbdach,.kbuburg.fahne .kbfahne{opacity:1}
+.kbuburg .kbgd path{opacity:0;transition:opacity .4s}
+.kbuburg.gd:not(.m1) .kbgd .g1,.kbuburg.gd:not(.m2) .kbgd .g2,.kbuburg.gd:not(.m3) .kbgd .g3,.kbuburg.gd4:not(.dach) .kbgd .g4{opacity:.9;animation:kbugd 1.2s ease-in-out infinite alternate}
+@keyframes kbugd{to{opacity:.35}}
+.kbuburg .kbt,.kbuburg .kbdach,.kbuburg .kbfahne{transform-box:fill-box;transition:transform .7s cubic-bezier(.4,1.4,.5,1),opacity .45s}
+.kbuburg .kbm1 .kbt{transform-origin:0% 100%} .kbuburg .kbm2 .kbt{transform-origin:100% 100%} .kbuburg .kbm3 .kbt{transform-origin:50% 100%}
+.kbuburg.kp1 .kbm1 .kbt{transform:rotate(-78deg)} .kbuburg.kp2 .kbm2 .kbt{transform:rotate(78deg)}
+.kbuburg.kp3 .kbm3 .kbt{transform:scaleY(.6)} .kbuburg.kp3 .kbdach{transform:translateY(70px) scaleY(.5);transform-origin:50% 100%}
+.kbuburg.kp3 .kbfahne{transform:translate(70px,120px) rotate(80deg);transform-origin:50% 100%}
+.kbuburg.fahne .kbfl{animation:kbuweh 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 50%} @keyframes kbuweh{to{transform:skewY(-5deg) scaleX(.94)}}
+.kbuhit{position:absolute;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,246,200,.55),rgba(255,246,200,0) 70%);animation:kbugd 1s ease-in-out infinite alternate}
+.kbusteck .bb>svg,.kbusteck>svg{transform:scaleX(-1)}
+.kbusteck{clip-path:inset(-20% -20% -20% 46%);scale:1.35}
+.kbulampe .kbstrahl{opacity:0;transition:opacity .4s} .kbulampe.an .kbstrahl{opacity:1}
+.tp2.kbusch{opacity:0;scale:.6;transition:opacity .5s,scale .6s cubic-bezier(.3,1.5,.5,1);filter:blur(.15vh)}
+.tp2.kbusch.da{opacity:1;scale:1}
+.tp2.kbusch.gross{opacity:.92;scale:1.25;transition:opacity 1.6s,scale 1.6s ease-out}
+.kburoom svg{transition:filter .8s} .kburoom.faellt svg{filter:brightness(.55)}
+.kbuhaufen{position:absolute;left:50%;top:84%;width:70vh;translate:-50% -50%;display:flex;align-items:flex-end;justify-content:center;gap:0;pointer-events:none;animation:kbufall .5s cubic-bezier(.5,0,.6,1.4)}
+.kbuhaufen svg{width:26%;margin:0 -3%} .kbuhaufen svg:nth-child(2){rotate:70deg} .kbuhaufen svg:nth-child(4){rotate:-8deg}
+@keyframes kbufall{from{translate:-50% -140%;opacity:0}}
+.kbulampe>svg{rotate:-38deg}
+/*<KBUCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -31524,6 +31551,368 @@ const LKT2={id:'lichter', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Li
      'Jetzt haben wir zwei Lichterbäume! lachte Ehfje. Die Tanne und den Papa-Baum. Und die Lichter funkelten bis tief in die Nacht.', 1800]}
  ]};
 /*<LICHTERKETTE*/
+/*ELLIPAUL>*/
+/* ---------- Ehfje's friends Elli and Paul (reusable): Peppio's drawing (viewBox 160×160, pepc faces smile/happy/oh/worry/proud, arms dn/up),
+   use with mtmKind('elli',elliSVG,x,y,z) / mtmKind('paul',paulSVG,x,y,z) ---------- */
+function epRecolor(s,R){ R.forEach(([a,b])=>{ s=s.split(a).join(b); }); return s; }
+/* the head hair of Peppio (curls, curl lines, fringe, freckles) is swapped for new hair */
+function epHair(s,hair){ s=s.replace(/<g fill="#e2582a" stroke="#a83a16" stroke-width="2">[\s\S]*?<\/g>/,hair);
+  s=s.replace(/<g fill="none" stroke="#ff9a6a"[\s\S]*?<\/g>/,'').replace(/<path d="M62 40 Q70 33 78 38 Q86 32 96 39"[^>]*\/>/,'').replace(/<g fill="#d9845a" opacity=".8">[\s\S]*?<\/g>/,'');
+  return s.replace('<path d="M68 77 L104 108" stroke="#c8902e"','<path d="M68 77 L104 108" stroke="none"'); }
+/* Elli: dark brown hair with two buns and red hair ties, a sunny yellow jumper, purple boots */
+function elliSVG(){ const H='#5a3420', HD='#2e1a0e';
+  let s=epRecolor(peppioSVG(),[['#4cae52','#ffc83a'],['#24743a','#b07e10'],['#a6e67c','#fff2a8'],['#e2363a','#9a5ad0'],['#8a1418','#4a2470'],['#ff8a8a','#d8b0ff']]);
+  return epHair(s,`<g stroke="${HD}" stroke-width="2"><circle cx="58" cy="25" r="10.5" fill="${H}"/><circle cx="102" cy="25" r="10.5" fill="${H}"/>
+   <path d="M53 33 Q58 29 63 33" fill="none" stroke="#e8443a" stroke-width="3.4" stroke-linecap="round"/><path d="M97 33 Q102 29 107 33" fill="none" stroke="#e8443a" stroke-width="3.4" stroke-linecap="round"/>
+   <path d="M55 53 Q51 25 80 24 Q109 25 105 53 Q103 41 95 37 Q88 41 80 36 Q71 41 63 37 Q57 41 55 53Z" fill="${H}" stroke-linejoin="round"/></g>
+   <path d="M66 30 Q76 27 86 29" stroke="#8a5a3a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`); }
+/* Paul: light brown hair with a cowlick, round glasses, a blue jumper with white stripes, brown boots */
+function paulSVG(){ const H='#b07a42', HD='#6a4420';
+  let s=epRecolor(peppioSVG(),[['#4cae52','#3a7ad8'],['#24743a','#1c4a96'],['#a6e67c','#f4f8ff'],['#e2363a','#8a5a32'],['#8a1418','#4a2a14'],['#ff8a8a','#c8986a']]);
+  s=epHair(s,`<path d="M55 50 Q52 25 80 23 Q107 24 105 50 Q103 39 96 36 Q90 39 84 34 Q78 40 70 35 Q61 40 55 50Z" fill="${H}" stroke="${HD}" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M80 24 Q82 14 90 13 Q85 18 86 24" fill="${H}" stroke="${HD}" stroke-width="2" stroke-linejoin="round"/>
+   <path d="M64 31 Q74 27 84 29" stroke="#e0b07a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>`);
+  /* the glasses go on top of the face */
+  return s.replace(/<\/g><\/svg>$/,`<g fill="rgba(220,240,255,.25)" stroke="#2a3a5a" stroke-width="2"><circle cx="71" cy="47" r="7.4"/><circle cx="89" cy="47" r="7.4"/><path d="M78.4 46 Q80 44.4 81.6 46 M63.6 46 L57 43.6 M96.4 46 L103 43.6" fill="none"/></g></g></svg>`); }
+/*<ELLIPAUL*/
+/*KISSENBURG>*/
+/* ---------- Ehfje und die Kissenburg: a rainy afternoon, Elli and Paul come to play; Elli wants a castle, Paul a cave – so they build a
+   cushion castle, which is both. Running gag: Boris wants the cushions (1 sleeps on one, 4 stuck in the door, 6 the shadow monster that
+   brings the castle down, 7 his own cushion). ---------- */
+
+/* a puffy cushion; c = [main, dark, light] */
+const KBUC={rot:['#ef5a5a','#9a2a2a','#ffb0a8'],gruen:['#5ac06a','#2a7a3a','#bff0b0'],blau:['#5a8ae8','#2a4a9a','#bcd4ff'],lila:['#a87ad8','#5a3a8a','#e4ccff'],gelb:['#ffcc4a','#b08a10','#fff0a8']};
+function kbuKissenSVG(k,stehend){ const [m,d,l]=KBUC[k], id='kbk'+(++LANC);
+  const body=stehend?'M18 10 Q50 2 82 10 Q90 70 82 130 Q50 138 18 130 Q10 70 18 10Z':'M10 16 Q60 6 110 16 Q118 40 110 64 Q60 74 10 64 Q2 40 10 16Z';
+  const vb=stehend?'0 0 100 140':'0 0 120 80', cx=stehend?50:60, cy=stehend?70:40;
+  const stitch=stehend?'M24 16 Q50 9 76 16 Q83 70 76 124 Q50 131 24 124 Q17 70 24 16Z':'M16 21 Q60 12 104 21 Q111 40 104 59 Q60 68 16 59 Q9 40 16 21Z';
+  const tas=stehend?[[18,10],[82,10],[18,130],[82,130]]:[[10,16],[110,16],[10,64],[110,64]];
+  return `<svg viewBox="${vb}" style="overflow:visible"><defs><radialGradient id="${id}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="${l}"/><stop offset=".45" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs>
+   <path d="${body}" fill="url(#${id})" stroke="${d}" stroke-width="3" stroke-linejoin="round"/>
+   <path d="${stitch}" fill="none" stroke="${l}" stroke-width="1.6" stroke-dasharray="4 3" opacity=".8"/>
+   <circle cx="${cx}" cy="${cy}" r="4" fill="${d}" opacity=".7"/><circle cx="${cx-1}" cy="${cy-1}" r="1.6" fill="${l}"/>
+   ${tas.map(([x,y])=>`<path d="M${x} ${y} l${x<cx?-5:5} ${y<cy?-5:5}" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/>`).join('')}</svg>`; }
+
+/* the cushion castle (340×230): left tower .kbm1 (red), right tower .kbm2 (green), back wall .kbm3 (blue), the blanket roof .kbdach with the
+   door, the flag .kbfahne; .gd shows dashed outlines where the next parts go; .kaputt = everything has tumbled down */
+function kbuBurgSVG(){ const id='kbb'+(++LANC);
+  const turm=(x,k,cls)=>`<g class="${cls}"><g class="kbt">${kbuKissenSVG(k,1).replace('<svg viewBox="0 0 100 140" style="overflow:visible">',`<svg x="${x}" y="70" width="100" height="140" viewBox="0 0 100 140" style="overflow:visible">`)}
+     <path d="M${x+14} 74 v-12 h14 v8 h16 v-8 h14 v8 h16 v-8 h14 v12" fill="${KBUC[k][0]}" stroke="${KBUC[k][1]}" stroke-width="3" stroke-linejoin="round"/></g></g>`;
+  const back=`<g class="kbm3"><g class="kbt">${kbuKissenSVG('blau').replace('<svg viewBox="0 0 120 80" style="overflow:visible">','<svg x="80" y="96" width="180" height="120" viewBox="0 0 120 80" style="overflow:visible" preserveAspectRatio="none">')}</g></g>`;
+  let stars=''; for(let i=0;i<9;i++){ const x=110+i*16+(i%2)*6, y=50+(i%3)*22+(i%2?8:0); stars+=`<path d="M${x} ${y-5} l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z"/>`; }
+  return `<svg viewBox="0 0 340 230" style="overflow:visible"><defs>
+   <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7ae0"/><stop offset="1" stop-color="#3a46a8"/></linearGradient>
+   <radialGradient id="${id}t" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#2a2048"/><stop offset="1" stop-color="#120c26"/></radialGradient></defs>
+   <ellipse cx="170" cy="216" rx="160" ry="10" fill="rgba(0,0,0,.16)"/>
+   <g class="kbgd" fill="none" stroke="#fff6c8" stroke-width="3" stroke-dasharray="7 6" stroke-linejoin="round">
+    <path class="g3" d="M86 108 Q170 96 254 108 Q262 152 254 196 Q170 206 86 196 Q78 152 86 108Z"/>
+    <path class="g1" d="M18 80 Q50 72 82 80 Q90 140 82 200 Q50 208 18 200 Q10 140 18 80Z"/>
+    <path class="g2" d="M258 80 Q290 72 322 80 Q330 140 322 200 Q290 208 258 200 Q250 140 258 80Z"/>
+    <path class="g4" d="M44 66 Q170 26 296 66 L300 120 Q170 92 40 120Z"/></g>
+   ${back}${turm(0,'rot','kbm1')}${turm(240,'gruen','kbm2')}
+   <g class="kbdach"><path d="M40 70 Q170 20 300 70 L306 118 Q290 128 276 118 Q262 130 246 120 Q232 132 216 122 Q200 134 184 124 Q170 136 156 124 Q140 134 124 122 Q108 132 94 120 Q78 130 64 118 Q50 128 34 118Z" fill="url(#${id}d)" stroke="#232a78" stroke-width="3.4" stroke-linejoin="round"/>
+    <g fill="#fff6c8" opacity=".9">${stars}</g>
+    <path d="M52 76 Q170 34 288 76" fill="none" stroke="#9aa6ff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g class="kbtuer"><path d="M128 210 V168 Q128 128 170 126 Q212 128 212 168 V210Z" fill="url(#${id}t)" stroke="#232a78" stroke-width="3"/>
+     <path d="M126 168 Q122 140 140 126 Q150 150 148 210 H128Z M214 168 Q218 140 200 126 Q190 150 192 210 H212Z" fill="url(#${id}d)" stroke="#232a78" stroke-width="2.6" stroke-linejoin="round"/></g></g>
+   <g class="kbfahne"><path d="M170 34 V-30" stroke="#7a4a22" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="-32" r="4.4" fill="#ffd24a" stroke="#a8742a" stroke-width="2"/>
+    <path class="kbfl" d="M172 -26 Q196 -32 222 -24 Q214 -12 222 0 Q196 -8 172 -2Z" fill="#ff6a8a" stroke="#a82a4a" stroke-width="2.6" stroke-linejoin="round"/>
+    <circle cx="186" cy="-14" r="3.4" fill="#ffcc4a" stroke="#fff" stroke-width="1"/><circle cx="197" cy="-14" r="3.4" fill="#5a8ae8" stroke="#fff" stroke-width="1"/><circle cx="208" cy="-13" r="3.4" fill="#a87ad8" stroke="#fff" stroke-width="1"/></g></svg>`; }
+/* where the parts sit on the castle (fractions of the 340×230 castle) */
+const KBUAT={kk1:[.147,.6],kk2:[.853,.6],kk3:[.5,.68]};
+/* the flag outline for the trace (castle coordinates) */
+const KBUFAHNE=[[170,34],[170,-26],[196,-32],[222,-24],[214,-12],[222,0],[196,-8],[172,-2]];
+
+/* the blanket, folded, in Mama's arms or on the floor */
+function kbuDeckeSVG(){ return `<svg viewBox="0 0 120 70" style="overflow:visible"><ellipse cx="60" cy="66" rx="54" ry="4" fill="rgba(0,0,0,.15)"/>
+  <path d="M8 34 Q8 20 22 20 H98 Q112 20 112 34 V52 Q112 64 98 64 H22 Q8 64 8 52Z" fill="#4a58c0" stroke="#232a78" stroke-width="3"/>
+  <path d="M10 28 Q10 12 26 12 H94 Q110 12 110 28 V36 Q110 44 98 44 H22 Q10 44 10 36Z" fill="#6a7ae0" stroke="#232a78" stroke-width="3"/>
+  <g fill="#fff6c8">${[[30,28],[52,24],[74,30],[94,26],[40,54],[70,56],[92,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g></svg>`; }
+/* the torch */
+function kbuLampeSVG(){ return `<svg viewBox="0 0 80 40" style="overflow:visible"><defs><linearGradient id="kbsg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff0aa" stop-opacity=".7"/><stop offset="1" stop-color="#fff0aa" stop-opacity="0"/></linearGradient></defs><g class="kbstrahl"><path d="M68 20 L300 -50 L300 90Z" fill="url(#kbsg)"/></g>
+  <rect x="6" y="13" width="42" height="14" rx="5" fill="#e84a4a" stroke="#8a1a1a" stroke-width="2.4"/><path d="M48 10 L66 4 V36 L48 30Z" fill="#f0f0f0" stroke="#6a6a6a" stroke-width="2.4" stroke-linejoin="round"/>
+  <ellipse class="kbglas" cx="66" cy="20" rx="4" ry="16" fill="#d8e8f0" stroke="#6a6a6a" stroke-width="2"/><rect x="20" y="9" width="10" height="5" rx="2" fill="#ffd24a" stroke="#8a6a1a" stroke-width="1.6"/></svg>`; }
+/* shadow animals on the blanket wall: 0 hare (Elli), 1 bird (Paul), 2 crocodile (Ehfje), 3 the big monster (Boris) */
+function kbuSchattenSVG(k){ const S='#1a1430';
+  const f=[`<path d="M30 90 Q20 60 40 50 Q36 20 44 6 Q52 20 50 46 Q58 20 68 10 Q72 28 58 52 Q80 58 78 80 Q76 96 56 98 Q40 100 30 90Z"/><circle cx="60" cy="66" r="3" fill="#fff6c8"/>`,
+    `<path d="M50 60 Q20 30 4 40 Q22 46 30 58 Q10 56 2 66 Q30 70 46 72 Q56 88 70 74 Q90 72 98 60 Q84 62 76 58 Q96 34 92 20 Q70 40 60 56Z"/><circle cx="74" cy="64" r="2.4" fill="#fff6c8"/>`,
+    `<path d="M6 56 Q30 40 70 46 L98 34 L94 46 L70 54 L96 62 L92 70 L66 64 Q34 72 6 64Z"/><circle cx="60" cy="48" r="3" fill="#fff6c8"/><path d="M72 52 l4 4 4-4 4 4 4-4" stroke="#fff6c8" stroke-width="1.6" fill="none"/>`,
+    `<path d="M10 96 Q4 40 40 30 Q30 10 40 2 Q52 14 56 30 Q70 26 84 32 Q96 12 104 18 Q102 34 96 40 Q118 56 112 96Z"/><circle cx="58" cy="56" r="5" fill="#fff6c8"/><circle cx="84" cy="56" r="5" fill="#fff6c8"/><path d="M54 74 Q70 86 88 74" stroke="#fff6c8" stroke-width="2.6" fill="none"/>`][k];
+  return `<svg viewBox="0 0 120 100" style="overflow:visible"><g fill="${S}" opacity=".88">${f}</g></svg>`; }
+/* Boris's own cushion, with bones */
+function kbuHundekissenSVG(){ const b=(x,y)=>`<path d="M${x-8} ${y} h16 M${x-8} ${y} m0 0 a2.4 2.4 0 1 1 0-.1 M${x+8} ${y} a2.4 2.4 0 1 0 0-.1" stroke="#fff6e8" stroke-width="2.6" fill="#fff6e8" stroke-linecap="round"/>`;
+  return kbuKissenSVG('rot').replace(/#ef5a5a/g,'#c87a3a').replace(/#9a2a2a/g,'#6a3a14').replace(/#ffb0a8/g,'#f4c890').replace('</svg>',`${b(38,32)}${b(80,46)}</svg>`); }
+
+/* the inside of the castle: the blanket overhead, the cushion walls round about, the door bright at the back (1600×1000) */
+function kbuInnenSVG(){ const id='kbi'+(++LANC);
+  let st=''; for(let i=0;i<26;i++){ const x=(i*233)%1600, y=60+((i*97)%380); st+=`<path transform="translate(${x} ${y}) scale(2.2)" d="M0 -5 l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z"/>`; }
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs>
+   <radialGradient id="${id}a" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#7a86e8"/><stop offset=".6" stop-color="#4a54b8"/><stop offset="1" stop-color="#2a3078"/></radialGradient>
+   <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c89a6a"/><stop offset="1" stop-color="#8a5a32"/></linearGradient></defs>
+   <rect width="1600" height="1000" fill="url(#${id}a)"/>
+   <path d="M0 0 H1600 V140 Q1200 220 800 200 Q400 220 0 140Z" fill="#3a44a8" opacity=".6"/>
+   <g fill="#fff6c8" opacity=".75">${st}</g>
+   <path d="M0 560 Q400 520 800 530 Q1200 520 1600 560 V1000 H0Z" fill="url(#${id}b)"/>
+   <g stroke="#6a4222" stroke-width="3" opacity=".35">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*230-100} 1000 L${600+i*60} 560"/>`).join('')}</g>
+   <path d="M-40 260 Q120 230 260 280 Q300 520 260 700 Q120 740 -40 700Z" fill="#ef5a5a" stroke="#9a2a2a" stroke-width="8"/>
+   <path d="M1640 260 Q1480 230 1340 280 Q1300 520 1340 700 Q1480 740 1640 700Z" fill="#5ac06a" stroke="#2a7a3a" stroke-width="8"/>
+   <path d="M360 340 Q800 290 1240 340 Q1260 470 1240 580 Q800 620 360 580 Q340 470 360 340Z" fill="#5a8ae8" stroke="#2a4a9a" stroke-width="8"/>
+   <path d="M390 360 Q800 316 1210 360 Q1228 470 1210 560 Q800 598 390 560 Q372 470 390 360Z" fill="none" stroke="#bcd4ff" stroke-width="4" stroke-dasharray="16 12" opacity=".7"/>
+   <path class="kbwand" d="M420 120 Q800 80 1180 120 L1200 330 Q800 300 400 330Z" fill="#5a66cc" opacity=".55"/></svg>`; }
+
+Object.assign(SVGP,{KBUBURG:[kbuBurgSVG,340/230],KBUK1:[()=>kbuKissenSVG('rot',1),100/140],KBUK2:[()=>kbuKissenSVG('gruen',1),100/140],KBUK3:[()=>kbuKissenSVG('blau'),120/80],
+  KBUDECKE:[kbuDeckeSVG,120/70],KBULAMPE:[kbuLampeSVG,2],KBUSCH0:[()=>kbuSchattenSVG(0),1.2],KBUSCH1:[()=>kbuSchattenSVG(1),1.2],KBUSCH2:[()=>kbuSchattenSVG(2),1.2],
+  KBUSCH3:[()=>kbuSchattenSVG(3),1.2],KBUHUND:[kbuHundekissenSVG,120/80]});
+
+/* ---------- the sets: the living room on a rainy afternoon; inside the castle ---------- */
+Object.assign(SETS2,{
+  kbuwohn:{clean:1, sky:'#e8f4e4', lroom:'regen'},
+  kbuinnen:{clean:1, sky:'#2a3078', kbin:1, dcol:'14,12,46'}
+});
+Object.assign(TSYL,{KISSEN:TSYL.KISSEN||'KIS-SEN',MAUER:TSYL.MAUER||'MAU-ER',DECKE:TSYL.DECKE||'DE-CKE',FAHNE:TSYL.FAHNE||'FAH-NE',LAMPE:TSYL.LAMPE||'LAM-PE',
+  SCHATTEN:TSYL.SCHATTEN||'SCHAT-TEN',BURG:TSYL.BURG||'BURG'});
+
+/* ---------- sounds: a soft cushion flump, a plopp, the click of the torch, the castle tumbling down ---------- */
+const kbuLate=()=>!tale||!tale.t||tale.t.id!=='kissenburg'||!taleOn();
+function kbuTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||kbuLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function kbuNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||kbuLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function kbuFlump(x){ kbuNoise(x,.12,900,200,260,'lowpass'); kbuTone(x,180,90,220,.06,'sine'); }
+function kbuPlopp(x){ kbuTone(x,520,980,120,.07,'triangle'); kbuTone(x,1200,1600,90,.03,'sine',.06); }
+function kbuKlick(x){ kbuNoise(x,.09,3000,1800,60,'bandpass'); kbuTone(x,1800,1200,50,.05,'square'); }
+function kbuRumms(x){ for(let i=0;i<4;i++){ kbuNoise(x,.12,700-i*100,150,320,'lowpass',i*.13); kbuTone(x,160-i*20,70,260,.06,'sine',i*.13); } }
+function kbuKling(x){ [784,988,1175,1568].forEach((f,i)=>kbuTone(x,f,f,500,.035,'sine',i*.08)); }
+function kbuSchnarch(x){ kbuNoise(x,.06,300,600,700,'bandpass'); kbuNoise(x,.04,800,400,500,'bandpass',.8); }
+/* ---------- helpers ---------- */
+/* the castle as far as it is built: TST.km parts (['m1','m2','m3']), TST.dach, TST.fahne, TST.gd dashed guides, TST.kp fallen parts */
+function kbuBurg(){ const B=TB&&TB.els.burg; if(!B) return; const km=TST.km||[];
+  ['m1','m2','m3'].forEach(k=>B.classList.toggle(k,km.includes(k))); B.classList.toggle('dach',!!TST.dach); B.classList.toggle('fahne',!!TST.fahne);
+  B.classList.toggle('gd',TST.gd===1); B.classList.toggle('gd2',TST.gd===2); B.classList.toggle('gd4',TST.gd===4);
+  [1,2,3].forEach(k=>B.classList.toggle('kp'+k,(TST.kp||[]).includes(k))); }
+/* a point of the castle (castle coordinates 340×230) in world % */
+const kbuAt=(x,y)=>eikAt(TB.els.burg,x/340,y/230);
+/* a child cheers: hop, arms up and down again */
+function kbuJubel(id,h){ mtmHops(id,h||10); pepArmSet(id,'up'); bLater(()=>pepArmSet(id,'dn'),900); }
+/* kids' moods (they have smile/happy/oh/worry/proud) */
+function kbuMood(id,m){ const E=TB&&TB.els[id]; if(E){ E.dataset.mood=m; sqs(E); } TST[id+'M']=m; }
+/* Boris stuck in the castle door: flipped, head hidden in the door, only his back end and tail outside */
+function kbuStecken(on){ const B=TB&&TB.els.boris; if(!B) return; B.classList.toggle('kbusteck',!!on); }
+/* the shadow animals on the blanket wall */
+function kbuSchatten(k,on){ const S=TB&&TB.els['sh'+k]; if(!S) return; S.classList.toggle('da',!!on); }
+
+/* ---------- the new gesture: kbubau (like drag, but every cushion has its own place on the castle). a:{ids, to:'burg'} ---------- */
+G2.kbubau=Object.assign(Object.create(G2.drag),{ slot(id){ return wpx(...eikAt(TB.els[TB.a.to],...KBUAT[id])); } });
+
+/* ---------- the tale ---------- */
+const KBUB=[60,72,40];
+const KBU2={id:'kissenburg', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Kissenburg', vtitle:'Ehfje und die Kissenburg', icon:'🏰', kap:'zuhause',
+ cover:'linear-gradient(180deg,#7a8ab8 0%,#9ac0e8 38%,#6a7ae0 62%,#ffcc4a 100%)',
+ cast(sc){ const A=TB.act, S=SETS2[sc.set]; if(sc.st) Object.assign(TST,sc.st);
+  if(S.lroom){ const R=el('div','eikroom lwlroom',LWLROOM[S.lroom]()); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  if(S.kbin){ const R=el('div','eikroom kburoom',kbuInnenSVG()); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  if(sc.burg){ const [x,y,z]=sc.burg, B=prop('KBUBURG',x,y,z,'tp2 kbup kbuburg'); A.appendChild(B); TB.els.burg=B; kbuBurg(); }
+  (sc.sch||[]).forEach(([k,x,y,z])=>{ const S2=prop('KBUSCH'+k,x,y,z,'tp2 kbusch'); A.appendChild(S2); TB.els['sh'+k]=S2; });
+  FAM2.cast.call(this,sc);
+  (sc.kids||[]).forEach(([id,x,y,z])=>mtmKind(id,id==='elli'?elliSVG:paulSVG,x,y,z));
+  (sc.hinter||[]).forEach(id=>{ const E=TB.els[id], B=TB.els[sc.hinter_vor]; if(E&&B) A.insertBefore(E,B); });
+  if(sc.hits) sc.hits.forEach(([id,fx,fy])=>{ const [x,y]=kbuAt(fx,fy), H=el('div','tp2 kbuhit'); H.style.cssText=`left:${x}%;top:${y}%;width:9vh;height:9vh`; A.appendChild(H); TB.els[id]=H; });
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='elli'||id==='paul'){ sqs(b); mtmHops(id,8); bubble(rnd(['hihi!','juhu!','hallo!']),x,y-u*12,3.2,id==='elli'?'#fff4c8':'#dce8ff'); chimeAt(id==='elli'?[784,988]:[587,784],x); return true; }
+  if(id==='burg'){ sqs(b); kbuFlump(x); glitterBurst(x,y,8,10); return true; }
+  if(/^kk\d$/.test(id)||id==='decke'||id==='hk'){ sqs(b); kbuFlump(x); return true; }
+  if(id==='lampe'){ sqs(b); kbuKlick(x); return true; }
+  if(/^sh\d$/.test(id)||/^r\d$/.test(id)){ chime([784]); return true; }
+  if(id==='sofa'){ sqs(b); kbuFlump(x); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – a grey, rainy afternoon. Elli and Paul come to play. Elli wants a castle, Paul a cave – Ehfje: a cushion castle is both!
+    Tap the three cushions on the sofa (tapall), they tumble onto the floor. Running gag 1: Boris lies down on the green one and snores */
+ {set:'kbuwohn', dark:0, u:[7,86,11], ef:[44,66,26,'st'], kids:[['elli',63,68,24],['paul',75,68,24]], mama:[90,58,24], boris:[93,91,14,'lie'],
+  p:[['sofa','MALSOFA',22,74,44],['kk1','KBUK1',12,62,14],['kk2','KBUK2',32,62,14],['kk3','KBUK3',22,67,12]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',bom:'smile',elliM:'happy',paulM:'smile',km:[],dach:0,fahne:0,gd:0,kp:[]},
+  enter(){ ['elli','paul'].forEach(k=>TB.els[k].style.opacity=0);
+    onPh('regnete es',()=>{ chime([523,494,440]); mood('hexe','oh'); });
+    onPh('Ding-dong',()=>{ chime([988,784]); bubble('ding-dong!',...relEl(TB.els.mama,[.4,0]),3.6,'#fff6c8'); mood('hexe','happy'); });
+    onPh('Elli und Paul',()=>{ ['elli','paul'].forEach((k,i)=>bLater(()=>{ const K=TB.els[k]; K.style.transition='opacity .5s'; K.style.opacity=1; kbuJubel(k,10); },i*300)); famWag(1); bLater(()=>famWag(0),1500); });
+    talk('elli','Wir bauen eine Burg','rief Elli'); onPh('Wir bauen eine Burg',()=>{ kbuJubel('elli'); kbuMood('elli','proud'); });
+    talk('paul','Nein, eine Höhle','rief Paul'); onPh('Nein, eine Höhle',()=>{ kbuJubel('paul'); kbuMood('paul','proud'); kbuMood('elli','oh'); });
+    onPh('Ehfje überlegte',()=>{ mood('hexe','oh'); efArm('dn'); kbuMood('elli','smile'); kbuMood('paul','smile'); });
+    talk('hexe','Wir bauen eine Kissenburg','Tipp auf'); onPh('Kissenburg',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,.1]),12,12); chime([784,988,1175]); });
+    onPh('Burg und Höhle',()=>{ kbuMood('elli','happy'); kbuMood('paul','happy'); uniHop(); });
+    onPh('Tipp auf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); ['elli','paul'].forEach(k=>TB.els[k].style.opacity=1); kbuMood('elli','happy'); kbuMood('paul','happy'); },
+  a:{t:'tapall',ids:['kk1','kk2','kk3'],w:'KISSEN'},
+  h:'Tipp auf die drei Kissen auf dem Sofa!',
+  s:'Es war ein grauer Nachmittag, und draußen regnete es. Ding-dong! Elli und Paul kamen zum Spielen. Wir bauen eine Burg! rief Elli. Nein, eine Höhle! rief Paul. Ehfje überlegte. Wir bauen eine Kissenburg! Die ist Burg und Höhle zugleich. Tipp auf die drei Kissen!',
+  item(id,b){ const to={kk1:[40,88],kk2:[52,90],kk3:[46,84]}[id]; kiPath(b,[[(parseFloat(b.style.left)+to[0])/2,50],to],800,()=>{ kbuFlump(ctr(b)[0]); sqs(b); bubble('plumps!',...relEl(b,[.5,0]),3,'#fff6c8'); });
+    mood('hexe',TB.left.length%2?'happy':'laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); kbuJubel('elli'); kbuJubel('paul'); },
+  d:[()=>{ onPh('Plumps, plumps',()=>{ efArm('dn'); },'d1'); onPh('Elli und Paul lachten',()=>{ kbuMood('elli','happy'); kbuMood('paul','happy'); famGiggle(ctr(TB.els.elli)[0],4); },'d1'); },
+     'Plumps, plumps, plumps! Die Kissen purzelten vom Sofa. Elli und Paul lachten.',
+     ()=>{ onPh('Doch da kam Boris',()=>{ const B=TB.els.boris; B.classList.add('famrun'); famWag(1); kiPath(B,[[70,90],[53,86]],1500,()=>{ B.classList.remove('famrun'); }); },'d2');
+       onPh('dreimal im Kreis',()=>{ const b=TB.els.boris.querySelector(':scope>.bb'); try{ b.animate([{transform:'none'},{transform:'scaleX(-1)'},{transform:'none'},{transform:'scaleX(-1)'},{transform:'none'}],{duration:1400}); }catch(e){} },'d2');
+       onPh('auf das grüne Kissen',()=>{ const B=TB.els.boris; kiPath(B,[[52,86]],500); mood('boris','sleepy'); famWag(0); kbuFlump(ctr(B)[0]); TB.act.appendChild(B); },'d2');
+       talk('paul','Boris, das ist doch','rief Paul','d2'); onPh('Boris, das ist doch',()=>{ kbuMood('paul','oh'); pepArmSet('paul','up'); },'d2');
+       onPh('schnarchte schon',()=>{ pepArmSet('paul','dn'); const [x,y]=relEl(TB.els.boris,[.5,0]); bubble('chrrr…',x,y,3.4,'#e8e8ff'); kbuSchnarch(x); mood('hexe','laugh'); kbuMood('elli','happy'); famGiggle(x,4); },'d2'); },
+     'Doch da kam Boris. Er drehte sich dreimal im Kreis und legte sich auf das grüne Kissen. Boris, das ist doch unser Kissen! rief Paul. Aber Boris schnarchte schon.', 900]},
+
+ /* 2 – the walls: Ehfje tickles Boris off the cushion; then drag the three cushions to their places (kbubau): left tower, right tower, back wall */
+ {set:'kbuwohn', dark:0, u:[6,86,11], ef:[16,66,26,'st'], kids:[['elli',89,70,24],['paul',33,72,24]], boris:[95,91,16,'lie'], burg:KBUB,
+  p:[['kk1','KBUK1',30,86,13],['kk2','KBUK2',44,88,13],['kk3','KBUK3',37,80,11]],
+  st:{efm:'happy',efa:'dn',bom:'sleepy',elliM:'happy',paulM:'smile',km:[],gd:1},
+  enter(){ const B=TB.els.boris; kiPath(B,[[46,86]],10); B.dataset.mood='sleepy';
+    onPh('kitzelte Boris',()=>{ efArm('fwd'); const [x,y]=relEl(B,[.7,.2]); glitterBurst(x,y,8,8); bubble('kitzel!',x,y-vu()*4,3,'#fff6c8'); chime([1175,1319]); });
+    onPh('rollte er',()=>{ mood('boris','happy'); famWag(1); kiPath(B,[[95,92]],1300); famWoof(ctr(B)[0]); mood('hexe','laugh'); efArm('dn'); });
+    talk('elli','Jetzt bauen wir','sagte Elli'); onPh('die Mauern',()=>{ kbuJubel('elli'); famWag(0); });
+    onPh('Zieh die Kissen',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); const B=TB.els.boris; B.getAnimations().forEach(q=>q.cancel()); kiPath(B,[[95,92]],10); },
+  a:{t:'kbubau',ids:['kk1','kk2','kk3'],to:'burg',w:'MAUER'},
+  h:'Zieh die drei Kissen an ihren Platz in der Burg!',
+  s:'Ehfje kitzelte Boris am Ohr. Da rollte er vom Kissen herunter. Jetzt bauen wir die Mauern, sagte Elli. Zieh die Kissen an ihren Platz!',
+  item(id,b){ const k=id.replace('kk','m'); b.style.transition='opacity .3s'; b.style.opacity=0; TST.km=[...(TST.km||[]),k]; kbuBurg(); const [x,y]=ctr(TB.els.burg); kbuFlump(x);
+    kbuJubel(TB.left.length%2?'elli':'paul',8); mood('hexe',TB.left.length%2?'laugh':'happy'); },
+  done(){ TST.gd=0; kbuBurg(); mood('hexe','laugh'); efArm('up'); kbuMood('elli','proud'); kbuMood('paul','proud'); },
+  d:[()=>{ onPh('Ein Turm links',()=>{ const B=TB.els.burg; glitterBurst(...relEl(B,[.15,.4]),10,10); efArm('dn'); },'d1');
+       onPh('einer rechts',()=>glitterBurst(...relEl(TB.els.burg,[.85,.4]),10,10),'d1');
+       onPh('hinten eine Mauer',()=>glitterBurst(...relEl(TB.els.burg,[.5,.6]),10,10),'d1');
+       onPh('wackelte ein bisschen',()=>{ const b=TB.els.burg; try{ b.animate([{rotate:'0deg'},{rotate:'-2deg'},{rotate:'2deg'},{rotate:'-1deg'},{rotate:'0deg'}],{duration:900}); }catch(e){} kbuMood('paul','oh'); },'d1');
+       onPh('Hurra',()=>{ kbuJubel('elli'); kbuJubel('paul'); mood('hexe','laugh'); efArm('up'); chime([784,988,1175,1568]); kbuMood('paul','happy'); },'d1'); },
+     'Ein Turm links, einer rechts, und hinten eine Mauer. Die Burg wackelte ein bisschen, aber sie stand! Hurra! riefen alle drei.', 900]},
+
+ /* 3 – the roof: Paul says a castle without a roof is no cave. Mama brings the big star blanket: drag it onto the castle */
+ {set:'kbuwohn', dark:0, u:[6,86,11], ef:[16,66,26,'st'], kids:[['elli',89,70,24],['paul',33,72,24]], mama:[106,58,24], boris:[95,91,16,'lie'], burg:KBUB,
+  p:[['decke','KBUDECKE',80,60,9]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'up',bom:'smile',elliM:'smile',paulM:'worry',km:['m1','m2','m3'],gd:0},
+  enter(){ const D=TB.els.decke; D.style.opacity=0;
+    talk('paul','Aber eine Burg','sagte Paul'); onPh('ohne Dach',()=>{ kbuMood('paul','worry'); });
+    onPh('Da kam Mama',()=>{ kiPath(TB.els.mama,[[80,58]],1600); D.style.transition='opacity .6s'; D.style.opacity=1; kiPath(D,[[66,60]],1600); });
+    onPh('Sternendecke',()=>{ const D2=TB.els.decke; glitterBurst(...ctr(D2),12,12); chime([988,1319]); kbuMood('paul','oh'); kbuMood('elli','happy'); });
+    talk('mama','Probiert mal','Zieh die'); onPh('Probiert mal',()=>{ mood('mama','happy'); });
+    onPh('Zieh die Decke',()=>{ efArm('fwd'); mood('hexe','happy'); const D2=TB.els.decke; D2.getAnimations().forEach(q=>q.cancel()); kiPath(D2,[[60,86]],900); famArm('mama','dn'); }); },
+  ready(){ efReady(); efArm('fwd'); const D=TB.els.decke, M=TB.els.mama; [D,M].forEach(e=>e.getAnimations().forEach(q=>q.cancel())); D.style.opacity=1; D.style.left='60%'; D.style.top='86%'; M.style.left='80%'; famArm('mama','dn'); TST.gd=4; kbuBurg(); },
+  a:{t:'drag',ids:['decke'],to:'burg',w:'DECKE'},
+  h:'Zieh die Decke auf die Burg!',
+  s:'Aber eine Burg ohne Dach ist doch keine Höhle, sagte Paul. Da kam Mama mit der großen Sternendecke. Probiert mal die hier! Zieh die Decke auf die Burg!',
+  item(id,b){ b.style.transition='opacity .4s'; b.style.opacity=0; },
+  done(){ TST.dach=1; TST.gd=0; kbuBurg(); const B=TB.els.burg; glitterBurst(...relEl(B,[.5,.3]),24,20); kbuFlump(ctr(B)[0]); kbuKling(ctr(B)[0]); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('wie ein Dach',()=>{ efArm('dn'); },'d1');
+       talk('paul','Jetzt ist es eine Höhle','rief Paul','d1'); onPh('Jetzt ist es eine Höhle',()=>{ kbuJubel('paul'); kbuMood('paul','happy'); },'d1');
+       talk('elli','Und eine Burg','rief Elli','d1'); onPh('Und eine Burg',()=>{ kbuJubel('elli'); kbuMood('elli','proud'); },'d1');
+       talk('hexe','Und unsere Kissenburg','lachte Ehfje','d1'); onPh('Und unsere Kissenburg',()=>{ mood('hexe','laugh'); efArm('up'); hearts(...relEl(TB.els.burg,[.5,.2]),3); uniHop(); mood('mama','happy'); },'d1'); },
+     'Die Decke legte sich über die Türme wie ein Dach. Jetzt ist es eine Höhle! rief Paul. Und eine Burg! rief Elli. Und unsere Kissenburg! lachte Ehfje.', 900]},
+
+ /* 4 – the flag: trace the glitter trail, a flag with three dots appears – yellow Elli, blue Paul, purple Ehfje.
+    Running gag 2: Boris wants in, too – and gets stuck in the door, only his bottom and his wagging tail outside */
+ {set:'kbuwohn', dark:0, u:[6,86,11], ef:[16,66,26,'st'], kids:[['elli',89,70,24],['paul',33,72,24]], boris:[95,91,16,'lie'], burg:KBUB,
+  st:{efm:'happy',efa:'dn',bom:'smile',elliM:'smile',paulM:'smile',km:['m1','m2','m3'],dach:1,fahne:0},
+  enter(){ TB.sc.a.path=KBUFAHNE.map(([x,y])=>kbuAt(x,y));
+    onPh('braucht eine Fahne',()=>{ kbuMood('elli','proud'); pepArmSet('elli','up'); bLater(()=>pepArmSet('elli','dn'),900); });
+    onPh('zauberte mit ihrem Finger',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(10); chime([988,1175,1568]); });
+    onPh('Fahr die Glitzerspur',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'trace',path:[[60,40],[62,30]],pearl:1,w:'FAHNE'},
+  h:'Fahr mit dem Finger die Glitzerspur nach!',
+  s:'Jede Burg braucht eine Fahne, sagte Elli. Ehfje zauberte mit ihrem Finger. Fahr die Glitzerspur nach, dann malt Ehfje eine Fahne!',
+  done(){ TST.fahne=1; kbuBurg(); const [x,y]=wpx(...kbuAt(196,-14)); glitterBurst(x,y,24,18); kbuKling(x); (TB.dots||[]).forEach(d=>{ if(d){ d.style.transition='opacity .8s'; d.style.opacity=0; } });
+    const R=TB.act.querySelector('svg.rbw'); if(R){ R.style.transition='opacity 1s'; R.style.opacity=0; } mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('drei Punkte',()=>{ efArm('dn'); const [x,y]=wpx(...kbuAt(196,-14)); glitterBurst(x,y,10,10); },'d1');
+       onPh('Gelb für Elli',()=>kbuJubel('elli'),'d1'); onPh('blau für Paul',()=>kbuJubel('paul'),'d1'); onPh('lila für Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); },'d1');
+       talk('elli','Das sind wir','rief Elli','d1'); onPh('Das sind wir',()=>{ kbuMood('elli','proud'); kbuMood('paul','happy'); hearts(...relEl(TB.els.burg,[.55,0]),3); efArm('dn'); },'d1'); },
+     'Auf der Fahne leuchteten drei Punkte: gelb für Elli, blau für Paul und lila für Ehfje. Das sind wir! rief Elli.',
+     ()=>{ onPh('wollte Boris auch',()=>{ const B=TB.els.boris; mood('boris','happy'); famWag(1); B.classList.add('famrun'); kiPath(B,[[70,88]],1200,()=>B.classList.remove('famrun')); },'d2');
+       onPh('steckte den Kopf',()=>{ const B=TB.els.boris; kbuStecken(true); kiPath(B,[[63,84]],600); kbuFlump(ctr(B)[0]); },'d2');
+       onPh('blieb er stecken',()=>{ const b=TB.els.burg; try{ b.animate([{rotate:'0deg'},{rotate:'-1.5deg'},{rotate:'1.5deg'},{rotate:'0deg'}],{duration:600}); }catch(e){} kbuMood('paul','oh'); kbuMood('elli','oh'); mood('hexe','oh'); },'d2');
+       onPh('Popo',()=>{ famWag(1); const [x,y]=relEl(TB.els.boris,[.75,.1]); bubble('wedel!',x,y,3.2,'#fff0d8'); },'d2');
+       onPh('Alle kicherten',()=>{ mood('hexe','laugh'); kbuMood('elli','happy'); kbuMood('paul','happy'); famGiggle(ctr(TB.els.hexe)[0],5); },'d2');
+       onPh('ganz sanft',()=>{ kiPath(TB.els.paul,[[50,74]],900); kiPath(TB.els.elli,[[76,72]],900); pepArmSet('paul','up'); pepArmSet('elli','up'); },'d2');
+       onPh('plopp',()=>{ const B=TB.els.boris; kbuStecken(false); kbuPlopp(ctr(B)[0]); kiPath(B,[[78,90]],600); sqs(B); famWoof(ctr(B)[0]); pepArmSet('paul','dn'); pepArmSet('elli','dn'); bubble('plopp!',...relEl(B,[.5,0]),3.6,'#fff6c8'); },'d2'); },
+     'Da wollte Boris auch in die Burg. Er steckte den Kopf durch die Tür, und dann den Bauch, und dann blieb er stecken! Nur sein Popo und sein Schwanz wackelten draußen. Alle kicherten. Elli und Paul zogen ganz sanft, und plopp! war Boris wieder frei.', 900]},
+
+ /* 5 – inside the castle it is dark; Paul doesn't like the dark and says so. Ehfje: that's all right, I've got an idea – hold the torch */
+ {set:'kbuinnen', dark:.78, u:[90,84,10], ef:[26,70,30,'st'], kids:[['elli',74,72,25],['paul',52,74,25]],
+  p:[['lampe','KBULAMPE',31,70,8,'tp2 kbup kbulampe']],
+  lights:[{id:'hexe',r0:12,rT:12,k0:.55,kT:.55,oy:.5},{id:'paul',r0:9,rT:9,k0:.45,kT:.45,oy:.5},{id:'elli',r0:9,rT:9,k0:.45,kT:.45,oy:.5}],
+  st:{efm:'oh',efa:'dn',elliM:'smile',paulM:'worry'},
+  enter(){ onPh('ganz nah an Ehfje',()=>{ kiPath(TB.els.paul,[[45,74]],1200); kbuMood('paul','worry'); });
+    talk('paul','Ich mag es nicht','flüsterte er'); onPh('so dunkel ist',()=>{ kbuMood('paul','worry'); });
+    talk('hexe','Das ist nicht schlimm','Halte den'); onPh('Das ist nicht schlimm',()=>{ mood('hexe','happy'); efArm('dn'); hearts(...relEl(TB.els.paul,[.5,.1]),1); });
+    onPh('Ich habe eine Idee',()=>{ mood('hexe','laugh'); efArm('up'); const L=TB.els.lampe; sqs(L); glitterBurst(...ctr(L),10,8); });
+    onPh('Halte den Finger',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); const P=TB.els.paul; P.getAnimations().forEach(q=>q.cancel()); P.style.left='45%'; },
+  a:{t:'hold',id:'lampe',ms:2200,w:'LAMPE'},
+  h:'Halte den Finger auf die Taschenlampe!',
+  s:'In der Burg war es dunkel. Paul rückte ganz nah an Ehfje. Ich mag es nicht, wenn es so dunkel ist, flüsterte er. Das ist nicht schlimm, sagte Ehfje. Ich habe eine Idee. Halte den Finger auf die Taschenlampe!',
+  done(){ const L=TB.els.lampe; L.classList.add('an'); kbuKlick(ctr(L)[0]); FX.darkT=.3; TB.lL=light({el:L,r0:10,rT:34,k0:.95,kT:.95,warm:.7}); mood('hexe','laugh'); kbuMood('paul','oh'); },
+  d:[()=>{ onPh('Klick',()=>{ bubble('klick!',...relEl(TB.els.lampe,[.3,0]),3.2,'#fff6c8'); },'d1');
+       onPh('ganz gemütlich',()=>{ kbuKling(innerWidth*.5); kbuMood('paul','smile'); kbuMood('elli','happy'); efArm('dn'); },'d1');
+       onPh('atmete aus',()=>{ kbuMood('paul','happy'); },'d1');
+       talk('paul','Danke, Ehfje',null,'d1'); onPh('Danke, Ehfje',()=>{ hearts(...relEl(TB.els.paul,[.5,.05]),2); mood('hexe','happy'); },'d1');
+       onPh('drückte seine Hand',()=>{ kiPath(TB.els.elli,[[58,72]],900); pepArmSet('elli','up'); bLater(()=>pepArmSet('elli','dn'),900); },'d1');
+       talk('elli','Wir sind ja','zusammen hier','d1'); onPh('alle zusammen hier',()=>{ hearts(...relEl(TB.els.elli,[.5,.05]),2); kbuMood('paul','proud'); uniHop(); },'d1'); },
+     'Klick! Ein warmes Licht machte die Burg ganz gemütlich. Paul atmete aus. Danke, Ehfje. Elli drückte seine Hand. Wir sind ja alle zusammen hier.', 900]},
+
+ /* 6 – shadow animals on the blanket wall: tap Elli (hare), Paul (bird), Ehfje (crocodile, "schnapp!"). Running gag 3: a huge shadow monster
+    grows on the wall – it is only Boris, who jumps into the castle, and rumms! the whole castle falls down. They all laugh under the cushions */
+ {set:'kbuinnen', dark:.3, u:[92,84,10], ef:[22,72,28,'st'], kids:[['elli',70,74,24],['paul',46,75,24]], boris:[112,88,16],
+  p:[['lampe','KBULAMPE',27,70,8,'tp2 kbup kbulampe an']],
+  sch:[[0,34,44,22],[1,54,40,22],[2,74,46,22],[3,56,30,30]],
+  lights:[{id:'lampe',r0:30,rT:30,k0:.95,kT:.95,warm:.7}],
+  st:{efm:'happy',efa:'dn',elliM:'happy',paulM:'happy',bom:'happy'},
+  enter(){ onPh('an die Deckenwand',()=>{ const L=TB.els.lampe; sqs(L); glitterBurst(innerWidth*.56,innerHeight*.3,10,14); });
+    talk('hexe','Jetzt machen wir','Tipp auf'); onPh('Schattentiere',()=>{ mood('hexe','laugh'); efArm('up'); kbuJubel('elli'); kbuJubel('paul'); });
+    onPh('Tipp auf',()=>{ efArm('dn'); mood('hexe','happy'); }); },
+  ready(){ efReady(); },
+  a:{t:'tapall',ids:['elli','paul','hexe'],seq:1,w:'SCHATTEN'},
+  h:'Tipp auf Elli, dann auf Paul und dann auf Ehfje!',
+  s:'Ehfje leuchtete an die Deckenwand. Jetzt machen wir Schattentiere! Tipp auf Elli, Paul und Ehfje, dann zaubern sie mit den Händen Tiere!',
+  item(id,b){ const k={elli:0,paul:1,hexe:2}[id], S=TB.els['sh'+k]; kbuSchatten(k,1); const [x,y]=ctr(S), u=vu();
+    if(id==='hexe'){ efArm('up'); mood('hexe','laugh'); bubble('schnapp!',x,y-u*8,3.6,'#e8f0ff'); kbuTone(x,300,150,200,.06,'square'); }
+    else { pepArmSet(id,'up'); kbuMood(id,'proud'); bubble(id==='elli'?'ein Hase!':'ein Vogel!',x,y-u*8,3.4,'#e8f0ff'); chimeAt(id==='elli'?[784,988]:[1175,1568],x); }
+    bLater(()=>{ if(id==='hexe') efArm('dn'); else pepArmSet(id,'dn'); },1400); },
+  done(){ mood('hexe','laugh'); kbuMood('elli','happy'); kbuMood('paul','happy'); famGiggle(innerWidth*.5,4); },
+  d:[()=>{ onPh('Auf einmal wuchs',()=>{ [0,1,2].forEach(k=>kbuSchatten(k,0)); const S=TB.els.sh3; S.classList.add('gross'); kbuTone(innerWidth*.5,120,90,1600,.05,'sawtooth'); },'d1');
+       onPh('spitze Ohren',()=>{ kbuMood('paul','oh'); kbuMood('elli','oh'); mood('hexe','oh'); },'d1');
+       talk('elli','Ein Monster','quietschte Elli','d1'); onPh('Ein Monster',()=>{ kbuMood('elli','worry'); pepArmSet('elli','up'); pepArmSet('paul','up'); },'d1'); },
+     'Auf einmal wuchs ein riesiger Schatten an der Wand. Er hatte zwei spitze Ohren und eine dicke Nase. Ein Monster! quietschte Elli.',
+     ()=>{ onPh('nur Boris',()=>{ const B=TB.els.boris; kbuSchatten(3,0); B.classList.add('famrun'); famWag(1); kiPath(B,[[84,84]],900,()=>B.classList.remove('famrun')); famWoof(ctr(B)[0]); kbuMood('elli','happy'); kbuMood('paul','happy'); pepArmSet('elli','dn'); pepArmSet('paul','dn'); mood('hexe','laugh'); },'d2');
+       onPh('mitten in die Burg',()=>{ const B=TB.els.boris; kiPath(B,[[70,60],[58,80]],800); },'d2');
+       onPh('rumms',()=>{ kbuRumms(innerWidth*.5); const R=TB.els.room; R.classList.add('faellt'); try{ TB.act.animate([{transform:'none'},{transform:'translate(1vh,.6vh)'},{transform:'translate(-1vh,-.4vh)'},{transform:'none'}],{duration:500}); }catch(e){} FX.darkT=.05;
+         const C=el('div','tp2 kbuhaufen',kbuKissenSVG('rot')+kbuKissenSVG('gruen',1)+kbuKissenSVG('blau')+kbuDeckeSVG()); TB.act.appendChild(C); TB.els.haufen=C; ['lampe','sh0','sh1','sh2','sh3'].forEach(k=>{ if(TB.els[k]) TB.els[k].style.opacity=0; }); },'d2');
+       onPh('lachten und lachten',()=>{ famGiggle(innerWidth*.4,6); famGiggle(innerWidth*.6,6); mood('hexe','laugh'); kbuMood('elli','happy'); kbuMood('paul','happy'); famWag(1); },'d2'); },
+     'Doch es war nur Boris! Er sprang mitten in die Burg, wedelte mit dem Schwanz, und rumms! Die ganze Kissenburg fiel um. Alle lagen unter Kissen und Decke und lachten und lachten.', 900]},
+
+ /* 7 – back in the living room the castle lies in a heap. Together it goes quickly: tap the three cushions (tapall) and it stands again.
+    Mama brings cocoa and Boris gets his own cushion: "Du bist unser Burgwächter!" */
+ {set:'kbuwohn', dark:0, u:[6,86,11], ef:[16,66,26,'st'], kids:[['elli',89,70,24],['paul',33,72,24]], mama:[106,58,24], boris:[80,92,13,'lie'], burg:KBUB,
+  p:[['hk','KBUHUND',106,92,7]], hits:[['r1',50,160],['r2',290,160],['r3',170,150]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',bom:'happy',elliM:'smile',paulM:'worry',km:['m1','m2','m3'],dach:1,fahne:1,kp:[1,2,3]},
+  enter(){ talk('paul','Oh je','sagte Paul'); onPh('ist kaputt',()=>{ kbuMood('paul','worry'); });
+    talk('hexe','Macht nichts','Tipp auf'); onPh('Macht nichts',()=>{ mood('hexe','happy'); efArm('up'); kbuMood('paul','smile'); });
+    onPh('ganz schnell',()=>{ kbuJubel('elli'); kbuMood('elli','proud'); }); onPh('Tipp auf',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['r1','r2','r3'],w:'BURG'},
+  h:'Tipp auf die drei umgefallenen Teile der Burg!',
+  s:'Oh je, die Kissenburg ist kaputt, sagte Paul. Macht nichts, sagte Ehfje. Zusammen bauen wir sie ganz schnell wieder auf. Tipp auf die drei Kissen!',
+  item(id,b){ const k=+id[1]; TST.kp=(TST.kp||[]).filter(q=>q!==k); kbuBurg(); const [x]=ctr(b); kbuFlump(x); bubble(['hopp!','zack!','fertig!'][3-TB.left.length-1]||'hopp!',...ctr(b),3.2,'#fff6c8');
+    kbuJubel(k===1?'paul':k===2?'elli':'paul',8); mood('hexe',TB.left.length%2?'laugh':'happy'); },
+  done(){ const B=TB.els.burg; glitterBurst(...relEl(B,[.5,.3]),26,22); kbuKling(ctr(B)[0]); mood('hexe','laugh'); efArm('up'); kbuMood('elli','proud'); kbuMood('paul','proud'); },
+  d:[()=>{ onPh('Ruck, zuck',()=>{ efArm('dn'); },'d1');
+       onPh('Mama brachte Kakao',()=>{ const M=TB.els.mama; kiPath(M,[[82,58]],1500); famArm('mama','up'); bLater(()=>{ bubble('☕☕☕',...relEl(M,[.4,0]),4,'#fff6e8'); },1500); },'d1');
+       onPh('eigenes Kissen',()=>{ const H=TB.els.hk; kiPath(H,[[72,92]],1300); bLater(()=>{ glitterBurst(...ctr(H),12,10); kbuFlump(ctr(H)[0]); },1300); famArm('mama','dn'); },'d1');
+       talk('hexe','Das ist deins','sagte Ehfje','d1'); onPh('Das ist deins',()=>{ const B=TB.els.boris; mood('boris','happy'); famWag(1); kiPath(B,[[72,89]],900); },'d1');
+       onPh('Burgwächter',()=>{ famWoof(ctr(TB.els.boris)[0]); bubble('wuff!',...relEl(TB.els.boris,[.6,0]),3.6,'#fff0d8'); mood('hexe','laugh'); efArm('up'); kbuJubel('elli'); kbuJubel('paul'); },'d1'); },
+     'Ruck, zuck stand die Kissenburg wieder da, noch schöner als vorher. Mama brachte Kakao für alle, und ein eigenes Kissen für Boris. Das ist deins, Boris, sagte Ehfje. Du bist unser Burgwächter!',
+     ()=>{ onPh('passte auf',()=>{ mood('boris','proud'); famWag(0); efArm('dn'); },'d2');
+       onPh('kuschelten sich',()=>{ ['elli','paul','hexe'].forEach((k,i)=>bLater(()=>{ const E=TB.els[k]; kiPath(E,[[[52,68,60][i],76]],1400,()=>{ E.style.transition='opacity .6s'; E.style.opacity=.0; }); },i*300)); bLater(()=>{ const B=TB.els.burg; hearts(...relEl(B,[.5,.4]),4); famGiggle(ctr(B)[0],4); },2200); },'d2');
+       talk('paul','Morgen bauen wir','sagte Paul','d2'); onPh('Morgen bauen wir',()=>{ const [x,y]=relEl(TB.els.burg,[.5,.55]); bubble('morgen wieder!',x,y,3.6,'#dce8ff'); },'d2');
+       onPh('ganz egal',()=>{ glitterBurst(...relEl(TB.els.burg,[.58,0]),20,24); chime([1568,1319,1175,1568,2093]); uniHop(); },'d2'); },
+     'Boris legte sich vor die Tür und passte auf. Elli, Paul und Ehfje kuschelten sich in die Burg. Morgen bauen wir wieder eine! sagte Paul. Und draußen regnete es weiter, aber das war ihnen ganz egal.', 1800]}
+ ]};
+/*<KISSENBURG*/
 
 
 
@@ -31551,7 +31940,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -31564,7 +31953,7 @@ const KAPITEL=[
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
- {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -31976,6 +32365,11 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 lktp lkttanne kette alle blink" style="left:62%;top:45%;width:44%">${lktTanneSVG()}</div>`+
     `<div class="tp2 lktp lktstern oben" style="left:62%;top:20%;width:12%">${lktSternSVG()}</div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:68%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<LKTART*/
+  if(id==='kissenburg') return `<div class="kbuartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#e8f4e4 0%,#d6ecd8 62%,#c89a6a 62%,#a8784a 100%)"></div>`+
+    `<div class="tp2 kbup kbuburg m1 m2 m3 dach fahne" style="left:58%;top:58%;width:62%">${kbuBurgSVG()}</div>`+
+    `<div class="tp2 chr pepc mtmkind" data-mood="happy" data-arm="up" style="left:88%;top:72%;width:24%"><div class="bb">${elliSVG()}</div></div>`+
+    `<div class="tp2 chr pepc mtmkind" data-mood="happy" data-arm="dn" style="left:40%;top:76%;width:22%"><div class="bb">${paulSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:18%;top:68%;width:38%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<KBUART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -32300,6 +32694,8 @@ regTale2(RNT2);
 regTale2(EBL2);
 /* Ehfje und die Lichterkette: after the Eisblumen, so the older lines keep their order in voice/clips.tsv */
 regTale2(LKT2);
+/* Ehfje und die Kissenburg: after the Lichterkette, so the older lines keep their order in voice/clips.tsv */
+regTale2(KBU2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
