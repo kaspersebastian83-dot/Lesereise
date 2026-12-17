@@ -2982,6 +2982,56 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .eblweiss.an{opacity:1}
 svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 /*<EBLCSS*/
+/*LKTCSS>*/
+.tp2.lktp svg{display:block;width:100%;overflow:visible}
+.tp2.lktp{filter:drop-shadow(0 .5vh .8vh rgba(20,16,60,.25))}
+.lktb .lb{fill:var(--off);stroke:rgba(0,0,0,.25);stroke-width:.6;transition:fill .35s}
+.lktb .lf{fill:#5a6a5a;stroke:#2a3a2a;stroke-width:.5}
+.lktb .lg{fill:var(--on);opacity:0;transition:opacity .35s}
+.lktb.an .lb,.alle .lktb .lb,.lktwk.an .lktb .lb{fill:var(--on)}
+.lktb.an .lg,.alle .lktb .lg,.lktwk.an .lktb .lg{opacity:.42}
+.lkttanne .lktkabel{stroke-dasharray:1 1;stroke-dashoffset:1}
+.lkttanne .lktgir .lktb{opacity:0;transition:opacity .3s,fill .35s}
+.lkttanne .lktgir .lktb.da,.lkttanne.kette .lktgir .lktb{opacity:1}
+.lkttanne.kette .lktkabel{stroke-dashoffset:0!important}
+.lkttanne.ohnelo .lktlo{opacity:0!important}
+.lkttanne.blink .lktb .lg{animation:lktblink 1.8s ease-in-out infinite alternate}
+.lkttanne.blink .lktb:nth-of-type(3n) .lg{animation-delay:-.6s} .lkttanne.blink .lktb:nth-of-type(3n+1) .lg{animation-delay:-1.2s}
+@keyframes lktblink{from{opacity:.2}to{opacity:.75}}
+.lkttanne.lktrot .lktb{--on:#ff3a3a!important} .lkttanne.lktgold .lktb{--on:#ffd23a!important} .lkttanne.lktblau .lktb{--on:#4a9aff!important}
+.lkttanne.lktrot,.lkttanne.lktgold,.lkttanne.lktblau{filter:drop-shadow(0 0 2vh rgba(255,240,180,.6))}
+.lkttanne.lktrot .lktb .lg,.lkttanne.lktgold .lktb .lg,.lkttanne.lktblau .lktb .lg{animation:lktflash .3s ease-in-out 6 alternate}
+@keyframes lktflash{from{opacity:.15}to{opacity:.95}}
+.lkttanne.bunt .lktb .lg{animation:lktbunt 1.2s ease-in-out infinite alternate}
+.lkttanne.bunt .lktb:nth-of-type(2n) .lg{animation-delay:-.6s}
+@keyframes lktbunt{from{opacity:.1}to{opacity:.9}}
+.lkttanne.alle{filter:drop-shadow(0 0 1.6vh rgba(255,230,150,.45)) drop-shadow(0 .5vh .8vh rgba(20,16,60,.25))}
+.lkttanne .lktb.wk .lg{opacity:.8}
+.lktknot{transition:opacity .5s,scale .5s} .lktknot .lktkg{animation:lktkg 1.4s ease-in-out infinite alternate} @keyframes lktkg{to{opacity:.3}}
+.lktknot.los{opacity:0!important;scale:1.6}
+.lktkl{transition:scale .6s} .lktkl.locker{scale:1.12 .9}
+.lktwk{position:absolute;pointer-events:none;z-index:2}
+.lktwk .lktw{opacity:0;transition:opacity .25s,translate .6s ease-in,rotate .6s}
+.lktwk .lktw.da{opacity:1}
+.lktwk .lktw.weg{opacity:0;translate:0 40px;rotate:8deg}
+.lktlose>svg{animation:lktwack .5s ease-in-out infinite alternate;transform-origin:50% 0}
+.lktlose.doll>svg{animation-duration:.18s}
+.lktlose .lkthalo{animation:lktkg 1s ease-in-out infinite alternate} .lktlose.fest .lkthalo{display:none}
+.lktlose.gefunden,.lktlose.fest{filter:drop-shadow(0 0 1.2vh rgba(255,240,160,.95))}
+.lktlose.fest>svg{animation:none}
+@keyframes lktwack{from{rotate:-18deg}to{rotate:18deg}}
+.lktschalter .lktknopf{transition:translate .2s} .lktschalter.pressed .lktknopf{translate:0 3px}
+.lktschalter.an .lktled{fill:#ff5a4a;filter:drop-shadow(0 0 3px #ff5a4a)}
+.lktstern .lktsg{opacity:0;transition:opacity .5s}
+.lktstern.oben .lktsg,.lktstern.hell .lktsg{opacity:1}
+.lktstern.hell{filter:drop-shadow(0 0 2.4vh rgba(255,230,140,1))}
+.lktstern>svg{animation:lktstw 2.4s ease-in-out infinite alternate} @keyframes lktstw{to{rotate:6deg}}
+.lktghost{opacity:.55} .lktghost .lktsk{fill:rgba(255,255,255,.15);stroke:#fff6c0;stroke-dasharray:6 5} .lktghost .lktsg{opacity:0}
+.lktghost.puls>svg{animation:lktpuls .6s ease-in-out 4 alternate} @keyframes lktpuls{to{scale:1.2}}
+.lktgross>svg{animation:lktschw 2.6s ease-in-out infinite alternate;transform-origin:50% 0} @keyframes lktschw{from{rotate:-6deg}to{rotate:6deg}}
+.lktgross .lktgg{animation:lktgg 1.4s ease-in-out infinite alternate} @keyframes lktgg{from{opacity:.2}to{opacity:.55}}
+.lktgross.twk{filter:drop-shadow(0 0 2vh rgba(255,240,180,1))}
+/*<LKTCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -31111,6 +31161,369 @@ const EBL2={id:'eisblumen', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die 
      'Ehfje hielt ihren Eiskristall ganz fest und flüsterte: Bis heute Nacht, Frosti!', 1800]}
  ]};
 /*<EISBLUMEN*/
+/*LICHTERKETTE>*/
+/* ================= Ehfje und die Lichterkette: an Advent evening in the snowy garden. Papa brings a big box – today the long fairy-light
+   chain goes on the big fir tree. But the chain is one big tangle: tap the three knots (tapall). Papa unwinds and unwinds … round and
+   round … and has wrapped himself up from top to toe: "Papa, du bist ja ein Papa-Baum!" (running gag 1). Free him: trace the glitter
+   trail round Papa (lkttrace, the loops fall off one by one). The fir is much taller than Papa – Ehfje takes the end of the chain on her
+   broom and flies round the tree up to the top (lkttrace, the chain appears behind her). Papa puts the plug in the socket (always a grown-
+   up) – nothing lights up. One little lamp is loose: find the one that wobbles (tapall); Papa pulls the plug out first, then screws it
+   tight. Fact (Papa, checked): in this old chain the current flows through every little lamp, one after the other – if one is loose, it
+   can't get any further, so they all stay dark. Ehfje may press the switch on the cable: hold it (hold), the tree lights up lamp by lamp;
+   Mama and Janneke come out ("Licht!"). Boris jumps into the loose end of the chain – a "Leucht-Hund" (gag 2). Ehfje flies the golden star
+   up to the top (drag). Dein Einhorn dances round the tree and gets a glowing necklace (gag 3). Tap the three big lamps, the tree blinks
+   red, gold and blue (tapall). Papa steps back for a photo, trips – and is wrapped up again: "Nicht schon wieder!" (gag 4). "Jetzt haben
+   wir zwei Lichterbäume!"
+   Message: tangles come undone with patience, together; doing things step by step; safety with electricity (the plug is a grown-up's job,
+   pull it out before you touch a lamp). All classes and helpers start with "lkt" (checked: unused before). Sounds lkt… only play in
+   this tale (lktLate).
+   ================= */
+
+/* ---------- the colours of the little lamps (on / off) ---------- */
+const LKTCOL=[['#ff5a5a','#7a3434'],['#ffd84a','#806a2a'],['#5ad87a','#2e6a40'],['#5aaaff','#2e4e7a']];
+/* one little lamp at x,y (any viewBox): .lb = the glass, .lg = its glow, .lf = the screw socket; k = its colour; a = angle */
+function lktLampe(x,y,k,s,a,cls){ s=s||1; const [on,off]=LKTCOL[k%4];
+  return `<g class="lktb${cls?' '+cls:''}" style="--on:${on};--off:${off}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a||0).toFixed(0)}) scale(${s})">
+   <circle class="lg" cx="0" cy="8" r="6.6"/><rect class="lf" x="-2.4" y="-1" width="4.8" height="3.6" rx="1"/><path class="lb" d="M0 2 Q4.6 5 4 9.6 Q3 13 0 13.4 Q-3 13 -4 9.6 Q-4.6 5 0 2Z"/></g>`; }
+
+/* ---------- the big fir tree (viewBox 200×300): three snowy tiers, trunk; the garland (.lktgir) zigzags from the bottom left up to the
+   top: a cable (.lktkabel, pathLength 1 – drawn while she flies) and the lamps; .kette = the whole garland is there, a lamp with .da
+   shows (while drawing), .an lights up (per lamp, or .alle on the tree); .lktrot/.lktgold/.lktblau = all lamps flash in one colour ---------- */
+const LKTGIR=[[14,246],[186,224],[30,180],[170,160],[48,116],[150,98],[68,66],[130,50],[100,24]];
+/* the garland as dense points in tree coordinates: every swag sags down a little */
+const LKTGIRP=(()=>{ const P=[]; for(let i=0;i<LKTGIR.length-1;i++){ const [x0,y0]=LKTGIR[i], [x1,y1]=LKTGIR[i+1], cx=(x0+x1)/2, cy=(y0+y1)/2+(i<7?18-i*1.6:4);
+  for(let t=0;t<12;t++){ const f=t/12, a=(1-f)*(1-f), b=2*f*(1-f), c=f*f; P.push([a*x0+b*cx+c*x1, a*y0+b*cy+c*y1]); } } P.push(LKTGIR[LKTGIR.length-1]); return P; })();
+const LKTLOSE=14; /* the lamp that is loose (index of the lamps) */
+function lktTanneSVG(){ const id='lktt'+(++LANC); let lamps=''; let n=0;
+  for(let i=2;i<LKTGIRP.length-1;i+=3){ const [x,y]=LKTGIRP[i], q=LKTGIRP[i+1], an=Math.atan2(q[1]-y,q[0]-x)*57.3*.25; lamps+=lktLampe(x,y,n,1.15,an,'lktn'+n+(n===LKTLOSE?' lktlo':'')); n++; }
+  const pts=LKTGIRP.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+  return `<svg viewBox="0 0 200 300" style="overflow:visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e5a48"/><stop offset=".55" stop-color="#2e7a5e"/><stop offset="1" stop-color="#1a4a3c"/></linearGradient></defs>
+   <ellipse cx="100" cy="292" rx="82" ry="8" fill="rgba(40,30,80,.22)"/>
+   <rect x="88" y="246" width="24" height="48" rx="4" fill="#5a3e2c" stroke="#3a2618" stroke-width="2.4"/>
+   <g fill="url(#${id})" stroke="#143a30" stroke-width="3" stroke-linejoin="round">
+    <path d="M100 118 L198 254 Q150 266 100 260 Q50 266 2 254Z"/><path d="M100 56 L174 178 Q138 188 100 184 Q62 188 26 178Z"/><path d="M100 6 L150 100 Q124 108 100 105 Q76 108 50 100Z"/></g>
+   <g fill="none" stroke="#3e9a74" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M100 22 L122 72 M100 70 L140 140 M100 132 L156 220 M100 30 L82 74 M100 80 L64 146 M100 140 L46 226"/></g>
+   <g fill="#f6faff" stroke="#c8d4ec" stroke-width="2" stroke-linejoin="round"><path d="M100 6 L116 36 Q108 42 100 37 Q92 42 84 36Z"/>
+    <path d="M50 100 Q62 92 76 97 Q88 92 100 98 Q112 92 124 97 Q138 92 150 100 Q124 108 100 105 Q76 108 50 100Z"/>
+    <path d="M26 178 Q44 168 62 174 Q80 168 100 175 Q120 168 138 174 Q156 168 174 178 Q138 188 100 184 Q62 188 26 178Z"/>
+    <path d="M2 254 Q26 242 50 249 Q76 241 100 249 Q124 241 150 249 Q174 242 198 254 Q150 266 100 260 Q50 266 2 254Z"/></g>
+   <g class="lktgir"><path class="lktkabel" pathLength="1" d="M${pts}" fill="none" stroke="#24402c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${lamps}</g></svg>`; }
+/* the lamp count on the tree */
+const LKTN=(()=>{ let n=0; for(let i=2;i<LKTGIRP.length-1;i+=3) n++; return n; })();
+
+/* ---------- the big tangle of fairy lights (viewBox 160×110) with the box behind it ---------- */
+function lktKnaeuelSVG(){ const r=seeded(9101); let d='', lamps='';
+  let x=80, y=60; d=`M${x} ${y}`; for(let i=0;i<34;i++){ const a=r()*Math.PI*2, rr=18+r()*30, nx=80+Math.cos(a)*rr*1.3, ny=62+Math.sin(a)*rr*.75, cx=(x+nx)/2+(r()-.5)*40, cy=(y+ny)/2+(r()-.5)*30;
+    d+=` Q${cx.toFixed(0)} ${cy.toFixed(0)} ${nx.toFixed(0)} ${ny.toFixed(0)}`; if(i%2===0) lamps+=lktLampe(nx,ny,i/2,1,r()*360); x=nx; y=ny; }
+  return `<svg viewBox="0 0 160 110" style="overflow:visible"><ellipse cx="80" cy="104" rx="70" ry="6" fill="rgba(40,30,80,.2)"/>
+   <path d="${d}" fill="none" stroke="#24402c" stroke-width="3" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#4a7a52" stroke-width="1" stroke-linecap="round" opacity=".6"/>${lamps}
+   <path d="M118 84 Q140 92 150 104" fill="none" stroke="#24402c" stroke-width="3" stroke-linecap="round"/><rect x="146" y="100" width="12" height="8" rx="2" fill="#f4f4f4" stroke="#8a8a8a" stroke-width="1.6"/><path d="M158 102 h5 M158 106 h5" stroke="#a8a8a8" stroke-width="1.6"/></svg>`; }
+/* one knot in the tangle (viewBox 60×60): a twisted loop; .los = it comes undone */
+function lktKnotenSVG(){ return `<svg viewBox="0 0 60 60" style="overflow:visible"><circle class="lktkg" cx="30" cy="30" r="28" fill="rgba(255,236,140,.55)"/>
+  <g class="lktkn" fill="none" stroke-linecap="round"><path d="M6 40 Q20 10 34 26 Q46 42 28 46 Q12 46 22 24 Q32 6 54 18" stroke="#24402c" stroke-width="5"/><path d="M6 40 Q20 10 34 26 Q46 42 28 46 Q12 46 22 24 Q32 6 54 18" stroke="#5a8a62" stroke-width="1.6"/></g>
+  ${lktLampe(10,34,0,1.1,30)}${lktLampe(50,14,1,1.1,-40)}</svg>`; }
+/* the cardboard box (viewBox 140×100), flaps open */
+function lktKartonSVG(){ return `<svg viewBox="0 0 140 100" style="overflow:visible"><ellipse cx="70" cy="96" rx="64" ry="5" fill="rgba(40,30,80,.2)"/>
+  <path d="M14 30 L4 10 L52 20Z M126 30 L136 10 L88 20Z" fill="#d8a868" stroke="#8a6232" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M14 30 H126 V94 H14Z" fill="#c8945a" stroke="#8a6232" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 30 L30 18 H110 L126 30" fill="#a87440" stroke="#8a6232" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M40 54 H100 M50 66 H90" stroke="#8a6232" stroke-width="2" opacity=".5"/><rect x="58" y="40" width="24" height="10" rx="2" fill="#f4e4c8" stroke="#8a6232" stroke-width="1.4"/>
+  <text x="70" y="48" text-anchor="middle" font-size="7" font-weight="700" fill="#a3202c" font-family="sans-serif">✶ ✶ ✶</text></svg>`; }
+
+/* ---------- the chain wrapped round someone (viewBox 100×100, stretched over him): loops .lktw0–.lktw6, front arcs with lamps ---------- */
+function lktWickelSVG(n){ n=n||7; let g='';
+  for(let i=0;i<n;i++){ const y=6+i*(88/(n-1)), t=(i%2?-1:1)*4; let lamps=''; [.16,.38,.62,.84].forEach((f,j)=>{ const x=4+f*92, yy=y+t+Math.sin(f*Math.PI)*9; lamps+=lktLampe(x,yy-2,i+j,.85,(f-.5)*-40); });
+    g+=`<g class="lktw lktw${i}"><path d="M2 ${(y+t-4).toFixed(1)} Q50 ${(y+t+14).toFixed(1)} 98 ${(y+t-4).toFixed(1)}" fill="none" stroke="#24402c" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:.5vh"/>${lamps}</g>`; }
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:100%;display:block;overflow:visible">${g}</svg>`; }
+
+/* ---------- the switch on the cable (viewBox 110×60): a round button, a little red light; .an = on ---------- */
+function lktSchalterSVG(){ return `<svg viewBox="0 0 110 60" style="overflow:visible"><ellipse cx="55" cy="54" rx="40" ry="5" fill="rgba(40,30,80,.22)"/>
+  <path d="M0 44 Q14 40 22 44 M88 44 Q98 40 110 46" fill="none" stroke="#24402c" stroke-width="4" stroke-linecap="round"/>
+  <path d="M22 50 Q22 26 55 24 Q88 26 88 50Z" fill="#e8e8f0" stroke="#7a7a8a" stroke-width="2.4"/>
+  <ellipse class="lktknopf" cx="55" cy="30" rx="20" ry="8" fill="#d8403a" stroke="#8a1e1a" stroke-width="2.2"/>
+  <circle class="lktled" cx="78" cy="42" r="3.4" fill="#6a2a2a"/><path d="M44 28 Q52 25 60 26" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`; }
+
+/* ---------- the golden star (viewBox 100×100); .lktghost = only its outline, where it belongs ---------- */
+function lktSternSVG(){ const id='lkts'+(++LANC); const p=[]; for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?20:46; p.push((50+Math.cos(a)*r).toFixed(1)+' '+(52+Math.sin(a)*r).toFixed(1)); }
+  return `<svg viewBox="0 0 100 100" style="overflow:visible"><defs><radialGradient id="${id}" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffd84a"/><stop offset="1" stop-color="#e8a020"/></radialGradient></defs>
+  <circle class="lktsg" cx="50" cy="52" r="44" fill="rgba(255,230,140,.3)"/><path class="lktsk" d="M${p.join(' L')}Z" fill="url(#${id})" stroke="#b8781a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 34 L46 46" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".8"/></svg>`; }
+/* a big lamp (viewBox 50×80) for the last scene: k = colour */
+function lktGrossSVG(k){ const [on]=LKTCOL[k%4]; return `<svg viewBox="0 0 50 80" style="overflow:visible">
+  <circle class="lktgg" cx="25" cy="48" r="26" fill="${on}" opacity=".35"/><path d="M25 0 V10" stroke="#24402c" stroke-width="3"/>
+  <rect x="17" y="8" width="16" height="12" rx="2.4" fill="#c8c8d0" stroke="#6a6a7a" stroke-width="2"/><path d="M17 12 H33 M17 16 H33" stroke="#8a8a9a" stroke-width="1.4"/>
+  <path d="M25 20 Q44 32 42 52 Q40 70 25 72 Q10 70 8 52 Q6 32 25 20Z" fill="${on}" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+  <path d="M16 38 Q18 30 24 28" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".75"/></svg>`; }
+/* the loose lamp (viewBox 30×40), a little bigger than the ones on the tree so a small finger finds it */
+function lktLoseSVG(){ return `<svg viewBox="-15 -4 30 40" style="overflow:visible"><circle class="lkthalo" cx="0" cy="16" r="15" fill="rgba(255,236,140,.75)"/>${lktLampe(0,0,LKTLOSE,2,0,'lktlosb')}</svg>`; }
+
+Object.assign(SVGP,{LKTTANNE:[lktTanneSVG,200/300],LKTKNAEUEL:[lktKnaeuelSVG,160/110],LKTKNOTEN:[lktKnotenSVG,1],LKTKARTON:[lktKartonSVG,1.4],
+  LKTSCHALTER:[lktSchalterSVG,110/60],LKTSTERN:[lktSternSVG,1],LKTGROSS1:[()=>lktGrossSVG(0),50/80],LKTGROSS2:[()=>lktGrossSVG(1),50/80],LKTGROSS3:[()=>lktGrossSVG(3),50/80],
+  LKTLOSE:[lktLoseSVG,30/40]});
+
+/* ---------- the set: the snowy garden on an Advent evening, a little darker than the Rentier's garden ---------- */
+Object.assign(SETS2,{
+  lktgarten:{clean:1, sky:'linear-gradient(180deg,#1e2060 0%,#4a3c8a 40%,#9a6aa8 72%,#e8a8a0 100%)', moon:[14,14], moonc:'frost', stars:40, dcol:'14,12,46',
+    far:sil(hills(9311,236,70,'#a898c4')+pines(9313,24,80,'#4e4a80',96)+hills(9317,292,40,'#d8d0e8'),58), gnd:'linear-gradient(180deg,#f4f0fa 0%,#dcd6ee 45%,#b8b2da 100%)',
+    act:[['haus','SNWHAUS',94,47,40,'snwhs']], mid:[['SPINE',4,52,20]], fore:[['SMOUND',3,98,12]]}
+});
+Object.assign(TSYL,{KNOTEN:TSYL.KNOTEN||'KNO-TEN',PAPA:TSYL.PAPA||'PA-PA',TANNE:TSYL.TANNE||'TAN-NE',LAMPE:TSYL.LAMPE||'LAM-PE',LICHT:TSYL.LICHT||'LICHT',STERN:TSYL.STERN||'STERN',BUNT:TSYL.BUNT||'BUNT'});
+
+/* ---------- sounds: a knot pops open, the whirr of wrapping, the click of the switch, the lights coming on, a whoosh ---------- */
+const lktLate=()=>!tale||!tale.t||tale.t.id!=='lichter'||!taleOn();
+function lktTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||lktLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function lktNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||lktLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=(ms||300)/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function lktPlopp(x){ lktTone(x,520,980,120,.07,'triangle'); lktTone(x,1200,1600,90,.03,'sine',.06); }
+function lktWickelTon(x,ms){ const n=Math.round((ms||1600)/200); for(let i=0;i<n;i++){ lktNoise(x,.05,700+i*60,1300+i*60,180,'bandpass',i*.2); lktTone(x,300+i*30,360+i*30,120,.03,'triangle',i*.2+.05); } }
+function lktKlick(x){ lktNoise(x,.09,3000,1800,60,'bandpass'); lktTone(x,1800,1200,50,.05,'square'); }
+function lktAn(x){ [523,659,784,1047,1319].forEach((f,i)=>lktTone(x,f,f,700,.035,'sine',i*.09)); lktNoise(x,.03,5000,7000,500,'highpass',.1); }
+function lktPling(x,f){ lktTone(x,f||1568,(f||1568)*.995,500,.045,'sine'); lktTone(x,(f||1568)*2,(f||1568)*1.99,300,.015,'sine'); }
+function lktWusch(x){ lktNoise(x,.07,500,2600,600,'bandpass'); }
+function lktStolper(x){ lktNoise(x,.09,300,120,400,'lowpass'); lktTone(x,220,110,300,.06,'triangle',.05); }
+/* ---------- helpers ---------- */
+/* a point of the fir tree (fractions of the tree element) in world %; a garland point (tree coordinates) in world % */
+const lktTa=(fx,fy)=>eikAt(TB.els.tanne,fx,fy), lktGp=p=>lktTa(p[0]/200,p[1]/300);
+/* the lamps of the tree, in their order along the garland */
+const lktLampen=()=>{ const T=TB.els.tanne; return T?[...T.querySelectorAll('.lktgir .lktb')]:[]; };
+/* the first fraction f of the garland is there (cable drawn, lamps shown) */
+function lktZeige(f){ const T=TB.els.tanne; if(!T) return; const K=T.querySelector('.lktkabel'); if(K) K.style.strokeDashoffset=(1-f).toFixed(3);
+  const L=lktLampen(); L.forEach((b,i)=>b.classList.toggle('da',(i+1)/L.length<=f+.02)); }
+/* the first fraction f of the lamps light up */
+function lktLicht(f){ const L=lktLampen(); L.forEach((b,i)=>{ const on=(i+1)/L.length<=f+.001; if(on&&!b.classList.contains('an')&&i%4===0) lktPling(innerWidth*.5,1047+i*20); b.classList.toggle('an',on); }); }
+/* the chain wrapped round someone: papa / boris / uni; ms = how long the wrapping takes, o.an = the lamps are lit */
+const LKTWO={papa:['18%','30%','64%','62%',7],boris:['18%','26%','64%','52%',4],uni:['56%','30%','24%','22%',2]};
+function lktWickeln(id,ms,o){ o=o||{}; const E=TB.els[id]; if(!E) return; const old=E.querySelector('.lktwk'); if(old) old.remove();
+  const [l,t,w,h,n]=LKTWO[id], P=id==='uni'?(E.querySelector(':scope>.ub')||E):(E.querySelector(':scope>.bb')||E), W=el('div','lktwk'+(o.an?' an':''),lktWickelSVG(n));
+  W.style.cssText=`left:${l};top:${t};width:${w};height:${h}`; P.appendChild(W); TB.els['w'+id]=W; TST['w'+id]=1;
+  const loops=[...W.querySelectorAll('.lktw')]; if(!ms){ loops.forEach(g=>g.classList.add('da')); return W; }
+  const order=id==='uni'?loops:loops.slice().reverse(); order.forEach((g,i)=>bLater(()=>{ g.classList.add('da'); if(i%2===0) lktPling(ctr(E)[0],880+i*90); },i*ms/order.length));
+  lktWickelTon(ctr(E)[0],ms); return W; }
+/* … and off again: the loops drop to the ground (all at once, or loop k) */
+function lktAuswickeln(id,k){ const W=TB.els['w'+id]; if(!W) return; const loops=[...W.querySelectorAll('.lktw')];
+  if(k!=null){ const g=loops[k]; if(g&&!g.classList.contains('weg')){ g.classList.add('weg'); lktPlopp(ctr(W)[0]); } return; }
+  loops.forEach((g,i)=>bLater(()=>g.classList.add('weg'),i*90)); lktPlopp(ctr(W)[0]); TST['w'+id]=0; bLater(()=>{ W.remove(); if(TB&&TB.els['w'+id]===W) delete TB.els['w'+id]; },1200); }
+/* a spark runs along the garland, lamp after lamp (how the current flows) */
+function lktStrom(ms){ ms=ms||1800; const P=LKTGIRP; for(let i=0;i<P.length;i+=2) bLater(()=>{ if(!TB||!TB.els.tanne) return; const [x,y]=wpx(...lktGp(P[i])); fxAdd({k:'spark',x,y,vx:0,vy:0,life:.7,s:1.6,c:'rgba(255,240,150,.95)'}); if(i%12===0) lktTone(x,1200+i*12,1400+i*12,90,.02,'sine'); },i*ms/P.length); }
+/* Papa's body sways a little (stumbling, stretching, unwinding) */
+function lktSchwank(id,deg,ms){ const b=TB.els[id]&&TB.els[id].querySelector(':scope>.bb'); if(!b) return; try{ b.animate([{rotate:'0deg'},{rotate:-deg+'deg'},{rotate:deg+'deg'},{rotate:-deg*.5+'deg'},{rotate:'0deg'}],{duration:ms||1000}); }catch(e){} }
+
+/* the trace that tells the scene how far she is (trStep), so the scene can draw the garland behind her or take the loops off */
+G2.lkttrace=Object.assign(Object.create(G2.trace),{
+  draw(){ G2.trace.draw.call(this); if(TB.sc.trStep) TB.sc.trStep(TB.k/(TB.S.length-1),TB.S[TB.k]); },
+  /* when it is finished the golden dots melt away, so the garland (or Papa) shows */
+  finish(){ (TB.dots||[]).forEach(d=>{ if(d){ d.style.transition='opacity .8s'; d.style.opacity=0; } }); G2.trace.finish.call(this); }
+});
+
+/* ---------- the tale ---------- */
+const LKTT=[56,53,58];
+const LKT2={id:'lichter', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Lichterkette', vtitle:'Ehfje und die Lichterkette', icon:'💡', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#1e2060 0%,#4a3c8a 40%,#9a6aa8 72%,#e8a8a0 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  if(sc.tanne){ const [x,y,z]=sc.tanne, T=prop('LKTTANNE',x,y,z,'tp2 lktp lkttanne'+(TST.kette?' kette':'')+(TST.licht?' alle blink':'')); A.appendChild(T); TB.els.tanne=T; }
+  FAM2.cast.call(this,sc);
+  const E=TB.els.hexe; if(E){ tuiDress(E); E.classList.toggle('betpj',!!TST.pj); }
+  const T=TB.els.tanne;
+  if(T&&TST.lose){ T.classList.add('ohnelo'); const p=LKTGIRP[2+3*LKTLOSE], [x,y]=lktGp(p), L=prop('LKTLOSE',x,y+1.6,6,'tp2 lktp lktlose'); A.appendChild(L); TB.els.lose=L; }
+  if(T&&TST.stern){ const [x,y]=lktTa(.5,.02), S=prop('LKTSTERN',x,y,9,'tp2 lktp lktstern oben'); A.appendChild(S); TB.els.stern=S; }
+  if(T&&sc.spitze){ const [x,y]=lktTa(.5,.02), S=prop('LKTSTERN',x,y,9,'tp2 lktp lktghost'); A.appendChild(S); TB.els.spitze=S; }
+  if(T&&sc.gross) [[.26,.79],[.5,.86],[.74,.79]].forEach(([fx,fy],i)=>{ const [x,y]=lktTa(fx,fy), G=prop('LKTGROSS'+(i+1),x,y,8,'tp2 lktp lktgross'); A.appendChild(G); TB.els['g'+(i+1)]=G; });
+  ['papa','boris','uni'].forEach(k=>{ if(TST['w'+k]&&TB.els[k]) lktWickeln(k,0,{an:TST.licht&&k!=='papa'||TST.wan}); });
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='tanne'){ sqs(b); if(TST.licht){ glitterBurst(x,y,10,12); lktPling(x,1319); } else { bubble('pieks!',x,y-u*6,3,'#e0f4e8'); chime([784]); } return true; }
+  if(/^k\d$/.test(id)||id==='knaeuel'||id==='karton'){ sqs(b); lktPlopp(x); return true; }
+  if(id==='lose'){ sqs(b); bubble('wackel!',x,y-u*5,3,'#fff6c8'); lktPling(x,1175); return true; }
+  if(id==='schalter'){ sqs(b); lktKlick(x); return true; }
+  if(id==='stern'||id==='spitze'){ sqs(b); glitterBurst(x,y,8,10); lktPling(x,2093); return true; }
+  if(/^g\d$/.test(id)){ sqs(b); lktPling(x,[1047,1319,1568][+id[1]-1]); glitterBurst(x,y,8,8); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – an Advent evening in the snowy garden: Papa brings a big box, today the long fairy-light chain goes on the fir tree. But it is one
+    big tangle: tap the three knots (tapall). Papa unwinds and unwinds, round and round – and has wrapped himself up: "Papa-Baum!" (gag 1) */
+ {set:'lktgarten', dark:.1, u:[9,82,12], ef:[20,72,26,'st'], papa:[80,62,25], boris:[92,81,16], tanne:LKTT, fx:{snow:.15},
+  p:[['karton','LKTKARTON',36,85,8,'tp2 lktp'],['knaeuel','LKTKNAEUEL',53,86,12,'tp2 lktp lktkl'],
+     ['k1','LKTKNOTEN',46,83,8,'tp2 lktp lktknot'],['k2','LKTKNOTEN',55,89,8,'tp2 lktp lktknot'],['k3','LKTKNOTEN',62,84,8,'tp2 lktp lktknot']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'happy',tw:'m s',pj:0,kette:0,licht:0,stern:0,wpapa:0,wboris:0,wuni:0,wan:0,lose:0},
+  enter(){ ['karton','knaeuel','k1','k2','k3'].forEach(k=>TB.els[k].style.opacity=0);
+    onPh('Abend im Advent',()=>{ chime([1318,1175,988]); glitterBurst(innerWidth*.5,innerHeight*.25,10,30); });
+    onPh('großen Karton',()=>{ const K=TB.els.karton; K.style.transition='opacity .5s'; K.style.opacity=1; sqs(K); famArm('papa','up'); mood('papa','happy'); mood('hexe','oh'); });
+    talk('papa','Heute hängen','sagte Papa');
+    onPh('an unsere Tanne',()=>{ const T=TB.els.tanne; sqs(T); glitterBurst(...ctr(T),14,24); famArm('papa','dn'); mood('hexe','laugh'); efArm('up'); uniHop(); });
+    onPh('Aber oh je',()=>{ mood('hexe','oh'); mood('papa','oh'); efArm('dn'); });
+    onPh('einziges Knäuel',()=>{ ['knaeuel','k1','k2','k3'].forEach((k,i)=>bLater(()=>{ const K=TB.els[k]; K.style.transition='opacity .4s'; K.style.opacity=1; sqs(K); lktPlopp(ctr(K)[0]); },i*200)); });
+    onPh('Tipp auf',()=>{ mood('hexe','happy'); efArm('fwd'); mood('papa','smile'); }); },
+  ready(){ efReady(); efArm('fwd'); ['karton','knaeuel','k1','k2','k3'].forEach(k=>TB.els[k].style.opacity=1); },
+  a:{t:'tapall',ids:['k1','k2','k3'],w:'KNOTEN'},
+  h:'Tipp auf die drei Knoten im Knäuel!',
+  s:'Es war ein Abend im Advent. Papa kam mit einem großen Karton in den Garten. Heute hängen wir die Lichterkette an unsere Tanne, sagte Papa. Aber oh je! Die Lichterkette war ein einziges Knäuel. Tipp auf die drei Knoten!',
+  item(id,b){ b.classList.add('los'); const [x,y]=ctr(b); lktPlopp(x); bubble('plopp!',x,y-vu()*5,3,'#fff6c8'); wiggle(TB.els.knaeuel); mood('hexe',TB.left.length%2?'happy':'laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('papa','happy'); },
+  d:[()=>{ onPh('lockerer',()=>{ const K=TB.els.knaeuel; K.classList.add('locker'); efArm('dn'); },'d1');
+       onPh('wickelte sie ab',()=>{ const P=TB.els.papa, K=TB.els.knaeuel; famArm('papa','wide'); mood('papa','happy'); lktWickeln('papa',4200); K.style.transition='opacity 4s, scale 4s'; K.style.opacity=0; K.style.scale='.4'; lktSchwank('papa',4,1400); },'d1');
+       onPh('rundherum, rundherum',()=>{ lktSchwank('papa',6,1400); mood('hexe','oh'); },'d1'); },
+     'Knoten für Knoten wurde das Knäuel lockerer. Papa nahm die lange Lichterkette und wickelte sie ab. Immer rundherum, rundherum.',
+     ()=>{ onPh('nicht mehr bewegen',()=>{ mood('papa','oh'); famArm('papa','dn'); lktSchwank('papa',3,800); },'d2');
+       onPh('von oben bis unten',()=>{ const P=TB.els.papa; glitterBurst(...ctr(P),10,14); sqs(P); },'d2');
+       onPh('Ehfje lachte',()=>{ mood('hexe','laugh'); efArm('up'); famGiggle(ctr(TB.els.hexe)[0],4); },'d2');
+       talk('hexe','Papa, du bist',null,'d2'); onPh('Papa-Baum',()=>{ mood('papa','laugh'); hearts(...relEl(TB.els.hexe,[.5,.1]),2); },'d2');
+       onPh('Wuff',()=>{ const B=TB.els.boris; famWag(1); famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.4,.1]),3.6,'#fff0d8'); sqs(B); bLater(()=>famWag(0),1600); },'d2'); },
+     'Doch auf einmal konnte Papa sich nicht mehr bewegen. Er hatte sich selbst eingewickelt, von oben bis unten! Ehfje lachte: Papa, du bist ja ein Papa-Baum! Boris bellte: Wuff!', 900]},
+
+ /* 2 – Papa is all wrapped up. Free him: trace the glitter trail round him (lkttrace), the loops fall off one after the other */
+ {set:'lktgarten', dark:.12, u:[9,82,12], ef:[22,72,26,'st'], papa:[72,62,25], boris:[92,81,16], tanne:LKTT, fx:{snow:.12},
+  st:{efm:'laugh',efa:'dn',pam:'laugh',paa:'dn',bom:'happy',wpapa:1},
+  enter(){ const B=TB.els.papa.querySelector(':scope>.bb'); TB.sc.a.path=[[.24,.36],[.78,.42],[.22,.52],[.8,.6],[.22,.7],[.8,.8],[.3,.9]].map(f=>wpos(...relEl(B,f)));
+    talk('papa','Hilfe','rief Papa'); onPh('kicherte',()=>{ mood('papa','laugh'); lktSchwank('papa',4,900); });
+    onPh('befreien',()=>{ mood('hexe','happy'); efArm('dn'); }); onPh('Fahr mit',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'lkttrace',path:[[60,40],[70,60]],w:'PAPA'},
+  h:'Fahr mit dem Finger die Glitzerspur um Papa herum!',
+  s:'Hilfe, ich bin eingewickelt! rief Papa und kicherte. Ehfje musste ihn befreien. Fahr mit dem Finger die Glitzerspur um Papa herum!',
+  trStep(f){ const n=7, k=Math.floor(f*n*.999); for(let i=0;i<k;i++) lktAuswickeln('papa',i); if(k!==TB.lktK){ TB.lktK=k; if(k) mood('hexe',k%2?'laugh':'happy'); } },
+  done(){ lktAuswickeln('papa'); mood('papa','happy'); famArm('papa','up'); mood('hexe','laugh'); efArm('up'); const [x,y]=ctr(TB.els.papa); glitterBurst(x,y,20,16); },
+  d:[()=>{ onPh('wieder frei',()=>{ famArm('papa','dn'); efArm('dn'); },'d1');
+       talk('papa','Danke, Ehfje','sagte Papa','d1');
+       onPh('streckte sich',()=>{ famArm('papa','up'); const b=TB.els.papa.querySelector(':scope>.bb'); try{ b.animate([{scale:'1 1'},{scale:'.96 1.06'},{scale:'1 1'}],{duration:1200}); }catch(e){} },'d1');
+       onPh('Puh',()=>{ famArm('papa','dn'); const [x,y]=relEl(TB.els.papa,[.5,.1]); bubble('puh!',x,y,3.4,'#e0ffd8'); mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],3); },'d1'); },
+     'Rundherum, rundherum, bis die ganze Lichterkette wieder frei war. Danke, Ehfje! sagte Papa und streckte sich. Puh!', 900]},
+
+ /* 3 – the fir is much taller than Papa. Ehfje takes the end of the chain on her broom and flies round the tree up to the top
+    (lkttrace along the garland – the cable and the lamps appear behind her) */
+ {set:'lktgarten', dark:.14, u:[8,62,10], flyU:1, ef:[16,74,20,'ride'], papa:[84,62,25], tanne:LKTT, fx:{snow:.12},
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',wpapa:0,kette:0},
+  enter(){ lktZeige(0); const P=LKTGIRP.filter((p,i)=>i%4===0||i===LKTGIRP.length-1); TB.sc.a.path=P.map(lktGp);
+    onPh('größer als Papa',()=>{ mood('papa','oh'); famArm('papa','up'); const T=TB.els.tanne; glitterBurst(...relEl(T,[.5,.05]),10,10); });
+    onPh('eine Idee',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,.1]),10,10); chime([1175,1568]); famArm('papa','dn'); mood('papa','smile'); });
+    onPh('Zauberbesen',()=>{ const E=TB.els.hexe; sqs(E); glitterBurst(...ctr(E),12,12); uniHop(); efArm('fwd'); });
+    onPh('Ende der Lichterkette',()=>{ const [x,y]=efFinger(); glitterBurst(x,y,8,8); lktPling(x,1319); });
+    onPh('Flieg mit',()=>{ mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); lktZeige(0); },
+  a:{t:'lkttrace',path:[[40,80],[60,40]],w:'TANNE'},
+  h:'Flieg mit dem Finger die Glitzerspur um die Tanne herum, bis nach oben!',
+  s:'Die Tanne war viel größer als Papa. Da hatte Ehfje eine Idee. Sie setzte sich auf ihren Zauberbesen und nahm das Ende der Lichterkette mit. Flieg mit Ehfje um die Tanne herum, immer der Glitzerspur nach!',
+  trStep(f,p){ lktZeige(f); const E=TB.els.hexe; if(E&&p){ const [x,y]=wpx(p[0],p[1]); putAt(E,x-vu()*6,y-vu()*7); } },
+  done(){ const T=TB.els.tanne; T.classList.add('kette'); lktZeige(1); TST.kette=1; mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(T,[.5,.06]),20,16); lktPling(ctr(T)[0],2093); },
+  d:[()=>{ talk('hexe','Hui',null,'d1'); onPh('Hui',()=>{ mood('hexe','laugh'); lktWusch(innerWidth*.5); },'d1');
+       onPh('höher und höher',()=>{ const E=TB.els.hexe; trail(E,1400); },'d1');
+       onPh('bis ganz nach oben',()=>{ const T=TB.els.tanne; glitterBurst(...relEl(T,[.5,.06]),12,12); },'d1');
+       onPh('an der ganzen Tanne',()=>{ lktLampen().forEach((b,i)=>bLater(()=>{ b.classList.add('wk'); bLater(()=>b.classList.remove('wk'),500); },i*30)); efArm('dn'); },'d1');
+       talk('papa','Prima','rief Papa','d1'); onPh('Prima',()=>{ mood('papa','laugh'); famArm('papa','up'); },'d1');
+       onPh('rief Papa',()=>{ const E=TB.els.hexe; kiPath(E,[[30,58],[26,72]],1600); trail(E,1400); famArm('papa','dn'); },'d1'); },
+     'Hui! Rundherum flog Ehfje, immer höher und höher, bis ganz nach oben. Jetzt hing die Lichterkette an der ganzen Tanne. Prima! rief Papa.', 900]},
+
+ /* 4 – Papa puts the plug in the socket (always a grown-up) – nothing lights up. One little lamp is loose: tap the one that wobbles
+    (tapall). Papa pulls the plug out first, then screws the lamp tight. Fact: the current flows through every lamp, one after another */
+ {set:'lktgarten', dark:.16, u:[9,82,12], ef:[22,72,26,'st'], papa:[84,62,25], tanne:LKTT, fx:{snow:.1},
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',kette:1,lose:1},
+  enter(){
+    onPh('steckte Papa den Stecker',()=>{ famArm('papa','fwd'); const [x,y]=relEl(TB.els.papa,[.85,.45]); glitterBurst(x,y,6,6); lktKlick(x); });
+    onPh('ein Erwachsener',()=>{ famArm('papa','dn'); mood('papa','smile'); });
+    onPh('nichts leuchtete',()=>{ mood('hexe','oh'); mood('papa','oh'); efArm('dn'); });
+    onPh('blieb dunkel',()=>{ const T=TB.els.tanne; sqs(T); lktTone(ctr(T)[0],400,200,400,.05,'triangle'); });
+    talk('papa','Ein Lämpchen','sagte Papa'); talk('papa','Bei dieser',null);
+    onPh('das wackelt',()=>{ const L=TB.els.lose; L.classList.add('doll'); bLater(()=>L.classList.remove('doll'),1600); mood('hexe','happy'); efArm('fwd'); mood('papa','smile'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['lose'],w:'LAMPE'},
+  h:'Tipp auf das kleine Lämpchen, das wackelt!',
+  s:'Jetzt steckte Papa den Stecker in die Steckdose. Das macht immer ein Erwachsener. Aber nichts leuchtete. Alles blieb dunkel! Ein Lämpchen ist locker, sagte Papa. Bei dieser alten Lichterkette bleiben dann alle dunkel. Siehst du das Lämpchen, das wackelt? Tipp drauf!',
+  item(id,b){ b.classList.add('gefunden'); const [x,y]=ctr(b); bubble('da!',x,y-vu()*5,3.4,'#fff6c8'); lktPling(x,1568); mood('hexe','laugh'); efArm('up'); },
+  done(){ mood('hexe','laugh'); mood('papa','happy'); },
+  d:[()=>{ talk('hexe','Da ist es',null,'d1');
+       onPh('Stecker wieder raus',()=>{ famArm('papa','fwd'); const [x,y]=relEl(TB.els.papa,[.85,.45]); lktKlick(x); mood('papa','smile'); efArm('dn'); },'d1');
+       onPh('ganz fest',()=>{ const L=TB.els.lose, T=TB.els.tanne; famArm('papa','dn'); L.classList.add('fest'); L.style.transition='opacity .5s'; L.style.opacity=0; T.classList.remove('ohnelo'); TST.lose=0; glitterBurst(...ctr(L),10,8); lktPling(ctr(L)[0],2093); },'d1');
+       onPh('eins nach dem anderen',()=>{ lktStrom(2200); mood('hexe','oh'); },'d1');
+       onPh('erklärte Papa',()=>{ famArm('papa','up'); },'d1');
+       onPh('nicht weiter',()=>{ famArm('papa','dn'); mood('hexe','happy'); },'d1'); },
+     'Da ist es! Papa zog zuerst den Stecker wieder raus. Dann drehte er das Lämpchen ganz fest. Der Strom fließt nämlich durch jedes Lämpchen, eins nach dem anderen, erklärte Papa. Wenn eins locker ist, kommt er nicht weiter.', 900]},
+
+ /* 5 – the plug goes back in; Ehfje may press the switch on the cable: hold it (hold), the tree lights up lamp by lamp. Mama and Janneke
+    come out ("Licht!"). Boris jumps into the loose end of the chain – "Ein Leucht-Hund!" (gag 2) */
+ {set:'lktgarten', dark:.18, u:[9,82,12], ef:[26,72,26,'st'], papa:[84,62,25], mama:[96,61,24], jn:[88,87,11], boris:[16,83,15], tanne:LKTT, fx:{snow:.1},
+  p:[['schalter','LKTSCHALTER',38,87,5.5,'tp2 lktp lktschalter']],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',mam:'happy',maa:'dn',jam:'smile',bom:'happy',kette:1,lose:0,licht:0},
+  enter(){ ['mama','janneke'].forEach(k=>TB.els[k].style.opacity=0); lktLicht(0); const sc=TB.sc;
+    FX.dr.push(()=>{ if(!TB||TB.sc!==sc) return false; if(!TB.done&&TB.hp!=null) lktLicht(TB.hp*.9); });
+    onPh('wieder ein',()=>{ famArm('papa','fwd'); lktKlick(ctr(TB.els.papa)[0]); });
+    onPh('Den Schalter',()=>{ famArm('papa','dn'); const S=TB.els.schalter; sqs(S); glitterBurst(...ctr(S),8,8); mood('hexe','laugh'); efArm('up'); });
+    [['Drei,','3'],['zwei,','2'],['eins!','1']].forEach(([w,b])=>onPh(w,()=>{ const [x,y]=relEl(TB.els.hexe,[.5,0]); bubble(b,x,y,4,'#fff6c8'); chime([w==='eins!'?1175:880]); }));
+    onPh('Halt den Finger',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'hold',id:'schalter',ms:2600,grow:.12,pc:'rgba(255,230,140,.9)',w:'LICHT'},
+  h:'Leg den Finger auf den Schalter und lass ihn liegen!',
+  s:'Papa steckte den Stecker wieder ein. Den Schalter am Kabel durfte Ehfje drücken. Drei, zwei, eins! Halt den Finger auf den Schalter!',
+  done(){ const T=TB.els.tanne, S=TB.els.schalter; lktLicht(1); T.classList.add('alle','blink'); TST.licht=1; S.classList.add('an'); lktKlick(ctr(S)[0]); lktAn(ctr(T)[0]);
+    glitterBurst(...ctr(T),30,30); mood('hexe','oh'); mood('papa','happy'); },
+  d:[()=>{ onPh('leuchtete die ganze Tanne',()=>{ const T=TB.els.tanne; glitterBurst(...relEl(T,[.5,.4]),16,26); },'d1');
+       onPh('Oooh',()=>{ mood('hexe','laugh'); efArm('up'); mood('papa','laugh'); famArm('papa','up'); uniHop(); },'d1');
+       onPh('Mama und Janneke',()=>{ efArm('dn'); famArm('papa','dn'); [['mama',74],['janneke',66]].forEach(([k,x])=>{ const M=TB.els[k]; M.style.transition='opacity .6s'; M.style.opacity=1; kiPath(M,[[x,parseFloat(M.style.top)]],1800); }); },'d1');
+       talk('janneke','Licht','rief Janneke','d1');
+       onPh('rief Janneke',()=>{ mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],4); mood('mama','laugh'); hearts(...relEl(TB.els.janneke,[.5,.1]),2); },'d1'); },
+     'Und auf einmal leuchtete die ganze Tanne, rot und gelb und grün und blau! Oooh! staunte Ehfje. Da kamen auch Mama und Janneke aus dem Haus. Licht! rief Janneke.',
+     ()=>{ onPh('wild herumsprang',()=>{ const B=TB.els.boris; famWag(1); famWoof(ctr(B)[0]); const s=B.querySelector(':scope>.bb'); try{ s.animate([{translate:'0 0'},{translate:'0 -30%'},{translate:'0 0'},{translate:'0 -24%'},{translate:'0 0'}],{duration:1200}); }catch(e){} kiPath(B,[[30,81],[48,85]],1400); },'d2');
+       onPh('auch eingewickelt',()=>{ lktWickeln('boris',1400,{an:1}); mood('boris','oh'); mood('hexe','oh'); },'d2');
+       talk('mama','Ein Leucht-Hund','lachte Mama','d2');
+       onPh('lachte Mama',()=>{ mood('hexe','laugh'); mood('boris','happy'); mood('papa','laugh'); famGiggle(ctr(TB.els.hexe)[0],4); bubble('wuff!',...relEl(TB.els.boris,[.4,.1]),3.6,'#fff0d8'); famWoof(ctr(TB.els.boris)[0]); },'d2');
+       onPh('schnell wieder aus',()=>{ lktAuswickeln('boris'); famWag(0); },'d2'); },
+     'Boris freute sich so sehr, dass er wild herumsprang, mitten in das lange Ende der Lichterkette. Und schon war Boris auch eingewickelt! Ein Leucht-Hund! lachte Mama. Papa wickelte ihn schnell wieder aus.', 900]},
+
+ /* 6 – the golden star for the top: Ehfje flies it up (drag to the outline at the top). Dein Einhorn dances round the tree and gets a
+    glowing necklace (gag 3) */
+ {set:'lktgarten', dark:.2, u:[12,80,11], ef:[24,40,20,'ride'], papa:[86,62,25], mama:[74,61,24], jn:[66,87,11], boris:[94,82,15], tanne:LKTT, spitze:1, fx:{snow:.1},
+  p:[['stern','LKTSTERN',33,38,8,'tp2 lktp lktstern']],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',mam:'smile',maa:'dn',jam:'smile',bom:'happy',licht:1,stern:0,wboris:0},
+  enter(){ TB.els.stern.style.opacity=0;
+    onPh('auf der Spitze',()=>{ const S=TB.els.spitze; S.classList.add('puls'); bLater(()=>S.classList.remove('puls'),2400); mood('hexe','oh'); });
+    onPh('goldenen Stern',()=>{ const S=TB.els.stern; S.style.transition='opacity .6s'; S.style.opacity=1; sqs(S); glitterBurst(...ctr(S),14,12); lktPling(ctr(S)[0],1568); famArm('mama','up'); mood('mama','happy'); mood('hexe','laugh'); });
+    onPh('flog mit ihm hinauf',()=>{ famArm('mama','dn'); glitterBurst(...ctr(TB.els.hexe),10,10); uniHop(); });
+    onPh('Bring den Stern',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); TB.els.stern.style.opacity=1; },
+  a:{t:'drag',ids:['stern'],to:'spitze',w:'STERN'},
+  h:'Zieh den Stern ganz nach oben auf die Spitze der Tanne!',
+  s:'Nur ganz oben auf der Spitze fehlte noch etwas. Mama holte den goldenen Stern, und Ehfje flog mit ihm hinauf. Bring den Stern auf die Spitze der Tanne!',
+  item(id,b){ b.classList.add('oben'); const G=TB.els.spitze; G.style.transition='opacity .4s'; G.style.opacity=0; TST.stern=1; const [x,y]=ctr(b); glitterBurst(x,y,24,18); lktPling(x,2093); mood('hexe','laugh'); efArm('up'); },
+  done(){ mood('hexe','laugh'); mood('mama','laugh'); mood('papa','happy'); },
+  d:[()=>{ onPh('funkelte hell',()=>{ const S=TB.els.stern; S.classList.add('hell'); glitterBurst(...ctr(S),16,20); chime([1568,2093]); efArm('dn'); },'d1');
+       talk('mama','Wunderschön','sagte Mama','d1');
+       onPh('sagte Mama',()=>{ const E=TB.els.hexe; kiPath(E,[[26,56],[24,72]],1600); trail(E,1400); hearts(...relEl(TB.els.mama,[.5,.1]),2); },'d1'); },
+     'Der Stern funkelte hell über dem ganzen Garten. Wunderschön! sagte Mama.',
+     ()=>{ onPh('tanzte vor Freude',()=>{ const U=TB.els.uni; uniHop(); kiPath(U,[[34,86],[50,90],[60,86],[44,82],[30,84]],2600); trail(U,2400); },'d2');
+       onPh('schwupp',()=>{ lktWickeln('uni',500,{an:1}); const U=TB.els.uni; glitterBurst(...ctr(U),12,10); mood('hexe','oh'); },'d2');
+       talk('hexe','Wie ein Leucht-Einhorn','kicherte Ehfje','d2');
+       onPh('kicherte Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); famGiggle(ctr(TB.els.hexe)[0],4); uniHop(); },'d2'); },
+     'Dein Einhorn tanzte vor Freude um die Tanne herum. Da blieb das Ende der Lichterkette an ihm hängen, und schwupp, hatte es eine leuchtende Kette um den Hals. Wie ein Leucht-Einhorn! kicherte Ehfje.', 1000]},
+
+ /* 7 – everybody in front of the shining tree. Tap the three big lamps, the tree blinks red, gold and blue (tapall). Papa steps back for
+    a photo, trips over the cable – wrapped up again: "Nicht schon wieder!" (gag 4). "Jetzt haben wir zwei Lichterbäume!" */
+ {set:'lktgarten', dark:.22, u:[12,84,11], ef:[24,72,26,'st'], papa:[84,62,25], mama:[76,61,24], jn:[68,87,11], boris:[94,82,15], tanne:LKTT, gross:1, fx:{snow:.12},
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',mam:'smile',maa:'dn',jam:'smile',bom:'happy',licht:1,stern:1,wuni:1,wpapa:0,wan:0},
+  enter(){
+    onPh('Alle standen',()=>{ glitterBurst(...ctr(TB.els.tanne),14,24); mood('janneke','laugh'); });
+    onPh('ein bisschen zaubern',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=efFinger(); glitterBurst(x,y,10,10); chime([1175,1568]); });
+    onPh('Tipp auf',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'tapall',ids:['g1','g2','g3'],w:'BUNT'},
+  h:'Tipp auf die drei großen Lichter an der Tanne!',
+  s:'Alle standen vor der leuchtenden Tanne. Ehfje durfte noch ein bisschen zaubern. Tipp auf die drei großen Lichter, dann blinkt die Tanne!',
+  item(id,b){ const k=+id[1], T=TB.els.tanne, c=['lktrot','lktgold','lktblau'][k-1]; T.classList.remove('lktrot','lktgold','lktblau'); void T.offsetWidth; T.classList.add(c);
+    bLater(()=>T.classList.remove(c),1800); const [x,y]=ctr(b); lktPling(x,[1047,1319,1568][k-1]); bubble(['rot!','gold!','blau!'][k-1],x,y-vu()*6,3.4,'#fff6c8'); mood('hexe',k%2?'laugh':'happy'); },
+  done(){ const T=TB.els.tanne; T.classList.add('bunt'); mood('hexe','laugh'); efArm('up'); lktAn(ctr(T)[0]); },
+  d:[()=>{ onPh('ein Foto machen',()=>{ famArm('papa','up'); mood('papa','happy'); const [x,y]=relEl(TB.els.papa,[.5,.1]); bubble('📷',x,y,4,'#ffffff'); efArm('dn'); },'d1');
+       onPh('Schritte zurück',()=>{ kiPath(TB.els.papa,[[87,62]],900); },'d1');
+       onPh('noch einen',()=>{ kiPath(TB.els.papa,[[89,62]],700); },'d1');
+       onPh('stolperte',()=>{ lktStolper(ctr(TB.els.papa)[0]); lktSchwank('papa',10,900); mood('papa','oh'); famArm('papa','wide'); },'d1');
+       onPh('schon wieder eingewickelt',()=>{ TST.wan=1; lktWickeln('papa',900,{an:1}); famArm('papa','dn'); mood('hexe','oh'); },'d1');
+       talk('papa','Nicht schon wieder','rief Papa','d1');
+       onPh('Alle lachten',()=>{ ['hexe','papa','mama','janneke'].forEach(k=>mood(k,'laugh')); efArm('up'); famGiggle(ctr(TB.els.hexe)[0],5); famWag(1); famWoof(ctr(TB.els.boris)[0]); uniHop(); },'d1'); },
+     'Papa wollte ein Foto machen und ging ein paar Schritte zurück. Noch einen, und noch einen. Da stolperte er über das Kabel, und, du ahnst es schon: Papa war schon wieder eingewickelt! Nicht schon wieder! rief Papa. Alle lachten.',
+     ()=>{ talk('hexe','Jetzt haben wir','lachte Ehfje','d2');
+       onPh('den Papa-Baum',()=>{ hearts(...relEl(TB.els.papa,[.5,.1]),3); glitterBurst(...ctr(TB.els.papa),12,12); efArm('dn'); },'d2');
+       onPh('tief in die Nacht',()=>{ const T=TB.els.tanne; glitterBurst(...ctr(T),24,30); chime([1568,1319,1175,1568,2093]); mood('hexe','happy'); uniHop(); famWag(0); },'d2'); },
+     'Jetzt haben wir zwei Lichterbäume! lachte Ehfje. Die Tanne und den Papa-Baum. Und die Lichter funkelten bis tief in die Nacht.', 1800]}
+ ]};
+/*<LICHTERKETTE*/
 
 
 
@@ -31138,7 +31551,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -31153,7 +31566,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -31559,6 +31972,10 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     [[30,24,22,1],[70,22,26,3],[34,46,16,2]].map(([x,y,w,k])=>`<div class="eblgb" style="left:${x}%;top:${y}%;width:${w}%">${eblEisblumeSVG(k)}</div>`).join('')+
     `<div class="tp2 eblp eblfee" data-mood="laugh" style="left:70%;top:30%;width:15%">${eblFeeSVG()}</div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:30%;top:68%;width:42%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<EBLART*/
+  if(id==='lichter') return `<div class="lktartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#1e2060 0%,#4a3c8a 45%,#9a6aa8 66%,#f4f0fa 66%,#dcd6ee 100%)"></div>`+
+    `<div class="tp2 lktp lkttanne kette alle blink" style="left:62%;top:45%;width:44%">${lktTanneSVG()}</div>`+
+    `<div class="tp2 lktp lktstern oben" style="left:62%;top:20%;width:12%">${lktSternSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:26%;top:68%;width:40%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<LKTART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -31881,6 +32298,8 @@ regTale2(WTZ2);
 regTale2(RNT2);
 /* Ehfje und die Eisblumen: after the Rentier, so the older lines keep their order in voice/clips.tsv */
 regTale2(EBL2);
+/* Ehfje und die Lichterkette: after the Eisblumen, so the older lines keep their order in voice/clips.tsv */
+regTale2(LKT2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
