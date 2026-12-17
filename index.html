@@ -31294,9 +31294,9 @@ function lktZeige(f){ const T=TB.els.tanne; if(!T) return; const K=T.querySelect
 /* the first fraction f of the lamps light up */
 function lktLicht(f){ const L=lktLampen(); L.forEach((b,i)=>{ const on=(i+1)/L.length<=f+.001; if(on&&!b.classList.contains('an')&&i%4===0) lktPling(innerWidth*.5,1047+i*20); b.classList.toggle('an',on); }); }
 /* the chain wrapped round someone: papa / boris / uni; ms = how long the wrapping takes, o.an = the lamps are lit */
-const LKTWO={papa:['18%','30%','64%','62%',7],boris:['18%','26%','64%','52%',4],uni:['30%','34%','38%','22%',2]};
+const LKTWO={papa:['18%','30%','64%','62%',7],boris:['18%','26%','64%','52%',4],uni:['56%','30%','24%','22%',2]};
 function lktWickeln(id,ms,o){ o=o||{}; const E=TB.els[id]; if(!E) return; const old=E.querySelector('.lktwk'); if(old) old.remove();
-  const [l,t,w,h,n]=LKTWO[id], P=id==='uni'?(E.querySelector('.uni')||E):(E.querySelector(':scope>.bb')||E), W=el('div','lktwk'+(o.an?' an':''),lktWickelSVG(n));
+  const [l,t,w,h,n]=LKTWO[id], P=id==='uni'?(E.querySelector(':scope>.ub')||E):(E.querySelector(':scope>.bb')||E), W=el('div','lktwk'+(o.an?' an':''),lktWickelSVG(n));
   W.style.cssText=`left:${l};top:${t};width:${w};height:${h}`; P.appendChild(W); TB.els['w'+id]=W; TST['w'+id]=1;
   const loops=[...W.querySelectorAll('.lktw')]; if(!ms){ loops.forEach(g=>g.classList.add('da')); return W; }
   const order=id==='uni'?loops:loops.slice().reverse(); order.forEach((g,i)=>bLater(()=>{ g.classList.add('da'); if(i%2===0) lktPling(ctr(E)[0],880+i*90); },i*ms/order.length));
