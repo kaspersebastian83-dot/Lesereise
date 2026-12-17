@@ -31593,12 +31593,14 @@ function kbuKissenSVG(k,stehend){ const [m,d,l]=KBUC[k], id='kbk'+(++LANC);
    <circle cx="${cx}" cy="${cy}" r="4" fill="${d}" opacity=".7"/><circle cx="${cx-1}" cy="${cy-1}" r="1.6" fill="${l}"/>
    ${tas.map(([x,y])=>`<path d="M${x} ${y} l${x<cx?-5:5} ${y<cy?-5:5}" stroke="${d}" stroke-width="3.4" stroke-linecap="round"/>`).join('')}</svg>`; }
 
+/* the inside of an <svg> string (to compose it into another svg as a group, not as a nested svg whose size CSS would override) */
+const kbuInner=sv=>sv.slice(sv.indexOf('>')+1,sv.lastIndexOf('</svg>'));
 /* the cushion castle (340×230): left tower .kbm1 (red), right tower .kbm2 (green), back wall .kbm3 (blue), the blanket roof .kbdach with the
    door, the flag .kbfahne; .gd shows dashed outlines where the next parts go; .kaputt = everything has tumbled down */
 function kbuBurgSVG(){ const id='kbb'+(++LANC);
-  const turm=(x,k,cls)=>`<g class="${cls}"><g class="kbt">${kbuKissenSVG(k,1).replace('<svg viewBox="0 0 100 140" style="overflow:visible">',`<svg x="${x}" y="70" width="100" height="140" viewBox="0 0 100 140" style="overflow:visible">`)}
+  const turm=(x,k,cls)=>`<g class="${cls}"><g class="kbt"><g transform="translate(${x} 70)">${kbuInner(kbuKissenSVG(k,1))}</g>
      <path d="M${x+14} 74 v-12 h14 v8 h16 v-8 h14 v8 h16 v-8 h14 v12" fill="${KBUC[k][0]}" stroke="${KBUC[k][1]}" stroke-width="3" stroke-linejoin="round"/></g></g>`;
-  const back=`<g class="kbm3"><g class="kbt">${kbuKissenSVG('blau').replace('<svg viewBox="0 0 120 80" style="overflow:visible">','<svg x="80" y="96" width="180" height="120" viewBox="0 0 120 80" style="overflow:visible" preserveAspectRatio="none">')}</g></g>`;
+  const back=`<g class="kbm3"><g class="kbt"><g transform="translate(80 96) scale(1.5)">${kbuInner(kbuKissenSVG('blau'))}</g></g></g>`;
   let stars=''; for(let i=0;i<9;i++){ const x=110+i*16+(i%2)*6, y=50+(i%3)*22+(i%2?8:0); stars+=`<path d="M${x} ${y-5} l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z"/>`; }
   return `<svg viewBox="0 0 340 230" style="overflow:visible"><defs>
    <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a7ae0"/><stop offset="1" stop-color="#3a46a8"/></linearGradient>
