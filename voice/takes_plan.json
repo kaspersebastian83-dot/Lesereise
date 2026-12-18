@@ -5392,6 +5392,21 @@
   {
    "id": "w_x092_v3",
    "model": "eleven_v3",
+   "text": "Lies mit: Kissen. Schatten.",
+   "items": [
+    {
+     "key": "wort_kissen",
+     "say": "Kissen"
+    },
+    {
+     "key": "wort_schatten",
+     "say": "Schatten"
+    }
+   ]
+  },
+  {
+   "id": "w_x093_v3",
+   "model": "eleven_v3",
    "text": "Lies mit: Hallo. Suchen. Fliegen. Laufen. Schlafen. Kuscheln.",
    "items": [
     {
