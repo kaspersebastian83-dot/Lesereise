@@ -3059,6 +3059,20 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 @keyframes kbufall{from{translate:-50% -140%;opacity:0}}
 .kbulampe>svg{rotate:-38deg}
 /*<KBUCSS*/
+/*TLYCSS>*/
+.famjn.tly .tlyb,.famjn.tly .tlybr{display:none} .famjn.tly.steht .tlyb{display:inline} .famjn.tly.brille .tlybr{display:inline}
+.famjn.tly .tlyl,.famjn.tly .tlyr{transform-box:fill-box;transform-origin:50% 0}
+.famjn.tly.steht>.bb{animation:tlywack 1.6s ease-in-out infinite} @keyframes tlywack{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.famjn.tly.tlygeh>.bb{animation:tlytapp .36s ease-in-out infinite} @keyframes tlytapp{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-4%)}}
+.famjn.tly.tlygeh .tlyl{animation:tlybein .36s ease-in-out infinite} .famjn.tly.tlygeh .tlyr{animation:tlybein .36s ease-in-out infinite reverse}
+@keyframes tlybein{0%,100%{transform:translateY(0)}50%{transform:translateY(-12%)}}
+.tlybrx{pointer-events:none} .tlybrx svg{display:block;width:100%;overflow:visible}
+.tp2.tlyschaf{filter:drop-shadow(0 .4vh .6vh rgba(0,0,0,.22))} .tlyschaf svg{display:block;width:100%;overflow:visible}
+.tlyschaf.flieg>svg{animation:tlyflieg 1.1s ease-in-out infinite} @keyframes tlyflieg{50%{transform:translateY(-8%) rotate(-6deg)}}
+.tlyschaf.versteckt{opacity:0}
+.tp2.tlyk{filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.22))} .tlyk svg{display:block;width:100%;overflow:visible}
+.tlyartx .famjn>.bb{animation:none}
+/*<TLYCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -31915,6 +31929,308 @@ const KBU2={id:'kissenburg', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die
      'Boris legte sich vor die Tür und passte auf. Elli, Paul und Ehfje kuschelten sich in die Burg. Morgen bauen wir wieder eine! sagte Paul. Und draußen regnete es weiter, aber das war ihnen ganz egal.', 1800]}
  ]};
 /*<KISSENBURG*/
+/*TILLY>*/
+/* ================= Ehfje und Baby Tilly: Elli's and Paul's baby sister, her cuddly sheep Wölkchen, soft blocks ================= */
+/* Tilly: Janneke's drawing (viewBox 80×80, famjn moods smile/happy/laugh/oh/cry/sleepy) in a mint romper with little stars and a tiny
+   topknot with a red hair tie. .steht shows her legs (she stands), .tlygeh makes them toddle; .brille puts Paul's glasses on her nose. */
+function tillySVG(){ const K='#fbe0cc', KS='#d4a088', W='#7fd6c2', WD='#3a9a86', H='#b07a42', HD='#6a4420';
+  let s=jannekeSVG().split('#f08aa6').join(W).split('#c45a78').join(WD);
+  /* her hair: a little topknot with a red tie instead of Janneke's curl */
+  s=s.replace(/<path d="M36 11 q2 -7 8 -4 q-4 0 -3 4"[^>]*\/>/,`<path d="M27 16 Q32 8 40 9.4 Q48 8 53 16 Q47 12.6 40 13.4 Q33 12.6 27 16Z" fill="${H}" stroke="${HD}" stroke-width="1.4" stroke-linejoin="round"/>
+   <path d="M40 10 Q34 1 40 -2 Q46 1 40 10Z" fill="${H}" stroke="${HD}" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="40" cy="9.4" rx="3.4" ry="2" fill="#e8443a" stroke="#9a2a24" stroke-width="1"/>`);
+  /* stars instead of dots on the romper */
+  s=s.replace(/<g fill="#fff" opacity=".7">[\s\S]*?<\/g>/,`<g fill="#fff6c8" stroke="#e8b83a" stroke-width=".6">${[[26,66],[50,70],[38,57],[58,58]].map(([x,y])=>`<path d="M${x} ${y-3} l.9 2 2.2 .2 -1.7 1.4 .6 2.2 -2 -1.2 -2 1.2 .6 -2.2 -1.7 -1.4 2.2 -.2Z"/>`).join('')}</g>`);
+  /* legs behind the body (only when she stands) */
+  const leg=(x,c)=>`<g class="${c}"><path d="M${x-4.6} 64 V86 Q${x-4.6} 90 ${x} 90 Q${x+4.6} 90 ${x+4.6} 86 V64Z" fill="${W}" stroke="${WD}" stroke-width="2" stroke-linejoin="round"/>
+   <ellipse cx="${x+1}" cy="90" rx="6" ry="3.6" fill="#fff" stroke="#c8c0b8" stroke-width="1.6"/></g>`;
+  s=s.replace('<path d="M13 42',`<g class="tlyb">${leg(31,'tlyl')}${leg(49,'tlyr')}</g><path d="M13 42`);
+  /* Paul's glasses, on her nose now and then */
+  s=s.replace(/<\/g><\/svg>$/,`<g class="tlybr" fill="rgba(220,240,255,.3)" stroke="#2a3a5a" stroke-width="1.4"><circle cx="34" cy="25" r="5"/><circle cx="46" cy="25" r="5"/><path d="M39 24.4 Q40 23.4 41 24.4 M29 24 L24 22 M51 24 L56 22" fill="none"/></g></g></svg>`);
+  return s; }
+/* Paul's glasses on their own (Tilly puts them on Boris and on Ehfje) */
+function tlyBrilleSVG(){ return `<svg viewBox="0 0 50 20" style="overflow:visible"><g fill="rgba(220,240,255,.3)" stroke="#2a3a5a" stroke-width="2.4"><circle cx="15" cy="10" r="8.4"/><circle cx="35" cy="10" r="8.4"/>
+  <path d="M23.4 9 Q25 7.2 26.6 9 M6.6 9 L0 6.4 M43.4 9 L50 6.4" fill="none"/></g><path d="M10 6 q3 -2 6 -1 M30 6 q3 -2 6 -1" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/></svg>`; }
+/* Wölkchen, Tilly's cuddly sheep: a fluffy white cloud with a dark face and little legs */
+function tlySchafSVG(){ const W='#fffdf8', WS='#c8beb0', F='#4a3a44';
+  const puff=[[18,20,8],[28,15,9],[40,16,8.6],[48,24,7.4],[42,32,8],[28,33,8.4],[16,30,7.6],[30,24,10]];
+  return `<svg viewBox="0 0 60 50" style="overflow:visible">
+  <g stroke="${F}" stroke-width="4" stroke-linecap="round"><path d="M20 36 V45"/><path d="M28 37 V46"/><path d="M38 37 V46"/><path d="M45 34 V43"/></g>
+  <g fill="${W}" stroke="${WS}" stroke-width="1.6">${puff.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g>
+  <g fill="${W}">${puff.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r-1.6}"/>`).join('')}</g>
+  <g class="tlykopf"><ellipse cx="52" cy="20" rx="8.4" ry="9.6" fill="${F}"/><ellipse cx="45.6" cy="13" rx="4.2" ry="2.4" fill="${F}" transform="rotate(-30 45.6 13)"/><ellipse cx="59" cy="13.4" rx="4.2" ry="2.4" fill="${F}" transform="rotate(30 59 13.4)"/>
+   <circle cx="49.4" cy="12" r="4" fill="${W}"/><circle cx="55" cy="11.6" r="3.6" fill="${W}"/>
+   <circle cx="49.6" cy="19.4" r="1.7" fill="#fff"/><circle cx="55.6" cy="19.4" r="1.7" fill="#fff"/><circle cx="49.9" cy="19.6" r=".9" fill="#1a1018"/><circle cx="55.9" cy="19.6" r=".9" fill="#1a1018"/>
+   <path d="M50 25 q2.6 2 5.2 0" stroke="#ffb0c0" stroke-width="1.3" fill="none" stroke-linecap="round"/><ellipse cx="47.6" cy="23" rx="1.8" ry="1" fill="#ff8aa0" opacity=".6"/><ellipse cx="57.6" cy="23" rx="1.8" ry="1" fill="#ff8aa0" opacity=".6"/></g>
+  <path d="M12 26 q-4 -1 -5 3" stroke="${WS}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`; }
+/* soft play blocks: a cube with a shiny face and a picture (star, heart, moon, sun) */
+const TLYKL=[['#ff7a8a','#c83a52','♥'],['#5aa8ff','#2a64c0','★'],['#ffd24a','#c8962a','☾'],['#7ad67a','#3a963e','✿']];
+function tlyKlotzSVG(k){ const [c,d,p]=TLYKL[k%TLYKL.length];
+  return `<svg viewBox="0 0 44 44" style="overflow:visible"><path d="M4 12 L14 4 H40 V32 L30 40 H4Z" fill="${d}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="4" y="12" width="26" height="28" rx="4" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M4 12 L14 4 H40 L30 12Z" fill="#fff" opacity=".35"/>
+  <path d="M8 16 q6 -2 12 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>
+  <text x="17" y="33" font-size="17" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="bold">${p}</text></svg>`; }
+Object.assign(SVGP,{TLYSCHAF:[tlySchafSVG,1.2],TLYK0:[()=>tlyKlotzSVG(0),1],TLYK1:[()=>tlyKlotzSVG(1),1],TLYK2:[()=>tlyKlotzSVG(2),1],TLYK3:[()=>tlyKlotzSVG(3),1]});
+
+/* ---------- helpers ---------- */
+/* a little tone, only while this tale runs */
+const tlyLate=()=>!tale||!tale.t||tale.t.id!=='tilly'||!taleOn();
+function tlyTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||tlyLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+/* Tilly reaches out with both hands */
+function tlyGreif(){ const T=TB&&TB.els.tilly; if(!T) return; const h=T.querySelector('.famjh'); if(h) try{ h.animate([{transform:'none'},{transform:'translateY(-14%)'},{transform:'translateY(-10%)'},{transform:'none'}],{duration:900,easing:'ease-out'}); }catch(e){} sqs(T); }
+/* Tilly in a cast: [x,y,w] on the floor, or 'wagen' (lying in the pram); she can stand (sc.steht) */
+function tlyTilly(sc){ const mk=TB.mk; let T;
+  if(sc.tl==='wagen'){ const [x,y,w]=sc.wagen, W=mk('wagen','tuiwag',tuiWagenSVG(),x,y,w); T=mk('tilly','famjn tly',tillySVG(),57,36,0,'wagen'); T.style.width='44%'; }
+  else { const [x,y,w]=sc.tl; T=mk('tilly','famjn tly'+(sc.steht?' steht':''),tillySVG(),x,y,w); }
+  T.dataset.mood=TST.tlm||'smile'; return T; }
+/* Tilly's little words ("Da!") and her laugh */
+function tlyPlapper(t){ const T=TB&&TB.els.tilly; if(!T) return; const [x,y]=relEl(T,[.5,0]); sqs(T); bubble(t||'da!',x,y-vu()*2,3.8,'#d8fff4'); famGiggle(x,2); mood('tilly','laugh'); }
+function tlyLach(n){ const T=TB&&TB.els.tilly; if(!T) return; mood('tilly','laugh'); sqs(T); famGiggle(ctr(T)[0],n||3); hearts(...relEl(T,[.5,0]),Math.min(3,n||2)); }
+/* a short swoosh (the glasses fly) and a soft bump */
+function tlySchwupp(x){ tlyTone(x,520,1500,160,.045,'triangle'); }
+function tlyBumm(x,dl){ tlyTone(x,180,70,260,.07,'sine',dl||0); }
+/* the running gag: Tilly grabs Paul's glasses. tlyBrille(to): to = 'tilly' | 'boris' | 'hexe' | null (back on Paul's nose) */
+const TLYBR={boris:[.8,.42,28,6], hexe:[.5,.3,26,0]};
+function tlyBrille(to){ if(!TB) return; const P=TB.els.paul, g=P&&P.querySelector('svg g[stroke="#2a3a5a"]'), T=TB.els.tilly;
+  if(TB.els.brx){ TB.els.brx.remove(); TB.els.brx=null; } if(T) T.classList.remove('brille');
+  if(g) g.style.display=to?'none':''; TST.tlybr=to||'';
+  if(!to){ if(P){ sqs(P); mood('paul','happy'); } return; }
+  const [x,y]=P?relEl(P,[.5,.3]):[innerWidth/2,innerHeight/2]; tlySchwupp(x);
+  if(to==='tilly'){ if(T){ T.classList.add('brille'); sqs(T); } }
+  else { const E=TB.els[to], f=TLYBR[to]; if(E){ const B=el('div','tp2 kid tlybrx',tlyBrilleSVG()); B.style.cssText=`left:${f[0]*100}%;top:${f[1]*100}%;width:${f[2]}%;rotate:${f[3]}deg`;
+    (E.querySelector(':scope>.bb')||E).appendChild(B); TB.els.brx=B; sqs(E); } }
+  if(P){ mood('paul','oh'); const [bx,by]=relEl(P,[.5,0]); bubble('meine Brille!',bx,by,3.4,'#e0ecff'); } }
+/* Tilly crawls somewhere (the famjn crawl wobble) */
+function tlyKrabbel(x,y,ms,cb){ const T=TB&&TB.els.tilly; if(!T) return; T.classList.add('rfmkrab'); kiPath(T,[[x,y]],ms||1600,()=>{ T.classList.remove('rfmkrab'); if(cb) cb(); }); }
+/* Tilly toddles a step (she must stand) */
+function tlySchritt(x,y,ms,cb){ const T=TB&&TB.els.tilly; if(!T) return; T.classList.add('steht','tlygeh'); kiPath(T,[[x,y]],ms||700,()=>{ T.classList.remove('tlygeh'); if(cb) cb(); });
+  tlyTone(ctr(T)[0],520,640,90,.03,'sine'); }
+/* scene 3: the blocks stack up on the base block, and tumble down */
+function tlyStapel(id,n){ const B=TB.els[id], T=TB.els.turm; if(!B||!T) return; const [x,y]=ctr(T), h=T.getBoundingClientRect().height*.9, [px,py]=wpos(x,y-h*n);
+  B.style.transition='left .35s ease-out,top .35s ease-out'; B.style.left=px+'%'; B.style.top=py+'%'; }
+function tlyUmfallen(){ const ids=['turm','k1','k2','k3'], u=vu(); ids.forEach((id,i)=>{ const B=TB.els[id]; if(!B) return;
+  const dx=(i-1.2)*u*9+(Math.random()-.5)*u*4, dy=i?(i*u*7.5):0, r=(i%2?1:-1)*(60+i*40);
+  try{ B.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${-u*4}px) rotate(${r*.4}deg)`,offset:.35},{transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`}],{duration:700+i*120,easing:'cubic-bezier(.4,0,.7,1.4)',fill:'forwards'}); }catch(e){}
+  tlyBumm(ctr(B)[0],(500+i*110)/1000); }); const [x,y]=ctr(TB.els.turm); bLater(()=>{ bubble('bumm!',x,y-vu()*12,4.4,'#fff6d8'); fxBurst(x,y,16); },600); }
+/* scene 4: Wölkchen floats along the trail (trStep), and back into Tilly's arms */
+function tlySchafIn(){ const S=TB&&TB.els.schaf, T=TB&&TB.els.tilly; if(!S||!T) return; const b=T.querySelector(':scope>.bb')||T; S.style.opacity=1;
+  flyStick(S,b,.72,.62,900,10,()=>{ S.style.width='60%'; S.classList.remove('flieg'); }); }
+G2.tlytrace=Object.assign(Object.create(G2.trace),{
+  draw(){ G2.trace.draw.call(this); if(TB.sc.trStep) TB.sc.trStep(TB.k/(TB.S.length-1),TB.S[TB.k]); },
+  finish(){ (TB.dots||[]).forEach(d=>{ if(d){ d.style.transition='opacity .8s'; d.style.opacity=0; } }); G2.trace.finish.call(this); }
+});
+const TLYFLUG=[[60,74],[48,52],[30,36],[16,48],[26,62],[44,40],[62,30],[78,42],[72,62]];
+/* scene 5: the stars from Tilly to Ehfje (dots), one step each */
+const TLYTAPP=[[47,88],[55,89],[63,88],[71,89]];
+/* ---------- the tale ---------- */
+const TLY2={id:'tilly', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Baby Tilly', vtitle:'Ehfje und Baby Tilly', icon:'🍼', kap:'zuhause',
+ cover:'linear-gradient(180deg,#c8f2e6 0%,#fff2c8 45%,#ffd8e4 78%,#f4b8c8 100%)',
+ cast(sc){ const A=TB.act; LWL2.cast.call(this,sc);
+  (sc.kids||[]).forEach(([id,x,y,z])=>mtmKind(id,{elli:elliSVG,paul:paulSVG}[id],x,y,z));
+  if(sc.tl) tlyTilly(sc);
+  /* Wölkchen: in Tilly's arms (TST.schaf==='tl'), hidden somewhere [x,y,w] (sc.schaf) */
+  if(TST.schaf==='tl'&&TB.els.tilly){ const S=TB.mk('schaf','tlyschaf',tlySchafSVG(),72,62,0,'tilly'); S.style.width='60%'; }
+  else if(Array.isArray(sc.schaf)){ const [x,y,w,cls]=sc.schaf; TB.mk('schaf','tlyschaf'+(cls?' '+cls:''),tlySchafSVG(),x,y,w); }
+  if(TST.tlybr) bLater(()=>tlyBrille(TST.tlybr),0);
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='elli'||id==='paul'){ sqs(b); mtmHops(id,8); bubble(rnd(['hihi!','hallo!','juhu!']),x,y-u*12,3.2,'#fff0d8'); chimeAt([659,784],x); return true; }
+  if(id==='tilly'){ sqs(b); tlyPlapper(rnd(['da!','da, da!','hihi!'])); return true; }
+  if(id==='schaf'){ sqs(b); bubble('mäh!',x,y-u*4,3,'#ffffff'); chimeAt([988,1318],x); return true; }
+  if(/^k\d$/.test(id)||id==='turm'||id==='korb'){ sqs(b); chimeAt([784],x); return true; }
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – Elli and Paul come to play and bring their baby sister Tilly. Say hello to all three (tapall). Running gag: Tilly grabs Paul's
+    glasses – here she puts them on herself and looks like a little owl. Elli: she can crawl and pull herself up, but not walk yet */
+ {set:'jnkwohn', dark:0, u:[7,84,12], ef:[22,66,26,'st'], mama:[90,58,24], kids:[['elli',42,67,24],['paul',62,67,24]], tl:[77,85,13], boris:[94,92,13,'lie'],
+  p:[['matte','MALMATTE',74,92,30]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',bom:'smile',elliM:'happy',paulM:'happy',tlm:'smile',tlybr:'',schaf:''},
+  enter(){ onPh('besonderer Tag',()=>{ mood('hexe','laugh'); efArm('up'); chime([784,988,1175]); });
+    onPh('Elli und Paul',()=>{ ['elli','paul'].forEach((k,i)=>bLater(()=>{ mtmHops(k,10); pepArmSet(k,'up'); },i*300)); });
+    onPh('jemanden mitgebracht',()=>{ ['elli','paul'].forEach(k=>pepArmSet(k,'dn')); efArm('dn'); mood('hexe','oh'); });
+    onPh('kleine Schwester Tilly',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','happy'); hearts(...relEl(T,[.5,0]),2); famGiggle(ctr(T)[0],3); mood('hexe','laugh'); });
+    onPh('passte Ehfjes Mama',()=>{ sqs(TB.els.mama); mood('mama','happy'); famArm('mama','up'); }); onPh('Sag allen',()=>famArm('mama','dn')); },
+  ready(){ efReady(); efArm('dn'); mood('tilly','happy'); },
+  a:{t:'tapall',ids:['elli','paul','tilly'],w:'HALLO'},
+  h:'Tipp auf Elli, auf Paul und auf Tilly!',
+  s:'Heute war ein besonderer Tag. Ehfjes Freunde Elli und Paul kamen zu Besuch. Und sie hatten jemanden mitgebracht: ihre kleine Schwester Tilly! Ellis und Pauls Mama musste heute arbeiten, darum passte Ehfjes Mama auf alle auf. Sag allen Hallo! Tipp auf Elli, Paul und Tilly!',
+  item(id,b){ const [x,y]=relEl(b,[.5,0]);
+    if(id==='tilly'){ tlyPlapper('da!'); }
+    else { mtmHops(id,10); pepArmSet(id,'up'); bLater(()=>pepArmSet(id,'dn'),900); bubble('hallo!',x,y,3.6,'#fff0d8'); chimeAt([659,880],x); }
+    mood('hexe','laugh'); },
+  done(){ tlyLach(3); mood('elli','happy'); mood('paul','happy'); },
+  d:[()=>{ onPh('hockte sich',()=>{ zhsHin('paul',69,70,1200); },'d1'); onPh('ganz genau',()=>{ mood('tilly','oh'); },'d1');
+       onPh('schwupp',()=>{ tlyGreif(); },'d1'); onPh('nach seiner Brille',()=>{ tlyBrille('tilly'); },'d1');
+       onPh('Eule',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','happy'); bubble('🦉',...relEl(T,[.85,0]),3.6,'#fff6d8'); },'d1');
+       onPh('Alle lachten',()=>{ tlyLach(4); mood('hexe','laugh'); mood('elli','happy'); mood('paul','happy'); mood('mama','laugh'); },'d1'); },
+     'Paul hockte sich zu Tilly. Tilly guckte ihn ganz genau an. Und dann, schwupp, griff sie nach seiner Brille! Meine Brille! rief Paul. Tilly hatte die Brille jetzt selbst auf der Nase. Sie sah aus wie eine kleine Eule. Alle lachten.',
+     ()=>{ onPh('gab Paul',()=>{ tlyBrille(null); efArm('up'); },'d2'); talk('elli','Das macht','erzählte Elli','d2'); talk('elli','Tilly kann','Vielleicht','d2');
+       onPh('Das macht',()=>{ efArm('dn'); mood('elli','proud'); },'d2'); onPh('hochziehen',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','happy'); },'d2');
+       onPh('noch nicht',()=>{ mood('elli','worry'); },'d2'); talk('hexe','Vielleicht','sagte Ehfje','d2');
+       onPh('Vielleicht',()=>{ mood('hexe','laugh'); efArm('up'); mood('elli','happy'); glitterBurst(...relEl(TB.els.hexe,[.6,0]),12,12); chime([988,1318]); },'d2'); },
+     'Ehfje gab Paul seine Brille zurück. Das macht sie immer, erzählte Elli. Tilly kann schon krabbeln, und sie kann sich hochziehen. Aber laufen kann sie noch nicht. Vielleicht lernt sie es ja heute! sagte Ehfje.', 700]},
+
+ /* 2 – Tilly cries: Wölkchen, her cuddly sheep, is gone. Look under the sofa cushion, in the toy basket and at Boris (tapall seq) –
+    Boris has it between his paws, he wanted a cuddle too. Tilly hugs it: "Da!" – she says that to everything */
+ {set:'jnkwohn', dark:0, u:[6,86,10], ef:[54,66,26,'st'], kids:[['elli',74,67,23],['paul',85,67,23]], tl:[64,85,13], boris:[92,91,14,'lie'], schaf:[90,92,5,'versteckt'],
+  p:[['sofa','MALSOFA',22,74,52],['korb','🧺',42,91,7]],
+  st:{efm:'oh',efa:'dn',bom:'smile',elliM:'worry',paulM:'worry',tlm:'cry',tlybr:'',schaf:''},
+  enter(){ onPh('fing Tilly',()=>{ const T=TB.els.tilly; mood('tilly','cry'); bubble('ööhh!',...relEl(T,[.5,0]),3.4,'#d8fff4'); });
+    talk('elli','Wo ist','fragte Elli'); onPh('Wo ist',()=>{ mood('elli','oh'); pepArmSet('elli','up'); }); onPh('Kuschelschaf',()=>pepArmSet('elli','dn'));
+    onPh('ganz traurig',()=>{ mood('paul','worry'); mood('hexe','worry'); });
+    talk('hexe','Wir suchen','Guck unter'); onPh('Wir suchen',()=>{ mood('hexe','happy'); efArm('up'); }); onPh('Guck unter',()=>efArm('dn')); },
+  ready(){ efReady(); efArm('dn'); mood('tilly','cry'); },
+  a:{t:'tapall',ids:['sofa','korb','boris'],seq:1,w:'SUCHEN'},
+  h:'Tipp zuerst auf das Sofa, dann auf den Korb und dann auf Boris!',
+  s:'Auf einmal fing Tilly an zu weinen. Wo ist Wölkchen? fragte Elli. Wölkchen ist Tillys Kuschelschaf. Ohne Wölkchen ist Tilly ganz traurig. Wir suchen es! rief Ehfje. Guck unter dem Sofakissen, dann im Korb und dann bei Boris!',
+  item(id,b){ const [x,y]=relEl(b,[.5,.1]), u=vu();
+    if(id==='sofa'){ sqs(b); lwlFlausch(x); bubble('nur Krümel!',x,y,3.4,'#fff6d8'); mood('elli','worry'); }
+    if(id==='korb'){ wiggle(b); bubble('nur Bauklötze!',x,y-u*3,3.4,'#fff6d8'); chimeAt([523,659],x); mood('paul','worry'); }
+    if(id==='boris'){ const S=TB.els.schaf; mood('boris','oh'); try{ b.querySelector(':scope>.bb').animate([{transform:'none'},{transform:'rotate(-10deg) translateY(-6%)'},{transform:'none'}],{duration:700}); }catch(e){}
+      if(S){ S.classList.remove('versteckt'); S.style.transition='opacity .4s'; sqs(S); glitterBurst(...ctr(S),14,12); } bubble('da ist es!',x-u*8,y-u*2,3.6,'#e8fff4'); mood('hexe','laugh'); } },
+  done(){ mood('elli','happy'); mood('paul','happy'); mood('hexe','laugh'); },
+  d:[()=>{ onPh('zwischen den Pfoten',()=>{ const S=TB.els.schaf; if(S) wiggle(S); },'d1'); onPh('zum Kuscheln',()=>{ mood('boris','happy'); famWag(1); hearts(...relEl(TB.els.boris,[.7,0]),2); },'d1');
+       onPh('schuldbewusst',()=>{ mood('boris','oh'); famWag(0); const B=TB.els.boris; bubble('wuff?',...relEl(B,[.75,0]),3.2,'#fff0d8'); },'d1');
+       onPh('brachte Wölkchen',()=>{ efArm('up'); TST.schaf='tl'; tlySchafIn(); },'d1'); },
+     'Da lag Wölkchen, zwischen den Pfoten von Boris! Boris hatte es sich zum Kuscheln geholt. Er guckte ein bisschen schuldbewusst. Ehfje brachte Wölkchen schnell zu Tilly.',
+     ()=>{ onPh('drückte Wölkchen',()=>{ efArm('dn'); const T=TB.els.tilly; mood('tilly','happy'); sqs(T); hearts(...relEl(T,[.5,0]),3); },'d2');
+       onPh('Da! sagte',()=>{ tlyPlapper('da!'); },'d2'); talk('paul','Da ist es','lachte Paul','d2'); onPh('Da ist es',()=>{ mood('paul','happy'); pepArmSet('paul','up'); },'d2');
+       talk('elli','Da sagt','erklärte Elli','d2'); onPh('Da sagt',()=>{ pepArmSet('paul','dn'); mood('elli','proud'); },'d2'); onPh('erklärte Elli',()=>{ tlyLach(3); mood('hexe','laugh'); },'d2'); },
+     'Tilly drückte Wölkchen ganz fest. Sie hörte sofort auf zu weinen. Da! sagte Tilly und strahlte. Da ist es! lachte Paul. Da sagt Tilly zu allem, erklärte Elli.', 700]},
+
+ /* 3 – a tower of soft blocks: drag the blocks onto the tower (drag). Tilly crawls over – bumm, all down; she laughs and everyone laughs.
+    Running gag: Tilly grabs Paul's glasses again and puts them on Boris – he looks like a professor */
+ {set:'jnkwohn', dark:0, u:[7,84,11], ef:[20,66,26,'st'], kids:[['elli',36,68,23],['paul',51,67,23]], tl:[85,84,12], boris:[95,92,13,'lie'],
+  p:[['turm','TLYK3',70,90,7.5,'tlyk'],['k1','TLYK0',28,93,6.5,'tlyk'],['k2','TLYK1',42,94,6.5,'tlyk'],['k3','TLYK2',56,93,6.5,'tlyk']],
+  front:['k1','k2','k3'],
+  st:{efm:'happy',efa:'dn',bom:'smile',elliM:'happy',paulM:'happy',tlm:'smile',tlybr:'',schaf:'tl'},
+  enter(){ onPh('weichen Bauklötzen',()=>{ ['turm','k1','k2','k3'].forEach((id,i)=>bLater(()=>{ const B=TB.els[id]; wiggle(B); chime([523+i*130]); },i*250)); });
+    talk('paul','Der soll','rief Paul'); onPh('Der soll',()=>{ mood('paul','proud'); pepArmSet('paul','up'); }); onPh('rief Paul',()=>pepArmSet('paul','dn'));
+    talk('elli','Höher als','lachte Elli'); onPh('Höher als',()=>{ mood('elli','happy'); pepArmSet('elli','up'); const T=TB.els.tilly; sqs(T); mood('tilly','happy'); });
+    onPh('Zieh die',()=>{ pepArmSet('elli','dn'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'drag',ids:['k1','k2','k3'],to:'turm',w:'TURM'},
+  h:'Zieh jeden Bauklotz auf den Turm!',
+  s:'Dann bauten die drei Freunde einen Turm aus weichen Bauklötzen. Der soll ganz hoch werden! rief Paul. Höher als Tilly! lachte Elli. Zieh die Bauklötze auf den Turm!',
+  item(id,b){ const n=['k1','k2','k3'].filter(k=>!TB.left.includes(k)).length; bLater(()=>tlyStapel(id,n),20);
+    mood(['hexe','elli','paul'][n-1]||'hexe',n===1?'laugh':'happy'); if(n===3) mood('paul','proud'); },
+  done(){ mood('hexe','laugh'); mood('elli','happy'); mood('paul','proud'); efArm('up'); },
+  d:[()=>{ onPh('fast so groß',()=>{ const T=TB.els.turm; glitterBurst(...relEl(T,[.5,-1.4]),10,12); },'d1');
+       onPh('angekrabbelt',()=>{ efArm('dn'); tlyKrabbel(77,86,1800); mood('tilly','happy'); },'d1');
+       onPh('streckte die Hand',()=>{ tlyGreif(); mood('hexe','oh'); mood('elli','oh'); mood('paul','oh'); },'d1');
+       onPh('bumm',()=>{ tlyUmfallen(); },'d1'); onPh('purzelten',()=>{ mood('tilly','oh'); },'d1'); },
+     'Der Turm war fertig. Er war fast so groß wie Paul. Da kam Tilly angekrabbelt. Sie guckte den Turm an. Sie streckte die Hand aus. Und, bumm! Alle Bauklötze purzelten auf den Boden.',
+     ()=>{ talk('paul','Oh nein','rief Paul','d2'); onPh('Oh nein',()=>{ mood('paul','worry'); },'d2');
+       onPh('lachte und lachte',()=>{ tlyLach(5); },'d2'); onPh('mitlachen',()=>{ ['hexe','elli','paul'].forEach(k=>mood(k,k==='hexe'?'laugh':'happy')); famGiggle(innerWidth*.4,4); },'d2');
+       onPh('schon wieder',()=>{ tlyGreif(); tlyBrille('tilly'); },'d2');
+       onPh('Boris auf',()=>{ tlyKrabbel(88,86,700,()=>tlyBrille('boris')); },'d2');
+       onPh('Professor',()=>{ const B=TB.els.boris; mood('boris','happy'); famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.8,0]),3.4,'#fff0d8'); tlyLach(3); mood('hexe','laugh'); },'d2'); },
+     'Oh nein! rief Paul. Aber Tilly lachte und lachte. Da mussten alle mitlachen. Und, schwupp, hatte Tilly schon wieder Pauls Brille. Diesmal setzte sie die Brille Boris auf. Boris sah aus wie ein Professor!', 700]},
+
+ /* 4 – Paul gets his glasses back. Ehfje's spell makes Wölkchen fly: trace the star trail (tlytrace) and the sheep floats over the sofa,
+    around the room and does a somersault; Boris jumps after it. It lands softly in Tilly's arms – "Da!" = once more! */
+ {set:'jnkwohn', dark:0, u:[94,80,11], ef:[26,66,26,'st'], kids:[['elli',84,68,22]], tl:[60,85,13], boris:[10,91,14,'lie'],
+  p:[['sofa','MALSOFA',44,74,52]],
+  st:{efm:'happy',efa:'dn',bom:'smile',elliM:'happy',paulM:'happy',tlm:'happy',tlybr:'',schaf:'tl'},
+  enter(){ onPh('hatte Ehfje',()=>{ mood('hexe','oh'); glitterBurst(...relEl(TB.els.hexe,[.5,0]),10,10); chime([1047,1319,1568]); });
+    talk('hexe','Soll Wölkchen','fragte sie'); onPh('Soll Wölkchen',()=>{ mood('hexe','happy'); }); onPh('fragte sie',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','oh'); });
+    onPh('Kribbel, krabbel',()=>{ efArm('up'); mood('hexe','laugh'); efSpell(12); chime([988,1318,1568]); });
+    onPh('schwebte Wölkchen',()=>{ const S=TB.els.schaf; if(!S) return; const [x,y]=ctr(S); unstick(S); TB.act.appendChild(S); S.style.width='7vh'; putAt(S,x,y);
+      S.classList.add('flieg'); const [fx,fy]=TLYFLUG[0]; kiPath(S,[[fx,fy]],900); mood('tilly','oh'); }); },
+  ready(){ efReady(); efArm('up'); const S=TB.els.schaf; if(S&&!S.classList.contains('flieg')){ const [x,y]=ctr(S); unstick(S); TB.act.appendChild(S); S.style.width='7vh'; putAt(S,x,y); S.classList.add('flieg'); }
+    if(S){ S.getAnimations().forEach(q=>q.cancel()); S.style.left=TLYFLUG[0][0]+'%'; S.style.top=TLYFLUG[0][1]+'%'; } mood('tilly','oh'); },
+  a:{t:'tlytrace',path:TLYFLUG,w:'FLIEGEN'},
+  h:'Fahr mit dem Finger die Sternchenspur nach!',
+  s:'Paul holte sich seine Brille von Boris zurück. Dann hatte Ehfje eine Idee. Soll Wölkchen mal fliegen? fragte sie Tilly. Ehfje hob die Hand und zauberte: Kribbel, krabbel, Wolkenflug – Wölkchen, flieg hoch genug! Da schwebte Wölkchen in die Luft! Fahr mit dem Finger die Sternchenspur nach!',
+  trStep(f,p){ const S=TB.els.schaf; if(!S||!p) return; S.style.left=p[0]+'%'; S.style.top=p[1]+'%';
+    const k=Math.floor(f*4); if(k!==TB.tlyk){ TB.tlyk=k; const T=TB.els.tilly; if(T){ mood('tilly',k%2?'laugh':'happy'); famGiggle(ctr(T)[0],2); } if(k===2){ const B=TB.els.boris; if(B){ mood('boris','happy'); famWag(1); } } } },
+  done(){ tlyLach(4); efArm('dn'); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Purzelbaum',()=>{ const S=TB.els.schaf; if(S){ try{ S.querySelector('svg').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:800,easing:'ease-in-out'}); }catch(e){} glitterBurst(...ctr(S),12,12); } },'d1');
+       onPh('quietschte',()=>tlyLach(5),'d1');
+       onPh('sprang hinterher',()=>{ jnkBorisSprung(); },'d1'); onPh('bellte',()=>{ const B=TB.els.boris; famWoof(ctr(B)[0]); bubble('wuff!',...relEl(B,[.75,0]),3.4,'#fff0d8'); },'d1'); },
+     'Wölkchen flog über das Sofa, einmal quer durchs Zimmer und machte sogar einen Purzelbaum. Tilly quietschte vor Freude. Boris sprang hinterher und bellte: Wuff!',
+     ()=>{ onPh('Ganz sanft',()=>{ const S=TB.els.schaf; if(S) S.classList.remove('flieg'); TST.schaf='tl'; tlySchafIn(); },'d2');
+       talk('elli','Noch mal','rief Elli','d2'); onPh('Noch mal',()=>{ mood('elli','happy'); pepArmSet('elli','up'); },'d2');
+       onPh('Da! sagte',()=>{ pepArmSet('elli','dn'); tlyPlapper('da!'); },'d2'); onPh('bestimmt auch',()=>{ mood('hexe','laugh'); tlyLach(2); },'d2'); },
+     'Ganz sanft landete Wölkchen wieder in Tillys Armen. Noch mal! rief Elli. Da! sagte Tilly und zeigte in die Luft. Das hieß bestimmt auch: noch mal!', 700]},
+
+ /* 5 – the big moment: Tilly pulls herself up at the sofa and stands. Ehfje kneels a bit away with open arms: "Komm, Tilly!" Trace
+    the stars (dots): one step each – tapp, tapp, tapp, tapp, and plumps into Ehfje's arms. Her very first steps – to Ehfje! */
+ {set:'jnkwohn', dark:0, u:[94,82,10], ef:[80,68,26,'st'], kids:[['elli',50,61,18],['paul',62,61,18]], tl:[40,84,13], steht:1, boris:[8,92,13,'lie'],
+  p:[['sofa','MALSOFA',20,74,52]],
+  st:{efm:'happy',efa:'fwd',bom:'smile',elliM:'oh',paulM:'oh',tlm:'oh',tlybr:'',schaf:''},
+  enter(){ onPh('zog sich Tilly',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','oh'); });
+    onPh('Sie stand',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','happy'); glitterBurst(...relEl(T,[.5,0]),10,10); chime([784,988]); mood('elli','happy'); mood('paul','happy'); });
+    onPh('wackelig',()=>{ mood('tilly','oh'); }); onPh('breitete die Arme',()=>{ efArm('fwd'); mood('hexe','happy'); });
+    talk('hexe','Komm, Tilly','Elli und Paul'); onPh('Komm, Tilly',()=>{ mood('hexe','laugh'); });
+    onPh('hielten die Luft',()=>{ mood('elli','oh'); mood('paul','oh'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'dots',pts:TLYTAPP,sz:6,w:'LAUFEN'},
+  h:'Fahr mit dem Finger von Stern zu Stern!',
+  s:'Später zog sich Tilly am Sofa hoch. Sie stand! Ganz wackelig stand sie da. Ehfje kniete sich ein Stück weiter weg hin und breitete die Arme aus. Komm, Tilly! Komm zu mir! Elli und Paul hielten die Luft an. Fahr mit dem Finger die Sterne nach, dann macht Tilly einen Schritt nach dem anderen!',
+  dotStep(k){ const [x]=TLYTAPP[k-1]; tlySchritt(x-1,84,650,()=>{ const T=TB.els.tilly; mood('tilly',k===2?'oh':'happy'); if(k===2){ bubble('hui!',...relEl(T,[.5,0]),3.2,'#d8fff4'); } });
+    bubble('tapp!',...wpx(x,80),3,'#fff6d8'); if(k>=3){ mood('elli','happy'); mood('paul','happy'); } },
+  done(){ const T=TB.els.tilly; mood('tilly','laugh'); },
+  d:[()=>{ onPh('plumps',()=>{ tlySchritt(76,84,700,()=>{ efArm('hug'); mood('hexe','laugh'); const T=TB.els.tilly; tlyLach(4); hearts(...relEl(T,[.5,0]),3); }); },'d1');
+       talk('elli','Sie ist gelaufen','rief Elli','d1'); onPh('Sie ist gelaufen',()=>{ mood('elli','happy'); pepArmSet('elli','up'); mtmHops('elli',10); },'d1');
+       talk('paul','Tilly ist','rief Paul','d1'); onPh('Tilly ist',()=>{ mood('paul','proud'); pepArmSet('paul','up'); mtmHops('paul',10); },'d1');
+       onPh('Alle jubelten',()=>{ glitterBurst(innerWidth*.5,innerHeight*.35,22,26); chime([784,988,1175,1568]); famGiggle(innerWidth*.6,5); },'d1'); },
+     'Tapp, tapp, tapp, tapp! Und plumps, landete Tilly in Ehfjes Armen. Sie ist gelaufen! rief Elli. Tilly ist ganz allein gelaufen! rief Paul. Alle jubelten.',
+     ()=>{ onPh('allerersten Schritte',()=>{ ['elli','paul'].forEach(k=>pepArmSet(k,'dn')); hearts(...relEl(TB.els.tilly,[.5,0]),3); },'d2');
+       onPh('Und zu wem',()=>{ mood('elli','proud'); mood('paul','happy'); },'d2'); onPh('Zu Ehfje',()=>{ mood('hexe','laugh'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.1]),4); },'d2');
+       onPh('so stolz',()=>{ mood('hexe','happy'); glitterBurst(...relEl(TB.els.hexe,[.5,0]),14,14); },'d2');
+       onPh('Da! sagte',()=>{ tlyPlapper('da!'); chime([988,1318]); },'d2'); },
+     'Das waren Tillys allererste Schritte, sagte Elli ganz leise. Und zu wem ist sie gelaufen? Zu Ehfje! Ehfje war so stolz, als hätte sie selbst gerade laufen gelernt. Da! sagte Tilly und klatschte in die Hände.', 800]},
+
+ /* 6 – so much walking makes tired: Tilly yawns, Ehfje's Mama lays her into the pram with Wölkchen. The three sing, Ehfje strokes her
+    head (streicheln). Boris falls asleep next to the pram and snores softly – the three giggle, very quietly of course */
+ {set:'jnkwohn', dark:.12, u:[94,84,10], ef:[30,66,26,'st'], tl:'wagen', wagen:[54,73,30], kids:[['elli',74,68,22],['paul',87,67,22]], boris:[10,91,14,'lie'],
+  st:{efm:'smile',efa:'dn',bom:'smile',elliM:'smile',paulM:'smile',tlm:'oh',tlybr:'',schaf:'tl'},
+  enter(){ onPh('macht müde',()=>{ mood('tilly','sleepy'); }); onPh('gähnte',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','oh'); bubble('aaah…',...relEl(T,[.6,0]),3,'#e8f0ff'); });
+    onPh('Kinderwagen',()=>{ const W=TB.els.wagen; if(W) sqs(W); });
+    talk('elli','Wir singen','flüsterte Elli'); onPh('Wir singen',()=>{ mood('elli','happy'); }); onPh('streichelte',()=>{ efArm('fwd'); mood('hexe','smile'); famLull(0,ctr(TB.els.tilly)[0]); }); },
+  ready(){ efReady(); efArm('fwd'); mood('tilly','oh'); },
+  a:{t:'streicheln',id:'tilly',n:4,w:'SCHLAFEN'},
+  h:'Streich mit dem Finger ganz sanft über Tillys Kopf!',
+  s:'So viel Laufen macht müde. Tilly rieb sich die Augen und gähnte. Ehfjes Mama legte sie mit Wölkchen in den Kinderwagen. Wir singen ihr was vor! flüsterte Elli. Und Ehfje streichelte Tilly ganz sanft über den Kopf. Streichel Tilly über den Kopf!',
+  stroked(k){ const T=TB.els.tilly; famLull(k,ctr(T)[0]); mood('tilly',['oh','smile','sleepy','sleepy'][k-1]||'sleepy'); },
+  done(){ const T=TB.els.tilly; mood('tilly','sleepy'); bubble('z z z',...relEl(T,[.7,0]),3.2,'#e8f0ff'); efArm('dn'); mood('hexe','happy'); },
+  d:[()=>{ onPh('sangen ganz leise',()=>{ famLull(0); bLater(()=>famLull(1),2000); ['elli','paul'].forEach(k=>mood(k,'happy')); },'d1');
+       onPh('eingeschlafen',()=>{ mood('tilly','sleepy'); zzz('tilly',.6); },'d1'); onPh('lag in ihrem',()=>{ const S=TB.els.schaf; if(S) hearts(...ctr(S),2); },'d1'); },
+     'Elli, Paul und Ehfje sangen ganz leise: Schlaf, kleine Tilly, schlaf ein. Bald war Tilly eingeschlafen. Wölkchen lag in ihrem Arm.',
+     ()=>{ talk('paul','Psst','machte Paul','d2'); onPh('Psst',()=>{ mood('paul','oh'); pepArmSet('paul','up'); },'d2');
+       onPh('zeigte auf Boris',()=>{ pepArmSet('paul','dn'); zhsHin('boris',32,91,1500,null,()=>mood('boris','sleepy')); },'d2');
+       onPh('auch eingeschlafen',()=>{ mood('boris','sleepy'); },'d2');
+       onPh('Chrrr',()=>{ const B=TB.els.boris; bubble('chrrr…',...relEl(B,[.75,0]),3.2,'#e8f0ff'); tlyTone(ctr(B)[0],90,70,500,.05,'sawtooth'); },'d2');
+       onPh('kichern',()=>{ ['hexe','elli','paul'].forEach(k=>mood(k,k==='hexe'?'laugh':'happy')); famGiggle(innerWidth*.5,3); },'d2'); },
+     'Psst! machte Paul. Er zeigte auf Boris. Boris war auch eingeschlafen, direkt neben dem Kinderwagen. Und er schnarchte ganz leise: Chrrr. Die drei Freunde mussten kichern. Ganz leise natürlich.', 700]},
+
+ /* 7 – evening: Ellis and Pauls Mama is back, time to go. A long goodbye cuddle (hold). Running gag, one last time: Tilly puts Paul's
+    glasses on Ehfje – "Die steht dir!" Tilly toddles two steps to the door and waves: "Da!" */
+ {set:'jnkabend', dark:.14, u:[7,84,11], ef:[34,66,26,'st'], tl:[52,85,13], kids:[['elli',70,67,23],['paul',85,67,23]], boris:[16,91,13,'lie'],
+  p:[['matte','MALMATTE',50,92,30]],
+  st:{efm:'smile',efa:'dn',bom:'smile',elliM:'smile',paulM:'smile',tlm:'happy',tlybr:'',schaf:'tl'},
+  enter(){ onPh('klingelte es',()=>{ chime([784,622]); mood('hexe','oh'); }); onPh('wieder da',()=>{ mood('elli','happy'); mood('paul','happy'); });
+    talk('elli','Wir müssen','sagte Elli'); onPh('ein bisschen traurig',()=>{ mood('hexe','worry'); });
+    onPh('lieb gewonnen',()=>{ const T=TB.els.tilly; sqs(T); mood('tilly','happy'); hearts(...relEl(T,[.5,0]),2); }); },
+  ready(){ efReady(); mood('hexe','smile'); },
+  a:{t:'hold',id:'tilly',grow:.1,pc:'rgba(255,150,190,.85)',w:'KUSCHELN'},
+  h:'Leg den Finger auf Tilly und halt ihn fest!',
+  s:'Am Abend klingelte es an der Tür. Ellis und Pauls Mama war wieder da. Wir müssen nach Hause, sagte Elli. Da wurde Ehfje ein bisschen traurig. Sie hatte Tilly so lieb gewonnen. Gib Tilly eine dicke Abschiedskuschel! Halt den Finger auf Tilly!',
+  done(){ const T=TB.els.tilly; T.style.scale=''; zhsHin('hexe',42,67,900,null,()=>{ efArm('hug'); }); mood('hexe','happy'); tlyLach(3); hearts(...relEl(T,[.5,0]),4); },
+  d:[()=>{ onPh('kuschelte sich',()=>{ hearts(...relEl(TB.els.hexe,[.6,.1]),3); },'d1'); onPh('guckte sie Paul',()=>{ efArm('dn'); mood('tilly','oh'); },'d1');
+       onPh('schwupp',()=>{ tlyGreif(); tlyBrille('tilly'); },'d1');
+       onPh('Ehfje auf die Nase',()=>{ tlyBrille('hexe'); mood('hexe','laugh'); },'d1');
+       talk('paul','Die steht','lachte Paul','d1'); onPh('Die steht',()=>{ mood('paul','happy'); pepArmSet('paul','up'); tlyLach(4); mood('elli','happy'); },'d1'); },
+     'Tilly kuschelte sich an Ehfje. Dann guckte sie Paul an. Und, schwupp, hatte sie seine Brille schon wieder! Aber diesmal setzte Tilly die Brille Ehfje auf die Nase. Die steht dir! lachte Paul.',
+     ()=>{ onPh('Ehfje gab',()=>{ tlyBrille(null); pepArmSet('paul','dn'); },'d2'); talk('hexe','Tschüss, Tilly','rief Ehfje','d2'); onPh('Tschüss, Tilly',()=>{ efArm('up'); mood('hexe','laugh'); },'d2');
+       onPh('zwei wackelige',()=>{ efArm('dn'); const T=TB.els.tilly; T.classList.add('steht'); tlySchritt(58,84,700,()=>tlySchritt(64,84,700,()=>{ mood('tilly','laugh'); })); },'d2');
+       onPh('Da! sagte',()=>{ tlyPlapper('da!'); },'d2');
+       onPh('noch heute',()=>{ glitterBurst(innerWidth*.5,innerHeight*.4,22,30); hearts(...relEl(TB.els.hexe,[.5,0]),3); tlyLach(4); },'d2'); },
+     'Ehfje gab Paul die Brille zurück. Tschüss, Tilly! Kommt bald wieder! rief Ehfje. Da machte Tilly zwei wackelige Schritte und winkte. Da! sagte sie. Und wenn sie nicht müde geworden sind, dann läuft Tilly noch heute durchs ganze Haus und schnappt sich Pauls Brille.', 1800]}
+ ]};
+/*<TILLY*/
 
 
 
@@ -31942,7 +32258,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -31955,7 +32271,7 @@ const KAPITEL=[
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
- {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -32372,6 +32688,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr pepc mtmkind" data-mood="happy" data-arm="up" style="left:88%;top:72%;width:24%"><div class="bb">${elliSVG()}</div></div>`+
     `<div class="tp2 chr pepc mtmkind" data-mood="happy" data-arm="dn" style="left:40%;top:76%;width:22%"><div class="bb">${paulSVG()}</div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:18%;top:68%;width:38%"><div class="bb">${eefjeSVG()}</div></div></div>`+tw;/*<KBUART*/
+  if(id==='tilly') return `<div class="tlyartx" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,#c8f2e6 0%,#fff2c8 52%,#ffd8e4 78%,#f4b8c8 100%)"></div>`+
+    `<div class="tp2" style="left:56%;top:90%;width:70%">${malMatteSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="hug" style="left:72%;top:64%;width:42%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr famjn tly steht" data-mood="laugh" style="left:40%;top:72%;width:24%"><div class="bb">${tillySVG()}</div></div>`+
+    `<div class="tp2 tlyschaf" style="left:16%;top:84%;width:17%">${tlySchafSVG()}</div>`+
+    [[22,14,3],[44,10,2.4],[88,24,2.6],[60,30,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">${k%2?'★':'♥'}</span>`).join('')+`</div>`+tw;/*<TLYART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -32698,6 +33020,8 @@ regTale2(EBL2);
 regTale2(LKT2);
 /* Ehfje und die Kissenburg: after the Lichterkette, so the older lines keep their order in voice/clips.tsv */
 regTale2(KBU2);
+/* Ehfje und Baby Tilly: after the Kissenburg, so the older lines keep their order in voice/clips.tsv */
+regTale2(TLY2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
