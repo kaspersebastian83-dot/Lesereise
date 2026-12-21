@@ -32487,7 +32487,7 @@ const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und de
   done(){ const G=TB.els.glocke; hlaKlingel(ctr(G)[0],12); mood('hexe','laugh'); efArm('up'); },
   d:[()=>{ onPh('ging die Tür auf',()=>{ hlaAuf(); efArm('dn'); mood('hexe','oh'); },'d1'); onPh('Und mitten',()=>{ ['papa','mama','oma','opa'].forEach(k=>mood(k,'oh')); },'d1');
        onPh('saß Boris',()=>{ const T=TB.els.tor, B=T.querySelector('.hlabo'); sqs(B); famWoof(ctr(T)[0]); bubble('wuff!',...relEl(B,[.4,0]),4,'#fff0d8'); fxBurst(...relEl(T,[.5,.8]),20,['rgba(224,64,90,.95)','rgba(255,243,184,.95)']); },'d1');
-       onPh('Knochen',()=>{ const [x,y]=relEl(TB.els.tor,[.45,.85]); glitterBurst(x,y,14,12); },'d1'); },
+       onPh('einen riesengroßen',()=>{ const [x,y]=relEl(TB.els.tor,[.45,.85]); glitterBurst(x,y,14,12); },'d1'); },
      'Klingeling! Endlich das richtige Glöckchen! Langsam ging die Tür auf. Der Baum leuchtete. Und mitten im Geschenkpapier saß Boris! Er hatte sein Geschenk schon ausgepackt: einen riesengroßen Knochen!',
      ()=>{ talk('papa','Boris!','rief Papa','d2'); onPh('rief Papa',()=>{ famArm('papa','wide'); mood('papa','oh'); },'d2'); onPh('Wuff',()=>{ const B=TB.els.tor.querySelector('.hlabo'); sqs(B); famWoof(ctr(B)[0]); },'d2');
        onPh('Alle lachten',()=>{ ['hexe','papa','mama','oma','opa','janneke'].forEach(k=>mood(k,'laugh')); famArm('papa','dn'); efArm('up'); uniHop(); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); talk('hexe','Boris konnte','Das verstand','d2'); onPh('konnte nicht',()=>efArm('dn'),'d2'); },
