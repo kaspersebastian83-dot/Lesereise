@@ -32512,7 +32512,7 @@ const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und de
 
  /* 7 – at last: tear the paper off the round present (gskreissen) – the new hat, purple with yellow stars, just as on her Wunschzettel.
     The best thing? That everybody is together. Boris sleeps with his bone */
- {set:'hlaabend', dark:.24, u:[6,86,11], ef:[24,73,26,'st'], oma:[52,62,23], opa:[94,62,24], mama:[63,62,23], papa:[73,61,24], jn:[62,90,11], sk:[52,92,7], boris:[78,92,14,'lie'],
+ {set:'hlaabend', dark:.24, u:[6,86,11], ef:[24,73,26,'st'], mama:[52,62,23], opa:[94,62,24], oma:[63,62,23], papa:[73,61,24], jn:[62,90,11], sk:[52,92,7], boris:[78,92,14,'lie'],
   p:[['baum','WBMBAUM',85,55,52,'wbmbm drin'],['p2','HLAECK',93,87,8,'tp2 hlap'],['knochen','HLAKNOCHEN',71,96,4.6,'tp2 hlap'],['hutneu','HLAHUT',39,84,13,'tp2 hlap hlahut'],['paket','HLARUND',39,85,16,'tp2 hlap']], blink:1, front:['jn','hutneu','paket','boris','knochen'],
   st:{efm:'happy',efa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',jam:'smile',bom:'smile',skm:'smile'},
   enter(){ wbmGlow(1); TB.els.hutneu.style.opacity=0; onPh('Bescherung',()=>{ glitterBurst(...relEl(TB.els.baum,[.5,.3]),20,24); chime([1318,1568,2093]); mood('hexe','laugh'); efArm('up'); });
@@ -32525,7 +32525,7 @@ const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und de
   done(){ hlaAuspacken(); mood('hexe','laugh'); efArm('up'); },
   d:[()=>{ onPh('Ein neuer Zauberhut',()=>{ const H=TB.els.hutneu; glitterBurst(...ctr(H),18,14); mood('mama','happy'); efArm('fwd'); },'d1'); talk('hexe','Genau wie','jubelte','d1'); onPh('Genau wie',()=>{ hlaAufsetzen(); mood('hexe','laugh'); },'d1'); onPh('jubelte',()=>{ efArm('up'); uniHop(); ['oma','opa','mama','papa','janneke'].forEach(k=>mood(k,'laugh')); },'d1'); },
      'Ritsch, ratsch! Ein neuer Zauberhut, lila mit gelben Sternen! Genau wie auf meinem Wunschzettel! jubelte Ehfje.',
-     ()=>{ onPh('Mama nahm',()=>{ efArm('dn'); mood('hexe','happy'); zhsHin('hexe',45,72,1200); },'d2'); talk('mama','Was war','fragte Mama','d2'); onPh('fragte Mama',()=>{ mood('hexe','smile'); },'d2');
+     ()=>{ onPh('Mama nahm',()=>{ efArm('dn'); mood('hexe','happy'); mood('mama','laugh'); famArm('mama','hug'); zhsHin('hexe',46,72,1200); },'d2'); talk('mama','Was war','fragte Mama','d2'); onPh('fragte Mama',()=>{ mood('hexe','smile'); },'d2');
        talk('hexe','Dass wir','sagte Ehfje','d2'); onPh('Dass wir',()=>{ mood('hexe','laugh'); efArm('hug'); ['oma','mama','papa','opa'].forEach((k,i)=>bLater(()=>{ hearts(...relEl(TB.els[k],[.5,.2]),2); mood(k,'happy'); },i*250)); },'d2');
        talk('hexe','Frohe Weihronte',null,'d2'); onPh('Frohe Weihronte',()=>{ efArm('up'); mood('hexe','laugh'); uniHop(); glitterBurst(innerWidth*.5,innerHeight*.35,30,34); },'d2'); },
      'Mama nahm Ehfje in den Arm. Was war heute das Schönste? fragte Mama. Dass wir alle zusammen sind, sagte Ehfje. Frohe Weihronte!',
