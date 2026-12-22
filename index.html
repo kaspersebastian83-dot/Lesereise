@@ -3073,6 +3073,31 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .tp2.tlyk{filter:drop-shadow(0 .5vh .6vh rgba(0,0,0,.22))} .tlyk svg{display:block;width:100%;overflow:visible}
 .tlyartx .famjn>.bb{animation:none}
 /*<TLYCSS*/
+/*HLACSS>*/
+.tp2.hlap svg,.hlator svg{display:block;width:100%;overflow:visible}
+.tp2.hlap{filter:drop-shadow(0 .4vh .7vh rgba(40,20,40,.25))}
+.hlap .hlaschein{animation:hlasch 1.3s ease-in-out infinite alternate} @keyframes hlasch{from{opacity:.35}to{opacity:1}}
+.hlap .hlagabel{transform-box:fill-box;transform-origin:100% 0} .hlap.kling .hlagabel{animation:hlagab .22s ease-in-out 6 alternate} @keyframes hlagab{to{transform:rotate(14deg)}}
+.hlap .hlakl{transform-origin:40px 60px} .hlap.laeut .hlakl{animation:hlakl .12s ease-in-out infinite alternate} @keyframes hlakl{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.hlap.laeut>svg{animation:hlagl .14s ease-in-out infinite alternate;transform-origin:50% 0} @keyframes hlagl{from{rotate:-13deg}to{rotate:13deg}}
+.hlap.schweb>svg{animation:hlaschw 1.8s ease-in-out infinite alternate} @keyframes hlaschw{from{translate:0 -4%}to{translate:0 6%}}
+.hlap.schweb.sung{opacity:.55}
+.tp2.hlahut svg{display:block;width:100%;overflow:visible} .tp2.hlahut.hell{filter:drop-shadow(0 0 1.4vh rgba(255,230,120,.95))}
+.hlahut .hlahs{animation:hlasch .8s ease-in-out infinite alternate}
+.hlator{pointer-events:none}
+.hlator>div{position:absolute;inset:0}
+.hlator .hlain{background:radial-gradient(circle at 50% 45%,#fff6cc 0%,#ffdc94 55%,#e8a860 78%,#b8743e 79%,#a8643a 100%);overflow:hidden}
+.hlator .hlabm{position:absolute;left:14%;top:4%;width:72%} .hlator .hlabm .lit{opacity:1}
+.hlator .hlabo{left:50%;top:81%;width:62%}
+.hlator .hlakn{position:absolute;left:8%;top:86%;width:42%;rotate:-6deg} .hlator .hlafz{position:absolute;left:3%;top:82%;width:94%}
+.hlator .hlabl{width:50%;transition:transform 2s cubic-bezier(.4,.1,.3,1)} .hlator .hlabl svg{height:100%}
+.hlator .hlabl.l{transform-origin:0 50%} .hlator .hlabl.r{left:50%;transform-origin:100% 50%}
+.hlator.auf .hlabl{transform:scaleX(.13)}
+.hlator .hlaspalt{left:49.2%;right:49.2%;background:#fff3a8;box-shadow:0 0 2.4vh .6vh rgba(255,226,120,.85);transition:opacity .4s} .hlator.auf .hlaspalt{opacity:0}
+.hlator .hlarahm{inset:-1.4vh -1.6vh 0;border:1.8vh solid #a8743e;border-bottom:0;border-radius:1vh 1vh 0 0;box-shadow:inset 0 0 0 .3vh #6a4222,0 0 0 .3vh #6a4222}
+.hlator.auf{filter:drop-shadow(0 0 4vh rgba(255,226,140,.8))}
+.hlator.raschel .hlaspalt{animation:hlaflk .12s linear infinite alternate} @keyframes hlaflk{from{opacity:.4}to{opacity:1}}
+/*<HLACSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -26680,7 +26705,7 @@ Object.assign(SETS2,{
 });
 
 /* ---------- sounds: little bells, paper ---------- */
-const gskLate=()=>!tale||!tale.t||tale.t.id!=='geschenk'||!taleOn();
+const gskLate=()=>!tale||!tale.t||(tale.t.id!=='geschenk'&&tale.t.id!=='heiligabend')||!taleOn(); /* Heiligabend tears paper too */
 function gskTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||gskLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
   o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
   o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
@@ -32231,6 +32256,289 @@ const TLY2={id:'tilly', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Baby Til
      'Ehfje gab Paul die Brille zurück. Tschüss, Tilly! Kommt bald wieder! rief Ehfje. Da machte Tilly zwei wackelige Schritte und winkte. Da! sagte sie. Und wenn sie nicht müde geworden sind, dann läuft Tilly noch heute durchs ganze Haus und schnappt sich Pauls Brille.', 1800]}
  ]};
 /*<TILLY*/
+/*HEILIGABEND>*/
+/* ================= Ehfje und der Heiligabend: the long wait for the little bell. In the morning Ehfje puts the presents under the tree
+   (hlalegen) – Boris sniffs at the long one, "Schnüff, schnüff!". The door bell rings: "Das Glöckchen!" – no, it is Oma and Opa (tapall =
+   hug). At supper a glass goes kling: "Das Glöckchen!" – no, only Opa's fork (drag the sausages on the plate). Then the living-room door is
+   shut, golden light in the keyhole, something rustles inside: listen (hold). "Der Weihnachtsmann? Der schmatzt aber ganz schön laut!" Mama,
+   Papa and Janneke come along the hall – so who is in there? Ring the real bell (shake), the door opens: Boris has unwrapped his present
+   first. O Tannenbaum in three phrases (tapall seq), Boris howls along better than Papa. Ehfje tears the paper off the round present
+   (gskreissen): the new magic hat from her Wunschzettel. The best of all: that everybody is together. "Frohe Weihronte!"
+   Running gags: bells that are not the bell; Boris and the long present. All classes and helpers start with "hla" (checked: unused before).
+   Cast = LWL2.cast + the tree of the Weihronte-Baum + Oma and Opa. Sounds hla… only play in this tale (hlaLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+const hlaStern=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -4 L1.2 -1.2 4 -1 2 1 2.5 4 0 2.4 -2.5 4 -2 1 -4 -1 -1.2 -1.2Z" fill="${c}"/>`;
+const hlaSchleife=(x,y,c,d)=>`<g transform="translate(${x} ${y})"><path d="M0 0 C-14 -20 -32 -16 -26 -3 C-22 6 -8 4 0 0Z M0 0 C14 -20 32 -16 26 -3 C22 6 8 4 0 0Z" fill="${c}" stroke="${d}" stroke-width="2.4" stroke-linejoin="round"/><circle r="5" fill="${c}" stroke="${d}" stroke-width="2.2"/></g>`;
+/* the round present (viewBox 120×100): a purple hat box with golden stars */
+function hlaRundSVG(){ return `<svg viewBox="0 0 120 100" style="overflow:visible"><ellipse cx="60" cy="94" rx="52" ry="6" fill="rgba(0,0,0,.16)"/>
+  <path d="M10 40 V80 Q12 94 60 94 Q108 94 110 80 V40Z" fill="#8a5ad8" stroke="#4a2a90" stroke-width="3" stroke-linejoin="round"/>
+  ${hlaStern(28,66,1.8,'#ffe27a')}${hlaStern(44,82,1.4,'#ffe27a')}${hlaStern(78,82,1.5,'#ffe27a')}${hlaStern(94,66,1.8,'#ffe27a')}
+  <path d="M53 46 V94 H67 V46Z" fill="#ffd24a" stroke="#a8780e" stroke-width="1.6"/>
+  <path d="M5 30 V42 Q8 56 60 56 Q112 56 115 42 V30Z" fill="#9c6ee6" stroke="#4a2a90" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="30" rx="55" ry="14" fill="#b48cf2" stroke="#4a2a90" stroke-width="3"/>
+  <path d="M52 17 H68 V56 H52Z" fill="#ffd24a" stroke="#a8780e" stroke-width="1.6"/>${hlaSchleife(60,24,'#ffd24a','#a8780e')}</svg>`; }
+/* the square present (viewBox 100×100): green with white dots */
+function hlaEckSVG(){ let d=''; for(let y=0;y<4;y++) for(let x=0;x<5;x++) d+=`<circle cx="${18+x*16+(y%2)*8}" cy="${40+y*15}" r="2.8"/>`;
+  return `<svg viewBox="0 0 100 100" style="overflow:visible"><ellipse cx="50" cy="94" rx="46" ry="5" fill="rgba(0,0,0,.16)"/><rect x="8" y="28" width="84" height="66" rx="4" fill="#3aa66a" stroke="#1a6a3e" stroke-width="3"/><g fill="#fff" opacity=".8">${d}</g>
+  <rect x="42" y="28" width="16" height="66" fill="#ff5a6a" stroke="#a81e2e" stroke-width="1.6"/><rect x="8" y="54" width="84" height="13" fill="#ff5a6a" stroke="#a81e2e" stroke-width="1.6"/>${hlaSchleife(50,27,'#ff5a6a','#a81e2e')}</svg>`; }
+/* the long present (viewBox 180×70): red paper round something with two thick ends – no wonder it smells so good */
+const HLAKN='M34 24 Q22 4 10 16 Q0 26 12 36 Q0 46 10 57 Q24 68 36 48 L144 48 Q156 68 170 57 Q180 46 168 36 Q180 26 170 16 Q158 4 146 24Z';
+function hlaLangSVG(){ return `<svg viewBox="0 0 180 70" style="overflow:visible"><ellipse cx="90" cy="64" rx="82" ry="5" fill="rgba(0,0,0,.16)"/><path d="${HLAKN}" fill="#e0405a" stroke="#8a1a30" stroke-width="3" stroke-linejoin="round"/>
+  ${[[20,24],[22,48],[52,36],[70,30],[112,42],[130,31],[158,24],[160,48]].map(([x,y])=>hlaStern(x,y,1.5,'#fff3b8')).join('')}
+  <path d="M83 23 H97 V49 H83Z" fill="#ffd24a" stroke="#a8780e" stroke-width="1.6"/>${hlaSchleife(90,24,'#ffd24a','#a8780e')}</svg>`; }
+/* the giant bone itself, and torn wrapping paper */
+function hlaKnochenSVG(){ return `<svg viewBox="0 0 180 70" style="overflow:visible"><path d="${HLAKN}" fill="#fff6e0" stroke="#b8a078" stroke-width="3.4" stroke-linejoin="round"/><path d="M42 31 H130" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M40 43 H138" stroke="#e4d2a8" stroke-width="3" stroke-linecap="round"/></svg>`; }
+function hlaFetzenSVG(){ return `<svg viewBox="0 0 200 60" style="overflow:visible"><g stroke="#8a1a30" stroke-width="2" stroke-linejoin="round" fill="#e0405a"><path d="M4 50 L22 26 L44 34 L56 20 L70 46 L48 56Z"/><path d="M120 54 L132 30 L156 24 L166 38 L194 40 L182 56Z"/><path d="M78 56 L88 40 L108 44 L116 57Z" fill="#fff3f4"/></g>
+  ${hlaStern(36,44,1.5,'#fff3b8')}${hlaStern(150,42,1.6,'#fff3b8')}${hlaStern(172,48,1.2,'#fff3b8')}<path d="M62 52 Q80 34 98 52 Q112 62 128 46" fill="none" stroke="#ffd24a" stroke-width="5" stroke-linecap="round"/></svg>`; }
+/* the red blanket under the tree */
+function hlaDeckeSVG(){ return `<svg viewBox="0 0 240 60" style="overflow:visible"><ellipse cx="120" cy="32" rx="116" ry="25" fill="#c8344a" stroke="#7a1a2a" stroke-width="3"/><ellipse cx="120" cy="30" rx="102" ry="19" fill="none" stroke="#fff3f4" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>`; }
+/* supper: plate, one little sausage, the bowl of potato salad, Opa's glass with the fork */
+function hlaTellerSVG(){ return `<svg viewBox="0 0 160 60" style="overflow:visible"><ellipse cx="80" cy="36" rx="76" ry="21" fill="#fff" stroke="#b8c4d4" stroke-width="2.6"/><ellipse cx="80" cy="33" rx="56" ry="13" fill="#eef4fa"/><path d="M14 40 Q80 64 146 40" fill="none" stroke="#e0405a" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/></svg>`; }
+function hlaWurstSVG(){ return `<svg viewBox="0 0 90 34" style="overflow:visible"><path d="M8 10 Q45 34 82 10" fill="none" stroke="#7a3018" stroke-width="18" stroke-linecap="round"/><path d="M8 10 Q45 34 82 10" fill="none" stroke="#d0693e" stroke-width="13" stroke-linecap="round"/><path d="M14 8 Q45 26 74 9" fill="none" stroke="#ffb88e" stroke-width="3" stroke-linecap="round"/></svg>`; }
+function hlaSalatSVG(){ return `<svg viewBox="0 0 120 84" style="overflow:visible"><path d="M12 36 Q20 6 46 14 Q62 -2 80 14 Q104 8 108 36Z" fill="#ffe9a0" stroke="#c8a04a" stroke-width="2.6"/><g fill="#fff6cc" stroke="#d8b45e" stroke-width="1.6"><rect x="30" y="18" width="14" height="10" rx="3" transform="rotate(-12 37 23)"/><rect x="56" y="10" width="15" height="10" rx="3" transform="rotate(14 63 15)"/><rect x="80" y="20" width="14" height="10" rx="3"/></g>
+  <g stroke="#3e9a4a" stroke-width="3" stroke-linecap="round"><path d="M48 24 l5 3 M74 26 l5 -3 M28 32 l5 1 M94 34 l4 -3"/></g><path d="M4 34 H116 Q112 80 60 80 Q8 80 4 34Z" fill="#5a9ae0" stroke="#2a5aa0" stroke-width="3" stroke-linejoin="round"/><path d="M12 52 Q60 66 108 52" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/></svg>`; }
+function hlaGlasSVG(){ return `<svg viewBox="0 0 60 80" style="overflow:visible"><path d="M12 10 H44 L40 74 H16Z" fill="rgba(255,255,255,.45)" stroke="#8aa8c4" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 34 H42 L39 72 H17Z" fill="#ffb84a" opacity=".85"/><path d="M19 16 L21 66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <g class="hlagabel"><path d="M74 6 L56 34" stroke="#7a8494" stroke-width="4" stroke-linecap="round"/><path d="M56 34 l-6 1 M56 34 l-3 6 M56 34 l-7 6" stroke="#7a8494" stroke-width="2.6" stroke-linecap="round"/></g></svg>`; }
+/* the keyhole with golden light; the bell; a note (k = its colour) */
+function hlaLochSVG(){ return `<svg viewBox="0 0 60 80" style="overflow:visible"><circle class="hlaschein" cx="30" cy="38" r="38" fill="rgba(255,226,120,.55)"/><rect x="8" y="4" width="44" height="72" rx="16" fill="#d8a83a" stroke="#8a6410" stroke-width="3"/><path d="M30 20 A11 11 0 0 1 36 40 L40 62 H20 L24 40 A11 11 0 0 1 30 20Z" fill="#fff8c8" stroke="#8a6410" stroke-width="2.4"/></svg>`; }
+function hlaGlockeSVG(){ return `<svg viewBox="0 0 80 110" style="overflow:visible"><rect x="33" y="2" width="14" height="38" rx="7" fill="#a8623a" stroke="#5a2e14" stroke-width="2.6"/><g class="hlakl"><path d="M40 84 V96" stroke="#8a6410" stroke-width="4"/><circle cx="40" cy="98" r="7" fill="#c8921e" stroke="#7a5208" stroke-width="2.4"/></g>
+  <path d="M40 34 C62 34 60 62 66 76 Q70 84 76 88 H4 Q10 84 14 76 C20 62 18 34 40 34Z" fill="#ffd24a" stroke="#9a6e0a" stroke-width="3" stroke-linejoin="round"/><path d="M26 48 Q22 62 20 76" stroke="#fff6c8" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M12 80 H68" stroke="#c8921e" stroke-width="3"/>
+  <path d="M40 36 C24 20 12 28 20 38 Q28 44 40 36 C56 20 68 28 60 38 Q52 44 40 36Z" fill="#e0405a" stroke="#8a1a30" stroke-width="2.4" stroke-linejoin="round"/></svg>`; }
+function hlaNoteSVG(k){ const [c,d]=[['#ff6a8a','#a82a4a'],['#ffd24a','#a8780e'],['#6ac0ff','#2a6aa8']][k]; return `<svg viewBox="0 0 80 90" style="overflow:visible"><circle class="hlaschein" cx="40" cy="46" r="44" fill="rgba(255,250,220,.5)"/><path d="M34 70 V18 L64 10 V60" fill="none" stroke="${d}" stroke-width="7" stroke-linejoin="round"/><path d="M34 26 L64 18" stroke="${d}" stroke-width="10"/>
+  <ellipse cx="25" cy="71" rx="13" ry="10" fill="${c}" stroke="${d}" stroke-width="3" transform="rotate(-18 25 71)"/><ellipse cx="55" cy="61" rx="13" ry="10" fill="${c}" stroke="${d}" stroke-width="3" transform="rotate(-18 55 61)"/></svg>`; }
+/* the new magic hat from the Wunschzettel: purple with yellow stars (viewBox like hutSVG) */
+function hlaHutSVG(){ return `<svg viewBox="0 0 100 96" style="overflow:visible"><path d="M20 80 Q32 50 44 26 Q52 8 72 4 Q62 14 60 28 Q68 54 80 80Z" fill="#a45cf0" stroke="#4a1a90" stroke-width="3" stroke-linejoin="round"/><path d="M24 70 Q50 77 77 70 L79 78 Q50 86 21 78Z" fill="#ff6ab0" stroke="#a82a6a" stroke-width="2"/>
+  <ellipse cx="50" cy="82" rx="47" ry="10.5" fill="#8238d8" stroke="#4a1a90" stroke-width="3"/>${hlaStern(50,52,2,'#ffe04a')}${hlaStern(37,64,1.3,'#ffe04a')}${hlaStern(65,64,1.4,'#ffe04a')}${hlaStern(52,32,1.3,'#ffe04a')}${hlaStern(20,83,1,'#ffe04a')}${hlaStern(80,83,1,'#ffe04a')}<g class="hlahs">${hlaStern(73,4,2.2,'#ffe04a')}</g></svg>`; }
+Object.assign(SVGP,{HLARUND:[hlaRundSVG,1.2],HLAECK:[hlaEckSVG,1],HLALANG:[hlaLangSVG,180/70],HLAKNOCHEN:[hlaKnochenSVG,180/70],HLADECKE:[hlaDeckeSVG,4],HLATELLER:[hlaTellerSVG,160/60],HLAWURST:[hlaWurstSVG,90/34],HLASALAT:[hlaSalatSVG,120/84],
+  HLAGLAS:[hlaGlasSVG,.75],HLALOCH:[hlaLochSVG,.75],HLAGLOCKE:[hlaGlockeSVG,80/110],HLANOTE0:[()=>hlaNoteSVG(0),80/90],HLANOTE1:[()=>hlaNoteSVG(1),80/90],HLANOTE2:[()=>hlaNoteSVG(2),80/90],HLAHUT:[hlaHutSVG,100/96]});
+Object.assign(TSYL,{PAKET:TSYL.PAKET||'PA-KET',LEISE:TSYL.LEISE||'LEI-SE',GLOCKE:TSYL.GLOCKE||'GLO-CKE',LIED:TSYL.LIED||'LIED',GESCHENK:TSYL.GESCHENK||'GE-SCHENK'});
+
+/* ---------- the hall in front of the living room ---------- */
+function hlaFlurSVG(){ const id='hlf'+(++LANC); let st='', pl=''; for(let x=40;x<1600;x+=130) st+=`<rect x="${x}" y="0" width="58" height="610"/>`; for(let i=0;i<16;i++) pl+=`<path d="M${i*130-200} 690 L${i*190-700} 1000"/>`;
+  const haken=(x,c,d)=>`<circle cx="${x}" cy="236" r="9" fill="#c8a040" stroke="#7a5a14" stroke-width="3"/><path d="M${x} 240 Q${x-44} 262 ${x-50} 420 Q${x} 440 ${x+50} 420 Q${x+44} 262 ${x} 240Z" fill="${c}" stroke="${d}" stroke-width="5" stroke-linejoin="round"/><path d="M${x} 262 V428" stroke="${d}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block"><defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5a90"/><stop offset="1" stop-color="#8a74a4"/></linearGradient><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6844"/><stop offset="1" stop-color="#74482c"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="url(#${id}w)"/><g fill="#fff" opacity=".06">${st}</g><rect y="668" width="1600" height="340" fill="url(#${id}f)"/><g stroke="#5e3820" stroke-width="4" opacity=".5">${pl}</g><rect y="646" width="1600" height="26" fill="#efe4d6" stroke="#b09a80" stroke-width="3"/>
+  <rect x="120" y="212" width="370" height="26" rx="10" fill="#a8743e" stroke="#6a4222" stroke-width="4"/>${haken(180,'#7b4fd6','#3e2290')}${haken(305,'#e8445a','#8a1a30')}${haken(430,'#3a8ac0','#1a4a78')}
+  <g transform="translate(1250 190)"><rect width="210" height="170" rx="8" fill="#fffef6" stroke="#c89a5a" stroke-width="12"/><path d="M20 150 L70 60 L105 110 L140 50 L190 150Z" fill="#5a9a7a"/><circle cx="160" cy="42" r="15" fill="#ffe27a"/></g>
+  <ellipse cx="800" cy="850" rx="470" ry="78" fill="#a83a56" stroke="#5e1a30" stroke-width="6"/><ellipse cx="800" cy="848" rx="420" ry="62" fill="none" stroke="#ffd8a0" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/></svg>`; }
+/* the double door: behind the two leaves the shining tree and – surprise – Boris in a heap of wrapping paper. .auf = open */
+function hlaTorHTML(){ const leaf=s=>`<svg viewBox="0 0 100 280" preserveAspectRatio="none"><rect x="2" y="2" width="96" height="276" fill="#f6ead2" stroke="#a88a58" stroke-width="4"/><g fill="#eedcba" stroke="#c0a272" stroke-width="3"><rect x="16" y="20" width="68" height="104" rx="6"/><rect x="16" y="150" width="68" height="108" rx="6"/></g></svg>`;
+  return `<div class="hlain"><div class="hlabm wbmbm drin star lights">${wbmBaumSVG()}</div><div class="hlabo tp2 chr famdog" data-mood="happy"><div class="bb">${borisSVG()}</div></div><div class="hlakn">${hlaKnochenSVG()}</div><div class="hlafz">${hlaFetzenSVG()}</div></div><div class="hlabl l">${leaf(0)}</div><div class="hlabl r">${leaf(1)}</div><div class="hlaspalt"></div><div class="hlarahm"></div>`; }
+/* the living room by day, but with a snowy garden in the window */
+LWLROOM.hlaschnee=()=>lwlWohnSVG('sonne').replace(/(<clipPath id="(lwr\d+)">[\s\S]*?<\/defs>)<g clip-path[\s\S]*?<\/g>/,(m,d,id)=>d+`<g clip-path="url(#${id})"><path d="M130 380 Q220 330 320 368 Q410 334 510 372 V450 H130Z" fill="#f4f8ff"/><path d="M130 412 Q300 372 510 416 V450 H130Z" fill="#dfe9f8"/><path d="M212 300 L244 384 H180Z M392 316 L418 386 H366Z" fill="#3a8a68" stroke="#1e5a44" stroke-width="3" stroke-linejoin="round"/><path d="M212 300 L224 332 Q212 326 200 332Z M392 316 L402 342 Q392 337 382 342Z" fill="#fff"/><g fill="#fff">${[[160,190],[200,240],[250,180],[290,250],[340,200],[380,260],[430,290],[480,250],[165,300],[270,310],[330,300],[470,340]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g></g>`);
+Object.assign(SETS2,{
+  hlatag:{clean:1, sky:'#e8f4e4', lroom:'hlaschnee'},
+  hlaabend:{clean:1, sky:'#e8f4e4', lroom:'abend'},
+  hlakueche:{clean:1, sky:'#f8e8d0', hroom:'kueche'},
+  hlaflur:{clean:1, sky:'#6a5a90', hroom:'flur'}
+});
+
+/* ---------- sounds: sniffing, door bell, glass, the little bell, the carol, Boris singing ---------- */
+const hlaLate=()=>!tale||!tale.t||tale.t.id!=='heiligabend'||!taleOn();
+function hlaTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||hlaLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function hlaNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||hlaLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=ms/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.3; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.05,d*.25)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function hlaDingdong(x){ [[659,0],[523,.45]].forEach(([f,d])=>{ hlaTone(x,f,f*.998,900,.07,'sine',d); hlaTone(x,f*2,f*1.996,500,.02,'sine',d); }); }
+function hlaKling(x){ hlaTone(x,2093,2085,900,.06,'sine'); hlaTone(x,4400,4390,400,.02,'sine'); }
+function hlaKlingel(x,n){ for(let i=0;i<(n||8);i++){ const f=[2349,2794][i%2]; hlaTone(x,f,f*.997,380,.045,'sine',i*.1); hlaTone(x,f*2.01,f*2,200,.014,'sine',i*.1); } }
+function hlaRaschel(x){ [0,.16,.34,.5].forEach((d,i)=>hlaNoise(x,.07,3600+i*300,2200,150,'highpass',d)); }
+/* one phrase of "O Tannenbaum" on the music box: [note, beats] */
+const HLALIED=[[[523,.5],[698,.75],[698,.25],[698,1]],[[784,.5],[880,.75],[880,.25],[880,1]],[[880,.25],[784,.25],[880,.25],[932,.5],[659,.5],[784,.5],[698,1]]];
+function hlaPhrase(x,k){ let d=0; HLALIED[k].forEach(([f,b])=>{ hlaTone(x,f,f*.999,Math.max(500,b*900),.07,'triangle',d); hlaTone(x,f*2,f*1.998,500,.02,'sine',d); d+=b*.55; }); return d*1000; }
+function hlaJaul(x){ hlaTone(x,330,620,500,.07,'triangle'); hlaTone(x,620,600,700,.07,'triangle',.45); hlaTone(x,600,360,600,.06,'triangle',1.1); }
+
+/* ---------- helpers ---------- */
+/* Boris has a good sniff at the long present */
+function hlaSchnueff(){ const B=TB&&TB.els.boris; if(!B) return; const [x,y]=relEl(B,[.3,.2]); B.classList.add('famsnf'); [0,.25,.6,.85].forEach(d=>hlaNoise(x,.09,1500,2600,150,'bandpass',d)); bubble('schnüff!',x,y-vu()*3,3.6,'#fff0d8'); famWag(1);
+  bLater(()=>{ const b=TB&&TB.els.boris; if(b) b.classList.remove('famsnf'); famWag(0); },2200); }
+/* the double door swings open */
+function hlaAuf(){ const T=TB&&TB.els.tor; if(!T) return; TST.auf=1; T.classList.add('auf'); const L=TB.els.loch; if(L){ L.style.transition='opacity .3s'; L.style.opacity=0; } const [x,y]=ctr(T); hlaNoise(x,.05,300,700,900,'bandpass'); glitterBurst(x,y,30,26); chime([784,988,1175,1568]); }
+/* the wrapping paper bursts, the hat floats out; then it sits on her head */
+function hlaAuspacken(){ const B=TB&&TB.els.paket, H=TB&&TB.els.hutneu; if(!B||!H) return; const [x,y]=ctr(B); gskFetzen(x,y,14); B.style.transition='opacity .5s,scale .5s'; B.style.opacity=0; B.style.scale='.6'; H.style.transition='opacity .4s'; H.style.opacity=1; H.classList.add('hell'); glitterBurst(x,y,24,18); chime([784,988,1175,1568]); }
+function hlaAufsetzen(){ const H=TB&&TB.els.hutneu, E=TB&&TB.els.hexe; if(!H||!E||TB.hlaH) return; TB.hlaH=1; const [x,y]=relEl(E.querySelector(':scope>.bb'),[.5,.02]), [px,py]=wpos(x,y); famHop(H,px,py,900,10,()=>{ if(!TB||TB.els.hexe!==E) return; H.style.opacity=0; const K=prop('HLAHUT',50,-4,1,'tp2 kid hlahut hell'); K.style.width='60%'; E.querySelector(':scope>.bb').appendChild(K); TB.els.hutauf=K; sqs(E); glitterBurst(...relEl(E,[.5,.1]),22,16); chime([1175,1568,2093]); }); }
+/* presents find their own place under the tree */
+const HLAPLATZ={p1:[.24,.12],p2:[.76,.0],p3:[.5,.55]};
+G2.hlalegen=Object.assign(Object.create(G2.drag),{ slot(id){ return relEl(TB.els[TB.a.to],HLAPLATZ[id]); } });
+/* three sausages side by side on the plate */
+G2.hlawurst=Object.assign(Object.create(G2.drag),{ slot(id){ return relEl(TB.els[TB.a.to],[.5,{w1:.2,w2:.42,w3:.64}[id]]); } });
+/* ---------- the tale ---------- */
+const HLABK=[['KUGR',[.36,.36]],['KUGB',[.63,.4]],['KUGG',[.28,.55]],['KUGS',[.52,.52]],['KUGR',[.73,.6]],['KUGB',[.4,.7]],['KUGG',[.62,.76]]];
+const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Heiligabend', vtitle:'Ehfje und der Heiligabend', icon:'🔔', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#4a1a4a 0%,#a8324a 40%,#f0a860 74%,#fff0c8 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  const hr=SETS2[sc.set].hroom; if(hr){ const R=el('div','eikroom'+(hr==='kueche'?' wkkroom wkkabend':''),hr==='kueche'?wkkRoomSVG():hlaFlurSVG()); A.insertBefore(R,A.firstChild); TB.els.room=R; }
+  if(sc.tor){ const [x,y,w]=sc.tor, T=el('div','tp2 hlator',hlaTorHTML()); T.style.cssText=`left:${x}%;top:${y}%;width:${w}vh;height:${w*1.32}vh`; A.appendChild(T); TB.els.tor=T; if(TST.auf) T.classList.add('auf'); }
+  LWL2.cast.call(this,sc); const mk=TB.mk;
+  if(sc.oma){ const [x,y,z]=sc.oma, O=mk('oma','famp omaf',omaSVG(),x,y,z); O.dataset.mood=TST.om||'smile'; O.dataset.arm=TST.oa||'dn'; }
+  if(sc.opa){ const [x,y,z]=sc.opa, P=mk('opa','famp omapa',opaSVG(),x,y,z); P.dataset.mood=TST.pm||'smile'; P.dataset.arm=TST.pa||'dn'; }
+  const T=TB.els.baum; if(T){ wbmHung(T); T.classList.add('star'); if(sc.blink) T.classList.add('lights'); }
+  if(sc.schloss){ const [x,y]=eikAt(TB.els.tor,.56,.54), L=prop('HLALOCH',x,y,9,'tp2 hlap'); A.appendChild(L); TB.els.loch=L; }
+  const E=TB.els.hexe; if(E) ['opa','oma'].forEach(id=>{ if(TB.els[id]) A.insertBefore(TB.els[id],E); });
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){ const u=vu();
+  if(id==='oma'){ sqs(b); bubble(rnd(['Hallo, mein Schatz!','huhu!']),x,y-u*14,3.4,'#ffe0ec'); chime([659,880]); return true; }
+  if(id==='opa'){ sqs(b); bubble(rnd(['hoho!','na, kleine Hexe?']),x,y-u*14,3.4,'#e4f0ff'); chime([392,523]); return true; }
+  if(id==='baum'){ wiggle(b); glitterBurst(x,y,10,10); chime([988,1318]); return true; }
+  if(/^hk\d$/.test(id)){ sqs(b); chime([1568]); return true; }
+  if(/^p\d$/.test(id)||id==='paket'||id==='decke'){ sqs(b); hlaRaschel(x); return true; }
+  if(id==='glas'){ sqs(b); hlaKling(x); return true; }
+  if(id==='glocke'){ sqs(b); hlaKlingel(x,4); return true; }
+  if(/^n\d$/.test(id)){ sqs(b); hlaTone(x,698,697,500,.06,'triangle'); return true; }
+  if(/^w\d$/.test(id)||id==='teller'||id==='salat'||id==='loch'||id==='tor'||id==='knochen'||id==='hutneu'){ sqs(b); chime([784,988]); return true; }
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – the morning of Christmas Eve. "Ist jetzt Bescherung?" – not before the little bell rings. Put the three presents under the tree
+    (hlalegen). Boris sniffs at the long one (gag Boris 1) */
+ {set:'hlatag', dark:0, u:[7,84,12], ef:[22,72,26,'st'], papa:[44,62,25], boris:[95,84,15],
+  p:[['decke','HLADECKE',76,86,11,'tp2 hlap'],['baum','WBMBAUM',76,55,52,'wbmbm drin'],['p1','HLARUND',33,88,10,'tp2 hlap'],['p2','HLAECK',45,91,9,'tp2 hlap'],['p3','HLALANG',22,94,7,'tp2 hlap']], front:['p1','p2','p3'],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'smile',bk:HLABK,auf:0},
+  enter(){ TB.els.boris.style.opacity=0;
+    onPh('hüpfte',()=>famHop(TB.els.hexe,22,72,600,10)); talk('hexe','Heute ist','rief Ehfje'); onPh('Heute ist',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.baum,[.5,.3]),14,16); uniHop(); });
+    talk('hexe','Ist jetzt','Papa lachte'); onPh('Papa lachte',()=>{ mood('papa','laugh'); efArm('dn'); }); talk('papa','Erst heute',null);
+    onPh('das Glöckchen',()=>{ famArm('papa','up'); const [x,y]=relEl(TB.els.papa,[.6,.05]); bubble('🔔',x,y,4.4,'#fff6c8'); hlaKlingel(x,3); });
+    onPh('Leg die',()=>{ famArm('papa','dn'); efArm('fwd'); mood('hexe','happy'); ['p1','p2','p3'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*200)); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'hlalegen',ids:['p1','p2','p3'],to:'decke',w:'PAKET'},
+  h:'Zieh die drei Geschenke unter den Weihnachtsbaum!',
+  s:'Ehfje hüpfte aus dem Bett. Heute ist Heiligabend! rief Ehfje. Ist jetzt Bescherung? Papa lachte. Erst heute Abend, wenn das Glöckchen klingelt. Aber du kannst mir helfen. Leg die Geschenke unter den Weihnachtsbaum!',
+  item(id,b){ hlaRaschel(ctr(b)[0]); mood('hexe',id==='p2'?'happy':'laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('papa','happy'); },
+  d:[()=>{ onPh('Ein rundes',()=>{ sqs(TB.els.p1); efArm('dn'); },'d1'); onPh('ein eckiges',()=>sqs(TB.els.p2),'d1'); onPh('ein ganz langes',()=>wiggle(TB.els.p3),'d1');
+       onPh('Da kam Boris',()=>{ const B=TB.els.boris; B.style.transition='opacity .4s'; B.style.opacity=1; kiPath(B,[[90,84]],900); },'d1');
+       onPh('Schnüff',()=>hlaSchnueff(),'d1'); onPh('roch so gut',()=>{ mood('hexe','oh'); wiggle(TB.els.p3); mood('boris','happy'); },'d1');
+       talk('papa','Nein, Boris','sagte Papa','d1'); onPh('Nein, Boris',()=>{ mood('papa','oh'); famArm('papa','up'); mood('boris','oh'); },'d1'); talk('papa','Erst, wenn',null,'d1'); onPh('Erst, wenn',()=>{ famArm('papa','dn'); mood('papa','smile'); mood('hexe','laugh'); },'d1'); },
+     'Ein rundes, ein eckiges und ein ganz langes. Da kam Boris. Schnüff, schnüff! Das lange Geschenk roch so gut! Nein, Boris! sagte Papa. Erst, wenn das Glöckchen klingelt.', 800]},
+
+ /* 2 – ding, dong! "Das Glöckchen!" – no, the door bell (gag bell 1): Oma and Opa. Tap them = a big hug (tapall) */
+ {set:'hlaabend', dark:.06, u:[7,84,12], ef:[24,72,26,'st'], oma:[47,62,24], opa:[62,61,25], boris:[90,86,15],
+  p:[['decke','HLADECKE',82,86,11,'tp2 hlap'],['baum','WBMBAUM',82,55,52,'wbmbm drin'],['p1','HLARUND',75,86,9,'tp2 hlap'],['p2','HLAECK',90,85,8,'tp2 hlap'],['p3','HLALANG',80,91,6.4,'tp2 hlap']], front:['boris'],
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'dn',pm:'happy',pa:'dn',bom:'smile'},
+  enter(){ ['oma','opa','boris'].forEach(k=>TB.els[k].style.opacity=0);
+    onPh('Ding, dong',()=>{ hlaDingdong(innerWidth*.6); bubble('ding, dong!',innerWidth*.6,innerHeight*.35,4,'#fff6c8'); mood('hexe','oh'); });
+    talk('hexe','Das Glöckchen','rief Ehfje'); onPh('Das Glöckchen',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); });
+    onPh('nur die Türklingel',()=>{ mood('hexe','smile'); efArm('dn'); });
+    onPh('Oma und Opa',()=>{ [['oma',47,62],['opa',62,61]].forEach(([k,x,y],i)=>{ const O=TB.els[k]; O.style.transition='opacity .6s'; O.style.opacity=1; famHop(O,x,y,700+i*200,4); }); mood('hexe','laugh'); });
+    onPh('mit Schnee',()=>['oma','opa'].forEach(k=>{ const [x,y]=relEl(TB.els[k],[.5,.1]); fxBurst(x,y,14,['rgba(255,255,255,.95)']); })); },
+  ready(){ efReady(); ['oma','opa'].forEach(k=>TB.els[k].style.opacity=1); efArm('fwd'); },
+  a:{t:'tapall',ids:['oma','opa'],w:'OMA'},
+  h:'Tipp auf Oma und auf Opa!',
+  s:'Am Nachmittag machte es: Ding, dong! Das Glöckchen! rief Ehfje. Aber das war nur die Türklingel. Da standen Oma und Opa, mit Schnee in den Haaren! Tipp auf Oma und Opa, dann drückt Ehfje sie ganz fest!',
+  item(id,b){ famArm(id,'wide'); mood(id,'laugh'); mood('hexe','laugh'); efArm('hug'); hearts(...relEl(b,[.5,.3]),4); zhsHin('hexe',id==='oma'?38:53,72,500); },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Endlich seid','rief Ehfje','d1'); talk('oma','Frohe Weihnachten','sagte Oma','d1'); onPh('Frohe Weihnachten',()=>{ famArm('opa','dn'); famArm('oma','hug'); efArm('dn'); mood('hexe','happy'); },'d1');
+       talk('hexe','Frohe Weihronte','jubelte','d1'); onPh('Frohe Weihronte',()=>{ mood('hexe','laugh'); efArm('up'); mood('opa','laugh'); mood('oma','laugh'); uniHop(); },'d1');
+       onPh('Und Boris',()=>{ const B=TB.els.boris; B.style.transition='opacity .4s'; B.style.opacity=1; efArm('dn'); famArm('oma','dn'); },'d1'); onPh('Schnüff',()=>hlaSchnueff(),'d1'); onPh('schon wieder',()=>{ mood('hexe','oh'); wiggle(TB.els.p3); },'d1'); },
+     'Endlich seid ihr da! rief Ehfje. Frohe Weihnachten, mein Schatz! sagte Oma. Frohe Weihronte! jubelte Ehfje. Und Boris? Schnüff, schnüff! Der war schon wieder bei dem langen Geschenk.', 800]},
+
+ /* 3 – supper: kling! "Das Glöckchen!" – only Opa's fork on his glass (gag bell 2). Three sausages on the plate (hlawurst). Waiting tickles
+    in the tummy. And Boris is missing … */
+ {set:'hlakueche', dark:0, u:[5,86,10], ef:[17,64,26,'st'], mama:[33,56,24], oma:[68,57,24], opa:[84,56,25],
+  p:[['tisch','EIKTISCH',52,88,100],['salat','HLASALAT',35,71,11,'tp2 hlap'],['teller','HLATELLER',52,72,9,'tp2 hlap'],['glas','HLAGLAS',74,71,10,'tp2 hlap'],['w1','HLAWURST',40,82,4.4,'tp2 hlap'],['w2','HLAWURST',54,83,4.4,'tp2 hlap'],['w3','HLAWURST',68,82,4.4,'tp2 hlap']],
+  front:['tisch','salat','teller','glas','w1','w2','w3'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn'},
+  enter(){ onPh('Kartoffelsalat',()=>{ sqs(TB.els.salat); mood('mama','happy'); });
+    onPh('Kling!',()=>{ const G=TB.els.glas; G.classList.add('kling'); hlaKling(ctr(G)[0]); bubble('kling!',...relEl(G,[.5,-.2]),3.8,'#fff6c8'); mood('hexe','oh'); bLater(()=>G.classList.remove('kling'),1400); });
+    talk('hexe','Das Glöckchen','rief Ehfje'); onPh('Das Glöckchen',()=>{ mood('hexe','laugh'); efArm('up'); });
+    onPh('nur Opa',()=>{ mood('opa','oh'); famArm('opa','up'); mood('oma','laugh'); mood('hexe','smile'); efArm('dn'); }); onPh('Leg die',()=>{ famArm('opa','dn'); mood('opa','smile'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'hlawurst',ids:['w1','w2','w3'],to:'teller',w:'WURST'},
+  h:'Zieh die drei Würstchen auf den Teller!',
+  s:'Zum Abendessen gab es Kartoffelsalat und Würstchen. Kling! Das Glöckchen! rief Ehfje. Aber das war nur Opa. Er war mit der Gabel an sein Glas gestoßen. Leg die Würstchen auf den Teller!',
+  item(id,b){ sqs(TB.els.teller); const [x,y]=ctr(b); bubble({w1:'eins!',w2:'zwei!',w3:'drei!'}[id]&&['eins!','zwei!','drei!'][2-TB.left.length],x,y-vu()*7,3.4,'#fff6c8'); mood('hexe','happy'); },
+  done(){ mood('hexe','laugh'); mood('mama','happy'); efArm('dn'); },
+  d:[()=>{ onPh('kaum stillsitzen',()=>{ famHop(TB.els.hexe,17,64,500,5); mood('hexe','oh'); },'d1'); talk('hexe','Wann ist','Oma zwinkerte','d1');
+       onPh('Oma zwinkerte',()=>{ mood('oma','laugh'); famArm('oma','up'); },'d1'); talk('oma','Warten kribbelt','Nur Boris','d1'); onPh('im Bauch',()=>{ mood('hexe','laugh'); const [x,y]=relEl(TB.els.hexe,[.5,.6]); glitterBurst(x,y,14,8); famGiggle(x,3); },'d1');
+       onPh('Nur Boris',()=>{ famArm('oma','dn'); mood('oma','oh'); mood('mama','oh'); mood('hexe','oh'); efArm('fwd'); const [x,y]=relEl(TB.els.hexe,[.75,0]); bubble('?',x,y,4.4,'#f2e8ff'); },'d1'); },
+     'Alle ließen es sich schmecken. Aber Ehfje konnte kaum stillsitzen. Wann ist es denn endlich so weit? Oma zwinkerte. Warten kribbelt so schön im Bauch! Nur Boris war nicht da. Wo steckte der bloß?', 800]},
+
+ /* 4 – the living-room door is shut, golden light in the keyhole; something rustles in there. Listen at the keyhole (hold) */
+ {set:'hlaflur', dark:.16, u:[8,85,12], ef:[33,74,26,'st'], oma:[73,63,24], opa:[87,62,25], tor:[52,50,42], schloss:1,
+  st:{efm:'happy',efa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn',auf:0},
+  enter(){ onPh('goldenes Licht',()=>{ const L=TB.els.loch; sqs(L); glitterBurst(...ctr(L),14,8); mood('hexe','oh'); });
+    onPh('Raschel',()=>{ const T=TB.els.tor; T.classList.add('raschel'); hlaRaschel(ctr(T)[0]); bubble('raschel!',...relEl(T,[.5,.3]),3.8,'#fff6c8'); mood('oma','oh'); mood('opa','oh'); bLater(()=>T.classList.remove('raschel'),1600); });
+    onPh('Psst',()=>{ efArm('fwd'); famArm('oma','up'); }); },
+  ready(){ efReady(); efArm('fwd'); famArm('oma','dn'); },
+  a:{t:'hold',id:'loch',ms:2600,grow:.1,pc:'rgba(255,230,140,.9)',w:'LEISE'},
+  h:'Halt den Finger auf das Schlüsselloch!',
+  s:'Und dann war die Wohnzimmertür zu. Durch das Schlüsselloch schien ein goldenes Licht. Raschel, raschel! Da drin war doch jemand! Psst! Halt den Finger auf das Schlüsselloch, dann können wir lauschen!',
+  done(){ mood('hexe','oh'); const T=TB.els.tor; T.classList.add('raschel'); hlaRaschel(ctr(T)[0]); bLater(()=>T.classList.remove('raschel'),1200); },
+  d:[()=>{ onPh('Knister',()=>{ const T=TB.els.tor; T.classList.add('raschel'); hlaRaschel(ctr(T)[0]); bubble('knister!',...relEl(T,[.4,.3]),3.8,'#fff6c8'); bLater(()=>T.classList.remove('raschel'),1600); },'d1');
+       talk('hexe','Ist das','flüsterte','d1'); onPh('Ist das',()=>{ mood('hexe','happy'); efArm('up'); },'d1'); onPh('Opa legte',()=>{ efArm('dn'); kiPath(TB.els.opa,[[72,62]],900); kiPath(TB.els.oma,[[88,63]],900); },'d1');
+       talk('opa','Der Weihnachtsmann?',null,'d1'); onPh('schmatzt aber',()=>{ mood('opa','laugh'); mood('oma','laugh'); mood('hexe','laugh'); const T=TB.els.tor; bubble('schmatz!',...relEl(T,[.5,.35]),4,'#ffe0c8'); [0,.3,.6].forEach(d=>hlaNoise(ctr(T)[0],.09,700,1500,140,'bandpass',d)); },'d1'); },
+     'Knister, knister! Schmatz, schmatz! Ist das der Weihnachtsmann? flüsterte Ehfje. Opa legte sein Ohr an die Tür. Der Weihnachtsmann? Der schmatzt aber ganz schön laut!', 900]},
+
+ /* 5 – Mama, Papa and Janneke come along the hall: so who is in there? Now the real bell (shake) – the door opens: Boris, in a heap of
+    paper, with a giant bone (gag Boris 2) */
+ {set:'hlaflur', dark:.16, u:[6,86,11], ef:[20,74,25,'st'], mama:[33,62,24], oma:[82,62,24], opa:[93,61,25], papa:[70,62,25], jn:[30,88,11], tor:[52,50,42],
+  p:[['glocke','HLAGLOCKE',64,70,13,'tp2 hlap']], front:['glocke'],
+  st:{efm:'oh',efa:'dn',mam:'smile',maa:'dn',pam:'happy',paa:'fwd',jam:'smile',om:'smile',pm:'smile',auf:0},
+  enter(){ onPh('Mama und Papa',()=>{ sqs(TB.els.mama); sqs(TB.els.papa); mood('janneke','happy'); }); onPh('in der Hand',()=>{ const G=TB.els.glocke; sqs(G); glitterBurst(...ctr(G),12,10); });
+    talk('hexe','Nanu','Läute'); onPh('Nanu',()=>{ mood('hexe','oh'); efArm('fwd'); }); onPh('raschelt dann',()=>{ const T=TB.els.tor; T.classList.add('raschel'); hlaRaschel(ctr(T)[0]); mood('mama','oh'); mood('papa','oh'); mood('opa','oh'); bLater(()=>T.classList.remove('raschel'),1400); });
+    onPh('Läute',()=>{ mood('hexe','happy'); mood('papa','happy'); mood('mama','smile'); sqs(TB.els.glocke); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'shake',id:'glocke',n:10,w:'GLOCKE'},
+  h:'Schüttel das Glöckchen mit dem Finger hin und her!',
+  s:'Da kamen Mama und Papa mit Janneke. Papa hatte das Glöckchen in der Hand! Nanu, wenn alle hier draußen sind, wer raschelt dann da drin? Läute das Glöckchen, dann geht die Tür auf! Schüttel es hin und her!',
+  shaking(p){ const G=TB.els.glocke; G.classList.add('laeut'); const q=Math.floor(p*8); if(q!==TB.hlaQ){ TB.hlaQ=q; hlaKlingel(ctr(G)[0],3); } clearTimeout(TB.hlaT); TB.hlaT=setTimeout(()=>G.classList.remove('laeut'),350); },
+  done(){ const G=TB.els.glocke; hlaKlingel(ctr(G)[0],12); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('ging die Tür auf',()=>{ hlaAuf(); efArm('dn'); mood('hexe','oh'); },'d1'); onPh('Und mitten',()=>{ ['papa','mama','oma','opa'].forEach(k=>mood(k,'oh')); },'d1');
+       onPh('saß Boris',()=>{ const T=TB.els.tor, B=T.querySelector('.hlabo'); sqs(B); famWoof(ctr(T)[0]); bubble('wuff!',...relEl(B,[.4,0]),4,'#fff0d8'); fxBurst(...relEl(T,[.5,.8]),20,['rgba(224,64,90,.95)','rgba(255,243,184,.95)']); },'d1');
+       onPh('einen riesengroßen',()=>{ const [x,y]=relEl(TB.els.tor,[.45,.85]); glitterBurst(x,y,14,12); },'d1'); },
+     'Klingeling! Endlich das richtige Glöckchen! Langsam ging die Tür auf. Der Baum leuchtete. Und mitten im Geschenkpapier saß Boris! Er hatte sein Geschenk schon ausgepackt: einen riesengroßen Knochen!',
+     ()=>{ talk('papa','Boris!','rief Papa','d2'); onPh('rief Papa',()=>{ famArm('papa','wide'); mood('papa','oh'); },'d2'); onPh('Wuff',()=>{ const B=TB.els.tor.querySelector('.hlabo'); sqs(B); famWoof(ctr(B)[0]); },'d2');
+       onPh('Alle lachten',()=>{ ['hexe','papa','mama','oma','opa','janneke'].forEach(k=>mood(k,'laugh')); famArm('papa','dn'); efArm('up'); uniHop(); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); talk('hexe','Boris konnte','Das verstand','d2'); onPh('konnte nicht',()=>efArm('dn'),'d2'); },
+     'Boris! rief Papa. Wuff! machte Boris mit vollem Maul. Alle lachten. Boris konnte einfach nicht mehr warten, kicherte Ehfje. Das verstand sie gut!', 900]},
+
+ /* 6 – one carol before the presents: three notes, three phrases of "O Tannenbaum" (tapall seq). Papa sings off-key, Boris howls */
+ {set:'hlaabend', dark:.2, u:[6,86,11], ef:[19,73,25,'st'], oma:[32,62,23], opa:[43,61,24], mama:[55,62,23], papa:[66,61,24], jn:[58,90,10], boris:[40,91,14],
+  p:[['decke','HLADECKE',84,86,11,'tp2 hlap'],['baum','WBMBAUM',84,55,52,'wbmbm drin'],['p1','HLARUND',77,86,9,'tp2 hlap'],['p2','HLAECK',92,85,8,'tp2 hlap'],['knochen','HLAKNOCHEN',28,95,4.6,'tp2 hlap'],['n1','HLANOTE0',26,33,12,'tp2 hlap schweb'],['n2','HLANOTE1',42,33,12,'tp2 hlap schweb'],['n3','HLANOTE2',58,33,12,'tp2 hlap schweb']], blink:1,
+  st:{efm:'happy',efa:'dn',om:'happy',oa:'dn',pm:'smile',pa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',jam:'smile',bom:'smile'},
+  enter(){ wbmGlow(1); ['n1','n2','n3'].forEach(k=>TB.els[k].style.opacity=0); onPh('ein Lied',()=>{ famArm('oma','up'); mood('oma','laugh'); }); onPh('O Tannenbaum',()=>{ glitterBurst(...relEl(TB.els.baum,[.5,.3]),20,24); famArm('oma','dn'); });
+    onPh('drei Noten',()=>['n1','n2','n3'].forEach((k,i)=>bLater(()=>{ const N=TB.els[k]; N.style.transition='opacity .4s'; N.style.opacity=1; sqs(N); },i*200))); },
+  ready(){ efReady(); ['n1','n2','n3'].forEach(k=>TB.els[k].style.opacity=1); efArm('up'); },
+  a:{t:'hlasingen',ids:['n1','n2','n3'],seq:1,w:'LIED'},
+  h:'Tipp auf die Noten, eine nach der anderen!',
+  s:'Vor der Bescherung wünschte sich Oma noch ein Lied: O Tannenbaum! Tipp auf die drei Noten, eine nach der anderen, dann singen alle mit!',
+  item(id,b){ const k=+id[1]-1; b.classList.add('sung'); hlaPhrase(ctr(b)[0],k); const who=[['oma','hexe'],['mama','opa'],['papa','janneke','hexe']][k]; who.forEach(w=>{ mood(w,'laugh'); const E=TB.els[w]; sqs(E); const [x,y]=relEl(E,[.5,0]); bubble('♪',x,y,4.6,['#ffd0dc','#fff0b8','#cce8ff'][k]); }); glitterBurst(...relEl(TB.els.baum,[.5,.3+k*.2]),12,20); },
+  done(){ mood('hexe','laugh'); ['n1','n2','n3'].forEach(k=>{ const N=TB.els[k]; N.style.transition='opacity 1s'; N.style.opacity=0; }); },
+  d:[()=>{ onPh('sang ganz schön',()=>{ mood('mama','happy'); efArm('dn'); },'d1'); onPh('ganz schön schief',()=>{ const P=TB.els.papa; famArm('papa','wide'); mood('papa','laugh'); bubble('♫',...relEl(P,[.5,0]),5,'#e0ffd8'); hlaTone(ctr(P)[0],220,196,700,.05,'sawtooth'); mood('hexe','oh'); mood('opa','oh'); },'d1');
+       onPh('Boris den Kopf',()=>{ sqs(TB.els.boris); mood('boris','oh'); },'d1'); onPh('Auuu',()=>{ const B=TB.els.boris; hlaJaul(ctr(B)[0]); bubble('auuuu!',...relEl(B,[.35,0]),4.6,'#fff0d8'); try{ B.querySelector(':scope>.bb').animate([{rotate:'0deg'},{rotate:'12deg'},{rotate:'12deg'},{rotate:'0deg'}],{duration:1800}); }catch(e){} },'d1');
+       talk('hexe','Boris singt','kicherte','d1'); onPh('Boris singt',()=>{ famArm('papa','dn'); mood('boris','happy'); ['hexe','oma','opa','mama','papa','janneke'].forEach(k=>mood(k,'laugh')); efArm('up'); famWag(1); bLater(()=>famWag(0),1800); },'d1'); },
+     'Mama sang hell und klar. Papa sang ganz laut und ganz schön schief. Da hob Boris den Kopf und sang mit: Auuuuu! Boris singt ja schöner als Papa! kicherte Ehfje.', 900]},
+
+ /* 7 – at last: tear the paper off the round present (gskreissen) – the new hat, purple with yellow stars, just as on her Wunschzettel.
+    The best thing? That everybody is together. Boris sleeps with his bone */
+ {set:'hlaabend', dark:.24, u:[6,86,11], ef:[24,73,26,'st'], mama:[52,62,23], opa:[94,62,24], oma:[63,62,23], papa:[73,61,24], jn:[62,90,11], sk:[52,92,7], boris:[78,92,14,'lie'],
+  p:[['baum','WBMBAUM',85,55,52,'wbmbm drin'],['p2','HLAECK',93,87,8,'tp2 hlap'],['knochen','HLAKNOCHEN',71,96,4.6,'tp2 hlap'],['hutneu','HLAHUT',39,84,13,'tp2 hlap hlahut'],['paket','HLARUND',39,85,16,'tp2 hlap']], blink:1, front:['jn','hutneu','paket','boris','knochen'],
+  st:{efm:'happy',efa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',jam:'smile',bom:'smile',skm:'smile'},
+  enter(){ wbmGlow(1); TB.els.hutneu.style.opacity=0; onPh('Bescherung',()=>{ glitterBurst(...relEl(TB.els.baum,[.5,.3]),20,24); chime([1318,1568,2093]); mood('hexe','laugh'); efArm('up'); });
+    onPh('das runde Geschenk',()=>{ sqs(TB.els.paket); efArm('fwd'); mood('hexe','oh'); }); },
+  ready(){ efReady(); TB.els.hutneu.style.opacity=0; efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'gskreissen',id:'paket',n:5,pad:8,w:'GESCHENK'},
+  h:'Wackel mit dem Finger schnell über dem Geschenk hin und her!',
+  s:'Und dann war endlich Bescherung! Das runde Geschenk war für Ehfje. Wackel mit dem Finger schnell über dem Geschenk hin und her, dann geht das Papier ab!',
+  giggle(k){ mood('hexe',k%2?'laugh':'happy'); if(k%2) famGiggle(ctr(TB.els.hexe)[0],2); },
+  done(){ hlaAuspacken(); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Ein neuer Zauberhut',()=>{ const H=TB.els.hutneu; glitterBurst(...ctr(H),18,14); mood('mama','happy'); efArm('fwd'); },'d1'); talk('hexe','Genau wie','jubelte','d1'); onPh('Genau wie',()=>{ hlaAufsetzen(); mood('hexe','laugh'); },'d1'); onPh('jubelte',()=>{ efArm('up'); uniHop(); ['oma','opa','mama','papa','janneke'].forEach(k=>mood(k,'laugh')); },'d1'); },
+     'Ritsch, ratsch! Ein neuer Zauberhut, lila mit gelben Sternen! Genau wie auf meinem Wunschzettel! jubelte Ehfje.',
+     ()=>{ onPh('Mama nahm',()=>{ efArm('dn'); mood('hexe','happy'); mood('mama','laugh'); famArm('mama','hug'); zhsHin('hexe',46,72,1200); },'d2'); talk('mama','Was war','fragte Mama','d2'); onPh('fragte Mama',()=>{ mood('hexe','smile'); },'d2');
+       talk('hexe','Dass wir','sagte Ehfje','d2'); onPh('Dass wir',()=>{ mood('hexe','laugh'); efArm('hug'); ['oma','mama','papa','opa'].forEach((k,i)=>bLater(()=>{ hearts(...relEl(TB.els[k],[.5,.2]),2); mood(k,'happy'); },i*250)); },'d2');
+       talk('hexe','Frohe Weihronte',null,'d2'); onPh('Frohe Weihronte',()=>{ efArm('up'); mood('hexe','laugh'); uniHop(); glitterBurst(innerWidth*.5,innerHeight*.35,30,34); },'d2'); },
+     'Mama nahm Ehfje in den Arm. Was war heute das Schönste? fragte Mama. Dass wir alle zusammen sind, sagte Ehfje. Frohe Weihronte!',
+     ()=>{ onPh('schlief unter',()=>{ mood('boris','sleepy'); const [x,y]=relEl(TB.els.boris,[.3,0]); bubble('💤',x,y,4.4,'#fff'); efArm('dn'); mood('hexe','happy'); },'d3'); onPh('seinem Knochen',()=>sqs(TB.els.knochen),'d3');
+       onPh('noch heute',()=>{ glitterBurst(...relEl(TB.els.baum,[.5,.3]),24,30); chime([1568,1319,1175,1568,2093]); ['oma','opa','mama','papa','hexe'].forEach(k=>mood(k,'laugh')); },'d3'); },
+     'Und Boris? Der schlief unter dem Weihnachtsbaum, ganz fest an seinem Knochen. Und wenn er ihn nicht aufgeknabbert hat, dann träumt er noch heute davon.', 1800]}
+ ]};
+/* the carol: like tapall, but a phrase finishes before the next note (and the end of the scene) comes */
+G2.hlasingen=Object.assign(Object.create(G2.tapall),{
+  tap(id){ if(!TB.left.includes(id)||TB.hlaB) return; TB.hlaB=1; TB.left=TB.left.filter(x=>x!==id); const b=TB.els[id], [x,y]=ctr(b), k=+id[1]-1, sc=TB.sc, run=tale.run; b.classList.remove('g2hint'); fxBurst(x,y,24); glitterBurst(x,y,14,14); poke2(); if(sc.item) sc.item(id,b);
+    bLater(()=>{ if(!okRun(run,sc)) return; TB.hlaB=0; if(!TB.left.length) done2(); },[1500,1500,2200][k]); },
+  auto(){ const sc=TB.sc, run=tale.run, step=()=>{ if(!okRun(run,sc)||TB.done||!TB.left.length) return; const id=TB.left[0], [x,y]=ctr(TB.els[id]); if(!TB.hlaB){ ghost([[x,y,1,1],[x,y,.8,1],[x,y,1,0]],500); this.tap(id); } bLater(step,500); }; step(); } });
+/*<HEILIGABEND*/
 
 
 
@@ -32258,7 +32566,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -32273,7 +32581,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -32694,6 +33002,13 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr famjn tly steht" data-mood="laugh" style="left:40%;top:72%;width:24%"><div class="bb">${tillySVG()}</div></div>`+
     `<div class="tp2 tlyschaf" style="left:16%;top:84%;width:17%">${tlySchafSVG()}</div>`+
     [[22,14,3],[44,10,2.4],[88,24,2.6],[60,30,2]].map(([x,y,z],k)=>`<span class="tw" style="left:${x}%;top:${y}%;font-size:${z}vh;color:#fff;animation-delay:${-k*.5}s">${k%2?'★':'♥'}</span>`).join('')+`</div>`+tw;/*<TLYART*/
+  if(id==='heiligabend') return `<div style="position:absolute;inset:0;background:radial-gradient(circle at 66% 45%,#fff0b8 0%,#f0a860 38%,#8a3a5a 72%,#4a1a4a 100%)"></div>`+
+    `<div class="tp2 hlap" style="left:67%;top:47%;width:54%">${wbmBaumSVG()}</div>`+
+    `<div class="tp2 hlap" style="left:80%;top:84%;width:26%">${hlaRundSVG()}</div>`+
+    `<div class="tp2 chr famdog" data-mood="happy" style="left:55%;top:82%;width:32%"><div class="bb">${borisSVG()}</div></div>`+
+    `<div class="tp2 hlap" style="left:52%;top:91%;width:25%">${hlaKnochenSVG()}</div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:23%;top:68%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 hlap" style="left:44%;top:26%;width:14%">${hlaGlockeSVG()}</div>`+tw;/*<HLAART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -33022,6 +33337,8 @@ regTale2(LKT2);
 regTale2(KBU2);
 /* Ehfje und Baby Tilly: after the Kissenburg, so the older lines keep their order in voice/clips.tsv */
 regTale2(TLY2);
+/* Ehfje und der Heiligabend: after Baby Tilly, so the older lines keep their order in voice/clips.tsv */
+regTale2(HLA2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
