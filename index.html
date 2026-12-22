@@ -3190,12 +3190,12 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .toc .ini,.pt .ini{display:inline-block;font-size:1.8em;line-height:.8;color:#a3181e;-webkit-text-stroke:.12vh #c8962e;text-shadow:.2vh .25vh 0 rgba(90,40,10,.3);margin-right:.03em;vertical-align:-.08em}
 .toc .orn2{width:56%;height:auto;display:block;margin:.4vh 0 .6vh}
 .toc .tl{width:100%;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
-.toc .tr{display:flex;align-items:center;gap:1vh;padding:.35vh .8vh;border-radius:.8vh;font:600 2.3vh/1.1 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#4a2412;transition:background .25s,scale .25s}
+.toc .tr{display:flex;align-items:center;gap:.8vh;padding:.35vh .4vh;border-radius:.8vh;font:600 2.2vh/1.1 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#4a2412;transition:background .25s,scale .25s}
 .toc .tro{width:3.4vh;flex:none;text-align:right;font-style:italic;color:#a3181e;font-size:1.9vh}
 .toc .tre{width:4.3vh;height:4.3vh;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:2.3vh;
   background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 55%),var(--c);box-shadow:0 0 0 .25vh #e8c470,0 0 0 .4vh #8a5a14,0 .3vh .6vh rgba(60,30,5,.45)}
 .toc .trn{white-space:nowrap}
-.toc .trd{flex:1;min-width:2vh;border-bottom:.32vh dotted rgba(120,80,30,.5);translate:0 .7vh}
+.toc .trd{flex:1;min-width:1vh;border-bottom:.32vh dotted rgba(120,80,30,.5);translate:0 .7vh}
 .toc .trp{font-style:italic;color:#8a6a3a;min-width:2.6vh;text-align:right}
 .toc .tr.prs,.tbm.prs{background:rgba(232,184,74,.35);scale:.97}
 .toc .tl.pulse .tre,.mgrid.pulse .mm{animation:mpl .7s ease-in-out 2} @keyframes mpl{50%{scale:1.14;filter:brightness(1.2)}}
@@ -3206,7 +3206,7 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .tbm span{text-align:left} .tbm b{font-weight:600;color:#8a6a3a;margin-left:.6vh}
 .tbm .tbr{width:2.2vh;height:7vh;flex:none;background:linear-gradient(90deg,#1a1050,#4a38b8 50%,#1a1050);box-shadow:inset .3vh 0 0 #e0b04a,inset -.3vh 0 0 #e0b04a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .mgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.7vh 1.9vh;max-width:98%;--ms:8.4vh}
-.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh}
+.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh} .mgrid.lots{--ms:6.5vh;gap:1.3vh 1.4vh}
 .toc2 .mgrid.few{--ms:9.2vh;gap:1.4vh 1.6vh;flex-wrap:nowrap}
 .bmi{position:relative;width:var(--ms);display:flex;flex-direction:column;align-items:center;gap:.7vh;transition:scale .2s}
 .bmi .mm{width:var(--ms);height:var(--ms);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--ms)*.46);
@@ -3892,8 +3892,9 @@ const TASKS={
     const a=el('div','tile cA',S.mixed?c.toLowerCase():c), ar=el('button','arrow round','➜'), b=el('div','tile cB',S.mixed?v.toLowerCase():v);
     box.append(a,ar,b); $('stage').append(box);
     let merged=false;
-    const merge=async()=>{ if(merged||!G)return; merged=true; a.style.transform='';
-      const ok=await say(ck,vk); if(!G)return; box.classList.add('merged'); await say(sk); if(!G)return; await wait(500); phase2(); };
+    const merge=async()=>{ if(merged||!G)return; merged=true; const g=G; a.style.transform='';
+      /* she may have gone home (or into another game) in the meantime */
+      await say(ck,vk); if(G!==g)return; box.classList.add('merged'); await say(sk); if(G!==g)return; await wait(500); if(G!==g)return; phase2(); };
     ar.onclick=merge; b.onclick=()=>{ if(!merged) say(vk); };
     /* drag the first tile onto the second */
     let sx=0,dx=0,drag=false;
@@ -4085,7 +4086,7 @@ function startRide(d){
     c.style.top=y+'vh'; R.appendChild(c); const w=innerWidth, dur=4800+Math.random()*1500, amp=(Math.random()*6+3);
     const a=c.animate([{transform:`translateX(${w*1.05}px) translateY(0)`},{transform:`translateX(${w*.7}px) translateY(-${amp}vh)`},{transform:`translateX(${w*.35}px) translateY(${amp}vh)`},
       {transform:`translateX(-${w*.1}px) translateY(0)`}],{duration:dur,easing:'linear'}); a.onfinish=()=>c.remove();
-    c.onpointerdown=()=>{ trip.caught++; $('rideCount').textContent=trip.caught; chime([rnd([1047,1175,1318,1568,1760])]); glitterBurst(...centerOf(c),16,12); c.remove(); }; };
+    c.onpointerdown=()=>{ if(!trip) return; trip.caught++; $('rideCount').textContent=trip.caught; chime([rnd([1047,1175,1318,1568,1760])]); glitterBurst(...centerOf(c),16,12); c.remove(); }; };
   const iv=setInterval(spawn,850); sceneT.push(iv);
   /* halfway: whoever needs help waves from afar */
   const adv=pickAdv(d); trip.adv=adv;
@@ -4136,10 +4137,10 @@ async function tapThing(b,w,tk){
 async function endQuest(tk){
   const adv=Q.adv, who=Q.who, els=Q.els; hideWord(); Q.active=false; Q.intro=true;
   who.classList.add('party'); chime([523,659,784,1047,1318]); hearts(...centerOf(who),10); glitterBurst(...centerOf(who),40,30); rainDown(['✦','✧','★','💖'],2500,36);
-  await say('a_'+adv.id+'_out'); if(trip!==tk||!landOn()) return;
+  await say('a_'+adv.id+'_out'); if(trip!==tk||!landOn()||!Q) return;
   const first=!S.loot[adv.id]; S.loot[adv.id]=true; save();
   const g=el('div','gift',adv.gift); $('landWorld').appendChild(g); chime([784,988,1175,1568]); later(()=>glitterBurst(innerWidth/2,innerHeight/2,50,34),350);
-  await say('s_'+adv.id); await wait(900); if(trip!==tk||!landOn()) return;
+  await say('s_'+adv.id); await wait(900); if(trip!==tk||!landOn()||!Q) return;
   g.classList.add('away'); setTimeout(()=>g.remove(),900);
   /* everything comes back for free play */
   Object.values(els).forEach(b=>{ try{ b.getAnimations().forEach(a=>a.cancel()); }catch(e){} b.style.animation=''; b.style.pointerEvents=''; });
@@ -5661,7 +5662,7 @@ function owl2SVG(){ return `<svg viewBox="0 0 100 112"><g class="owb">
    <circle cx="39.8" cy="38.4" r="1.7" fill="#fff"/><circle cx="63.8" cy="38.4" r="1.7" fill="#fff"/></g>
   <path d="M45 48 L55 48 L50 57Z" fill="#ffb23a" stroke="#b86a10" stroke-width="1.6" stroke-linejoin="round"/>
   <path d="M38 104 l-3 6 M43 104 v7 M48 104 l3 6 M56 104 l-3 6 M61 104 v7 M66 104 l3 6" stroke="#f0a020" stroke-width="3" stroke-linecap="round"/></g></svg>`; }
-function mapSVG(){ return `<svg viewBox="0 0 130 90"><path d="M12 10 H118 V80 H12Z" fill="#f4e2b0" stroke="#a8803a" stroke-width="3"/>
+function owlMapSVG(){ return `<svg viewBox="0 0 130 90"><path d="M12 10 H118 V80 H12Z" fill="#f4e2b0" stroke="#a8803a" stroke-width="3"/>
   <rect x="5" y="6" width="11" height="78" rx="5.5" fill="#e8cf90" stroke="#a8803a" stroke-width="2.5"/><rect x="114" y="6" width="11" height="78" rx="5.5" fill="#e8cf90" stroke="#a8803a" stroke-width="2.5"/>
   <path d="M22 70 L34 50 L46 70Z M38 70 L52 44 L66 70Z" fill="#c8a868" stroke="#9a7a3a" stroke-width="2" stroke-linejoin="round"/>
   <g transform="translate(84 46)"><rect x="-8" y="0" width="16" height="16" fill="#d8b8e8" stroke="#8a6aa8" stroke-width="1.6"/><path d="M-11 0 L-4 -10 L3 0Z M-3 0 L4 -12 L11 0Z" fill="#b48cff" stroke="#8a6aa8" stroke-width="1.4"/></g>
@@ -5711,7 +5712,7 @@ function crownSVG(){ return `<svg viewBox="0 0 80 62"><path d="M8 54 L6 18 L22 3
   <path d="M14 26 Q18 34 16 44" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/></svg>`; }
 function cushionSVG(){ return `<svg viewBox="0 0 100 40"><path d="M6 14 Q50 2 94 14 Q100 26 94 34 Q50 42 6 34 Q0 26 6 14Z" fill="#8a3ab8" stroke="#4a1a6a" stroke-width="3"/>
   <path d="M12 18 Q50 10 88 18" stroke="#c88aff" stroke-width="3" fill="none" opacity=".7"/><g fill="#ffd84a" stroke="#b8862e" stroke-width="1.5"><circle cx="6" cy="34" r="4"/><circle cx="94" cy="34" r="4"/><circle cx="6" cy="14" r="4"/><circle cx="94" cy="14" r="4"/></g></svg>`; }
-Object.assign(SVGP,{LPOST:[lpostSVG,.318],CASTLE2:[castle2SVG,1.24],BUSH:[bushSVG,1.67],BRANCH:[branchSVG,2.86],MAP2:[mapSVG,1.44],CROWN:[crownSVG,1.29],KISSEN:[cushionSVG,2.5],
+Object.assign(SVGP,{LPOST:[lpostSVG,.318],CASTLE2:[castle2SVG,1.24],BUSH:[bushSVG,1.67],BRANCH:[branchSVG,2.86],MAP2:[owlMapSVG,1.44],CROWN:[crownSVG,1.29],KISSEN:[cushionSVG,2.5],
   NESTP:[()=>nestSVG('#ff8fc8','#b04a86'),1.56],NESTB:[()=>nestSVG('#6ab8ff','#2a6ab0'),1.56],NESTY:[()=>nestSVG('#ffd84a','#b8862e'),1.56],
   CHKP:[()=>chickSVG('#ffa8d8','#b04a86'),1],CHKB:[()=>chickSVG('#8cc8ff','#2a6ab0'),1],CHKY:[()=>chickSVG('#ffe066','#b8862e'),1]});
 const GNDBERG='linear-gradient(180deg,#5e4e86 0%,#43376a 55%,#2a2248 100%)', FARBERG=c=>sil(hills(51,220,150,c[0])+hills(53,290,80,c[1]),62);
@@ -7995,7 +7996,7 @@ Object.assign(G2,{
    auto(){ if(TB.hAuto) return; TB.hAuto=true; TB.left.slice().forEach((id,k)=>bLater(()=>{ if(!TB.left.includes(id)) return; const b=TB.els[id], [p0,p1,p2,h]=this.path(id);
        ghost([[p0[0],p0[1],.85,1],[p1[0],p1[1],.85,1],[p2[0],p2[1],.85,1],[p2[0],p2[1],1,0]],1000);
        try{ b.animate([{transform:'none'},{transform:`translate(${p1[0]-p0[0]}px,${p1[1]-p0[1]}px) scale(1.15)`},{transform:`translate(${p2[0]-p0[0]}px,${p2[1]-p0[1]}px)`}],{duration:950,easing:'ease-in-out'}); }catch(e){}
-       bLater(()=>this.hang(id,h),940); },k*1300)); } },
+       bLater(()=>this.hang(id,h.used?TB.hks.find(q=>!q.used)||h:h),940); },k*1300)); } },
 
  /* shove: wipe each cloud aside – a quick stroke over (or starting on) a cloud pushes it off in that direction; the next one waits.
     a:{ids}; hook item(id,el) */
@@ -8593,7 +8594,7 @@ function talkingNow(){ try{ return !!((curAudio&&!curAudio.paused&&!curAudio.end
 function clipT(k){ if(PLAYK.key!==k) return -1; if(!PLAYK.tts&&curAudio===AUD){ return AUD.ended?1e6:(AUD.currentTime||0); } return (now()-PLAYK.t0)/1000; }
 function clipDur(k){ const c=CLIPS[k]; if(PLAYK.key===k&&!PLAYK.tts&&curAudio===AUD&&isFinite(AUD.duration)&&AUD.duration>0) return AUD.duration;
   const A=ALIGN[k]; if(A&&A.d) return A.d; return c?c.text.length/(PLAYK.tts?11:12.6):1; }
-function phT(k,ph){ const c=CLIPS[k]; if(!c) return 0; const i=ph?Math.max(0,c.text.indexOf(ph)):0, A=ALIGN[k];
+function phT(k,ph,after){ const c=CLIPS[k]; if(!c) return 0; const i=ph?Math.max(0,c.text.indexOf(ph,after?Math.max(0,c.text.indexOf(after)):0)):0, A=ALIGN[k];
   if(A&&A.cs&&A.cs.length===c.text.length&&!(PLAYK.key===k&&PLAYK.tts)) return A.cs[i]/100;
   return i/c.text.length*clipDur(k); }
 function alignLoad(keys){ keys.forEach(k=>{ if(ALIGN[k]!==undefined) return; ALIGN[k]=null;
@@ -8604,7 +8605,7 @@ function onPh(ph,fn,sfx){ if(!TB) return; (TB.cues=TB.cues||[]).push({k:TB.n(sfx
 function talk(id,a,b,sfx){ if(!TB) return; (TB.talks=TB.talks||[]).push({k:TB.n(sfx||''),id,a,b}); }
 function speechStep(){ if(!TB) return; const sc=TB.sc;
   (TB.cues||[]).forEach(c=>{ if(c.done) return; const t=clipT(c.k); if(t>=0&&t>=phT(c.k,c.ph)-.04){ c.done=true; try{ if(TB&&TB.sc===sc) c.fn(); }catch(e){} } });
-  (TB.talks||[]).forEach(q=>{ const e=TB.els[q.id]; if(!e) return; const t=clipT(q.k), t0=phT(q.k,q.a), t1=q.b?phT(q.k,q.b):clipDur(q.k)+.2, on=t>=t0&&t<t1;
+  (TB.talks||[]).forEach(q=>{ const e=TB.els[q.id]; if(!e) return; const t=clipT(q.k), t0=phT(q.k,q.a), t1=q.b?phT(q.k,q.b,q.a):clipDur(q.k)+.2, on=t>=t0&&t<t1;
     if(on){ const A=ALIGN[q.k]; let m; if(A&&A.ev&&!PLAYK.tts){ const i=Math.floor(t*50); m=((A.ev[i]||0)+(A.ev[i+1]||0))/18; } else m=Math.max(0,.45+.55*Math.sin(t*21))*(.55+.45*Math.sin(t*5.3+1));
       q.on=true; e.classList.add('talking'); e.style.setProperty('--mo',m.toFixed(2)); }
     else if(q.on){ q.on=false; e.classList.remove('talking'); e.style.setProperty('--mo',0); } });
@@ -10062,7 +10063,7 @@ function efReact(id,b,x,y){ const u=vu();
   if(id==='wolke'){ sqs(b); bubble(rnd(['hihi!','huhu!']),x,y-u*5,3.8,'#eef6ff'); chime([659,880]); return true; }
   if(id==='mond'){ sqs(b); bubble('huhu!',x,y-u*6,3.8,'#fff3b0'); chime([523,784]); return true; }
   if(id==='haus'){ const w=b.querySelector('.win'); fxBurst(x,y,10); chime([880,1175]); return true; }
-  if(id==='baum'||id==='krone'){ wiggle(TB.els.baum); chime([392,523]); return true; }
+  if(id==='baum'||id==='krone'){ wiggle(TB.els.baum||b); chime([392,523]); return true; }
   if(/^sp\d$/.test(id)){ sqs(b); chime([1568]); return true; }
   return false; }
 /* ================= Eefje und der Zauberhut ================= */
@@ -13434,7 +13435,7 @@ const EINK2={id:'einkauf', v2:true, eef:1, fam:1, dur:EDUR3, title:'Eefje und de
     onPh('schaute in den',()=>{ famArm('mama','up'); }); talk('mama','Fast leer','sagte Mama'); talk('mama','Heute gehen',null);
     onPh('Fast leer',()=>{ mood('mama','oh'); }); onPh('Heute gehen',()=>{ mood('mama','happy'); famArm('mama','dn'); sqs(TB.els.zettel); });
     onPh('aber malen',()=>{ mood('hexe','happy'); efArm('up'); }); onPh('einen Apfel',()=>{ const Z=TB.els.zettel; Z.classList.add('eikzshow'); glitterBurst(...relEl(Z,[.7,.3]),10,10); chime([880,1175]); });
-    onPh('Und noch etwas',()=>{ mood('janneke','happy'); sqs(TB.els.janneke); famGiggle(ctr(TB.els.janneke)[0],3); }); onPh('Mal mit',()=>{ efArm('dn'); mood('hexe','smile'); }); },
+    onPh('Und noch etwas',()=>{ mood('janneke','happy'); sqs(TB.els.janneke); famGiggle(ctr(TB.els.janneke)[0],3); }); onPh('Mal es mit',()=>{ efArm('dn'); mood('hexe','smile'); }); },
   ready(){ efReady(); TB.els.zettel.classList.add('eikzshow'); efArm('dn'); mood('mama','smile'); },
   a:{t:'dots',pts:[[50,50]],sz:4.6,r:9,w:'BANANE'},
   h:'Fahr mit dem Finger von Stern zu Stern!',
@@ -13541,7 +13542,7 @@ const EINK2={id:'einkauf', v2:true, eef:1, fam:1, dur:EDUR3, title:'Eefje und de
   done(){ mood('janneke','laugh'); mood('mama','laugh'); mood('papa','laugh'); },
   d:[()=>{ onPh('Piep, piep',()=>{ const [x,y]=ctr(TB.els.scan); [0,1,2,3].forEach(i=>bLater(()=>eikBeep(x),i*300)); },'d1');
        onPh('lachte Janneke lauter',()=>{ const J=TB.els.janneke; mood('janneke','laugh'); famGiggle(ctr(J)[0],8); hearts(...ctr(J),3); },'d1');
-       onPh('alle Leute',()=>{ ['mama','papa','hexe'].forEach(id=>mood(id,'laugh')); famGiggle(ctr(TB.els.janneke)[0],10); },'d1'); },
+       onPh('alle mitlachen',()=>{ ['mama','papa','hexe'].forEach(id=>mood(id,'laugh')); famGiggle(ctr(TB.els.janneke)[0],10); },'d1'); },
      'Piep, piep, piep, piep! Bei jedem Piep lachte Janneke lauter. Und dann lachte sie so sehr, dass alle mitlachen mussten.',
      ()=>{ onPh('Mama bezahlte',()=>{ famArm('mama','up'); eikKling(ctr(TB.els.kasse)[0]); },'d2');
        onPh('langen Zettel',()=>{ famArm('mama','dn'); const K=TB.els.kasse, [bx,by]=eikAt(K,300/400,0), B=el('div','tp2 eikbon',eikBonSVG()); B.style.cssText=`left:${bx}%;top:${by}%;width:4vh`; TB.act.appendChild(B); TB.els.bon=B; },'d2');
@@ -15747,7 +15748,7 @@ const WLD2={id:'wald', v2:true, eef:1, dur:WLDDUR, title:'Eefje im tiefen Wald',
   fx:{flies:12},
   st:{efm:'happy',efa:'dn',skm:'smile',pim:'happy',pkg:0,lit:1},
   enter(){ onPh('Da! rief',()=>{ const P=TB.els.pieks; mood('pieks','laugh'); sqs(P); });
-    talk('pieks','Da unten','rief Pieks'); talk('pieks','Kugeln geht','Schubs'); onPh('mein Zuhause',()=>{ const B=TB.els.bau, [x,y]=relEl(B,[.5,.6]); glitterBurst(x,y,12,14); chimeAt([988,1318],x); mood('hexe','laugh'); });
+    talk('pieks','Da unten','Er rollte'); talk('pieks','Kugeln geht','Schubs'); onPh('mein Zuhause',()=>{ const B=TB.els.bau, [x,y]=relEl(B,[.5,.6]); glitterBurst(x,y,12,14); chimeAt([988,1318],x); mood('hexe','laugh'); });
     onPh('rollte sich',()=>{ const P=TB.els.pieks; P.classList.add('wldkg'); TST.pkg=1; sqs(P); chimeAt([784,523],ctr(P)[0]); });
     onPh('Schubs Pieks',()=>{ wiggle(TB.els.pieks); }); },
   ready(){ efReady(); mood('hexe','happy'); efArm('up'); const P=TB.els.pieks; P.classList.add('wldkg'); TST.pkg=1; },
@@ -16275,7 +16276,7 @@ const TUI2={id:'tuin', v2:true, eef:1, fam:1, dur:TUIDUR, title:'Eefje im Weihna
   st:{efm:'smile',efa:'dn',pam:'smile',paa:'dn',hop:0,tw:'m s b'},
   enter(){ onPh('Weihnachtsdorf',()=>{ mood('hexe','oh'); const D=TB.els.dorf; D.classList.add('tuiwk'); bLater(()=>D.classList.remove('tuiwk'),1600); tuiBimmel(ctr(D)[0]); });
     onPh('stand still',()=>{ mood('hexe','worry'); const Z=TB.els.zug; wiggle(Z); });
-    talk('hexe','Kribbel','Dreh Kreise'); onPh('hob Ehfje',()=>{ mood('hexe','happy'); efArm('up'); }); onPh('Kribbel',()=>efSpell(14)); onPh('fahr wieder',()=>{ const [x,y]=ctr(TB.els.zug); glitterBurst(x,y,12,10); }); },
+    talk('hexe','Kribbel','Mal Kreise'); onPh('hob Ehfje',()=>{ mood('hexe','happy'); efArm('up'); }); onPh('Kribbel',()=>efSpell(14)); onPh('fahr wieder',()=>{ const [x,y]=ctr(TB.els.zug); glitterBurst(x,y,12,10); }); },
   ready(){ efReady(); efArm('up'); mood('hexe','happy'); },
   a:{t:'aufziehen',id:'zug',n:3,r:18,w:'ZUG'},
   h:'Mal mit dem Finger Kreise um den Schlüssel!',
@@ -18765,7 +18766,7 @@ const RFM2={id:'aufraeumen', v2:true, eef:1, fam:1, dur:RFMDUR, title:'Eefje rä
        onPh('gar nicht langweilig',()=>{ mood('hexe','laugh'); efArm('up'); uniHop(); },'d1'); onPh('wie ein Spiel',()=>{ hearts(...relEl(TB.els.hexe,[.5,.2]),3); efArm('dn'); },'d1'); },
      'Klack, klack, klack! Alle Klötze waren in ihren Kisten. Das ist ja gar nicht langweilig! staunte Ehfje. Das ist ja wie ein Spiel!',
      ()=>{ onPh('dein Einhorn',()=>{ const [hx,hy]=rfmHorn(), [px,py]=wpos(hx,hy), B=prop('RFMKLY',px,py-2,3.6,'tp2 rfmhornk'); TB.act.appendChild(B); TB.els.hornk=B; sqs(B); wiggle(TB.els.uni); },'d2');
-       onPh('auf seinem Horn',()=>{ wiggle(TB.els.uni); mood('hexe','oh'); },'d2'); onPh('ein kleiner gelber',()=>{ const B=TB.els.hornk; if(B) glitterBurst(...ctr(B),8,8); mood('hexe','laugh'); },'d2');
+       onPh('Auf seinem Horn',()=>{ wiggle(TB.els.uni); mood('hexe','oh'); },'d2'); onPh('ein kleiner gelber',()=>{ const B=TB.els.hornk; if(B) glitterBurst(...ctr(B),8,8); mood('hexe','laugh'); },'d2');
        onPh('Hopp!',()=>{ const B=TB.els.hornk, K=TB.els.ky; if(!B||!K) return; uniHop(); const [kx,ky]=eikAt(K,.5,.22);
          kiPath(B,[[(parseFloat(B.style.left)+kx)/2,20],[kx,ky]],1200,()=>{ B.style.transition='opacity .3s'; B.style.opacity=0; sqs(K); rfmKlack(ctr(K)[0],3); glitterBurst(...relEl(K,[.5,.2]),14,12); chime([1318,1568]); }); trail(B,1200); },'d2'); },
      'Nur dein Einhorn wackelte mit dem Kopf. Auf seinem Horn steckte noch ein kleiner gelber Klotz. Hopp! flog er in die gelbe Kiste.', 700]},
@@ -19756,7 +19757,7 @@ const LWL2={id:'langeweile', v2:true, eef:1, fam:1, dur:{}, title:'Eefje hat Lan
        onPh('lachte',()=>{ const J=TB.els.janneke; mood('janneke','laugh'); sqs(J); famGiggle(ctr(J)[0],4); hearts(...relEl(J,[.5,.1]),3); },'d1');
        onPh('Gugu',()=>{ const J=TB.els.janneke; bubble('gugu!',...relEl(J,[.6,0]),3.4,'#ffe0ea'); },'d1'); },
      'Hallo, Janneke! sagten die Sockenpuppen. Da hörte Janneke auf zu weinen und lachte: Gugu!',
-     ()=>{ onPh('Socke kam',()=>{ lwlHin('socke',73,88,1500); },'d2');
+     ()=>{ onPh('kam Socke',()=>{ lwlHin('socke',73,88,1500); },'d2');
        onPh('ganz genau an',()=>{ mood('socke','oh'); sqs(TB.els.socke); },'d2');
        onPh('Hallo, Socke',()=>{ const P=TB.els.pp1; P.classList.remove('hopp'); void P.offsetWidth; P.classList.add('hopp'); lwlBoing(ctr(P)[0]); },'d2');
        onPh('auch Socken',()=>{ const P=TB.els.pp0; P.classList.remove('hopp'); void P.offsetWidth; P.classList.add('hopp'); mood('janneke','laugh'); famGiggle(ctr(TB.els.janneke)[0],3); },'d2');
@@ -19789,7 +19790,7 @@ const LWL2={id:'langeweile', v2:true, eef:1, fam:1, dur:{}, title:'Eefje hat Lan
   done(){ mood('papa','laugh'); mood('mama','laugh'); },
   d:[()=>{ talk('papa','Das ist','lachte Papa','d1'); onPh('Das ist',()=>{ mood('papa','laugh'); famArm('papa','wide'); lwlKanal(0); },'d1');
        onPh('Mama schaute',()=>{ famArm('papa','dn'); mood('mama','happy'); mood('hexe','oh'); },'d1');
-       talk('mama','Ganz rund','Keine'); talk('mama','Keine',null,'d1'); onPh('Ganz rund',()=>{ const q=lwlLochRect(); glitterBurst((q.l+q.r)/2,(q.t+q.b)/2,16,10); chime([1318,1568]); mood('hexe','happy'); },'d1');
+       talk('mama','Ganz rund','Keine','d1'); talk('mama','Keine',null,'d1'); onPh('Ganz rund',()=>{ const q=lwlLochRect(); glitterBurst((q.l+q.r)/2,(q.t+q.b)/2,16,10); chime([1318,1568]); mood('hexe','happy'); },'d1');
        onPh('Keine viereckigen',()=>{ mood('hexe','laugh'); mood('mama','laugh'); },'d1'); },
      'Das ist das beste Programm der Welt! lachte Papa. Mama schaute Ehfje tief in die Augen. Ganz rund, sagte sie. Keine viereckigen Augen.',
      ()=>{ talk('hexe','Langeweile','sagte Ehfje','d2'); talk('hexe','Da schlüpfen',null,'d2');
@@ -21683,7 +21684,7 @@ const WUT2={id:'wutdrache', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der 
        talk('papa','Das verstehe','Ehfje horchte','d2'); onPh('Das verstehe',()=>{ mood('papa','happy'); },'d2');
        onPh('Ehfje horchte',()=>{ efArm('dn'); famArm('papa','dn'); mood('hexe','oh'); },'d2');
        talk('hexe','Schon viel besser',null,'d2'); onPh('Schon viel besser',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,.2]); glitterBurst(x,y,16,16); chime([784,988,1175]); },'d2');
-       onPh('schrumpfte',()=>{ wutGross(.3,1100); mood('fauchi','happy'); wutFarbe(2); },'d2'); onPh('so groß wie Socke',()=>{ sqs(TB.els.socke); mood('socke','happy'); },'d2'); },
+       onPh('schrumpfte',()=>{ wutGross(.3,1100); mood('fauchi','happy'); wutFarbe(2); },'d2'); onPh('wie Socke',()=>{ sqs(TB.els.socke); mood('socke','happy'); },'d2'); },
      'Papa nahm ihre Hand. Das verstehe ich gut. Und wie fühlt es sich jetzt an, wo du es gesagt hast? Ehfje horchte in ihren Bauch. Schon viel besser! Da schrumpfte der Wutdrache, bis er nur noch so groß war wie Socke.', 800]},
 
  /* 5 – Boris lies in the corner with his ears hanging down. Ehfje fetches her teddy and sits down with him: "Boris wollte sich doch nur
@@ -22470,7 +22471,7 @@ const ZNK2={id:'streit', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Peppio 
   st:{efm:'happy',efa:'dn',pam:'happy',paa:'dn',pem:'smile',pea:'dn'},
   enter(){ const T=TB.els.tunnel; T.style.opacity=0; T.style.scale='.4'; const U=TB.els.uhr; U.style.opacity=0;
     onPh('Ehfje hatte eine Idee',()=>{ mood('hexe','laugh'); efArm('up'); glitterBurst(...relEl(TB.els.hexe,[.5,.05]),12,12); chime([784,988,1175]); });
-    talk('hexe','Wir wechseln','Papa holte'); onPh('abwechseln',()=>{ efArm('dn'); mood('peppio','happy'); znkHops('peppio',6); });
+    talk('hexe','Wir wechseln','Papa holte'); onPh('wechseln uns ab',()=>{ efArm('dn'); mood('peppio','happy'); znkHops('peppio',6); });
     onPh('kleine Sanduhr',()=>{ const U=TB.els.uhr; U.style.transition='opacity .4s'; U.style.opacity=1; sqs(U); glitterBurst(...ctr(U),10,10); chimeAt([1047,1318],ctr(U)[0]); });
     talk('papa','Wenn der Sand','Dreh'); onPh('der andere dran',()=>{ famArm('papa','up'); bLater(()=>famArm('papa','dn'),800); });
     onPh('Peppio darf zuerst',()=>{ mood('peppio','laugh'); mood('hexe','smile'); }); },
@@ -22832,8 +22833,8 @@ const MUT2={id:'mutig', v2:true, eef:1, fam:1, dur:{}, title:'Eefje ist mutig', 
     bLater(()=>{ const [px,py]=ctr(b); if(k===0){ mutHerz(px); bLater(()=>mutHerz(px),520); mutHerzBild(px,py); bLater(()=>mutHerzBild(px,py),520); }
       if(k===1){ glitterBurst(px,py,10,8); chimeAt([1318,1568],px); } if(k===2){ bubble('brumm!',px,py-vu()*6,3.2,'#ffe8c8'); const T=TB.els.teddy; sqs(T); mutTone(px,140,110,260,.08,'triangle'); } },420); },
   done(){ mood('hexe','laugh'); efArm('dn'); },
-  d:[()=>{ talk('papa','Teddy war','Darf'); onPh('ganz mutig',()=>{ mood('papa','happy'); famArm('papa','up'); hearts(...relEl(TB.els.teddy,[.5,.2]),2); },'d1');
-       talk('hexe','Darf Teddy','fragte'); onPh('Darf Teddy',()=>{ famArm('papa','dn'); mood('hexe','oh'); },'d1');
+  d:[()=>{ talk('papa','Teddy war','Darf','d1'); onPh('ganz mutig',()=>{ mood('papa','happy'); famArm('papa','up'); hearts(...relEl(TB.els.teddy,[.5,.2]),2); },'d1');
+       talk('hexe','Darf Teddy','fragte','d1'); onPh('Darf Teddy',()=>{ famArm('papa','dn'); mood('hexe','oh'); },'d1');
        onPh('Na klar',()=>{ mood('papa','laugh'); mood('hexe','laugh'); const T=TB.els.teddy, H=TB.els.hoer; H.style.transition='opacity .4s'; H.style.opacity=0;
          const [x,y]=mutAuf('hexe',[.5,.66]); mutFlug(T,x,y,700,8,0,()=>{ T.style.opacity=0; mutTeddyArm(); }); },'d1');
        talk('papa','Na klar',null,'d1'); onPh('Einhorn auch',()=>{ uniHop(); chime([784,988]); },'d1'); },
@@ -23247,7 +23248,7 @@ const ZPZ2={id:'zahnputz', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Z
   done(){ ['k1','k2','k3','k4'].forEach(id=>zpzWeg(id)); TST.ps=0; TB.els.buerste.classList.add('betnop'); mood('hexe','grin'); efArm('dn'); betBrushHome(800); mood('mama','happy'); TST.fm=1; },
   d:[()=>{ onPh('Schrubb',()=>{ const [x,y]=relEl(TB.els.hexe.querySelector('.bb'),[.5,.41]); for(let i=0;i<10;i++) fxAdd({k:'bub',x:x+(Math.random()-.5)*vu()*8,y,vy:-(6+Math.random()*8)*vu(),ph:Math.random()*6,s:.5+Math.random()*.6,life:1.6}); },'d1');
        onPh('Huiii',()=>{ const L=TB.els.lupe; const [x,y]=relEl(L,[.5,.4]); zpzHui(x); for(let i=0;i<8;i++) fxAdd({k:'bub',x:x+(Math.random()-.5)*vu()*14,y,vy:(4+Math.random()*8)*vu(),ph:Math.random()*6,s:.6+Math.random()*.6,life:1.2}); },'d1');
-       onPh('einer nach dem anderen',()=>{ mood('hexe','laugh'); },'d1'); },
+       onPh('Einer nach dem anderen',()=>{ mood('hexe','laugh'); },'d1'); },
      'Schrubb, schrubb, schrubb! Huiii! riefen die Klebis, und rutschten auf dem Schaum davon. Einer nach dem anderen.',
      ()=>{ onPh('Sand durchgelaufen',()=>{ const U=TB.els.uhr; if(U){ sqs(U); glitterBurst(...ctr(U),10,8); chimeAt([988,1318],ctr(U)[0]); } },'d2');
        onPh('dicken Schaumbart',()=>{ mood('hexe','laugh'); TB.els.hexe.style.setProperty('--fm',1); sqs(TB.els.hexe); },'d2');
@@ -23285,7 +23286,7 @@ const ZPZ2={id:'zahnputz', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Z
   front:['wb','buerste','lupe'],
   st:{efm:'oh',efa:'dn',mam:'smile',maa:'dn',bom:'smile',lupe:1,zweg:['k1','k2','k3','k4'],sf:1},
   enter(){ ['k5','k6','k7'].forEach(id=>{ const K=TB.els[id]; if(K) K.classList.add('guck'); });
-    onPh('ganz hinten',()=>{ const L=TB.els.lupe; sqs(L); zpzKicher(ctr(L)[0],4); });
+    onPh('Ganz hinten',()=>{ const L=TB.els.lupe; sqs(L); zpzKicher(ctr(L)[0],4); });
     onPh('findet nur Mama',()=>{ mood('mama','happy'); famArm('mama','up'); bLater(()=>famArm('mama','dn'),900); });
     onPh('ganz weit auf',()=>{ mood('hexe','grin'); }); onPh('Mama putzte nach',()=>{ famArm('mama','hold'); betBrushMouth(800); }); },
   ready(){ efReady(); mood('hexe','grin'); famArm('mama','hold'); betBrushMouth(0); },
@@ -23589,7 +23590,7 @@ const BLS2={id:'bilderschrift', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und 
   s:'Mein Papa ist Maler, sagte Meret. Und er hat mir die Bilderschrift beigebracht. Jedes Bild ist ein Laut. Tipp die Bilder an!',
   item(id,b){ const k=['he','hw','hm'].indexOf(id); if(!TB.autoing) say(TB.n('w'+(k+1))); blsLaut(ctr(b)[0],k); b.classList.add('an'); bubble(['M','N','R'][k],...relEl(b,[.5,-.1]),4.4,'#fff6dc'); mood('meret',k%2?'happy':'proud'); mood('hexe',k===0?'laugh':'happy'); if(k===0) uniHop(); },
   done(){ mood('hexe','laugh'); },
-  d:[()=>{ talk('hexe','Wie meine Buchstaben','Soll','d1'); onPh('Wie meine Buchstaben',()=>{ efArm('up'); blsHops('hexe',8); chime([784,988,1175]); },'d1');
+  d:[()=>{ talk('hexe','Wie meine Buchstaben','rief Ehfje','d1'); onPh('Wie meine Buchstaben',()=>{ efArm('up'); blsHops('hexe',8); chime([784,988,1175]); },'d1');
        onPh('Die Eule ist ein M',()=>{ efArm('dn'); const H=TB.els.he; sqs(H); glitterBurst(...ctr(H),14,12); },'d1'); },
      'Wie meine Buchstaben! rief Ehfje. Die Eule ist ein M!',
      ()=>{ talk('meret','Soll ich','fragte Meret','d2'); onPh('deinen Namen',()=>{ mood('hexe','laugh'); },'d2');
@@ -25628,7 +25629,7 @@ const HFR2={id:'hoffreunde', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und ihr
     const [x,y]=wpos(...relEl(X,[.6,.55])); kiPath(E,[[(parseFloat(E.style.left)+x)/2,y-10],[x,y]],700,()=>{ E.classList.remove('hfrflip'); E.style.cssText='left:66%;top:58%;width:52%'; E.classList.add('kid'); X.querySelector('.bb').appendChild(E); efArm('hug'); }); },
   d:[()=>{ talk('hexe','Hab dich','rief Ehfje','d1'); onPh('Hab dich',()=>{ mood('hexe','laugh'); efArm('hug'); },'d1');
        onPh('gackerte noch',()=>{ const E=TB.els.henne; E.classList.add('zappel'); bhfGack(ctr(E)[0]); bLater(()=>E.classList.remove('zappel'),1100); },'d1');
-       onPh('kuschelte sich',()=>{ const E=TB.els.henne; hearts(...relEl(E,[.5,0]),3); mood('hexe','happy'); mood('grete','happy'); mood('peppio','happy'); mood('niklas','happy'); },'d1'); },
+       onPh('kuschelte sie sich',()=>{ const E=TB.els.henne; hearts(...relEl(E,[.5,0]),3); mood('hexe','happy'); mood('grete','happy'); mood('peppio','happy'); mood('niklas','happy'); },'d1'); },
      'Hab dich! rief Ehfje und hielt Henriette ganz sanft fest. Henriette gackerte noch ein bisschen. Dann kuschelte sie sich in Ehfjes Arme.',
      ()=>{ onPh('brachte Henriette',()=>{ const X=TB.els.hexe; bhfGeh('hexe',78,69,2200,()=>{ const E=TB.els.henne; if(E){ E.style.transition='opacity .4s'; E.style.opacity=0; } efArm('dn'); }); },'d2');
        onPh('Ein Ei!',()=>{ const S=TB.els.stall, [x0,y0]=wpos(...relEl(S,[.5,.62])), X=TB.els.hexe, [x1,y1]=wpos(...relEl(X,[.75,.58])), E=el('div','tp2 bhfef',eikEiSVG()); E.style.cssText=`left:${x0}%;top:${y0}%;width:3.4vh`; TB.act.appendChild(E); TB.els.ei=E;
@@ -25799,7 +25800,7 @@ const JNK2={id:'janneke', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Jannek
   done(){ jnkDuck(false); mood('hexe','laugh'); efArm('up'); jnkLach(4); },
   d:[()=>{ onPh('quietschte',()=>jnkLach(5),'d1');
        onPh('kam hinter',()=>{ const A=TB.act, E=TB.els.hexe; efArm('dn'); A.appendChild(E); A.appendChild(TB.els.janneke); zhsHin('hexe',57,66,1500); },'d1');
-       onPh('Da packte',()=>jnkZopf(),'d1'); talk('hexe','Aua','Na ja','d1'); onPh('Nicht ziehen',()=>{ mood('hexe','laugh'); jnkLach(3); },'d1'); },
+       onPh('Da packte',()=>jnkZopf(),'d1'); talk('hexe','Aua',null,'d1'); onPh('Nicht ziehen',()=>{ mood('hexe','laugh'); jnkLach(3); },'d1'); },
      'Janneke quietschte vor Freude. Ehfje kam hinter dem Sofa hervor und setzte sich zu ihr. Da packte Janneke Ehfjes Zopf. Aua! Nicht ziehen!',
      ()=>{ onPh('guckte Mama',()=>{ zhsHin('mama',90,58,1600); mood('mama','happy'); },'d2'); talk('mama','Sie lacht','Ehfje wurde','d2');
        onPh('Sie lacht',()=>famArm('mama','up'),'d2'); onPh('Ehfje wurde',()=>{ famArm('mama','dn'); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2');
@@ -26620,7 +26621,7 @@ const BHS2={id:'baumhaus', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Papa 
        talk('mama','Ehfje ist','sagte Mama','d2'); onPh('Ehfje ist',()=>{ mood('mama','happy'); famArm('mama','up'); },'d2');
        onPh('Richtig',()=>{ famArm('mama','dn'); mood('hexe','laugh'); efArm('up'); uniHop(); },'d2');
        talk('papa','Woher','Mama zwinkerte','d2'); onPh('Woher',()=>{ mood('papa','oh'); },'d2');
-       talk('mama','Das weiß','Dann','d2'); onPh('Das weiß',()=>{ mood('mama','laugh'); mood('papa','laugh'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2'); },
+       talk('mama','Das weiß',null,'d2'); onPh('Das weiß',()=>{ mood('mama','laugh'); mood('papa','laugh'); hearts(...relEl(TB.els.hexe,[.5,.1]),3); },'d2'); },
      'Wie heißt das Passwort? rief Ehfje. Da guckte Mamas Kopf durch die Luke. Ehfje ist die Allerbeste! sagte Mama. Richtig! Papa staunte: Woher weißt du das? Mama zwinkerte. Das weiß doch jeder.',
      ()=>{ onPh('hinunterklettern',()=>{ bhsLuke('mama',0,900); efArm('dn'); },'d3');
        onPh('Aber Papa',()=>{ const P=TB.els.papa; P.classList.remove('splcross'); kiPath(P,[[61,72]],700); },'d3');
@@ -27634,7 +27635,7 @@ const BWZ2={id:'badewanne', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der 
   d:[()=>{ talk('mama','Das Boot und','Der Löffel','d1'); onPh('Das Boot und',()=>{ famArm('mama','up'); ['boot','schwamm'].forEach(id=>sqs(TB.els[id])); },'d1');
        onPh('ganz viel Luft',()=>{ const S=TB.els.schwamm; bubs(...ctr(S),4); },'d1');
        talk('mama','Der Löffel',null,'d1'); onPh('Der Löffel',()=>{ ['loeffel','stein'].forEach(id=>{ const B=TB.els[id]; bubs(...ctr(B),3); }); bwzBlubb(innerWidth*.55); },'d1');
-       onPh('Die sind schwer',()=>{ famArm('mama','dn'); mood('hexe','happy'); },'d1'); },
+       onPh('Die sind klein',()=>{ famArm('mama','dn'); mood('hexe','happy'); },'d1'); },
      'Das Boot und der Schwamm schwimmen, sagte Mama. Die sind ganz leicht, und im Schwamm ist ganz viel Luft. Der Löffel und der Stein gehen unter. Die sind klein und schwer.',
      ()=>{ onPh('fischen',()=>{ const S=TB.els.socke; mood('socke','happy'); sqs(S); },'d2');
        onPh('Pfote',()=>{ const S=TB.els.socke, [x,y]=relEl(S,[.9,.7]); try{ S.querySelector('.bb').animate([{translate:'0 0'},{translate:'14% 10%'},{translate:'0 0'}],{duration:700}); }catch(e){} bwzPitsch(x); bwzSpritz(x,y,6,10); },'d2');
@@ -27918,7 +27919,7 @@ const LGN2={id:'laengstenacht', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und 
   s:'Dann gingen Ehfje, Papa und Boris auf einen Lichterspaziergang. Ehfjes Laterne leuchtete hell. Bei den Nachbarn waren die Fenster noch dunkel. Tipp auf die Häuser, dann gehen die Lichter an!',
   item(id,b){ b.classList.add('lit'); const [x,y]=relEl(b,[.5,.6]); glitterBurst(x,y,12,12); lgnKlick(x); light({el:b,r0:0,rT:10,k0:.7,kT:.7}); mood('hexe','laugh'); },
   done(){ mood('hexe','laugh'); mood('papa','happy'); },
-  d:[()=>{ talk('papa','Schon vor','Ehfje','d1'); onPh('Schon vor',()=>{ famArm('papa','up'); },'d1'); onPh('auf die Sonne',()=>{ famArm('papa','dn'); mood('hexe','happy'); },'d1'); },
+  d:[()=>{ talk('papa','Schon vor','sagte Papa','d1'); onPh('Schon vor',()=>{ famArm('papa','up'); },'d1'); onPh('auf die Sonne',()=>{ famArm('papa','dn'); mood('hexe','happy'); },'d1'); },
      'Schon vor ganz langer Zeit haben die Menschen in der längsten Nacht Lichter angezündet, sagte Papa. Damit es nicht so dunkel ist. Und weil sie sich auf die Sonne freuen.',
      ()=>{ onPh('seinen Schatten',()=>{ mood('boris','oh'); lgnWuff('wuff!'); },'d2');
        onPh('rannte hinterher',()=>{ const B=TB.els.boris; famWag(1); famHop(B,70,90,700,6,()=>famHop(B,118,88,900,6)); },'d2');
@@ -28233,7 +28234,7 @@ const WSZ2={id:'wunschzettel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und d
   s:'Für Mama und Papa malte Ehfje ein riesengroßes Herz. Fahr mit dem Finger um das Herz herum!',
   done(){ TST.whz=1; wszZettel(); bLater(()=>{ if(TB.rbw) TB.rbw.style.transition='opacity .6s'; if(TB.rbw) TB.rbw.style.opacity=0; },300); const Z=TB.els.zettel; glitterBurst(...relEl(Z,[.5,.75]),20,18); mood('hexe','laugh'); efArm('up'); },
   d:[()=>{ talk('hexe','Für Mama und Papa wünsche','sagte Ehfje','d1'); onPh('ganz viel Kuscheln',()=>{ efArm('dn'); mood('hexe','laugh'); },'d1');
-       onPh('Mama nahm',()=>{ mood('mama','laugh'); famArm('mama','up'); zhsHin('mama',9,63,1300); },'d1'); onPh('ganz fest',()=>{ hearts(...relEl(TB.els.hexe,[.6,.1]),4); mood('hexe','happy'); },'d1'); },
+       onPh('nahm Mama',()=>{ mood('mama','laugh'); famArm('mama','up'); zhsHin('mama',9,63,1300); },'d1'); onPh('ganz fest',()=>{ hearts(...relEl(TB.els.hexe,[.6,.1]),4); mood('hexe','happy'); },'d1'); },
      'Für Mama und Papa wünsche ich mir ganz viel Kuscheln, sagte Ehfje. Da nahm Mama sie ganz fest in den Arm.',
      ()=>{ onPh('streute Ehfje',()=>{ TST.wgl=1; wszZettel(); const Z=TB.els.zettel; glitterBurst(...relEl(Z,[.5,.72]),24,18); chime([1568,2093,2637]); },'d2');
        onPh('Da kam Socke',()=>{ const S=TB.els.socke; famHop(S,48,73,800,22,()=>TB.act.appendChild(S)); },'d2');
@@ -28588,7 +28589,7 @@ function krpKulisseSVG(){ let st=''; [[30,30,6],[70,18,4],[110,40,5],[160,22,7],
 function krpVorhangSVG(){ let f=''; for(let i=0;i<5;i++){ const x=10+i*22; f+=`<path d="M${x} 0 Q${x+6} 200 ${x+18-i*3} 270 Q${x+10} 330 ${x+16} 400" fill="none" stroke="#8a1424" stroke-width="5" opacity=".55"/>`; }
   return `<svg viewBox="0 0 80 400" style="overflow:visible"><g transform="scale(.667 1)"><path d="M0 0 H120 Q96 160 104 250 Q60 300 74 400 H0Z" fill="#c8243a" stroke="#7a0e1e" stroke-width="3"/>${f}
   <path d="M0 0 H120 V22 H0Z" fill="#a81a2e"/><path d="M0 22 Q30 34 60 22 Q90 34 120 22" fill="#d8b84a" stroke="#9a7a1a" stroke-width="2"/>
-  <path d="M62 236 Q88 246 106 250" stroke="#e8c050" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="252" r="7" fill="#f0c84a" stroke="#9a7a1a" stroke-width="2"/><path d="M104 258 L100 276 M104 258 L108 276" stroke="#f0c84a" stroke-width="3"/></svg>`; }
+  <path d="M62 236 Q88 246 106 250" stroke="#e8c050" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="104" cy="252" r="7" fill="#f0c84a" stroke="#9a7a1a" stroke-width="2"/><path d="M104 258 L100 276 M104 258 L108 276" stroke="#f0c84a" stroke-width="3"/></g></svg>`; }
 
 Object.assign(SVGP,{KRPSTERN:[krpSternSVG,.55],KRPSTALL:[krpStallSVG,1.2],KRPKRIPPE:[krpKrippeSVG,1.38],KRPPUPPE:[krpPuppeSVG,1.53],KRPKISTE:[krpKisteSVG,1.33],
   KRPKULISSE:[krpKulisseSVG,1.5],KRPVORHANG:[krpVorhangSVG,.2]});
@@ -28768,7 +28769,7 @@ const KRP2={id:'krippenspiel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und d
        onPh('Knie nicht',()=>{ TB.els.hexe.classList.remove('krpwackel'); efArm('dn'); chime([784,988,1175]); },'d1');
        onPh('wackelten nicht mehr',()=>{ mood('hexe','laugh'); uniHop(); },'d1'); },
      'Der Stern leuchtete hell. Kribbel, krabbel, Sternenlicht, mit dir wackeln die Knie nicht! Und Ehfjes Knie wackelten nicht mehr.',
-     ()=>{ onPh('machte das Licht aus',()=>{ krpKlick(innerWidth*.5); krpDunkel(1); },'d2');
+     ()=>{ onPh('das Licht aus',()=>{ krpKlick(innerWidth*.5); krpDunkel(1); },'d2');
        onPh('Nur Ehfjes Stern',()=>{ const S=TB.els.krst; sqs(S); glitterBurst(...relEl(S,[.5,.27]),14,12); chime([1318,1760]); },'d2');
        onPh('ganz still',()=>{ ['mama','papa'].forEach(id=>mood(id,'oh')); mood('janneke','oh'); },'d2'); },
      'Dann machte Lotte das Licht aus. Nur Ehfjes Stern leuchtete. Und im Raum wurde es ganz still.', 700]},
@@ -28857,7 +28858,7 @@ const KRP2={id:'krippenspiel', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und d
      'Da rieselten goldene Sternchen auf alle Leute. Die Kinder verbeugten sich. Und alle klatschten, so laut wie noch nie.',
      ()=>{ onPh('ganz fest in den Arm',()=>{ TB.act.appendChild(TB.els.hexe); krpHin('hexe',86,77,1600,()=>{ efArm('hug'); hearts(...relEl(TB.els.hexe,[.6,.1]),4); }); mood('papa','laugh'); },'d2');
        talk('papa','Das war','Peppio grinste','d2');
-       onPh('Peppio grinste',()=>{ mood('peppio','proud'); mtmHops('peppio',8); },'d2'); talk('peppio','Und das einzige','Seitdem','d2');
+       onPh('Peppio grinste',()=>{ mood('peppio','proud'); mtmHops('peppio',8); },'d2'); talk('peppio','Und das einzige','Und seitdem','d2');
        onPh('niesenden Schaf',()=>{ krpLachen(['mila','niklas']); mood('hexe','laugh'); mood('mama','laugh'); },'d2');
        onPh('zu jedem Schaf',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.5,0]); mood('janneke','laugh'); bubble('Mäh-tschi!',x,y-vu()*2,3.8,'#ffe0ea'); famGiggle(x,3); uniHop(); },'d2'); },
      'Papa nahm Ehfje ganz fest in den Arm. Das war das schönste Krippenspiel der Welt! Peppio grinste. Und das einzige mit einem niesenden Schaf! Und seitdem sagt Janneke zu jedem Schaf: Mäh-tschi!', 1800]}
@@ -29106,7 +29107,7 @@ const WPZ2={id:'weihpost', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die W
   dotStep(k,s){ const [x,y]=ctr(s); wpzKritzel(x); glitterBurst(x,y,8,6); mood('hexe',k%2?'happy':'laugh'); },
   done(){ TST.kt=1; wpzZeigen(); if(TB.dsv){ TB.dsv.style.transition='opacity .5s'; TB.dsv.style.opacity=0; } (TB.dst||[]).forEach(s=>{ s.style.transition='opacity .5s'; s.style.opacity=0; });
     const K=TB.els.karte; glitterBurst(...ctr(K),16,16); mood('hexe','laugh'); efArm('up'); },
-  d:[()=>{ onPh('rote Kugeln',()=>{ TST.kt=2; wpzZeigen(); const K=TB.els.karte; glitterBurst(...relEl(K,[.5,.45]),14,14); chime([988,1318,1568]); efArm('dn'); },'d1');
+  d:[()=>{ onPh('roten Kugeln',()=>{ TST.kt=2; wpzZeigen(); const K=TB.els.karte; glitterBurst(...relEl(K,[.5,.45]),14,14); chime([988,1318,1568]); efArm('dn'); },'d1');
        onPh('Frohe Weihnachten',()=>{ TST.kt=3; wpzZeigen(); wpzKritzel(ctr(TB.els.karte)[0]); famArm('mama','up'); bLater(()=>famArm('mama','dn'),1000); },'d1');
        onPh('ganz allein',()=>{ mood('hexe','laugh'); hearts(...relEl(TB.els.hexe,[.5,.05]),2); mood('mama','happy'); },'d1'); },
      'Dann malte Ehfje den Baum grün an, mit roten Kugeln und einem goldenen Stern. Mama schrieb darunter: Frohe Weihnachten! Und Ehfje schrieb ihren Namen dazu, ganz allein.',
@@ -29122,7 +29123,7 @@ const WPZ2={id:'weihpost', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die W
   p:[['baum','WBMBAUM',99,55,50,'wbmbm drin'],['tisch','EIKTISCH',48,89,86],['jkarte','WPZJKARTE',40,50,44,'wpzjk'],['topf','WPZTOPF',64,80,6.5,'wpzto']],
   front:['tisch','topf','jkarte'],
   st:{efm:'happy',efa:'dn',mam:'happy',maa:'dn',pam:'smile',jam:'smile',kt:3,jh:0,js:0},
-  enter(){ onPh('grüne Fingerfarbe',()=>{ const T=TB.els.topf; sqs(T); famArm('mama','up'); wpzPatsch(ctr(T)[0]); bLater(()=>famArm('mama','dn'),900); });
+  enter(){ onPh('grüner Fingerfarbe',()=>{ const T=TB.els.topf; sqs(T); famArm('mama','up'); wpzPatsch(ctr(T)[0]); bLater(()=>famArm('mama','dn'),900); });
     onPh('Jannekes Hand',()=>{ const J=TB.els.janneke, [x,y]=relEl(J,[.3,.6]); sqs(J); mood('janneke','oh'); fxBurst(x,y,8,['rgba(80,200,90,.95)']); });
     onPh('kitzelte',()=>{ jnkLach(3); }); onPh('Klopf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
   ready(){ efReady(); efArm('fwd'); mood('janneke','happy'); },
@@ -29448,7 +29449,7 @@ const ESZ2={id:'eissee', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Eis
   front:['helm','sl','sr'],
   st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'sleepy',tw:'m s b',hm:0,sl:0,sr:0,ps:0},
   enter(){ onPh('packte Papa',()=>{ mood('papa','happy'); famArm('papa','up'); });
-    onPh('neuen Schlittschuhe',()=>{ ['sl','sr'].forEach((id,i)=>bLater(()=>{ const S=TB.els[id]; sqs(S); glitterBurst(...ctr(S),8,8); eszKlick(ctr(S)[0]); },i*300)); mood('hexe','laugh'); efArm('up'); });
+    onPh('neue Schlittschuhe',()=>{ ['sl','sr'].forEach((id,i)=>bLater(()=>{ const S=TB.els[id]; sqs(S); glitterBurst(...ctr(S),8,8); eszKlick(ctr(S)[0]); },i*300)); mood('hexe','laugh'); efArm('up'); });
     onPh('Und ein Helm',()=>{ const H=TB.els.helm; sqs(H); glitterBurst(...ctr(H),8,8); famArm('papa','dn'); efArm('dn'); });
     onPh('Tipp auf',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
   ready(){ efReady(); efArm('fwd'); famArm('papa','dn'); },
@@ -29836,7 +29837,7 @@ const LBH2={id:'lebkuchen', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das 
        talk('hexe','Oh nein','rief Ehfje','d1'); onPh('Oh nein',()=>{ efArm('up'); pepArmSet('peppio','up'); mood('hexe','worry'); },'d1'); },
      'Das Dach war drauf! Aber auf einmal rutschte es langsam nach unten. Rutsch, rutsch! Oh nein! rief Ehfje.',
      ()=>{ onPh('Da kam Papa',()=>{ const P=TB.els.papa; kiPath(P,[[89,50]],1400); mood('papa','happy'); },'d2');
-       onPh('hielten das Dach',()=>{ const H=TB.els.haus; H.classList.remove('rutsch'); sqs(H); efArm('fwd'); pepArmSet('peppio','point'); },'d2');
+       onPh('hielten Ehfje',()=>{ const H=TB.els.haus; H.classList.remove('rutsch'); sqs(H); efArm('fwd'); pepArmSet('peppio','point'); },'d2');
        talk('papa','Der Zuckerguss ist','sagte Papa','d2'); onPh('Der Zuckerguss ist',()=>{ mood('papa','smile'); mood('hexe','oh'); },'d2'); talk('papa','Ihr müsst',null,'d2');
        onPh('ein bisschen Zeit',()=>{ mood('papa','happy'); mood('hexe','smile'); mood('peppio','smile'); },'d2'); },
      'Da kam Papa mit Janneke in die Küche. Schnell hielten Ehfje und Peppio das Dach fest. Der Zuckerguss ist noch ganz weich, sagte Papa. Ihr müsst das Dach festhalten, bis der Guss fest wird. Das braucht ein bisschen Zeit.', 700]},
@@ -31861,7 +31862,7 @@ const KBU2={id:'kissenburg', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die
   done(){ TST.fahne=1; kbuBurg(); const [x,y]=wpx(...kbuAt(196,-14)); glitterBurst(x,y,24,18); kbuKling(x); (TB.dots||[]).forEach(d=>{ if(d){ d.style.transition='opacity .8s'; d.style.opacity=0; } });
     const R=TB.act.querySelector('svg.rbw'); if(R){ R.style.transition='opacity 1s'; R.style.opacity=0; } mood('hexe','laugh'); efArm('up'); },
   d:[()=>{ onPh('drei Punkte',()=>{ efArm('dn'); const [x,y]=wpx(...kbuAt(196,-14)); glitterBurst(x,y,10,10); },'d1');
-       onPh('Gelb für Elli',()=>kbuJubel('elli'),'d1'); onPh('blau für Paul',()=>kbuJubel('paul'),'d1'); onPh('lila für Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); },'d1');
+       onPh('gelb für Elli',()=>kbuJubel('elli'),'d1'); onPh('blau für Paul',()=>kbuJubel('paul'),'d1'); onPh('lila für Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); },'d1');
        talk('elli','Das sind wir','rief Elli','d1'); onPh('Das sind wir',()=>{ kbuMood('elli','proud'); kbuMood('paul','happy'); hearts(...relEl(TB.els.burg,[.55,0]),3); efArm('dn'); },'d1'); },
      'Auf der Fahne leuchteten drei Punkte: gelb für Elli, blau für Paul und lila für Ehfje. Das sind wir! rief Elli.',
      ()=>{ onPh('wollte Boris auch',()=>{ const B=TB.els.boris; mood('boris','happy'); famWag(1); B.classList.add('famrun'); kiPath(B,[[70,88]],1200,()=>B.classList.remove('famrun')); },'d2');
@@ -32202,7 +32203,7 @@ const TLY2={id:'tilly', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und Baby Til
        talk('paul','Tilly ist','rief Paul','d1'); onPh('Tilly ist',()=>{ mood('paul','proud'); pepArmSet('paul','up'); mtmHops('paul',10); },'d1');
        onPh('Alle jubelten',()=>{ glitterBurst(innerWidth*.5,innerHeight*.35,22,26); chime([784,988,1175,1568]); famGiggle(innerWidth*.6,5); },'d1'); },
      'Tapp, tapp, tapp, tapp! Und plumps, landete Tilly in Ehfjes Armen. Sie ist gelaufen! rief Elli. Tilly ist ganz allein gelaufen! rief Paul. Alle jubelten.',
-     ()=>{ onPh('allerersten Schritte',()=>{ ['elli','paul'].forEach(k=>pepArmSet(k,'dn')); hearts(...relEl(TB.els.tilly,[.5,0]),3); },'d2');
+     ()=>{ onPh('allererste Schritte',()=>{ ['elli','paul'].forEach(k=>pepArmSet(k,'dn')); hearts(...relEl(TB.els.tilly,[.5,0]),3); },'d2');
        onPh('Und zu wem',()=>{ mood('elli','proud'); mood('paul','happy'); },'d2'); onPh('Zu Ehfje',()=>{ mood('hexe','laugh'); uniHop(); hearts(...relEl(TB.els.hexe,[.5,.1]),4); },'d2');
        onPh('so stolz',()=>{ mood('hexe','happy'); glitterBurst(...relEl(TB.els.hexe,[.5,0]),14,14); },'d2');
        onPh('Da! sagte',()=>{ tlyPlapper('da!'); chime([988,1318]); },'d2'); },
@@ -32490,7 +32491,7 @@ const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und de
        onPh('einen riesengroßen',()=>{ const [x,y]=relEl(TB.els.tor,[.45,.85]); glitterBurst(x,y,14,12); },'d1'); },
      'Klingeling! Endlich das richtige Glöckchen! Langsam ging die Tür auf. Der Baum leuchtete. Und mitten im Geschenkpapier saß Boris! Er hatte sein Geschenk schon ausgepackt: einen riesengroßen Knochen!',
      ()=>{ talk('papa','Boris!','rief Papa','d2'); onPh('rief Papa',()=>{ famArm('papa','wide'); mood('papa','oh'); },'d2'); onPh('Wuff',()=>{ const B=TB.els.tor.querySelector('.hlabo'); sqs(B); famWoof(ctr(B)[0]); },'d2');
-       onPh('Alle lachten',()=>{ ['hexe','papa','mama','oma','opa','janneke'].forEach(k=>mood(k,'laugh')); famArm('papa','dn'); efArm('up'); uniHop(); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); talk('hexe','Boris konnte','Das verstand','d2'); onPh('konnte nicht',()=>efArm('dn'),'d2'); },
+       onPh('Alle lachten',()=>{ ['hexe','papa','mama','oma','opa','janneke'].forEach(k=>mood(k,'laugh')); famArm('papa','dn'); efArm('up'); uniHop(); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); talk('hexe','Boris konnte','Das verstand','d2'); onPh('nicht mehr warten',()=>efArm('dn'),'d2'); },
      'Boris! rief Papa. Wuff! machte Boris mit vollem Maul. Alle lachten. Boris konnte einfach nicht mehr warten, kicherte Ehfje. Das verstand sie gut!', 900]},
 
  /* 6 – one carol before the presents: three notes, three phrases of "O Tannenbaum" (tapall seq). Papa sings off-key, Boris howls */
@@ -32505,7 +32506,7 @@ const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und de
   s:'Vor der Bescherung wünschte sich Oma noch ein Lied: O Tannenbaum! Tipp auf die drei Noten, eine nach der anderen, dann singen alle mit!',
   item(id,b){ const k=+id[1]-1; b.classList.add('sung'); hlaPhrase(ctr(b)[0],k); const who=[['oma','hexe'],['mama','opa'],['papa','janneke','hexe']][k]; who.forEach(w=>{ mood(w,'laugh'); const E=TB.els[w]; sqs(E); const [x,y]=relEl(E,[.5,0]); bubble('♪',x,y,4.6,['#ffd0dc','#fff0b8','#cce8ff'][k]); }); glitterBurst(...relEl(TB.els.baum,[.5,.3+k*.2]),12,20); },
   done(){ mood('hexe','laugh'); ['n1','n2','n3'].forEach(k=>{ const N=TB.els[k]; N.style.transition='opacity 1s'; N.style.opacity=0; }); },
-  d:[()=>{ onPh('sang ganz schön',()=>{ mood('mama','happy'); efArm('dn'); },'d1'); onPh('ganz schön schief',()=>{ const P=TB.els.papa; famArm('papa','wide'); mood('papa','laugh'); bubble('♫',...relEl(P,[.5,0]),5,'#e0ffd8'); hlaTone(ctr(P)[0],220,196,700,.05,'sawtooth'); mood('hexe','oh'); mood('opa','oh'); },'d1');
+  d:[()=>{ onPh('sang hell',()=>{ mood('mama','happy'); efArm('dn'); },'d1'); onPh('ganz schön schief',()=>{ const P=TB.els.papa; famArm('papa','wide'); mood('papa','laugh'); bubble('♫',...relEl(P,[.5,0]),5,'#e0ffd8'); hlaTone(ctr(P)[0],220,196,700,.05,'sawtooth'); mood('hexe','oh'); mood('opa','oh'); },'d1');
        onPh('Boris den Kopf',()=>{ sqs(TB.els.boris); mood('boris','oh'); },'d1'); onPh('Auuu',()=>{ const B=TB.els.boris; hlaJaul(ctr(B)[0]); bubble('auuuu!',...relEl(B,[.35,0]),4.6,'#fff0d8'); try{ B.querySelector(':scope>.bb').animate([{rotate:'0deg'},{rotate:'12deg'},{rotate:'12deg'},{rotate:'0deg'}],{duration:1800}); }catch(e){} },'d1');
        talk('hexe','Boris singt','kicherte','d1'); onPh('Boris singt',()=>{ famArm('papa','dn'); mood('boris','happy'); ['hexe','oma','opa','mama','papa','janneke'].forEach(k=>mood(k,'laugh')); efArm('up'); famWag(1); bLater(()=>famWag(0),1800); },'d1'); },
      'Mama sang hell und klar. Papa sang ganz laut und ganz schön schief. Da hob Boris den Kopf und sang mit: Auuuuu! Boris singt ja schöner als Papa! kicherte Ehfje.', 900]},
@@ -32516,7 +32517,7 @@ const HLA2={id:'heiligabend', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und de
   p:[['baum','WBMBAUM',85,55,52,'wbmbm drin'],['p2','HLAECK',93,87,8,'tp2 hlap'],['knochen','HLAKNOCHEN',71,96,4.6,'tp2 hlap'],['hutneu','HLAHUT',39,84,13,'tp2 hlap hlahut'],['paket','HLARUND',39,85,16,'tp2 hlap']], blink:1, front:['jn','hutneu','paket','boris','knochen'],
   st:{efm:'happy',efa:'dn',om:'smile',oa:'dn',pm:'smile',pa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',jam:'smile',bom:'smile',skm:'smile'},
   enter(){ wbmGlow(1); TB.els.hutneu.style.opacity=0; onPh('Bescherung',()=>{ glitterBurst(...relEl(TB.els.baum,[.5,.3]),20,24); chime([1318,1568,2093]); mood('hexe','laugh'); efArm('up'); });
-    onPh('das runde Geschenk',()=>{ sqs(TB.els.paket); efArm('fwd'); mood('hexe','oh'); }); },
+    onPh('Das runde Geschenk',()=>{ sqs(TB.els.paket); efArm('fwd'); mood('hexe','oh'); }); },
   ready(){ efReady(); TB.els.hutneu.style.opacity=0; efArm('fwd'); mood('hexe','happy'); },
   a:{t:'gskreissen',id:'paket',n:5,pad:8,w:'GESCHENK'},
   h:'Wackel mit dem Finger schnell über dem Geschenk hin und her!',
@@ -32612,7 +32613,7 @@ function bKapRep(ch){ const its=bItems(); return its.find(x=>x.ch===ch&&bKey(x)=
 function bKapL(it){ const ch=it.ch, rep=bKapRep(ch);
   return `<div class="ill kill" style="background:${bMiniBg(rep)}">${bArt(rep)}<div class="kbn" style="--c:${ch.c.c}"><span>${ch.c.emo}</span>${ch.c.n}</div></div>`+bFrame(); }
 function bKapR(it,i){ const ch=it.ch, m=ch.mem.length;
-  return `<div class="pt kpt"><div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}<div class="mgrid${m<=6?' few':m>9?' many':''}">${ch.mem.map(k=>bMini(k)).join('')}</div><div class="pn">${i+1}</div></div>`; }
+  return `<div class="pt kpt"><div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}<div class="mgrid${m<=6?' few':m>15?' lots':m>9?' many':''}">${ch.mem.map(k=>bMini(k)).join('')}</div><div class="pn">${i+1}</div></div>`; }
 /* fore-edge tabs: one coloured leather tab per chapter, the current one sticks out and glows */
 function bTabs(){ const t=$('bkTabs'), N=bNav(); if(!t) return;
   if(t.dataset.sig!==N.sig){ t.dataset.sig=N.sig; const n=N.chaps.length, g=1.1, h=Math.min(12.5,(95-(n-1)*g)/n);
@@ -33457,7 +33458,7 @@ function openParent(){
   <h2>Silben-Brücke</h2>
   <div class="box"><div class="seg" id="pSyl">
     <button data-v="0" class="${S.sylAll===false?'sel':''}">Nur aktive Buchstaben</button>
-    <button data-v="1" class="${S.sylAll===false?'':'sel'}">Alle Buchstaben (100 Silben)</button></div>
+    <button data-v="1" class="${S.sylAll===false?'':'sel'}">Alle Buchstaben (${SETS.join('').split('').filter(l=>!VOW.includes(l)).length*VOW.length} Silben)</button></div>
     <p>Bei „Alle“ kommen etwa die Hälfte der Silben aus den aktiven Buchstaben, der Rest aus allen anderen.</p></div>
 
   <h2>Rundenlänge</h2>
