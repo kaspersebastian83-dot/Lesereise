@@ -32571,7 +32571,7 @@ const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
    Spread 0 is the table of contents; every chapter opens with its own spread (picture + round miniatures of its stories).
-   Coloured leather tabs on the fore-edge jump to a chapter; a velvet bookmark marks one story (default: the newest one) –
+   Coloured leather tabs on the fore-edge jump to a chapter; a velvet bookmark marks one story (the newest one; laid elsewhere by hand it stays there until the next new story) –
    tap it to riffle there, drag it onto the open book to lay it in. Long jumps riffle through several leaves (bJump).
    A tale whose id is in no chapter lands in "Neue Geschichten" at the end (or in the chapter named by t.kap). */
 const KAPITEL=[
@@ -32619,7 +32619,9 @@ function bTabs(){ const t=$('bkTabs'), N=bNav(); if(!t) return;
     t.innerHTML=N.chaps.map((ch,k)=>`<div class="btab" data-go="${ch.i}" style="--c:${ch.c.c};top:${(2.5+k*(h+g)).toFixed(2)}%;height:${h.toFixed(2)}%"><span>${ch.c.emo}</span></div>`).join(''); }
   const cur=bChapOf(BOOK.i); [...t.children].forEach((x,k)=>x.classList.toggle('on',N.chaps[k]===cur)); }
 /* the bookmark */
-function bmkKey(){ const its=bItems(); if(S.bmk&&its.some(x=>bKey(x)===S.bmk)) return S.bmk; const m=bMainTales(); return m.length?m[m.length-1].id:'lesen'; }
+const bNewest=()=>{ const m=bMainTales(); return m.length?m[m.length-1].id:'lesen'; };
+/* a hand-laid bookmark (S.bmk) only holds until the next new story: S.bmkNew is the newest story at the time it was laid */
+function bmkKey(){ const nw=bNewest(); return S.bmk&&S.bmkNew===nw&&bItems().some(x=>bKey(x)===S.bmk)?S.bmk:nw; }
 function bmkIdx(){ const k=bmkKey(); return Math.max(0,bItems().findIndex(x=>bKey(x)===k)); }
 function bmkUpd(){ const b=$('bmk'); if(!b||b.classList.contains('drag')) return; const d=bmkIdx()-BOOK.i; b.classList.remove('turn'); b.classList.toggle('here',!d); b.classList.toggle('away',!!d);
   if(d){ const off=6+Math.min(1,Math.abs(d)/24)*16; b.style.left=(d>0?50+off:50-off).toFixed(1)+'%'; } else b.style.left=''; }
@@ -32628,7 +32630,7 @@ function bNavUpd(){ bTabs(); bmkUpd(); }
 function bmkTap(){ const b=$('bmk'), j=bmkIdx(); if(!BOOK.open||BOOK.busy||BOOK.leaf) return;
   if(j!==BOOK.i) return bJump(j);
   b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); chime([988,1318]); owlDo('joy',900); bTitle(j); bIdle(); }
-function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); save(); bmkUpd(); bSet('L',BOOK.i); bSet('R',BOOK.i);
+function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); S.bmkNew=bNewest(); save(); bmkUpd(); bSet('L',BOOK.i); bSet('R',BOOK.i);
   b.classList.remove('lay'); void b.offsetWidth; b.classList.add('lay'); setTimeout(()=>b.classList.remove('lay'),1000);
   pageSnd(.4); chime([784,988,1318]); const r=$('bookWrap').getBoundingClientRect(); glitterBurst(r.left+r.width/2,r.top+r.height*.1,30,18); owlDo('joy',1200);
   owlSay('b_lz_hier').then(()=>bIdle()); }
