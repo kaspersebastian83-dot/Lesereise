@@ -10063,7 +10063,7 @@ function efReact(id,b,x,y){ const u=vu();
   if(id==='wolke'){ sqs(b); bubble(rnd(['hihi!','huhu!']),x,y-u*5,3.8,'#eef6ff'); chime([659,880]); return true; }
   if(id==='mond'){ sqs(b); bubble('huhu!',x,y-u*6,3.8,'#fff3b0'); chime([523,784]); return true; }
   if(id==='haus'){ const w=b.querySelector('.win'); fxBurst(x,y,10); chime([880,1175]); return true; }
-  if(id==='baum'||id==='krone'){ wiggle(TB.els.baum); chime([392,523]); return true; }
+  if(id==='baum'||id==='krone'){ wiggle(TB.els.baum||b); chime([392,523]); return true; }
   if(/^sp\d$/.test(id)){ sqs(b); chime([1568]); return true; }
   return false; }
 /* ================= Eefje und der Zauberhut ================= */
