@@ -3126,6 +3126,19 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .grtwurm svg{animation:grtwu 1s ease-in-out infinite alternate} @keyframes grtwu{from{transform:scaleX(.92) rotate(-3deg)}to{transform:scaleX(1.06) rotate(3deg)}}
 .grtfahne .tuch{transform-box:view-box;transform-origin:14px 24px;animation:grtfl .9s ease-in-out infinite alternate} @keyframes grtfl{from{transform:skewY(-4deg) scaleX(1)}to{transform:skewY(5deg) scaleX(.92)}}
 /*<GRTCSS*/
+/*VSTCSS>*/
+.tp2.vstp svg{display:block;width:100%;overflow:visible} .tp2.vstp{filter:drop-shadow(0 .3vh .5vh rgba(30,50,20,.25))}
+.vstlaken svg{transform-box:fill-box;transform-origin:50% 0;animation:vstweh 3s ease-in-out infinite alternate} @keyframes vstweh{from{transform:skewX(-1.2deg)}to{transform:skewX(1.6deg) scaleY(1.01)}}
+.vstlaken.lacht svg{animation:vstlach .16s ease-in-out infinite alternate} @keyframes vstlach{from{transform:skewX(-1.6deg)}to{transform:skewX(1.6deg)}}
+.vstgeist{position:absolute;left:0;top:0;width:100%;pointer-events:none} .vstgeist svg{display:block;width:100%;overflow:visible}
+.vstrot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s} .vstrot.an{opacity:1}
+.vstbusch.raschel svg{transform-box:fill-box;transform-origin:50% 100%;animation:vstra .16s ease-in-out infinite alternate} @keyframes vstra{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.vstpo .vsthint{transform-box:fill-box;transform-origin:70% 90%} .vstpo.wack .vsthint{animation:vstwa .2s ease-in-out infinite alternate} @keyframes vstwa{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.vsthauf{pointer-events:none} .vsthauf g.k{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transform:translateY(-30px) scale(.7);transition:opacity .25s,transform .4s cubic-bezier(.3,1.7,.5,1)} .vsthauf g.k.in{opacity:1;transform:none}
+.vstweg{opacity:0!important;pointer-events:none}
+.vstkorb.wack svg,.vstkorb.taskz svg{transform-box:fill-box;transform-origin:50% 100%;animation:vstko .2s ease-in-out 3 alternate} .vstkorb.wack svg{animation-iteration-count:infinite} @keyframes vstko{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.vstso{position:absolute;left:29%;top:-6%;width:34%;rotate:-52deg;pointer-events:none} .vstso svg{display:block;width:100%;overflow:visible}
+/*<VSTCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -32643,7 +32656,7 @@ function grtUntenSVG(){ const r=seeded(77), st=[]; for(let i=0;i<34;i++){ const 
   <g fill="none" stroke="#e0c49a" stroke-width="6" stroke-linecap="round" opacity=".8">${wu(150,90)}${wu(620,110)}${wu(1010,84)}${wu(1470,120)}</g><rect y="300" width="1600" height="26" fill="#5cae4c"/><g fill="none" stroke="#6cc05a" stroke-width="7" stroke-linecap="round">${g}</g></svg>`; }
 
 /* ---------- sounds: plopp, patting, watering, the hose, digging, a sneeze from below ---------- */
-const grtLate=()=>!tale||!tale.t||tale.t.id!=='garten'||!taleOn();
+const grtLate=()=>!tale||!tale.t||(tale.t.id!=='garten'&&tale.t.id!=='verstecken')||!taleOn(); /* verstecken plays in the same garden */
 function grtTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||grtLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
   o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
   o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
@@ -32839,6 +32852,223 @@ const GRT2={id:'garten', v2:true, eef:1, fam:1, dur:{}, title:'Eefje spielt im G
      'Gute Nacht, kleiner Maulwurf! Und wenn er nicht eingeschlafen ist, dann macht es im Garten noch heute: Plopp!', 1800]}
  ]};
 /*<GARTEN*/
+/*VERSTECKEN>*/
+/* ================= Ehfje, Mama und Papa im Garten: hide and seek with the whole family. "Hier ist kein Papa!" says the sheet on the
+   washing line, and under it stand Papa's shoes. Boris sniffs out Mama behind the raspberries (her mouth is bright red), gives away
+   Ehfje and Mama behind the sunflowers, and Papa gets stuck in the kennel, so that everybody has to pull. Then Ehfje finds the very
+   best hiding place, the laundry basket. Nobody finds her but Janneke, who wakes up and calls "Fefe!" (her first word, tale janneke).
+   Callback: "Hier ist keine Ehfje!". All classes and helpers start with "vst" (checked: unused before). Cast = FAM2.cast; the garden,
+   the sunflowers, the watering can and the mole come from the tale garten (grt…, see grtLate).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the washing line: two posts, a shirt and two socks at the sides, room for the sheet in the middle (viewBox 300×200) */
+function vstLeineSVG(){ const peg=(x,y)=>`<rect x="${x-2.5}" y="${y-5}" width="5" height="13" rx="1.6" fill="#ffd27a" stroke="#a8742a" stroke-width="1.4"/>`;
+  return `<svg viewBox="0 0 300 200" style="overflow:visible"><g stroke="#6a4420" stroke-width="2.6"><rect x="6" y="14" width="9" height="182" rx="3" fill="#b8824a"/><rect x="285" y="14" width="9" height="182" rx="3" fill="#b8824a"/><path d="M-4 20 H26 M274 20 H304" stroke="#6a4420" stroke-width="9" stroke-linecap="round"/><path d="M-4 20 H26 M274 20 H304" stroke="#b8824a" stroke-width="5" stroke-linecap="round"/></g>
+  <path d="M10 22 Q150 42 290 22" fill="none" stroke="#f4f0e4" stroke-width="3"/>
+  <path d="M28 30 L40 26 Q46 33 54 28 L66 34 L62 48 L56 46 L57 72 H36 L37 45 L30 46Z" fill="#ff9ac0" stroke="#b84a7a" stroke-width="2.4" stroke-linejoin="round"/>${peg(38,28)}${peg(56,30)}
+  <path d="M244 28 H254 V46 Q262 50 260 56 H244Z" fill="#6ac8f0" stroke="#2a78a8" stroke-width="2.2" stroke-linejoin="round"/><path d="M266 26 H276 V44 Q284 48 282 54 H266Z" fill="#ffd24a" stroke="#a8780e" stroke-width="2.2" stroke-linejoin="round"/>${peg(249,28)}${peg(271,26)}</svg>`; }
+/* the sheet (viewBox 130×112), pegged at the upper corners */
+function vstLakenSVG(){ return `<svg viewBox="0 0 130 112" style="overflow:visible"><path d="M6 4 Q65 12 124 4 L127 104 Q112 112 96 105 Q80 98 64 106 Q48 113 32 105 Q18 99 3 105Z" fill="#f4f8ff" stroke="#8aa0c8" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M30 12 Q26 56 32 98 M66 14 Q70 60 64 98 M100 12 Q104 54 98 98" fill="none" stroke="#c8d6ee" stroke-width="3.4" stroke-linecap="round"/><g fill="#a8c8f8">${[[18,30],[48,26],[84,30],[114,28],[48,60],[16,68],[84,66],[114,64],[48,90],[84,92]].map(([x,y])=>`<path d="M${x} ${y-5} l1.6 3.4 3.8 .4 -2.8 2.6 .8 3.8 -3.4 -2 -3.4 2 .8 -3.8 -2.8 -2.6 3.8 -.4Z"/>`).join('')}</g>
+  <g fill="#ffd27a" stroke="#a8742a" stroke-width="1.6"><rect x="12" y="-4" width="6" height="15" rx="2"/><rect x="112" y="-4" width="6" height="15" rx="2"/></g></svg>`; }
+/* the sheet on Boris: a little ghost (same box as borisSVG, 200×150; the legs and the tail look out) */
+function vstGeistSVG(){ return `<svg viewBox="0 0 200 150"><path d="M22 116 Q22 58 62 48 Q96 44 116 40 Q122 4 156 6 Q190 10 190 52 Q196 90 188 118 Q178 126 168 116 Q156 108 146 118 Q134 126 122 116 Q108 108 96 118 Q84 126 72 116 Q58 108 46 118 Q32 126 22 116Z" fill="#f4f8ff" stroke="#8aa0c8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M52 66 Q46 88 50 106 M92 62 Q90 86 94 106 M128 62 Q132 88 128 108" fill="none" stroke="#c8d6ee" stroke-width="4" stroke-linecap="round"/><ellipse cx="150" cy="42" rx="6" ry="8" fill="#2a2440"/><ellipse cx="174" cy="42" rx="6" ry="8" fill="#2a2440"/><circle cx="152" cy="39" r="2.2" fill="#fff"/><circle cx="176" cy="39" r="2.2" fill="#fff"/><ellipse cx="164" cy="62" rx="5" ry="6" fill="#2a2440"/></svg>`; }
+/* the raspberry bush (viewBox 200×170) */
+function vstBuschSVG(){ const r=seeded(4242); let b='', l=''; for(let i=0;i<34;i++){ const a=r()*6.28, d=Math.sqrt(r()), x=100+Math.cos(a)*d*84, y=88+Math.sin(a)*d*64; l+=`<path d="M${x|0} ${y|0} q8 -10 16 0 q-8 10 -16 0Z" transform="rotate(${(r()*360)|0} ${x|0} ${y|0})"/>`; }
+  [[42,64],[74,36],[112,30],[150,54],[172,92],[30,104],[66,88],[104,72],[136,98],[58,134],[96,118],[130,140],[164,130]].forEach(([x,y])=>{ b+=`<g transform="translate(${x} ${y})"><g fill="#e8305a" stroke="#8a1030" stroke-width="1.4"><circle cx="-4" cy="0" r="4.4"/><circle cx="4" cy="0" r="4.4"/><circle cx="0" cy="-1" r="4.6"/><circle cx="-2.6" cy="6" r="4"/><circle cx="2.8" cy="6" r="4"/><circle cx="0" cy="10" r="3.4"/></g><path d="M-6 -4 L0 -8 L6 -4 L0 -2Z" fill="#8ada5a" stroke="#2e6a2c" stroke-width="1.2"/><circle cx="-1.4" cy="1" r="1.3" fill="#ffb8c8"/></g>`; });
+  return `<svg viewBox="0 0 200 170" style="overflow:visible"><ellipse cx="100" cy="164" rx="92" ry="7" fill="rgba(0,0,0,.18)"/><path d="M10 162 Q-8 128 12 108 Q-2 74 30 62 Q34 26 70 26 Q92 2 122 16 Q158 14 166 48 Q198 62 186 98 Q208 132 190 162Z" fill="#4c9a44" stroke="#245a24" stroke-width="3.6" stroke-linejoin="round"/><g fill="#6cbc58" stroke="#3a7e36" stroke-width="1.2">${l}</g>${b}</svg>`; }
+/* Boris' kennel (viewBox 200×190), the door on the left side of the front */
+function vstHuetteSVG(){ let br=''; for(let y=98;y<180;y+=18) br+=`<path d="M24 ${y} H180"/>`;
+  return `<svg viewBox="0 0 200 190" style="overflow:visible"><ellipse cx="102" cy="184" rx="94" ry="6" fill="rgba(0,0,0,.2)"/><path d="M22 84 H182 V182 H22Z" fill="#e8a860" stroke="#7a4a1e" stroke-width="3.6" stroke-linejoin="round"/><path d="M22 86 L102 22 L182 86Z" fill="#e8a860" stroke="#7a4a1e" stroke-width="3.6" stroke-linejoin="round"/><g stroke="#c8823e" stroke-width="2.4">${br}</g>
+  <path d="M34 182 V122 Q36 88 72 88 Q108 88 110 122 V182Z" fill="#3a2216" stroke="#7a4a1e" stroke-width="4"/><path d="M4 92 L102 12 L200 92" fill="none" stroke="#8a1e2e" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 92 L102 12 L200 92" fill="none" stroke="#e8445a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(146 122)"><path d="M-16 -5 a6 6 0 1 1 5 -7 h22 a6 6 0 1 1 5 7 a6 6 0 1 1 -5 7 h-22 a6 6 0 1 1 -5 -7Z" transform="translate(0 5)" fill="#fff8e8" stroke="#7a4a1e" stroke-width="2.4"/></g></svg>`; }
+/* Papa from behind and from the side, crawling to the right into the kennel: shoes, jeans, the seat, and his shirt getting lost in the dark (viewBox 190×120) */
+function vstPoSVG(){ const id='vp'+(++LANC); return `<svg viewBox="0 0 190 120" style="overflow:visible"><defs><linearGradient id="${id}"><stop offset="0" stop-color="#4e8f5a"/><stop offset=".55" stop-color="#2e5e3a"/><stop offset="1" stop-color="#3a2216"/></linearGradient></defs><g class="vsthint">
+  <path d="M108 26 Q150 18 184 34 L184 92 Q150 98 118 88Z" fill="url(#${id})"/><path d="M116 28 V84 M130 25 V90 M144 24 V92 M112 44 H150 M116 62 H150" stroke="#86c48e" stroke-width="2.6" opacity=".45"/>
+  <path d="M96 104 L30 104 Q20 104 20 96 Q20 88 30 88 L84 86" fill="#34528a" stroke="#25406e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M112 24 Q76 12 62 40 Q54 64 74 82 L78 98 Q80 112 94 112 L30 113 Q18 113 18 104 Q18 97 30 97 L72 96" fill="#3e5f9a" stroke="#25406e" stroke-width="3" stroke-linejoin="round"/><path d="M112 24 Q76 12 62 40 Q54 64 74 82 L80 100 Q86 113 100 112 Q112 110 110 96 L118 88 Q126 56 112 24Z" fill="#3e5f9a" stroke="#25406e" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M70 40 Q84 34 88 46 L84 60 Q74 62 68 54Z" fill="#4c72b4" stroke="#25406e" stroke-width="2"/><path d="M106 22 Q120 24 122 56 Q122 78 114 92" fill="none" stroke="#3e2410" stroke-width="9"/><path d="M106 22 Q120 24 122 56 Q122 78 114 92" fill="none" stroke="#6a3e1e" stroke-width="5.6"/>
+  <path d="M26 92 Q8 84 4 96 Q0 114 10 116 Q22 116 26 108Z" fill="#7a4a2a" stroke="#3e2410" stroke-width="2.6"/><path d="M8 92 Q2 104 8 115" fill="none" stroke="#3e2410" stroke-width="4.4" stroke-linecap="round"/></g></svg>`; }
+/* laundry to drag, and the heap in the basket (viewBox of the heap 140×110 like RFMKORB) */
+const vstHemdG='<path d="M10 16 L30 6 Q40 16 50 6 L70 16 L64 36 L56 33 L57 70 H23 L24 33 L16 36Z" fill="#8ad0a0" stroke="#2e7a4a" stroke-width="3" stroke-linejoin="round"/><path d="M40 18 V68" stroke="#2e7a4a" stroke-width="2"/><g fill="#fff"><circle cx="44" cy="30" r="2"/><circle cx="44" cy="42" r="2"/><circle cx="44" cy="54" r="2"/></g>';
+const vstHoseG='<path d="M20 8 H60 L64 72 H46 L40 34 L34 72 H16Z" fill="#7a94e8" stroke="#33459a" stroke-width="3" stroke-linejoin="round"/><path d="M20 16 H60" stroke="#33459a" stroke-width="2.4"/><path d="M26 22 q6 8 0 14 M54 22 q-6 8 0 14" fill="none" stroke="#33459a" stroke-width="2"/>';
+const vstHemdSVG=()=>`<svg viewBox="0 0 80 78" style="overflow:visible">${vstHemdG}</svg>`, vstHoseSVG=()=>`<svg viewBox="0 0 80 78" style="overflow:visible">${vstHoseG}</svg>`;
+function vstHaufSVG(){ return `<svg viewBox="0 0 140 110" style="overflow:visible"><g class="k k1"><path d="M10 46 Q2 24 20 12 Q30 -8 50 -2 Q66 -6 72 14 L78 48Z" fill="#8ad0a0" stroke="#2e7a4a" stroke-width="3" stroke-linejoin="round"/><path d="M24 34 Q26 16 40 8 M50 36 Q44 22 54 10" fill="none" stroke="#2e7a4a" stroke-width="2.4" stroke-linecap="round"/><g fill="#fff"><circle cx="34" cy="26" r="2.4"/><circle cx="36" cy="38" r="2.4"/></g></g>
+  <g class="k k2"><path d="M66 48 Q64 12 84 2 Q98 -14 114 0 Q134 8 130 46Z" fill="#7a94e8" stroke="#33459a" stroke-width="3" stroke-linejoin="round"/><path d="M92 8 Q88 24 96 38 M112 8 Q118 22 112 36" fill="none" stroke="#33459a" stroke-width="2.4" stroke-linecap="round"/></g>
+  <g class="k k3"><path d="M36 46 Q28 30 42 18 Q40 0 58 -6 Q70 -18 84 -8 Q100 -6 100 10 Q114 22 104 46 Q70 56 36 46Z" fill="#ffb8d0" stroke="#b84a7a" stroke-width="3" stroke-linejoin="round"/><path d="M48 36 Q48 14 62 2 M70 40 Q66 18 76 0 M92 36 Q96 18 88 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g transform="translate(40 -36) rotate(-14) scale(.62)">${rfmSockG('g')}</g></g></svg>`; }
+Object.assign(SVGP,{VSTLEINE:[vstLeineSVG,1.5],VSTLAKEN:[vstLakenSVG,130/112],VSTBUSCH:[vstBuschSVG,200/170],VSTHUETTE:[vstHuetteSVG,200/190],VSTPO:[vstPoSVG,190/120],VSTHEMD:[vstHemdSVG,80/78],VSTHOSE:[vstHoseSVG,80/78]});
+Object.assign(TSYL,{BLUME:TSYL.BLUME||'BLU-ME',LEINE:TSYL.LEINE||'LEI-NE',SPUR:TSYL.SPUR||'SPUR',ARM:TSYL.ARM||'ARM','HÜTTE':TSYL['HÜTTE']||'HÜT-TE',SOCKE:TSYL.SOCKE||'SO-CKE',KORB:TSYL.KORB||'KORB'});
+/* the other side of the garden: no house, a hedge at the back */
+Object.assign(SETS2,{ vsthinten:{clean:1, sky:SETS2.grttag.sky, sun:[86,13], farp:[['CLD',22,20,7],['CLD',56,12,6]], far:SETS2.famgarten.far, gnd:SETS2.grttag.gnd, mid:[['🌳',5,50,20],['🌳',97,51,17]], fore:[['🌷',3,98,8],['🌼',97,98,8]]} });
+
+/* ---------- helpers ---------- */
+function vstHauf(k){ const H=TB&&TB.els.hauf, g=H&&H.querySelector('.k'+k); if(g) g.classList.add('in'); }
+function vstRaschel(x){ grtNoise(x,.09,2600,1500,260,'bandpass'); }
+/* hidden people run off the stage and are gone */
+function vstWeg(id,x,ms){ const E=TB&&TB.els[id]; if(!E) return; kiPath(E,[[x,parseFloat(E.style.top)]],ms||1200,()=>E.classList.add('vstweg')); }
+/* pull (scene 5): drag Papa's legs to the left and let go, he snaps back; after n good pulls the scene is done. a:{id, n}; hook ruck(k) */
+G2.vstziehen={ setup(){ TB.vz={k:0,d:0,p:null,auto:false,fin:false}; },
+  set(v,ms){ TB.vz.d=v; [[TB.a.id,.55],['mama',.8],['hexe',.95],['boris',1]].forEach(([id,f])=>{ const E=TB.els[id]; if(!E) return; E.style.transition=ms?`translate ${ms}ms cubic-bezier(.3,1.9,.5,1)`:'none'; E.style.translate=`calc(-50% - ${(v*f).toFixed(1)}px) -50%`; }); },
+  down(x,y){ const z=TB.vz; if(z.auto||z.fin||TB.done) return; if(!nearEl(TB.els[TB.a.id],x,y,vu()*8)) return miss2(); z.p={x}; poke2(); chime([660]); },
+  move(x){ const z=TB.vz; if(!z.p||z.fin) return; this.set(Math.max(0,Math.min(vu()*13,z.p.x-x))); },
+  up(){ const z=TB.vz; if(!z.p||z.fin) return; z.p=null; const ok=z.d>=vu()*5, w=z.d; this.set(0,420); if(ok) this.ruck(); else if(w<vu()) hint2(false); else miss2(); },
+  ruck(){ const z=TB.vz; if(z.fin) return; const k=++z.k, [x,y]=relEl(TB.els[TB.a.id],[.4,0]); bubble('hau ruck!',x,y-vu()*4,4,'#fff0d8'); grtTone(x,150+k*40,230+k*50,220,.09,'triangle'); fxBurst(x,y+vu()*8,10); poke2(); if(TB.sc.ruck) TB.sc.ruck(k);
+    if(k>=(TB.a.n||3)){ z.fin=true; bLater(()=>done2(),800); } },
+  hint(){ const z=TB.vz; if(z.auto||z.fin) return; const [x,y]=relEl(TB.els[TB.a.id],[.4,.5]), u=vu(); ghost([[x,y+u*8,1,0],[x,y,1,1],[x,y,.82,1],[x-u*14,y,.82,1],[x-u*14,y,1,0]],1900); },
+  auto(){ const z=TB.vz; if(z.auto||z.fin) return; z.auto=true; z.p=null; const sc=TB.sc, run=tale.run, one=()=>{ if(!okRun(run,sc)||TB.done||z.fin) return; const [x,y]=relEl(TB.els[TB.a.id],[.4,.5]), u=vu(); ghost([[x,y,.82,1],[x-u*13,y,.82,1],[x-u*13,y,1,0]],600); this.set(u*11,520); bLater(()=>{ this.set(0,420); this.ruck(); },560); bLater(one,1500); }; one(); } };
+
+/* ---------- the tale ---------- */
+const VSTWEG=[[24,85],[32,81],[40,87],[48,83],[56,88],[64,84]];
+const VST2={id:'verstecken', v2:true, eef:1, fam:1, dur:{}, title:'Eefje, Mama und Papa im Garten', vtitle:'Ehfje, Mama und Papa im Garten', icon:'🫣', kap:'zuhause',
+ cover:'linear-gradient(180deg,#4a9ae0 0%,#a4dcf8 42%,#c0ec90 70%,#58a04e 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  FAM2.cast.call(this,sc);
+  if(sc.pram){ tuiPram(...sc.pram); if(TST.jam==='sleepy') zzz('janneke',.5); }
+  if(sc.bau){ const [x,y,w]=sc.bau, B=el('div','tp2 grtbau zu',`<div class="grtclip"><div class="grtnas">${grtNaseSVG()}</div><div class="grtmw">${grtMaulwurfSVG()}</div></div><div class="grthg">${grtHuegelSVG()}</div><div class="grtha l">${grtHandSVG()}</div><div class="grtha r">${grtHandSVG()}</div>`);
+    B.style.cssText=`left:${x}%;top:${y}%;width:${w}vh;height:${w*1.1}vh`; A.appendChild(B); TB.els.bau=B; }
+  /* the basket: Ehfje behind the heap, the heap behind the wickerwork */
+  if(sc.wk){ const [x,y,w]=sc.wk, st=`left:${x}%;top:${y}%;width:${w}vh`, H=el('div','tp2 vstp vsthauf',vstHaufSVG()), K=el('div','tp2 vstp vstkorb',rfmKorbSVG()); H.style.cssText=K.style.cssText=st; A.append(H,K); TB.els.hauf=H; TB.els.korb=K; if(sc.voll) [1,2,3].forEach(vstHauf); }
+  /* Papa's shirt ends in the dark of the door, whatever the screen's shape is */
+  if(TB.els.po){ const P=TB.els.po, v=vu()/TB.W.offsetWidth*100, x=eikAt(TB.els.huette,.44,0)[0]-15*v; P.style.left=x+'%'; [['mama',18],['hexe',34],['boris',52]].forEach(([id,d])=>{ TB.els[id].style.left=(x-d*v)+'%'; }); }
+  (sc.weg||[]).forEach(id=>TB.els[id]&&TB.els[id].classList.add('vstweg'));
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){
+  if(b.classList.contains('vstweg')) return false;
+  if(id==='laken'){ sqs(b); bubble('hihi!',x,y-vu()*4,3.4,'#e8f0ff'); vstRaschel(x); return true; }
+  if(id==='busch'){ sqs(b); vstRaschel(x); fxBurst(x,y,8,['rgba(232,48,90,.95)','rgba(108,188,88,.95)']); return true; }
+  if(id==='po'){ sqs(b); bubble('he, das kitzelt!',x,y-vu()*6,3.6,'#e0ffd8'); famGiggle(x,3); return true; }
+  if(id==='wagen'){ sqs(b); chime([784,988]); return true; }
+  if(/^b\d$/.test(id)||['leine','huette','korb','hemd','hose','socke1','stein'].includes(id)){ sqs(b); chime([784,988]); return true; }
+  if(id==='hauf') return false;
+  if(['bau','beet','kanne'].includes(id)) return GRT2.react(id,b,x,y);
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – everybody has time today: hide and seek! Ehfje counts five flowers (tapall), and Mama and Papa sneak away */
+ {set:'grttag', dark:0, u:[7,82,13], ef:[20,71,26,'st'], mama:[40,59,23], papa:[57,59,25], boris:[88,88,16], pram:[78,73,17],
+  p:[['b1','🌼',31,88,8],['b2','🌷',42,92,8],['b3','🌼',53,87,8],['b4','🌷',64,92,8],['b5','🌼',73,90,8]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',bom:'smile',jam:'sleepy'},
+  enter(){ onPh('Mama und Papa',()=>{ sqs(TB.els.mama); bLater(()=>sqs(TB.els.papa),350); }); onPh('Janneke schlief',()=>{ sqs(TB.els.wagen); }); talk('papa','Heute haben','sagte Papa'); onPh('Heute haben',()=>{ mood('papa','happy'); famArm('papa','wide'); });
+    talk('hexe','Wollen wir','fragte Ehfje'); onPh('Wollen wir',()=>{ famArm('papa','dn'); mood('hexe','laugh'); efArm('up'); }); talk('mama','Au ja','rief Mama'); onPh('Au ja',()=>{ mood('mama','laugh'); famArm('mama','wide'); lwlHop('mama',7,600); }); onPh('Tipp auf',()=>{ famArm('mama','dn'); efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('hug'); mood('hexe','happy'); famArm('mama','dn'); famArm('papa','dn'); },
+  a:{t:'tapall',ids:['b1','b2','b3','b4','b5'],w:'BLUME'},
+  h:'Tipp auf alle fünf Blumen!',
+  s:'Ehfje lief in den Garten, und Mama und Papa kamen mit. Janneke schlief im Kinderwagen. Heute haben wir ganz viel Zeit! sagte Papa. Wollen wir Verstecken spielen? fragte Ehfje. Au ja! rief Mama. Tipp auf die Blumen, dann zählt Ehfje bis fünf!',
+  item(id,b){ const n=5-TB.left.length, [x,y]=ctr(b); bubble(String(n),x,y-vu()*7,7,'#fff2a0'); if(n===2){ mood('mama','laugh'); vstWeg('mama',-14,1300); } if(n===4){ mood('papa','laugh'); vstWeg('papa',114,1300); } },
+  done(){ mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ talk('hexe','Eins, zwei','rief Ehfje','d1'); onPh('Ich komme',()=>{ efArm('up'); lwlHop('hexe',10,600); },'d1'); onPh('Aber wo',()=>{ mood('hexe','oh'); efArm('dn'); const [x,y]=relEl(TB.els.hexe,[.8,0]); bubble('?',x,y,4.4,'#f2e8ff'); },'d1'); onPh('Nur Boris',()=>{ famWag(1); mood('boris','happy'); sqs(TB.els.boris); mood('hexe','happy'); },'d1'); },
+     'Eins, zwei, drei, vier, fünf! Ich komme! rief Ehfje. Aber wo waren denn alle? Nur Boris saß noch da und wedelte.', 900]},
+
+ /* 2 – the washing line: two shoes under the sheet, and the sheet says "Hier ist kein Papa!". Swipe it away; it lands on Boris */
+ {set:'vsthinten', dark:0, u:[7,83,13], ef:[21,72,26,'st'], papa:[57,62,25], boris:[88,87,17],
+  p:[['leine','VSTLEINE',57,58,50,'vstp'],['laken','VSTLAKEN',57,57,35,'vstp vstlaken']], front:['leine','papa','laken'],
+  st:{efm:'happy',efa:'dn',pam:'oh',paa:'dn',bom:'smile'},
+  enter(){ onPh('zwei Schuhe',()=>{ mood('hexe','oh'); const [x,y]=relEl(TB.els.papa,[.5,.97]); glitterBurst(x,y,14,10); chime([988,1318]); }); talk('hexe','Papa, bist','fragte Ehfje'); onPh('Papa, bist',()=>{ mood('hexe','happy'); efArm('fwd'); });
+    onPh('Nein',()=>{ TB.els.laken.classList.add('lacht'); vstRaschel(ctr(TB.els.laken)[0]); mood('hexe','oh'); }); onPh('Hier ist kein',()=>{ const [x,y]=relEl(TB.els.laken,[.5,.2]); bubble('kein Papa!',x,y,4.2,'#e0ffd8'); }); onPh('Wisch',()=>{ TB.els.laken.classList.remove('lacht'); mood('hexe','laugh'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','laugh'); TB.els.laken.classList.remove('lacht'); },
+  a:{t:'swipe',id:'laken',n:1,calm:1,w:'LEINE'},
+  h:'Wisch das Laken mit dem Finger weg!',
+  s:'Ehfje suchte an der Wäscheleine. Da hing ein großes Laken. Und unter dem Laken standen zwei Schuhe! Papa, bist du da? fragte Ehfje. Nein, sagte das Laken. Hier ist kein Papa! Wisch das Laken weg!',
+  done(){ TB.els.laken.classList.add('vstweg'); mood('papa','oh'); famArm('papa','wide'); mood('hexe','laugh'); efArm('up'); const [x]=ctr(TB.els.papa); grtNoise(x,.13,700,2600,420);
+    const B=TB.els.boris, G=el('div','vstgeist',vstGeistSVG()); B.querySelector(':scope>.bb').appendChild(G); TB.els.geist=G; sqs(B); mood('boris','oh'); },
+  d:[()=>{ talk('hexe','Gefunden','rief Ehfje','d1'); onPh('Gefunden',()=>{ glitterBurst(...relEl(TB.els.papa,[.5,.2]),22,20); lwlHop('hexe',10,600); },'d1'); talk('papa','Wie hast','fragte Papa','d1'); onPh('Wie hast',()=>{ mood('papa','happy'); famArm('papa','dn'); efArm('dn'); },'d1'); },
+     'Wusch! Da stand Papa und machte große Augen. Gefunden! rief Ehfje. Wie hast du das nur gemerkt? fragte Papa.',
+     ()=>{ onPh('auf Boris',()=>{ sqs(TB.els.boris); mood('hexe','oh'); mood('papa','oh'); },'d2'); onPh('ein kleines Gespenst',()=>{ famTrot(76,1100,()=>{ if(TB) famTrot(86,900); }); },'d2'); onPh('Buh',()=>{ const [x,y]=relEl(TB.els.boris,[.7,0]); bubble('buh?',x,y,4,'#f0f4ff'); },'d2');
+       onPh('Wuff',()=>{ const [x,y]=relEl(TB.els.boris,[.7,0]); famWoof(x); bubble('wuff!',x,y,4.4,'#fff0d8'); mood('hexe','laugh'); mood('papa','laugh'); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); },
+     'Und das Laken? Das war auf Boris gelandet. Jetzt lief ein kleines Gespenst durch den Garten. Buh? Nein. Wuff!', 900]},
+
+ /* 3 – Boris sniffs out Mama (trace): behind the raspberry bush, and her mouth is bright red */
+ {set:'vsthinten', dark:0, u:[7,80,13], ef:[17,69,26,'st'], mama:[78,72,23], boris:[24,82,18],
+  p:[['busch','VSTBUSCH',78,68,42,'vstp vstbusch']], front:['mama','busch','boris'], weg:['mama'],
+  st:{efm:'happy',efa:'dn',mam:'oh',maa:'dn',bom:'smile'},
+  enter(){ const M=el('div','vstrot','<svg viewBox="0 0 160 260" style="display:block;width:100%"><path d="M69 53 Q80 47 91 53 Q92 64 80 66 Q68 64 69 53Z" fill="#e8305a" opacity=".62"/><circle cx="66" cy="57" r="2.6" fill="#e8305a" opacity=".7"/><circle cx="95" cy="60" r="2" fill="#e8305a" opacity=".7"/></svg>'); TB.els.mama.querySelector(':scope>.bb').appendChild(M); TB.els.rot=M;
+    onPh('Wo steckte',()=>{ mood('hexe','oh'); const [x,y]=relEl(TB.els.hexe,[.8,0]); bubble('?',x,y,4.4,'#f2e8ff'); }); onPh('Boris hielt',()=>{ TB.els.boris.classList.add('famsnf'); mood('boris','sniff'); }); onPh('Schnüff',()=>{ bubble('schnüff!',...famNose(),3.4,'#fff6e0'); famSniff(famNose()[0]); }); onPh('eine Spur',()=>{ mood('hexe','laugh'); efArm('fwd'); famWag(1); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); TB.els.boris.classList.add('famsnf'); },
+  a:{t:'grttrace',path:VSTWEG,pearl:1,w:'SPUR'},
+  h:'Fahr mit dem Finger die Spur entlang!',
+  s:'Jetzt fehlte nur noch Mama. Wo steckte sie bloß? Boris hielt die Nase ins Gras. Schnüff, schnüff! Er hatte eine Spur! Fahr mit dem Finger die Spur entlang, dann findet Boris Mama!',
+  trStep(f,p){ const B=TB.els.boris; B.getAnimations().forEach(q=>q.cancel()); B.style.left=(p[0]-3)+'%'; B.style.top=(p[1]-2)+'%'; B.classList.toggle('famrun',f>0&&f<1); TB.els.hexe.style.left=(17+f*24)+'%'; const q=Math.floor(f*5); if(q!==TB.vstS){ TB.vstS=q; if(f>0) famSniff(famNose()[0]); } },
+  done(){ const B=TB.els.boris; B.classList.remove('famsnf','famrun'); mood('boris','happy'); famWag(1); mood('hexe','happy'); TB.els.busch.classList.add('raschel'); vstRaschel(ctr(TB.els.busch)[0]); },
+  d:[()=>{ onPh('Wuff',()=>{ const [x,y]=relEl(TB.els.boris,[.7,0]); famWoof(x); bubble('wuff!',x,y,4.2,'#fff0d8'); },'d1'); onPh('Da kam Mama',()=>{ TB.els.busch.classList.remove('raschel'); const M=TB.els.mama; M.classList.remove('vstweg'); kiPath(M,[[78,53]],700); mood('hexe','laugh'); efArm('up'); chime([784,988,1318]); },'d1');
+       talk('mama','Boris, du','lachte Mama','d1'); onPh('Boris, du',()=>{ mood('mama','laugh'); famArm('mama','up'); },'d1'); },
+     'Die Spur führte zum Himbeerbusch. Wuff! machte Boris. Da kam Mama hinter den Blättern hervor. Boris, du hast mich verraten! lachte Mama.',
+     ()=>{ onPh('knallroten',()=>{ TB.els.rot.classList.add('an'); mood('mama','oh'); famArm('mama','dn'); mood('hexe','oh'); efArm('fwd'); },'d2'); talk('hexe','Hast du','fragte Ehfje','d2'); talk('mama','Nur eine','sagte Mama','d2'); onPh('Nur eine',()=>{ mood('mama','smile'); efArm('dn'); },'d2'); talk('mama','Oder zehn',null,'d2'); onPh('Oder zehn',()=>{ mood('mama','laugh'); mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); },
+     'Aber was war das? Mama hatte einen knallroten Mund! Hast du genascht? fragte Ehfje. Nur eine einzige Himbeere, sagte Mama. Oder zehn.', 900]},
+
+ /* 4 – Papa counts (rather badly); Mama holds Ehfje tight behind the sunflowers: keep still (hold). And Boris wags in front of them */
+ {set:'grttag', dark:0, u:[7,83,13], mama:[37,60,23], ef:[47,70,25,'st'], papa:[80,61,25], boris:[104,90,17],
+  p:[['beet','GRTBEET',42,72,42,'grtp grtbeet'],['kanne','GRTKANNE',63,86,11,'grtp'],['stein','WLDSTEIN1',92,84,9,'vstp']], front:['mama','hexe','beet','kanne'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'happy',paa:'hug',bom:'happy'},
+  enter(){ TB.els.beet.style.setProperty('--lv',1); talk('papa','Eins, zwei','Schnell'); onPh('sieben',()=>{ mood('hexe','laugh'); mood('mama','oh'); }); onPh('Schnell',()=>{ mood('mama','happy'); mood('hexe','happy'); }); talk('mama','Schnell','flüsterte Mama'); onPh('ganz fest',()=>{ famArm('mama','hug'); efArm('hug'); hearts(...relEl(TB.els.hexe,[.3,0]),4); kiPath(TB.els.hexe,[[46.5,70]],700); }); },
+  ready(){ efReady(); efArm('hug'); mood('hexe','happy'); famArm('mama','hug'); },
+  a:{t:'hold',id:'hexe',ms:2800,grow:.03,pc:'rgba(255,190,200,.85)',w:'ARM'},
+  h:'Leg den Finger auf Ehfje und halt ihn ganz still!',
+  s:'Nun zählte Papa. Eins, zwei, drei, sieben, zehn! Schnell! flüsterte Mama. Ehfje und Mama schlüpften hinter die Sonnenblumen. Mama nahm Ehfje ganz fest in den Arm. Leg den Finger auf Ehfje und halt ihn still, damit euch keiner hört!',
+  done(){ mood('hexe','happy'); TB.els.hexe.classList.remove('pressed'); },
+  d:[()=>{ onPh('Papa guckte unter',()=>{ mood('papa','smile'); famArm('papa','dn'); kiPath(TB.els.papa,[[71,61]],800,()=>{ if(TB&&TB.els.kanne) famHop(TB.els.kanne,63,86,500,6); }); },'d1'); onPh('Keiner da',()=>{ mood('papa','oh'); famArm('papa','wide'); },'d1'); onPh('Er guckte',()=>{ famArm('papa','dn'); mood('papa','smile'); kiPath(TB.els.papa,[[85,61]],1000,()=>{ if(TB&&TB.els.stein) famHop(TB.els.stein,92,84,500,4); }); },'d1'); onPh('Auch keiner',()=>{ mood('papa','oh'); famArm('papa','wide'); mood('hexe','laugh'); mood('mama','laugh'); },'d1'); },
+     'Papa guckte unter die Gießkanne. Keiner da! Er guckte unter einen Stein. Auch keiner da!',
+     ()=>{ famArm('papa','dn'); onPh('kam Boris',()=>{ TB.act.appendChild(TB.els.boris); famTrot(48,1700,()=>famWag(1)); },'d2'); onPh('Wuff',()=>{ const [x,y]=relEl(TB.els.boris,[.3,0]); famWoof(x); bubble('wuff, wuff!',x,y,4.2,'#fff0d8'); mood('hexe','oh'); mood('mama','oh'); },'d2'); talk('hexe','Nicht verraten','rief Ehfje','d2'); onPh('Nicht verraten',()=>{ efArm('up'); },'d2');
+       onPh('Zu spät',()=>{ mood('papa','laugh'); kiPath(TB.els.papa,[[69,61]],900); },'d2'); talk('papa','Gefunden',null,'d2'); onPh('Gefunden',()=>{ famArm('papa','wide'); ['hexe','mama'].forEach(k=>mood(k,'laugh')); glitterBurst(...relEl(TB.els.beet,[.5,.2]),22,20); },'d2'); },
+     'Aber dann kam Boris. Er stellte sich genau davor und wedelte. Wuff, wuff! Boris! Nicht verraten! rief Ehfje. Zu spät. Gefunden!', 900]},
+
+ /* 5 – Papa gets stuck in the kennel: Mama pulls Papa, Ehfje pulls Mama, Boris pulls Ehfje (vstziehen) */
+ {set:'vsthinten', dark:0, u:[6,68,12], ef:[33,73,25,'st'], mama:[47,63,23], boris:[18,84,18],
+  p:[['huette','VSTHUETTE',83,69,38,'vstp'],['po','VSTPO',63,79,19,'vstp vstpo']], front:['huette','po','mama','hexe','boris'],
+  papa:[60,64,25], weg:['papa'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'oh',paa:'dn',bom:'smile'},
+  enter(){ onPh('Da schnaufte',()=>{ TB.els.po.classList.add('wack'); mood('hexe','oh'); mood('mama','oh'); grtNoise(ctr(TB.els.huette)[0],.08,500,300,500,'bandpass'); }); onPh('Papas Po',()=>{ TB.els.po.classList.remove('wack'); sqs(TB.els.po); mood('hexe','laugh'); mood('mama','laugh'); efArm('fwd'); famGiggle(ctr(TB.els.hexe)[0],4); });
+    onPh('Hier ist kein',()=>{ const [x,y]=relEl(TB.els.huette,[.3,.3]); bubble('kein Papa!',x,y,4.2,'#e0ffd8'); }); onPh('Hilfe',()=>{ TB.els.po.classList.add('wack'); mood('hexe','oh'); mood('mama','oh'); bubble('hilfe!',...relEl(TB.els.huette,[.3,.3]),3.6,'#ffe0ea'); }); onPh('Zieh ihn',()=>{ TB.els.po.classList.remove('wack'); mood('hexe','happy'); mood('mama','happy'); famArm('mama','up'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); mood('mama','happy'); famArm('mama','hold'); TB.els.po.classList.remove('wack'); },
+  a:{t:'vstziehen',id:'po',n:3,w:'HÜTTE'},
+  h:'Zieh Papa mit dem Finger von der Hütte weg!',
+  s:'Mich findet ihr nie! sagte Papa. Ehfje und Mama suchten überall. Da schnaufte es in der Hundehütte. Und was guckte heraus? Papas Po! Hier ist kein Papa! rief es von drinnen. Und dann: Hilfe, ich stecke fest! Zieh ihn mit dem Finger heraus!',
+  ruck(k){ mood('hexe',k%2?'laugh':'happy'); mood('mama',k%2?'laugh':'happy'); mood('boris','happy'); sqs(TB.els.huette); },
+  done(){ mood('hexe','happy'); mood('mama','happy'); },
+  d:[()=>{ const Z=(d,ms)=>G2.vstziehen.set(vu()*d,ms||420); onPh('Ehfje zog',()=>sqs(TB.els.hexe),'d1'); onPh('und Boris zog',()=>{ sqs(TB.els.boris); famWag(1); },'d1'); onPh('Hau ruck',()=>{ Z(9); bLater(()=>Z(0),450); bLater(()=>Z(12),900); },'d1');
+       onPh('Plopp',()=>{ Z(0,300); const [x,y]=ctr(TB.els.po); TB.els.po.classList.add('vstweg'); const P=TB.els.papa; TB.act.appendChild(P); P.classList.remove('vstweg'); P.classList.add('splcross'); P.style.left=TB.els.po.style.left; P.style.top='74%'; mood('papa','oh'); famArm('papa','wide'); sqs(P); grtPloppTon(x); bubble('plopp!',x,y-vu()*14,5,'#fff0d8'); fxBurst(x,y,30); famHop(TB.els.hexe,parseFloat(TB.els.hexe.style.left)-2,75,500,8,()=>{ TB.els.hexe.classList.add('sitb'); }); lwlHop('mama',10,600); ['hexe','mama'].forEach(k=>mood(k,'laugh')); bLater(()=>{ mood('papa','laugh'); famArm('papa','dn'); },1100); },'d1'); },
+     'Mama zog an Papa, Ehfje zog an Mama, und Boris zog an Ehfje. Hau ruck! Hau ruck! Plopp! Da saß Papa im Gras.',
+     ()=>{ onPh('Boris legte',()=>{ const B=TB.els.boris; TB.act.appendChild(B); famTrot(88,1500,()=>{ B.classList.add('lie','flip'); sqs(B); }); },'d2'); onPh('Wuff',()=>{ const [x,y]=relEl(TB.els.boris,[.3,0]); famWoof(x); bubble('wuff!',x,y,4.2,'#fff0d8'); },'d2'); onPh('Besetzt',()=>{ ['papa','hexe','mama'].forEach(k=>mood(k,'laugh')); famGiggle(ctr(TB.els.hexe)[0],5); famWag(0); },'d2'); },
+     'Boris legte sich schnell vor seine Hütte. Wuff! Das heißt: Besetzt!', 900]},
+
+ /* 6 – the very best hiding place: the laundry goes on top of Ehfje (drag). Nobody finds her, not even the mole knows */
+ {set:'grttag', dark:0, u:[7,83,13], ef:[46,62,25,'sitb'], mama:[-14,60,23], papa:[114,61,25], boris:[86,90,16,'lie'], pram:[80,72,16], wk:[46,75,30], bau:[63,88,17],
+  p:[['hemd','VSTHEMD',19,82,13,'vstp'],['hose','VSTHOSE',30,89,13,'vstp'],['socke1','RFMSOG',66,86,11,'vstp']], front:['hexe','hauf','korb','socke1'],
+  st:{efm:'happy',efa:'up',mam:'smile',maa:'dn',pam:'smile',paa:'dn',bom:'sleepy',jam:'sleepy'},
+  enter(){ onPh('allerbeste',()=>{ mood('hexe','laugh'); efArm('up'); }); onPh('Wäschekorb',()=>{ sqs(TB.els.korb); vstRaschel(ctr(TB.els.korb)[0]); }); onPh('ganz klein',()=>{ efArm('hug'); mood('hexe','happy'); kiPath(TB.els.hexe,[[46,65]],600); }); onPh('Leg die',()=>['hemd','hose','socke1'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*220))); },
+  ready(){ efReady(); efArm('hug'); mood('hexe','happy'); },
+  a:{t:'drag',ids:['hemd','hose','socke1'],to:'korb',w:'SOCKE'},
+  h:'Zieh die Wäsche in den Korb!',
+  s:'Nun war Ehfje dran. Sie wollte das allerbeste Versteck finden. Da stand der große Wäschekorb! Ehfje kletterte hinein und machte sich ganz klein. Leg die Wäsche auf Ehfje, dann sieht sie keiner!',
+  item(id,b){ const n=3-TB.left.length; vstRaschel(ctr(b)[0]); bLater(()=>{ b.style.transition='opacity .25s,scale .25s'; b.style.opacity=0; b.style.scale=.5; vstHauf(n); sqs(TB.els.korb); },380); mood('hexe',n===2?'laugh':'happy'); },
+  done(){ bLater(()=>{ TB.els.hexe.classList.add('vstweg'); ['hemd','hose','socke1'].forEach(k=>{ TB.els[k].style.opacity=0; TB.els[k].style.pointerEvents='none'; }); [1,2,3].forEach(vstHauf); },500); },
+  d:[()=>{ onPh('Mama suchte',()=>{ kiPath(TB.els.mama,[[14,60],[20,60]],1500); },'d1'); onPh('Papa fragte',()=>{ kiPath(TB.els.papa,[[90,61],[67,61]],1500); TB.els.bau.classList.remove('zu'); grtPloppTon(ctr(TB.els.bau)[0]); bLater(()=>grtBau(3),600); },'d1'); talk('papa','Hast du','Der wusste','d1'); onPh('Hast du',()=>{ famArm('papa','wide'); mood('papa','oh'); },'d1');
+       onPh('Der wusste',()=>{ famArm('papa','dn'); TB.els.bau.classList.add('wink'); mood('mama','oh'); },'d1'); },
+     'Weg war sie! Mama suchte hinter dem Baum. Papa fragte sogar den Maulwurf. Hast du Ehfje gesehen? Der wusste auch nichts.',
+     ()=>{ onPh('tief und fest',()=>{ grtBau(0); zzz('boris',.7); sqs(TB.els.boris); },'d2'); onPh('Ehfje, wo',()=>{ famArm('mama','wide'); famArm('papa','wide'); },'d2'); talk('mama','Ehfje, wo','riefen','d2'); talk('papa','Ehfje, wo','riefen','d2'); onPh('kicherte',()=>{ famArm('mama','dn'); famArm('papa','dn'); TB.els.korb.classList.add('wack'); const [x,y]=relEl(TB.els.hauf,[.5,-.2]); famGiggle(x,5); bubble('hihi!',x,y-vu()*3,3,'#e8d8ff'); bLater(()=>TB&&TB.els.korb.classList.remove('wack'),1200); },'d2'); },
+     'Und Boris? Der schlief tief und fest. Diesmal verriet er nichts! Ehfje, wo bist du? riefen Mama und Papa. Im Wäschekorb kicherte es ganz leise.', 1200]},
+
+ /* 7 – evening. Janneke wakes up and calls "Fefe!". Tickle the basket (kitzeln): "Hier ist keine Ehfje!" And everybody hugs */
+ {set:'grtabend', dark:.05, u:[7,83,13], ef:[43,62,25,'sitb'], mama:[24,60,23], papa:[63,60,25], boris:[90,90,16], pram:[80,74,19], wk:[43,76,30], voll:1, weg:['hexe'],
+  p:[], front:['hexe','hauf','korb'],
+  st:{efm:'happy',efa:'hug',mam:'oh',maa:'dn',pam:'oh',paa:'dn',bom:'smile',jam:'sleepy'},
+  enter(){ onPh('überall gesucht',()=>{ famArm('papa','wide'); famArm('mama','wide'); }); onPh('Da wachte',()=>{ famArm('papa','dn'); famArm('mama','dn'); FX.em=[]; mood('janneke','oh'); sqs(TB.els.wagen); }); onPh('Sie guckte',()=>mood('janneke','happy')); talk('janneke','Fefe!','Fefe heißt'); onPh('Fefe!',()=>{ mood('janneke','laugh'); const [x,y]=relEl(TB.els.janneke,[.4,0]); bubble('Fefe!',x,y-vu()*3,5,'#ffe0ea'); famGiggle(x,3); chime([988,1318]); });
+    onPh('Fefe heißt',()=>{ mood('mama','happy'); mood('papa','happy'); }); talk('mama','Fefe heißt','rief Mama'); onPh('Kitzel',()=>{ TB.els.korb.classList.add('wack'); mood('mama','laugh'); mood('papa','laugh'); }); },
+  ready(){ efReady(); TB.els.korb.classList.remove('wack'); mood('mama','laugh'); mood('papa','laugh'); mood('janneke','laugh'); },
+  a:{t:'kitzeln',id:'korb',n:5,pad:9,w:'KORB'},
+  h:'Kitzel den Wäschekorb mit dem Finger!',
+  s:'Die Sonne ging schon unter. Mama und Papa hatten überall gesucht. Da wachte Janneke auf. Sie guckte zum Wäschekorb, lachte und rief: Fefe! Fefe heißt doch Ehfje! rief Mama. Kitzel den Wäschekorb!',
+  giggle(k){ const H=TB.els.hauf; sqs(H); vstRaschel(ctr(H)[0]); mood('janneke',k%2?'laugh':'happy'); },
+  done(){ TB.els.korb.classList.remove('taskz'); mood('papa','happy'); mood('mama','happy'); },
+  d:[()=>{ onPh('Der Korb wackelte',()=>TB.els.korb.classList.add('wack'),'d1'); onPh('Hier ist keine',()=>{ const [x,y]=relEl(TB.els.hauf,[.5,-.2]); bubble('keine Ehfje!',x,y-vu()*3,4.4,'#e8d8ff'); mood('papa','laugh'); mood('mama','laugh'); },'d1');
+       onPh('sprang Ehfje',()=>{ const E=TB.els.hexe; TB.els.korb.classList.remove('wack'); E.classList.remove('vstweg'); E.querySelector(':scope>.bb').appendChild(el('div','vstso',rfmSockSVG('g'))); TB.act.appendChild(E); E.classList.remove('sitb'); mood('hexe','laugh'); efArm('up'); TB.els.hauf.querySelectorAll('.k').forEach(g=>g.classList.remove('in')); famHop(E,43,80,900,16); fxBurst(...ctr(E),30); glitterBurst(...ctr(E),26,24); chime([784,988,1175,1568]); famWag(1); },'d1'); },
+     'Der Korb wackelte. Der Korb kicherte. Hier ist keine Ehfje! rief der Korb. Und dann sprang Ehfje heraus, mit einer Socke auf dem Kopf!',
+     ()=>{ onPh('nahmen sie',()=>{ TB.els.korb.classList.add('vstweg'); TB.els.hauf.classList.add('vstweg'); kiPath(TB.els.mama,[[35,60]],700); kiPath(TB.els.papa,[[52,60]],700); famArm('mama','hug'); famArm('papa','hug'); efArm('hug'); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.5,0]),8); },'d2'); talk('hexe','Janneke hat','sagte Ehfje','d2'); onPh('Janneke hat',()=>{ mood('hexe','laugh'); efArm('up'); mood('janneke','laugh'); const [x,y]=relEl(TB.els.janneke,[.5,0]); glitterBurst(x,y,22,18); },'d2'); },
+     'Mama und Papa nahmen sie ganz fest in den Arm. Janneke hat gewonnen! sagte Ehfje. Sie hat mich gefunden!',
+     ()=>{ talk('hexe','Spielen wir','fragte Ehfje','d3'); onPh('Spielen wir',()=>{ efArm('dn'); mood('hexe','happy'); },'d3'); onPh('Na klar',()=>{ ['mama','papa'].forEach(k=>{ mood(k,'laugh'); famArm(k,'wide'); }); },'d3'); talk('papa','Na klar','sagten','d3'); talk('mama','Na klar','sagten','d3'); onPh('Und wenn',()=>{ famArm('mama','dn'); famArm('papa','dn'); uniHop(); },'d3'); onPh('noch heute',()=>{ glitterBurst(innerWidth/2,innerHeight*.4,26,30); chime([784,988,1175,1568]); ['hexe','mama','papa','janneke'].forEach(k=>mood(k,'laugh')); efArm('up'); },'d3'); },
+     'Spielen wir morgen wieder? fragte Ehfje. Na klar! sagten Mama und Papa. Und wenn sie nicht alle gefunden sind, dann verstecken sie sich noch heute.', 1800]}
+ ]};
+/*<VERSTECKEN*/
 
 
 
@@ -32866,7 +33096,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -32879,7 +33109,7 @@ const KAPITEL=[
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
- {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly','garten']},
+ {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly','garten','verstecken']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -33316,6 +33546,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 grtbau u3" style="left:62%;top:76%;width:44%;height:36%"><div class="grtclip"><div class="grtmw">${grtMaulwurfSVG()}</div></div><div class="grthg">${grtHuegelSVG()}</div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:24%;top:64%;width:42%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2" style="left:88%;top:90%;width:18%">${grtSchneckeSVG()}</div>`+tw;/*<GRTART*/
+  if(id==='verstecken') return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#6ab8f2 0%,#c8ecfc 50%,#a0dc78 51%,#5aa850 100%)"></div>`+
+    `<div class="tp2 chr famp fampa" data-mood="laugh" data-arm="wide" style="left:78%;top:48%;width:36%"><div class="bb">${papaSVG()}</div></div>`+
+    `<div class="tp2 chr famp famma" data-mood="laugh" data-arm="wide" style="left:22%;top:48%;width:34%"><div class="bb">${mamaSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:50%;top:61%;width:44%"><div class="bb">${eefjeSVG()}<div class="vstso">${rfmSockSVG('g')}</div></div></div>`+
+    `<div class="tp2" style="left:50%;top:82%;width:46%">${rfmKorbSVG()}</div>`+
+    `<div class="tp2 chr famdog" data-mood="happy" style="left:84%;top:88%;width:28%"><div class="bb">${borisSVG()}</div></div>`+tw;/*<VSTART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -33648,6 +33884,8 @@ regTale2(TLY2);
 regTale2(HLA2);
 /* Ehfje spielt im Garten: after the Heiligabend, so the older lines keep their order in voice/clips.tsv */
 regTale2(GRT2);
+/* Ehfje, Mama und Papa im Garten: after the Garten, so the older lines keep their order in voice/clips.tsv */
+regTale2(VST2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
