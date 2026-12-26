@@ -3139,6 +3139,20 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .vstkorb.wack svg,.vstkorb.taskz svg{transform-box:fill-box;transform-origin:50% 100%;animation:vstko .2s ease-in-out 3 alternate} .vstkorb.wack svg{animation-iteration-count:infinite} @keyframes vstko{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .vstso{position:absolute;left:29%;top:-6%;width:34%;rotate:-52deg;pointer-events:none} .vstso svg{display:block;width:100%;overflow:visible}
 /*<VSTCSS*/
+/*SLVCSS>*/
+.slvvh{transform-box:fill-box;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.4,.1,.3,1)} .slvvh.l{transform-origin:0 50%} .slvvh.r{transform-origin:100% 50%} .slvzu .slvvh{transform:none}
+.slvhut{position:absolute;pointer-events:none}
+.slvsl>.bb{animation:slvatm 2.6s ease-in-out infinite alternate!important;transform-origin:50% 96%} @keyframes slvatm{from{transform:rotate(3deg)}to{transform:rotate(6.5deg) scaleY(.985)}}
+.eef.slvsl>.bb{transform-origin:50% 80%} .slvarm>.bb{animation:none!important;transform:rotate(-74deg)}
+.slvtanz>.bb{animation:slvta .7s ease-in-out infinite alternate!important;transform-origin:50% 96%} @keyframes slvta{from{transform:rotate(-7deg)}to{transform:rotate(7deg) translateY(-2%)}}
+.slvtanz.slvsl>.bb{animation-duration:1.5s!important}
+.slvzit>.bb{animation:slvzi .12s linear infinite alternate!important} @keyframes slvzi{from{transform:translateX(-.8%)}to{transform:translateX(.8%)}}
+.slvfw{pointer-events:none;filter:drop-shadow(0 0 1.2vh var(--gc));animation:slvauf 3.4s ease-out both} @keyframes slvauf{0%{scale:.05;opacity:0}14%{scale:1;opacity:1}22%{scale:.95}60%{scale:1.03;opacity:1}100%{scale:1.1;opacity:0;transform:translateY(5vh)}}
+.slvfw svg g,.slvfw svg path{animation:slvfl .5s ease-in-out infinite alternate} .slvfw svg g:nth-child(2n){animation-delay:-.25s} @keyframes slvfl{from{opacity:1}to{opacity:.72}}
+.slvball svg{transform-box:fill-box;transform-origin:50% 100%;animation:slvba 2.4s ease-in-out infinite alternate} @keyframes slvba{from{transform:rotate(-3deg) translateY(2%)}to{transform:rotate(3deg) translateY(-3%)}}
+.slvweg{opacity:0!important;pointer-events:none;transition:opacity .4s}
+.slvdunkel{filter:brightness(.37)}
+/*<SLVCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -3247,7 +3261,7 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .tbm span{text-align:left} .tbm b{font-weight:600;color:#8a6a3a;margin-left:.6vh}
 .tbm .tbr{width:2.2vh;height:7vh;flex:none;background:linear-gradient(90deg,#1a1050,#4a38b8 50%,#1a1050);box-shadow:inset .3vh 0 0 #e0b04a,inset -.3vh 0 0 #e0b04a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .mgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.7vh 1.9vh;max-width:98%;--ms:8.4vh}
-.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh} .mgrid.lots{--ms:6.5vh;gap:1.3vh 1.4vh}
+.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh} .mgrid.lots{--ms:6.5vh;gap:1.3vh 1.4vh} .mgrid.lots.voll{--ms:6.1vh;gap:1vh}
 .toc2 .mgrid.few{--ms:9.2vh;gap:1.4vh 1.6vh;flex-wrap:nowrap}
 .bmi{position:relative;width:var(--ms);display:flex;flex-direction:column;align-items:center;gap:.7vh;transition:scale .2s}
 .bmi .mm{width:var(--ms);height:var(--ms);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--ms)*.46);
@@ -33069,6 +33083,224 @@ const VST2={id:'verstecken', v2:true, eef:1, fam:1, dur:{}, title:'Eefje, Mama u
      'Spielen wir morgen wieder? fragte Ehfje. Na klar! sagten Mama und Papa. Und wenn sie nicht alle gefunden sind, dann verstecken sie sich noch heute.', 1800]}
  ]};
 /*<VERSTECKEN*/
+/*SILVESTER>*/
+/* ================= Ehfje und die Silvesternacht: Ehfje wants to stay awake until midnight, and so does Papa ("kinderleicht!"). Running gag:
+   "Chrrr, püüüh!" – Papa is asleep again (on the sofa, standing at the table, dancing, at midnight itself), but he never slept, he only
+   "rested his eyes". At the very end it is Ehfje who rests her eyes. Boris is afraid of the bangs outside, so Ehfje conjures up fireworks
+   that make no bang at all. Facts: dogs hear much better than we do, he stays inside, curtains shut, soft music; real rockets are hot, only
+   grown-ups light them, and outside. All classes and helpers start with "slv" (checked: unused before). Cast = LWL2.cast in the living
+   room; the clock on the wall shows the right time in every scene (TST.uhr, minutes since noon).
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the living room in the evening, with paper streamers, bunting and curtains that close (.zu on the room) */
+function slvRoomSVG(){ const C=['#ff5a7a','#ffd23a','#5ab4ff','#6ad87a','#b48aff'], r=seeded(3112); let w='', k='';
+  for(let i=0;i<22;i++){ const x=30+i*74, y=48+Math.sin(i/21*Math.PI*3)**2*46; w+=`<path d="M${x} ${y} l44 0 l-22 46Z" fill="${C[i%5]}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`; }
+  for(let i=0;i<4;i++){ const x=[590,880,1190,1540][i], c=C[(i*2+1)%5]; let d=`M${x} 60`; for(let j=0;j<7;j++) d+=` q${j%2?-34:34} 14 0 28`; k+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/>`; }
+  const falt=(x0,dir)=>[0,1,2,3].map(j=>`<path d="M${x0+dir*(26+j*42)} 146 Q${x0+dir*(20+j*42)} 300 ${x0+dir*(28+j*42)} 462" stroke="#d89a3a" stroke-width="5" fill="none" opacity=".7"/>`).join('');
+  const vh=`<g class="slvvh l"><path d="M104 138 H322 V466 Q212 480 104 466Z" fill="#ffc85a" stroke="#d89a3a" stroke-width="4"/>${falt(104,1)}</g><g class="slvvh r"><path d="M536 138 H318 V466 Q428 480 536 466Z" fill="#ffc85a" stroke="#d89a3a" stroke-width="4"/>${falt(536,-1)}</g><path d="M84 138 H556" stroke="#a8784a" stroke-width="12" stroke-linecap="round"/>`;
+  const s=lwlWohnSVG('abend'), i=s.lastIndexOf('</svg>'); return s.slice(0,i)+vh+k+w+'<circle class="slvlampe" cx="1100" cy="130" r="30" fill="none"/></svg>'; }
+/* the kitchen of the Heiligabend, but at night, and its clock says half past eight */
+function slvKuecheSVG(){ return wkkRoomSVG().replace('stop-color="#a8c0e0"','stop-color="#141c5a"').replace('stop-color="#eef2fa"','stop-color="#3a3a8a"').replace('M700 190 V150 M700 190 L728 204','M700 190 V230 M700 190 L673 197'); }
+/* the clock (viewBox 200×200): 12 numbers, a short and a long hand; slvZeit(min) sets them */
+function slvUhrSVG(){ let z='', t=''; for(let i=1;i<=12;i++){ const a=i*Math.PI/6; z+=`<text x="${(100+Math.sin(a)*66).toFixed(1)}" y="${(100-Math.cos(a)*66+7.5).toFixed(1)}" text-anchor="middle" font-size="${i===12?26:20}" font-weight="800" font-family="inherit" fill="${i===12?'#e0405a':'#4a3a6a'}">${i}</text>`; }
+  for(let i=0;i<60;i++) t+=`<path d="M100 ${i%5?18:16} V${i%5?21:23}" transform="rotate(${i*6} 100 100)" stroke="#b8a0d8" stroke-width="${i%5?1.4:3}"/>`;
+  return `<svg viewBox="0 0 200 200" style="overflow:visible"><circle cx="100" cy="100" r="96" fill="#8a5ad0" stroke="#4a2a8a" stroke-width="4"/><circle cx="100" cy="100" r="85" fill="#fffdf4" stroke="#4a2a8a" stroke-width="3"/>${t}${z}
+   <g class="slvstd"><path d="M100 108 V74" stroke="#2a1a4a" stroke-width="10" stroke-linecap="round"/><path d="M100 60 L89 77 H111Z" fill="#2a1a4a"/></g><g class="slvmin"><path d="M100 112 V54" stroke="#e0405a" stroke-width="6.5" stroke-linecap="round"/><path d="M100 43 L92 58 H108Z" fill="#e0405a"/></g><circle cx="100" cy="100" r="8" fill="#ffd23a" stroke="#4a2a8a" stroke-width="3"/></svg>`; }
+/* a Berliner with sugar (viewBox 100×70) */
+function slvBerlinerSVG(){ const r=seeded(77); let z=''; for(let i=0;i<26;i++){ const a=-Math.PI*r(), d=Math.sqrt(r()); z+=`<circle cx="${(50+Math.cos(a)*d*36).toFixed(1)}" cy="${(33+Math.sin(a)*d*21).toFixed(1)}" r="${(1+r()).toFixed(1)}"/>`; }
+  return `<svg viewBox="0 0 100 70" style="overflow:visible"><ellipse cx="50" cy="64" rx="40" ry="5" fill="rgba(0,0,0,.2)"/><path d="M8 38 Q8 8 50 8 Q92 8 92 38 Q92 62 50 62 Q8 62 8 38Z" fill="#c8782e" stroke="#7a4214" stroke-width="3"/><path d="M9 34 Q50 48 91 34 Q92 42 90 46 Q50 60 10 46 Q8 40 9 34Z" fill="#f4cc88"/><path d="M12 32 Q14 11 50 11 Q86 11 88 32 Q50 42 12 32Z" fill="#dc8e3e"/><g fill="#fff">${z}</g><circle cx="87" cy="42" r="4.6" fill="#c8243e" stroke="#7a1024" stroke-width="1.4"/></svg>`; }
+/* a number balloon for the countdown (viewBox 80×110) */
+function slvZahlSVG(n){ const c=['','#ff5a7a','#ffb43a','#5ac86a','#4aa4f4','#a878f4'][n], d=['','#a81e40','#b8700a','#2a7a3a','#1e5ea8','#5a2eb0'][n];
+  return `<svg viewBox="0 0 80 110" style="overflow:visible"><path d="M40 84 Q32 96 42 104 Q48 110 40 122" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M40 4 Q74 6 74 42 Q72 72 40 82 Q8 72 6 42 Q6 6 40 4Z" fill="${c}" stroke="${d}" stroke-width="3.4"/><path d="M34 88 L40 80 L46 88Z" fill="${c}" stroke="${d}" stroke-width="2.6" stroke-linejoin="round"/><path d="M18 34 Q20 18 32 14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><text x="40" y="59" text-anchor="middle" font-size="46" font-weight="900" font-family="inherit" fill="#fff" stroke="${d}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">${n}</text></svg>`; }
+/* the magic star (viewBox 120×120) */
+function slvSternSVG(){ return `<svg viewBox="0 0 120 120" style="overflow:visible"><circle cx="60" cy="62" r="56" fill="#fff2a0" opacity=".28"/><path d="M60 8 L75 42 L112 46 L84 70 L93 107 L60 87 L27 107 L36 70 L8 46 L45 42Z" fill="#ffe04a" stroke="#c88a10" stroke-width="4" stroke-linejoin="round"/><path d="M60 22 L69 48 L52 48Z" fill="#fff" opacity=".6"/><circle cx="50" cy="60" r="4" fill="#6a3a10"/><circle cx="71" cy="60" r="4" fill="#6a3a10"/><path d="M50 70 Q60.500 80 71 70" fill="none" stroke="#6a3a10" stroke-width="3.4" stroke-linecap="round"/></svg>`; }
+/* a paper party hat (viewBox 60×70) */
+function slvHutSVG(c,d,p){ return `<svg viewBox="0 0 60 70" style="display:block;width:100%;overflow:visible"><path d="M30 6 L54 64 Q30 74 6 64Z" fill="${c}" stroke="${d}" stroke-width="3" stroke-linejoin="round"/><path d="M24 22 L38 26 M17 38 L45 44 M11 54 L50 60" stroke="${p}" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="6" r="7" fill="${p}" stroke="${d}" stroke-width="2.4"/></svg>`; }
+/* the quiet fireworks (viewBox -100 -100 200 200), all made of dots of light: blume, falter, herz, stern, boris */
+function slvFeuerSVG(art,c1,c2){ const pt=(w,o)=>`fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${w}" stroke-dasharray="0 ${o}"`; let g='';
+  if(art==='blume') for(let i=0;i<16;i++){ const a=i*22.5, f=i%2; g+=`<g transform="rotate(${a})"><path d="M0 -18 V-${f?62:84}" ${pt(f?5:6,11)} stroke="${f?c2:c1}"/><circle cx="0" cy="-${f?70:93}" r="${f?5:6.5}" fill="#fff" stroke="${f?c2:c1}" stroke-width="4"/></g>`; }
+  if(art==='stern') g=`<path d="M0 -92 L22 -30 L88 -28 L36 12 L54 76 L0 38 L-54 76 L-36 12 L-88 -28 L-22 -30Z" ${pt(8,13)} stroke="${c1}"/><path d="M0 -50 L12 -16 L48 -15 L20 6 L30 42 L0 21 L-30 42 L-20 6 L-48 -15 L-12 -16Z" ${pt(5,10)} stroke="${c2}"/>`;
+  if(art==='herz') g=`<path d="M0 80 C-70 34 -96 -4 -84 -44 C-70 -84 -18 -80 0 -38 C18 -80 70 -84 84 -44 C96 -4 70 34 0 80Z" ${pt(9,14)} stroke="${c1}"/><path d="M0 46 C-40 18 -56 -6 -48 -30 C-40 -52 -10 -48 0 -18 C10 -48 40 -52 48 -30 C56 -6 40 18 0 46Z" ${pt(6,11)} stroke="${c2}"/>`;
+  if(art==='falter') g=[[-52,-46,-18,1],[46,-58,14,.9],[0,6,0,1.25],[-60,52,12,.85],[60,46,-14,1]].map(([x,y,a,s],i)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0 C-8 -26 -36 -26 -30 -4 C-26 6 -10 4 0 0 C-14 4 -26 20 -12 24 C-4 24 0 10 0 0 C8 -26 36 -26 30 -4 C26 6 10 4 0 0 C14 4 26 20 12 24 C4 24 0 10 0 0Z" fill="${i%2?c2:c1}" fill-opacity=".34"/><path d="M0 0 C-8 -26 -36 -26 -30 -4 C-26 6 -10 4 0 0 C-14 4 -26 20 -12 24 C-4 24 0 10 0 0 C8 -26 36 -26 30 -4 C26 6 10 4 0 0 C14 4 26 20 12 24 C4 24 0 10 0 0Z" ${pt(4,6.4)} stroke="${i%2?c2:c1}"/><path d="M0 -8 V18" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></g>`).join('');
+  if(art==='boris') g=`<path d="M-62 74 L-62 14 Q-66 -4 -50 -10 L18 -12 Q24 -28 22 -44 Q30 -66 54 -62 Q70 -60 74 -44 L92 -36 Q98 -24 86 -18 L64 -14 Q58 4 46 12 L46 74 L28 74 L28 32 L-40 32 L-42 74Z" ${pt(7,11.5)} stroke="${c1}"/><path d="M-58 -4 Q-84 -20 -78 -50" ${pt(8,12)} stroke="${c1}"/><path d="M30 -52 Q10 -46 14 -16 Q24 -10 30 -24 Q34 -38 40 -56" ${pt(7,11)} stroke="${c2}"/><circle cx="58" cy="-42" r="5" fill="#fff"/><circle cx="91" cy="-34" r="6.500" fill="#fff"/>`;
+  return `<svg viewBox="-100 -100 200 200" style="display:block;width:100%;overflow:visible">${g}</svg>`; }
+Object.assign(SVGP,{SLVUHR:[slvUhrSVG,1],SLVBERL:[slvBerlinerSVG,100/70],SLVSTERN:[slvSternSVG,1],SLVZ1:[()=>slvZahlSVG(1),80/110],SLVZ2:[()=>slvZahlSVG(2),80/110],SLVZ3:[()=>slvZahlSVG(3),80/110],SLVZ4:[()=>slvZahlSVG(4),80/110],SLVZ5:[()=>slvZahlSVG(5),80/110]});
+Object.assign(TSYL,{NASE:TSYL.NASE||'NA-SE',ZUCKER:TSYL.ZUCKER||'ZU-CKER',UHR:TSYL.UHR||'UHR',HUND:TSYL.HUND||'HUND',RAKETE:TSYL.RAKETE||'RA-KE-TE',ZEIT:TSYL.ZEIT||'ZEIT',STERN:TSYL.STERN||'STERN'});
+Object.assign(SETS2,{ slvwohn:{clean:1, sky:'#e8f4e4', slvraum:'wohn'}, slvkueche:{clean:1, sky:'#f8e8d0', slvraum:'kueche'} });
+
+/* ---------- sounds (only while this tale is on): everything soft, never a bang near the ear ---------- */
+const slvLate=()=>!tale||!tale.t||tale.t.id!=='silvester'||!taleOn();
+function slvTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||slvLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
+  o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
+function slvNoise(x,v,f0,f1,ms,type,dl){ const ac=feeAC(); if(!ac||slvLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), d=ms/1000;
+  const n=ac.createBufferSource(); n.buffer=klNoise(ac); n.loop=true; const bp=ac.createBiquadFilter(); bp.type=type||'bandpass'; bp.Q.value=1.2; bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+d);
+  const g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.12,d*.4)); g.gain.exponentialRampToValueAtTime(.0005,t+d); n.connect(bp); bp.connect(g); g.connect(out); n.start(t); n.stop(t+d+.05); }catch(e){} }
+function slvSchnarch(x){ slvNoise(x,.06,170,320,700,'bandpass'); slvTone(x,620,430,600,.016,'sine',.95); }
+function slvPling(x,k){ [784,988,1175,1568].forEach((f,i)=>slvTone(x,f*(1+(k||0)*.12),f*(1+(k||0)*.12)*.998,1100,.035,'sine',i*.07)); }
+function slvDong(x,dl){ slvTone(x,262,260,1700,.09,'sine',dl); slvTone(x,524,520,1100,.035,'triangle',dl); }
+/* soft music for Boris: a slow little waltz */
+function slvMusik(){ [523,659,784,659,587,698,880,698,523,659,784,1047].forEach((f,i)=>slvTone(innerWidth*.7,f,f*.998,620,.02,'triangle',i*.34)); }
+/* the bang outside: far away, dull and quiet, so that it does not frighten the child */
+function slvRums(){ slvTone(innerWidth*.18,95,44,420,.12,'sine'); slvNoise(innerWidth*.18,.05,260,90,420,'lowpass'); }
+
+/* ---------- helpers ---------- */
+/* the clock shows m minutes since noon (540 = nine o'clock in the evening, 720 = midnight) */
+function slvZeit(m){ TST.uhr=m; const U=TB&&TB.els.uhr; if(!U) return; U.querySelector('.slvstd').setAttribute('transform',`rotate(${(m*.5%360).toFixed(1)} 100 100)`); U.querySelector('.slvmin').setAttribute('transform',`rotate(${(m*6%360).toFixed(1)} 100 100)`); }
+/* somebody sleeps (on=1: closed eyes, the head sinks, z z z) or wakes up again */
+function slvSchlaf(id,on){ const E=TB&&TB.els[id]; if(!E) return; FX.em=FX.em.filter(e=>e.slv!==id); E.classList.toggle('slvsl',!!on); if(on){ mood(id,'sleepy'); if(id==='papa') famArm(id,'dn'); const n=FX.em.length; zzz(id,.8,'#8a7ad8'); if(FX.em[n]) FX.em[n].slv=id; } }
+function slvChrr(id){ const E=TB&&TB.els[id]; if(!E) return; const [x,y]=relEl(E,[.7,.04]); bubble('chrrr!',x,y,4,'#e8e4ff'); slvSchnarch(x); bLater(()=>{ if(TB&&TB.els[id]===E) bubble('püüüh!',...relEl(E,[.75,0]),3.6,'#fff'); },900); }
+function slvHut(id,c,d,p,st){ const E=TB.els[id]; if(!E) return; const H=el('div','slvhut',slvHutSVG(c,d,p)); H.style.cssText=st; E.querySelector(':scope>.bb').appendChild(H); }
+/* one quiet firework at x,y (% of the stage), z = width in vh; it opens, twinkles and fades. ms = how long it stays */
+function slvFeuer(art,x,y,z,c1,c2,ms){ if(!TB) return; const F=el('div','tp2 slvfw',slvFeuerSVG(art,c1,c2)); F.style.cssText=`left:${x}%;top:${y}%;width:${z}vh;--gc:${c1};animation-duration:${ms||3400}ms`; TB.els.room.after(F); /* behind the people */
+  const [px,py]=wpx(x,y); bLater(()=>F.remove(),(ms||3400)+80); slvPling(px,(x/50)|0); fxBurst(px,py,12,[c1,c2].map(slvRgba),16); }
+/* the sparks need rgba colours (a plain hex colour makes hard squares) */
+function slvRgba(h){ const q=h.length<5?h.slice(1).split('').map(c=>c+c):h.slice(1).match(/../g); return `rgba(${q.map(c=>parseInt(c,16)).join(',')},.95)`; }
+/* a little trail of light climbs from px x0,y0 to x,y (% of the stage) and opens there without a bang */
+function slvSteig(x0,y0,x,y,cb){ const [x1,y1]=wpx(x,y), u=vu(), n=16; slvTone(x0,420,1250,640,.03,'sine'); for(let i=0;i<=n;i++) bLater(()=>{ const f=i/n, e=1-(1-f)*(1-f), px=x0+(x1-x0)*e+Math.sin(f*9)*u, py=y0+(y1-y0)*e; for(let k=0;k<2;k++) fxAdd({k:'spark',x:px,y:py,vx:(Math.random()-.5)*8*u,vy:(2+Math.random()*8)*u,life:.6+Math.random()*.4,s:1.4+Math.random(),c:rnd(['rgba(255,236,150,.95)','rgba(255,255,255,.95)','rgba(255,190,240,.9)'])}); if(i===n) cb(); },i*40); }
+function slvVorhang(on){ const R=TB&&TB.els.room; if(R) R.classList.toggle('slvzu',!!on); TST.vh=on?1:0; }
+/* turn the hands (scene 3): stir, but round the middle of a round clock */
+G2.slvdrehen=Object.assign(Object.create(G2.stir),{ setup(){ G2.stir.setup.call(this); if(TB.ring) TB.ring.classList.remove('flat'); }, c(){ const r=TB.els[TB.a.id].getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2,r.width]; } });
+
+/* ---------- the tale ---------- */
+const SLV2={id:'silvester', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und die Silvesternacht', vtitle:'Ehfje und die Silvesternacht', icon:'🎆', kap:'weihnacht',
+ cover:'linear-gradient(180deg,#0c0a34 0%,#3a2a8a 48%,#a84a9a 78%,#ffc86a 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st);
+  const ra=SETS2[sc.set].slvraum, R=el('div','eikroom '+(ra==='kueche'?'wkkroom wkkabend':'lwlroom'),ra==='kueche'?slvKuecheSVG():slvRoomSVG()); A.insertBefore(R,A.firstChild); TB.els.room=R; if(sc.dunkel) R.classList.add('slvdunkel');
+  LWL2.cast.call(this,sc);
+  slvHut('hexe','#ff7ab8','#a82a6a','#ffe25a','left:37%;top:-15%;width:26%;rotate:-7deg'); slvHut('mama','#ffd23a','#a8740a','#e0405a','left:37%;top:-10%;width:26%;rotate:5deg'); slvHut('papa','#5ab4ff','#1e5ea8','#fff','left:36%;top:-10.5%;width:28%;rotate:-8deg');
+  slvZeit(TST.uhr); if(TST.vh){ R.querySelectorAll('.slvvh').forEach(v=>v.style.transition='none'); slvVorhang(1); }
+  if(sc.schlaf) slvSchlaf('papa',1);
+  if(ra==='wohn'&&!sc.dunkel){ light({el:R.querySelector('.slvlampe'),r0:10,rT:16,k0:.6,kT:.6,warm:1}); }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){
+  if(b.classList.contains('slvweg')) return false;
+  if(id==='papa'&&b.classList.contains('slvsl')){ slvChrr('papa'); return true; }
+  if(id==='uhr'){ sqs(b); slvTone(x,1400,1390,60,.05,'triangle'); slvTone(x,1050,1040,60,.05,'triangle',.4); return true; }
+  if(/^b\d$/.test(id)||/^z\d$/.test(id)||id==='stern'||id==='tisch'){ sqs(b); chime([784,988]); return true; }
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – eight o'clock. "Ich bleibe wach bis Mitternacht!" – "Ich auch! Das ist doch kinderleicht." And Papa is asleep. Tickle him awake (kitzeln) */
+ {set:'slvwohn', dark:.1, u:[93,84,11], ef:[60,70,27,'st'], mama:[79,60,25], papa:[25,58,27], boris:[52,90,15],
+  p:[['uhr','SLVUHR',49,41,20],['sofa','MALSOFA',30,75,60]], hinter:['papa'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',bom:'smile',uhr:480,vh:0},
+  enter(){ onPh('Janneke',()=>{ mood('mama','happy'); }); talk('hexe','Ich bleibe','rief Ehfje'); onPh('Ich bleibe',()=>{ mood('hexe','laugh'); efArm('up'); sqs(TB.els.uhr); famHop(TB.els.hexe,60,70,600,8); }); talk('papa','Ich auch','sagte Papa'); onPh('Ich auch',()=>{ efArm('dn'); mood('hexe','happy'); mood('papa','laugh'); famArm('papa','up'); }); talk('papa','Das ist',null); onPh('kinderleicht',()=>{ famArm('papa','wide'); });
+    onPh('Und schon',()=>{ slvSchlaf('papa',1); }); onPh('Chrrr',()=>{ slvChrr('papa'); mood('hexe','oh'); mood('mama','laugh'); }); onPh('Kitzel',()=>{ mood('hexe','laugh'); efArm('fwd'); }); },
+  ready(){ efReady(); slvSchlaf('papa',1); efArm('fwd'); mood('hexe','laugh'); },
+  a:{t:'kitzeln',id:'papa',n:4,pad:9,w:'NASE'},
+  h:'Kitzel Papa mit dem Finger wach!',
+  s:'Heute war Silvester, der letzte Tag im Jahr. Janneke schlief schon. Ich bleibe wach bis Mitternacht! rief Ehfje. Ich auch, sagte Papa. Das ist doch kinderleicht! Und schon machte es: Chrrr, püüüh! Kitzel Papa mit dem Finger, dann wacht er auf!',
+  giggle(k){ mood('hexe',k%2?'laugh':'happy'); },
+  done(){ slvSchlaf('papa',0); mood('papa','oh'); famArm('papa','wide'); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('riss die',()=>{ mood('papa','oh'); sqs(TB.els.papa); },'d1'); talk('papa','Ich habe gar','Soso','d1'); onPh('Ich habe gar',()=>{ famArm('papa','dn'); efArm('dn'); },'d1'); onPh('Ich habe nur',()=>{ mood('papa','smile'); },'d1'); talk('hexe','Soso',null,'d1'); onPh('kicherte',()=>{ mood('hexe','laugh'); mood('mama','laugh'); famGiggle(ctr(TB.els.hexe)[0],4); },'d1'); },
+     'Huch! Papa riss die Augen auf. Ich habe gar nicht geschlafen! Ich habe nur meine Augen ausgeruht. Soso, kicherte Ehfje.', 700]},
+
+ /* 2 – the kitchen: three Berliner, one of them filled with mustard (the old New Year's Eve joke). Tap them, they fly to the three (tapall seq).
+    Papa sleeps standing up, but he has a bite */
+ {set:'slvkueche', dark:0, u:[6,87,10], ef:[21,63,26,'st'], mama:[41,56,24], papa:[76,56,26],
+  p:[['tisch','EIKTISCH',52,88,100],['b1','SLVBERL',36,79,8.5],['b2','SLVBERL',52,80,8.5],['b3','SLVBERL',68,79,8.5]], front:['tisch','b1','b2','b3'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',uhr:510},
+  enter(){ onPh('Berliner mit',()=>['b1','b2','b3'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*200))); onPh('Aber in einem',()=>{ mood('hexe','oh'); mood('mama','laugh'); mood('papa','oh'); }); onPh('Silvester-Scherz',()=>{ mood('hexe','laugh'); famArm('mama','up'); }); onPh('Tipp auf',()=>{ famArm('mama','dn'); efArm('fwd'); mood('papa','smile'); }); },
+  ready(){ efReady(); famArm('mama','dn'); efArm('fwd'); mood('hexe','happy'); mood('papa','smile'); },
+  a:{t:'tapall',ids:['b1','b2','b3'],seq:1,w:'ZUCKER'},
+  h:'Tipp auf die drei Berliner!',
+  s:'In der Küche gab es Berliner mit Zucker und Marmelade. Aber in einem war Senf! Das war Mamas Silvester-Scherz. Tipp auf die drei Berliner, dann verteilt Ehfje sie!',
+  item(id,b){ const w={b1:'mama',b2:'hexe',b3:'papa'}[id], E=TB.els[w], [mx,my]=relEl(E,w==='hexe'?[.62,.52]:[.6,.25]), [px,py]=wpos(mx,my); b.style.transition='scale .6s'; b.style.scale=.55; famHop(b,px,py,650,14,()=>{ if(w!=='papa'){ b.classList.add('slvweg'); mood(w,'laugh'); fxBurst(mx,my,10,['rgba(255,255,255,.95)','rgba(255,230,190,.95)'],14); slvNoise(mx,.04,900,500,140); } else { slvSchlaf('papa',1); } }); },
+  done(){ mood('hexe','happy'); efArm('dn'); },
+  d:[()=>{ onPh('Mama hatte',()=>{ mood('mama','laugh'); sqs(TB.els.mama); },'d1'); onPh('Ehfje hatte',()=>{ mood('hexe','laugh'); sqs(TB.els.hexe); efArm('up'); },'d1'); onPh('Und Papa',()=>{ efArm('dn'); mood('hexe','oh'); mood('mama','oh'); slvSchlaf('papa',1); },'d1'); onPh('Chrrr',()=>slvChrr('papa'),'d1'); onPh('im Stehen',()=>{ mood('hexe','laugh'); mood('mama','laugh'); },'d1'); },
+     'Mama hatte Marmelade. Ehfje hatte Marmelade. Und Papa? Chrrr, püüüh! Papa schlief im Stehen.',
+     ()=>{ onPh('in die Nase',()=>{ sqs(TB.els.b3); efArm('fwd'); mood('hexe','happy'); },'d2'); onPh('Haps',()=>{ TB.els.b3.classList.add('slvweg'); const [x,y]=relEl(TB.els.papa,[.6,.28]); bubble('haps!',x,y,4.6,'#fff0d0'); slvNoise(x,.05,700,400,160); },'d2'); onPh('Igitt',()=>{ slvSchlaf('papa',0); mood('papa','oh'); famArm('papa','wide'); const [x,y]=relEl(TB.els.papa,[.55,.26]); fxBurst(x,y,24,['rgba(255,214,60,.95)','rgba(230,170,20,.95)'],20); mood('mama','laugh'); mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); talk('papa','Igitt','rief Papa','d2'); onPh('Jetzt bin',()=>{ famHop(TB.els.papa,76,56,600,9); },'d2'); },
+     'Der süße Duft stieg Papa in die Nase. Haps! Igitt, Senf! Jetzt bin ich aber wach! rief Papa.', 800]},
+
+ /* 3 – how long is it? Both hands at the top = midnight. Turn the hands (slvdrehen): nine o'clock to half past eleven, they dance, Papa asleep */
+ {set:'slvwohn', dark:.1, u:[93,86,11], ef:[24,72,26,'st'], mama:[82,60,25], papa:[69,62,26], boris:[12,90,15],
+  p:[['uhr','SLVUHR',46,55,44]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'smile',paa:'dn',bom:'smile',uhr:540,vh:0},
+  enter(){ talk('hexe','Wann ist','fragte Ehfje'); onPh('Wann ist',()=>{ efArm('up'); }); onPh('Mama zeigte',()=>{ efArm('dn'); famArm('mama','up'); sqs(TB.els.uhr); }); talk('mama','Wenn beide','sagte sie'); talk('mama','Dann fängt','Mal mit'); onPh('ganz oben',()=>{ const [x,y]=relEl(TB.els.uhr,[.5,.16]); glitterBurst(x,y,14,10); chime([988,1318]); }); onPh('das neue Jahr',()=>{ mood('hexe','laugh'); mood('papa','happy'); }); onPh('Mal mit',()=>{ famArm('mama','dn'); efArm('fwd'); }); },
+  ready(){ efReady(); famArm('mama','dn'); efArm('fwd'); },
+  a:{t:'slvdrehen',id:'uhr',turns:2.5,pc:'rgba(200,170,255,.9)',w:'UHR'},
+  h:'Mal mit dem Finger Kreise auf der Uhr!',
+  s:'Wann ist endlich Mitternacht? fragte Ehfje. Mama zeigte auf die Uhr. Wenn beide Zeiger ganz oben stehen, ist Mitternacht, sagte sie. Dann fängt das neue Jahr an! Mal mit dem Finger Kreise auf der Uhr, dann vergeht die Zeit!',
+  stirring(p){ slvZeit(540+p*150); if(p>.45&&!TB.slvP){ TB.slvP=1; slvSchlaf('papa',1); } const q=(p*10)|0; if(q!==TB.slvQ){ TB.slvQ=q; const x=ctr(TB.els.uhr)[0]; slvTone(x,q%2?1050:1400,q%2?1040:1390,60,.05,'triangle'); } },
+  done(){ slvZeit(690); mood('hexe','laugh'); efArm('up'); slvSchlaf('papa',1); },
+  d:[()=>{ onPh('Mama tanzte',()=>{ TB.els.mama.classList.add('slvtanz'); famArm('mama','wide'); mood('mama','laugh'); slvMusik(); },'d1'); onPh('Ehfje tanzte',()=>{ TB.els.hexe.classList.add('slvtanz'); mood('hexe','laugh'); famWag(1); },'d1'); onPh('Und Papa',()=>{ TB.els.papa.classList.add('slvtanz'); famArm('papa','up'); kiPath(TB.els.papa,[[72,64],[64,62],[69,62]],3600); },'d1'); onPh('Chrrr',()=>{ slvChrr('papa'); },'d1'); },
+     'Mama tanzte. Ehfje tanzte. Und Papa tanzte sogar mit geschlossenen Augen. Chrrr, püüüh!',
+     ()=>{ onPh('Ich schlafe',()=>{ ['mama','hexe'].forEach(k=>TB.els[k].classList.remove('slvtanz')); famArm('mama','dn'); efArm('dn'); mood('hexe','oh'); },'d2'); talk('papa','Ich schlafe','murmelte Papa','d2'); talk('papa','Ich tanze',null,'d2'); onPh('nur sehr langsam',()=>{ mood('hexe','laugh'); mood('mama','laugh'); famGiggle(ctr(TB.els.hexe)[0],4); },'d2'); },
+     'Ich schlafe nicht! murmelte Papa. Ich tanze nur sehr langsam.', 700]},
+
+ /* 4 – a bang outside, far too early. Boris trembles: dogs hear much better than we do. Stroke him (streicheln); curtains shut, soft music */
+ {set:'slvwohn', dark:.14, u:[93,86,11], ef:[31,71,27,'st'], mama:[74,61,25], boris:[53,82,26,'lie'],
+  p:[['uhr','SLVUHR',49,41,20]],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',bom:'happy',uhr:700,vh:0},
+  enter(){ onPh('Rums',()=>{ slvRums(); const [x,y]=rfmRoomPt(320,260); bubble('rums!',x,y+vu()*10,5,'#ffe0c0'); const R=TB.els.room; sqs(TB.els.boris); mood('boris','oh'); mood('hexe','oh'); mood('mama','oh'); }); onPh('erschrak',()=>{ TB.els.boris.classList.add('slvzit'); }); talk('mama','Hunde hören','sagte Mama'); onPh('Hunde hören',()=>{ mood('mama','smile'); famArm('mama','up'); }); talk('mama','Für Boris','Streichel'); onPh('Für Boris',()=>{ famArm('mama','dn'); }); onPh('Streichel',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); famArm('mama','dn'); efArm('fwd'); mood('hexe','happy'); mood('boris','oh'); TB.els.boris.classList.add('slvzit'); },
+  a:{t:'streicheln',id:'boris',n:4,w:'HUND'},
+  h:'Streichel Boris mit dem Finger!',
+  s:'Rums! Draußen hatte jemand einen Böller angezündet. Boris erschrak und zitterte am ganzen Körper. Hunde hören viel besser als wir, sagte Mama. Für Boris ist das schrecklich laut. Streichel Boris ganz sanft!',
+  stroked(k){ if(k>=2) TB.els.boris.classList.remove('slvzit'); if(k>=3) mood('boris','smile'); },
+  done(){ TB.els.boris.classList.remove('slvzit'); mood('boris','smile'); hearts(...relEl(TB.els.boris,[.5,.1]),4); },
+  d:[()=>{ onPh('Vorhänge zu',()=>{ kiPath(TB.els.mama,[[35,59]],1100); famArm('mama','up'); slvVorhang(1); slvNoise(innerWidth*.2,.04,2400,1500,900); },'d1'); onPh('leise Musik',()=>{ kiPath(TB.els.mama,[[74,61]],1100); famArm('mama','dn'); slvMusik(); },'d1'); talk('hexe','Du bleibst','sagte Ehfje','d1'); onPh('Du bleibst',()=>{ efArm('hug'); kiPath(TB.els.hexe,[[37,72]],700); mood('hexe','happy'); },'d1'); },
+     'Mama machte die Vorhänge zu und stellte leise Musik an. Du bleibst schön drinnen bei uns, sagte Ehfje.',
+     ()=>{ onPh('eine Idee',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,-.2]); bubble('💡',x,y,5.4,'#fff'); chime([988,1318,1568]); },'d2'); talk('hexe','Ich zaubere',null,'d2'); onPh('kein bisschen',()=>{ mood('mama','happy'); mood('boris','happy'); famWag(1); efSpell(8); },'d2'); },
+     'Und dann hatte Ehfje eine Idee. Ich zaubere ein Feuerwerk, das kein bisschen knallt!', 700]},
+
+ /* 5 – the quiet rockets: swipe up three times (flick). Magic sparks are cool; real rockets are hot, only grown-ups light them, outside */
+ {set:'slvwohn', dark:.06, dunkel:1, u:[93,86,11], ef:[50,72,28,'st'], mama:[79,61,25], papa:[17,58,27], boris:[68,90,17,'lie'], schlaf:1,
+  p:[['sofa','MALSOFA',19,77,56]], hinter:['papa'],
+  st:{efm:'happy',efa:'up',mam:'smile',maa:'dn',pam:'sleepy',paa:'dn',bom:'smile',uhr:710,vh:1},
+  enter(){ onPh('hob den Finger',()=>{ efArm('up'); efSpell(8); }); talk('hexe','Leise wie','Wisch'); onPh('Leise wie',()=>{ mood('hexe','laugh'); efSpell(12); }); onPh('fliegt jetzt',()=>{ efSpell(12); uniHop(); }); onPh('Wisch',()=>{ mood('mama','happy'); }); },
+  ready(){ efReady(); efArm('up'); mood('hexe','laugh'); },
+  a:{t:'flick',id:'hexe',at:[.74,.3],n:3,wait:2400,w:'RAKETE'},
+  h:'Wisch mit dem Finger schnell nach oben!',
+  s:'Ehfje hob den Finger und flüsterte: Leise wie ein Katzentritt, Funkelsterne, fliegt jetzt mit! Wisch mit dem Finger schnell nach oben, dann fliegt eine leise Rakete los!',
+  flicked(k,x,y){ const F=[['blume',26,34,32,'#ff7aa8','#ffe25a'],['falter',74,33,34,'#7ad8ff','#d8a0ff'],['herz',50,33,34,'#ff5a7a','#ffc0d8']][k-1]; slvSteig(x,y,F[1],F[2],()=>{ slvFeuer(...F,4200); mood('hexe','laugh'); mood('mama','laugh'); if(k===2) mood('boris','oh'); if(k===3){ mood('boris','happy'); famWag(1); } }); },
+  done(){ efArm('up'); mood('hexe','laugh'); },
+  d:[()=>{ onPh('Pling',()=>{ slvFeuer('blume',30,33,30,'#ffd24a','#fff',4000); bLater(()=>slvFeuer('blume',70,32,30,'#8af09a','#ffe25a',4000),350); },'d1'); onPh('Bunte Blumen',()=>{ mood('mama','laugh'); },'d1'); onPh('nichts hatte',()=>{ mood('boris','happy'); famWag(1); efArm('dn'); },'d1'); },
+     'Pling! Bunte Blumen blühten an der Decke. Und nichts hatte geknallt!',
+     ()=>{ talk('hexe','Zauberfunken','sagte Ehfje','d2'); onPh('Zauberfunken',()=>{ efSpell(8); mood('hexe','happy'); },'d2'); talk('mama','Echte Raketen','sagte Mama','d2'); talk('mama','Die zünden','Wuff','d2'); onPh('Echte Raketen',()=>{ famArm('mama','up'); mood('mama','smile'); mood('hexe','oh'); },'d2'); onPh('draußen',()=>{ famArm('mama','dn'); mood('hexe','happy'); },'d2'); onPh('Wuff',()=>{ const [x,y]=relEl(TB.els.boris,[.7,0]); famWoof(x); bubble('wuff!',x,y,4.2,'#fff0d8'); mood('hexe','laugh'); },'d2'); },
+     'Zauberfunken sind ganz kühl, sagte Ehfje. Echte Raketen und Wunderkerzen sind heiß, sagte Mama. Die zünden nur Erwachsene an, draußen. Wuff!', 700]},
+
+ /* 6 – the countdown: tap the balloons (tapall seq), five to one. Twelve strokes; Papa sleeps through it and jumps up: "Frohe Ostern!" */
+ {set:'slvwohn', dark:.1, u:[94,86,10], ef:[56,75,27,'st'], mama:[80,63,25], papa:[20,60,27], boris:[70,91,15], schlaf:1,
+  p:[['uhr','SLVUHR',50,41,19],['sofa','MALSOFA',23,78,56],['z5','SLVZ5',19,30,17,'slvball'],['z4','SLVZ4',34,29,17,'slvball'],['z3','SLVZ3',65,29,17,'slvball'],['z2','SLVZ2',77,31,17,'slvball'],['z1','SLVZ1',90,33,17,'slvball']], hinter:['papa'],
+  st:{efm:'happy',efa:'dn',mam:'smile',maa:'dn',pam:'sleepy',paa:'dn',bom:'smile',uhr:719,vh:1},
+  enter(){ onPh('Gleich',()=>{ mood('hexe','laugh'); efArm('up'); sqs(TB.els.uhr); mood('mama','happy'); }); onPh('Alle zählten',()=>['z5','z4','z3','z2','z1'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*160))); onPh('Nur Papa',()=>{ efArm('dn'); mood('hexe','oh'); slvChrr('papa'); }); onPh('Tipp auf',()=>{ mood('hexe','happy'); efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['z5','z4','z3','z2','z1'],seq:1,m:'poof',w:'ZEIT'},
+  h:'Tipp auf die Luftballons mit den Zahlen!',
+  s:'Gleich war Mitternacht! Alle zählten mit. Nur Papa nicht. Der schnarchte auf dem Sofa. Tipp auf die Zahlen! Fünf, vier, drei, zwei, eins!',
+  item(id,b){ const n=+id[1]; bLater(()=>b.classList.add('slvweg'),260); slvZeit(720-(n-1)*.2); slvTone(ctr(b)[0],523+(5-n)*90,520+(5-n)*90,260,.06,'triangle'); mood('hexe',n%2?'laugh':'happy'); mood('mama',n%2?'laugh':'happy'); },
+  done(){ slvZeit(720); mood('hexe','laugh'); efArm('up'); },
+  d:[()=>{ onPh('Dong',()=>{ const U=TB.els.uhr, [x,y]=ctr(U); for(let i=0;i<12;i++) slvDong(x,i*.55); sqs(U); glitterBurst(x,y,26,20); bubble('dong!',x,y-vu()*8,5,'#fff2a0'); },'d1'); onPh('Frohes neues',()=>{ ['hexe','mama'].forEach(k=>{ mood(k,'laugh'); TB.els[k].classList.add('slvtanz'); }); famArm('mama','wide'); efArm('up'); slvKonfetti(); uniHop(); famWag(1); },'d1'); talk('hexe','Frohes neues','riefen','d1'); talk('mama','Frohes neues','riefen','d1');
+       onPh('Papa sprang',()=>{ ['hexe','mama'].forEach(k=>TB.els[k].classList.remove('slvtanz')); famArm('mama','dn'); efArm('dn'); slvSchlaf('papa',0); mood('papa','oh'); famArm('papa','wide'); famHop(TB.els.papa,20,56,700,12); },'d1'); talk('papa','Frohe Ostern','rief er','d1'); onPh('Frohe Ostern',()=>{ bubble('🥚',...relEl(TB.els.papa,[.8,0]),5,'#fff'); mood('hexe','oh'); mood('mama','oh'); },'d1'); },
+     'Dong! Zwölf Uhr! Frohes neues Jahr! riefen Ehfje und Mama. Papa sprang auf. Frohe Ostern! rief er.',
+     ()=>{ onPh('mussten alle',()=>{ ['hexe','mama','papa'].forEach(k=>mood(k,'laugh')); famArm('papa','dn'); famGiggle(ctr(TB.els.hexe)[0],7); famGiggle(ctr(TB.els.mama)[0],5); },'d2'); onPh('Boris sang',()=>{ mood('boris','oh'); const [x,y]=relEl(TB.els.boris,[.7,0]); bubble('auuu!',x,y,4.4,'#fff0d8'); slvTone(x,330,620,500,.05,'triangle'); slvTone(x,620,420,700,.05,'triangle',.45); bLater(()=>mood('boris','happy'),1500); },'d2'); },
+     'Da mussten alle so lachen! Und Boris sang mit: Auuu!', 700]},
+
+ /* 7 – the biggest quiet fireworks in the world: hold the star. A Boris made of sparks! And in the end Ehfje "rests her eyes" */
+ {set:'slvwohn', dark:.06, dunkel:1, u:[93,86,11], ef:[30,69,26,'sitb'], mama:[70,61,25], papa:[84,60,26], boris:[52,92,17],
+  p:[['sofa','MALSOFA',28,77,54],['stern','SLVSTERN',52,62,17]], front:['hexe','stern','boris'],
+  st:{efm:'happy',efa:'fwd',mam:'smile',maa:'dn',pam:'happy',paa:'dn',bom:'smile',uhr:735,vh:1},
+  enter(){ TB.slvL=light({el:TB.els.stern,r0:8,rT:14,k0:.6,kT:.7}); onPh('das größte',()=>{ mood('hexe','laugh'); efArm('up'); efSpell(10); sqs(TB.els.stern); mood('papa','laugh'); mood('mama','happy'); }); onPh('Halt den',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); g2loop(()=>{ if(TB.slvL) TB.slvL.rT=14+(TB.hp||0)*26; }); },
+  a:{t:'hold',id:'stern',ms:2600,grow:.35,pc:'rgba(255,230,120,.95)',w:'STERN'},
+  h:'Halt den Finger lange auf den Stern!',
+  s:'Und nun zauberte Ehfje das größte leise Feuerwerk der Welt. Halt den Finger auf den Stern, bis er ganz hell leuchtet!',
+  done(){ const S=TB.els.stern, [x,y]=ctr(S); S.classList.add('slvweg'); if(TB.slvL) TB.slvL.kT=0; efArm('up'); mood('hexe','laugh'); [[24,30],[76,30],[50,26]].forEach(([a,b],i)=>slvSteig(x,y,a,b,()=>slvFeuer(['stern','stern','blume'][i],a,b,30,['#ffd24a','#8ad8ff','#ff8ac0'][i],'#fff',3000))); },
+  d:[()=>{ onPh('Goldene Blumen',()=>{ slvFeuer('blume',22,31,34,'#ffd24a','#ffb040',4200); bLater(()=>slvFeuer('blume',40,24,24,'#ffe88a','#ffc040',3800),300); },'d1'); onPh('Silberne',()=>{ slvFeuer('falter',76,31,36,'#e8f4ff','#a8d8ff',4600); },'d1'); onPh('Und ein Boris',()=>{ slvFeuer('boris',50,34,44,'#ffe27a','#ff9ac8',6200); ['hexe','mama','papa'].forEach(k=>mood(k,'laugh')); },'d1'); onPh('Der echte Boris',()=>{ mood('boris','happy'); famWag(1); sqs(TB.els.boris); },'d1'); onPh('gar keine Angst',()=>{ hearts(...relEl(TB.els.boris,[.6,0]),4); },'d1'); },
+     'Goldene Blumen! Silberne Schmetterlinge! Und ein Boris aus lauter Funken! Der echte Boris wedelte. Er hatte gar keine Angst mehr.',
+     ()=>{ talk('papa','Und jetzt','sagte Papa','d2'); onPh('Und jetzt',()=>{ mood('papa','smile'); famArm('papa','up'); efArm('dn'); mood('hexe','happy'); },'d2'); talk('hexe','Ich bin gar','murmelte','d2'); onPh('Ich bin gar',()=>{ famArm('papa','dn'); slvSchlaf('hexe',1); },'d2'); talk('hexe','Ich ruhe','Chrrr','d2'); onPh('Chrrr',()=>{ slvChrr('hexe'); mood('mama','laugh'); mood('papa','laugh'); },'d2'); },
+     'Und jetzt ins Bett, sagte Papa. Ich bin gar nicht müde, murmelte Ehfje. Ich ruhe nur meine Augen aus. Chrrr, püüüh!',
+     ()=>{ onPh('hellwach',()=>{ mood('papa','happy'); mood('mama','happy'); kiPath(TB.els.papa,[[46,60]],900); },'d3'); onPh('Er trug',()=>slvTragen(),'d3'); onPh('noch heute',()=>{ [['blume',24,30,26,'#ffd24a','#ff9ac8'],['herz',50,28,26,'#ff7a9a','#ffd0e0'],['falter',77,30,28,'#8ad8ff','#d8a0ff']].forEach((f,i)=>bLater(()=>slvFeuer(...f,3600),i*220)); mood('mama','laugh'); uniHop(); },'d3'); },
+     'Jetzt war Papa hellwach. Er trug sie ganz leise in ihr Bett. Und wenn das neue Jahr nicht eingeschlafen ist, dann funkelt es noch heute.', 2200]}
+ ]};
+/* paper confetti rains softly */
+function slvKonfetti(){ const C=['#ff5a7a','#ffd23a','#5ab4ff','#6ad87a','#b48aff']; for(let i=0;i<46;i++) bLater(()=>{ const x=Math.random()*innerWidth, h=innerHeight, u=vu(), s=(Math.random()-.5)*20*u; particle(rnd(['■','●','▲']),x,-u*3,u*(1.4+Math.random()*1.4),rnd(C),(x,y)=>[{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+s}px,${h*.55}px) rotate(300deg)`,opacity:1,offset:.6},{transform:`translate(${x+s*1.6}px,${h*.98}px) rotate(560deg)`,opacity:0}],2600+Math.random()*1400); },i*45); }
+/* Papa takes sleeping Ehfje into his arms and carries her out */
+function slvTragen(){ const E=TB&&TB.els.hexe, P=TB&&TB.els.papa; if(!E||!P) return; P.getAnimations().forEach(q=>q.cancel()); P.style.left='46%'; P.style.top='60%'; TB.act.appendChild(P); TB.act.appendChild(E); famArm('papa','hug'); mood('papa','happy'); FX.em=FX.em.filter(e=>e.slv!=='hexe'); E.classList.remove('sitb'); E.classList.add('slvarm'); efArm('dn'); mood('hexe','sleepy');
+  E.style.transition='width .5s'; E.style.width='21vh'; kiPath(E,[[46.5,57]],600,()=>{ if(!TB) return; [P,E].forEach((k,i)=>kiPath(k,[[114+i,parseFloat(k.style.top)]],5200)); }); }
+/*<SILVESTER*/
 
 
 
@@ -33096,7 +33328,7 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -33111,7 +33343,7 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly','garten','verstecken']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend','silvester']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -33142,7 +33374,7 @@ function bKapRep(ch){ const its=bItems(); return its.find(x=>x.ch===ch&&bKey(x)=
 function bKapL(it){ const ch=it.ch, rep=bKapRep(ch);
   return `<div class="ill kill" style="background:${bMiniBg(rep)}">${bArt(rep)}<div class="kbn" style="--c:${ch.c.c}"><span>${ch.c.emo}</span>${ch.c.n}</div></div>`+bFrame(); }
 function bKapR(it,i){ const ch=it.ch, m=ch.mem.length;
-  return `<div class="pt kpt"><div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}<div class="mgrid${m<=6?' few':m>15?' lots':m>9?' many':''}">${ch.mem.map(k=>bMini(k)).join('')}</div><div class="pn">${i+1}</div></div>`; }
+  return `<div class="pt kpt"><div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}<div class="mgrid${m<=6?' few':m>19?' lots voll':m>15?' lots':m>9?' many':''}">${ch.mem.map(k=>bMini(k)).join('')}</div><div class="pn">${i+1}</div></div>`; }
 /* fore-edge tabs: one coloured leather tab per chapter, the current one sticks out and glows */
 function bTabs(){ const t=$('bkTabs'), N=bNav(); if(!t) return;
   if(t.dataset.sig!==N.sig){ t.dataset.sig=N.sig; const n=N.chaps.length, g=1.1, h=Math.min(12.5,(95-(n-1)*g)/n);
@@ -33552,6 +33784,12 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:50%;top:61%;width:44%"><div class="bb">${eefjeSVG()}<div class="vstso">${rfmSockSVG('g')}</div></div></div>`+
     `<div class="tp2" style="left:50%;top:82%;width:46%">${rfmKorbSVG()}</div>`+
     `<div class="tp2 chr famdog" data-mood="happy" style="left:84%;top:88%;width:28%"><div class="bb">${borisSVG()}</div></div>`+tw;/*<VSTART*/
+  if(id==='silvester') return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#0c0a34 0%,#3a2a8a 55%,#8a3a8a 100%)"></div>`+
+    `<div class="tp2" style="left:24%;top:24%;width:42%">${slvFeuerSVG('blume','#ff7aa8','#ffe25a')}</div><div class="tp2" style="left:77%;top:22%;width:38%">${slvFeuerSVG('falter','#7ad8ff','#d8a0ff')}</div>`+
+    `<div class="tp2" style="left:51%;top:38%;width:28%">${slvFeuerSVG('herz','#ff5a7a','#ffc0d8')}</div>`+
+    `<div class="tp2 chr famp fampa" data-mood="sleepy" data-arm="dn" style="left:24%;top:70%;width:34%;rotate:5deg"><div class="bb">${papaSVG()}</div></div>`+
+    `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:53%;top:74%;width:42%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2 chr famdog" data-mood="happy" style="left:83%;top:84%;width:30%"><div class="bb">${borisSVG()}</div></div>`+tw;/*<SLVART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -33886,6 +34124,8 @@ regTale2(HLA2);
 regTale2(GRT2);
 /* Ehfje, Mama und Papa im Garten: after the Garten, so the older lines keep their order in voice/clips.tsv */
 regTale2(VST2);
+/* Ehfje und die Silvesternacht: after Verstecken, so the older lines keep their order in voice/clips.tsv */
+regTale2(SLV2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
