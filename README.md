@@ -27,6 +27,10 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 
 Buchstaben kommen in fünf Stufen dazu: `M A L O I` → `S N E` → `R T U` → `D H P F` → `B K W G Z`.
 
+**Schwere Buchstaben:** Das Spiel merkt sich je Buchstabe die letzten 6 ersten Antworten (`S.lt`, aus Flüsterwald, Mondwiese und Zauberbrücke, nur Buchstaben der aktiven Stufen).
+Sind mindestens 2 davon falsch, gilt der Buchstabe als schwer und kommt in allen fünf Stationen öfter dran (knapp jede zweite Aufgabe), bis er wieder klappt.
+Die Liste steht im Elternbereich, auch mit dem Buchstaben, auf den stattdessen öfter getippt wird. Sternenturm und Glitzerstrand üben mit, zählen aber nicht.
+
 ## Einhörner
 Funkel und 15 Einhorn-Freundinnen. Nach jeder geschafften Runde kommt eine neue dazu – jede mit eigener kleiner
 Geschichte und Animation (aus der Wolke, vom Regenbogen, hinter dem Mond …). Auf der Einhornwiese (🦄-Knopf) wohnen alle;
@@ -94,7 +98,7 @@ Testen: Adresse mit `?advtag=5` (1–24; 0 = Ende November, 25 = nach Weihnachte
 alle Türchen freischalten, Türchen wieder schließen).
 
 ## Elternbereich
-Zahnrad auf dem Startbildschirm 1,5 Sekunden gedrückt halten: Stufe, Schrift (GROSS / Groß-klein), Rundenlänge, Stimme.
+Zahnrad auf dem Startbildschirm 1,5 Sekunden gedrückt halten: Stufe, schwere Buchstaben, Schrift (GROSS / Groß-klein), Rundenlänge, Stimme.
 
 ## Stimme
 Ohne Aufnahmen spricht die Gerätestimme. Im Elternbereich steht die Liste aller Aufnahmen (Dateiname + Text),
