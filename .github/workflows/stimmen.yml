@@ -59,6 +59,8 @@ jobs:
           ONLY_MISSING: ${{ inputs.only_missing }}
           ONLY_KEYS: ${{ inputs.only_keys }}
         run: python tools/make_voices.py
+      - name: Offline-Liste
+        run: python tools/offline_list.py
       - name: Ins Repo übernehmen
         run: |
           git config user.name "github-actions[bot]"

@@ -1,6 +1,6 @@
 # Funkels Lesereise
 
-Lesen-lern-Spiel für Kinder ab ca. 3 Jahren – eine einzige HTML-Datei, offline nutzbar, keine Abhängigkeiten.
+Lesen-lern-Spiel für Kinder ab ca. 3 Jahren – eine einzige HTML-Datei, keine Abhängigkeiten. Auch ohne Internet spielbar (siehe „Für unterwegs“).
 
 ## Das Zauberbuch (Start)
 Nach dem Start-Knopf begrüßt Ulla, die Erzähl-Eule, das Kind und macht ein großes Buch auf. Jede Doppelseite ist eine Titelseite:
@@ -114,6 +114,17 @@ alle Türchen freischalten, Türchen wieder schließen).
 
 ## Elternbereich
 Zahnrad auf dem Startbildschirm 1,5 Sekunden gedrückt halten: Stufe, schwere Buchstaben, Schrift (GROSS / Groß-klein), Rundenlänge, Stimme.
+
+## Für unterwegs (ohne Internet)
+Im Elternbereich ganz oben auswählen, welche Geschichten auf das Gerät geladen werden (einzeln, kapitelweise oder alles). Spiele und Buch
+kommen automatisch dazu. Auf dem iPad dort laden, wo auch gespielt wird: Home-Bildschirm-Symbol und Safari haben getrennte Speicher.
+Nicht geladene Geschichten sind ohne Internet im Buch blass; dort spricht die Gerätestimme.
+
+- `sw.js` hält nur die Seite selbst und zwei Listen bereit. Mit Internet kommt immer die neueste Version vom Server; die gespeicherte
+  wird nur gezeigt, wenn keine Verbindung da ist oder nach 5 Sekunden noch keine Antwort kam.
+- Die Aufnahmen lädt und spielt die Seite selbst (Block `OFFLINE` in `index.html`).
+- `audio/offline.json` listet alle Aufnahmen mit Prüfsumme und Größe. „Stimmen erzeugen“ schreibt sie mit; wer `audio/` anders ändert, ruft
+  `python tools/offline_list.py` auf. Ersetzte und neue Aufnahmen gewählter Geschichten holt das Spiel beim nächsten Start mit Internet nach.
 
 ## Stimme
 Ohne Aufnahmen spricht die Gerätestimme. Im Elternbereich steht die Liste aller Aufnahmen (Dateiname + Text),

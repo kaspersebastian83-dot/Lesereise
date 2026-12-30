@@ -898,6 +898,12 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 #parent .seg button.sel{background:#3f7fd9;color:#fff}
 #parent .btn.pri{background:#3f7fd9;color:#fff} #parent .btn.warn{background:#fbe3e1;color:#a5342b}
 #parent .hl{display:flex;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid #eee} #parent .hl>b{font-size:28px;line-height:1.2;min-width:34px;text-align:center;color:#a5342b}
+#parent #pOffSt{font-weight:700;color:#3b3350} #parent #pOffSt.good{color:#1f7a3f} #parent #pOffSt.bad{color:#a5342b}
+#parent .ofb{display:none;height:10px;border-radius:5px;background:#ece9f4;overflow:hidden;margin:8px 0} #parent .ofb.on{display:block} #parent .ofb i{display:block;height:100%;width:0;background:#3f7fd9;transition:width .3s}
+#parent .ofc{border-top:1px solid #eee} #parent .ofc summary{display:flex;justify-content:space-between;gap:12px;padding:12px 0;font-weight:700;cursor:pointer;list-style:none} #parent .ofc summary::-webkit-details-marker{display:none}
+#parent .ofc summary::before{content:'▸';color:#8b84a3} #parent .ofc[open] summary::before{content:'▾'} #parent .ofc summary span{flex:1} #parent .ofc em{font-style:normal;font-weight:400;color:#6b6480;white-space:nowrap}
+#parent .ofr{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 10px;margin:6px 0;border-radius:10px;background:#f6f4fa;text-align:left} #parent .ofr b{flex:1;font-weight:600}
+#parent .ofr.on{background:#e3edfb} #parent .ofr.ok{background:#e2f4e8} #parent .ofr.ok em{color:#1f7a3f;font-weight:700}
 #parent textarea{width:100%;height:170px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid #d9d4e6;border-radius:10px;padding:10px}
 #parent .x{position:sticky;top:0;float:right;font-size:26px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(59,51,80,.2)}
 #parent code{background:#ece9f4;border-radius:5px;padding:1px 5px;font-size:14px}
@@ -3340,6 +3346,7 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .bmi em{font:italic 1.6vh/1.18 "Palatino Linotype",Palatino,Georgia,serif;color:#5a3a1e;text-align:center;width:calc(var(--ms)*1.3);
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bmi.prs{scale:.88}
+.bmi.offl{opacity:.38;filter:grayscale(.7)} .bmi.offl .mm{animation:none}
 .kpt{gap:1.7vh} .kpt .kord{font:italic 600 2vh/1 "Palatino Linotype",Palatino,Georgia,serif;color:#a0782e;letter-spacing:.28em;text-transform:uppercase}
 .kpt .orn2{margin:-.6vh 0 .4vh}
 .kill .kbn{position:absolute;left:50%;bottom:4.5%;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:1.1vh;padding:.8vh 2.6vh .8vh .9vh;white-space:nowrap;
@@ -3804,19 +3811,21 @@ function playOne(key){
         tm.push(setTimeout(()=>{ if(!started&&!speechSynthesis.speaking) fin(); },1800), setTimeout(fin,4000+text.length*130)); }
       catch(e){ tm.push(setTimeout(fin,350)); } };
     /* recorded clip: imported on this device, or audio/<key>.mp3 (tried even if an old manifest does not list it yet) */
-    const src = clipUrl[key] || (repoBad.has(key) ? null : 'audio/'+key+'.mp3');
+    const net='audio/'+key+'.mp3', src = clipUrl[key] || (repoBad.has(key)&&!offHas(net) ? null : net);
     if(!src) return speak();
-    const fromRepo=!clipUrl[key];
+    const fromRepo=!clipUrl[key]; let own=null;      // own: address of the downloaded copy while it is being played
     const fail=()=>{ if(done||failed) return; failed=true; tm.forEach(clearTimeout); tm.length=0;
       if(curAudio===AUD){ audTok++; try{ AUD.pause(); }catch(e){} curAudio=null; }      // a clip that arrives late must not talk into the device voice
+      if(own){ own=null; failed=false; return start(net); }                             // the downloaded copy does not play: try the internet
       if(fromRepo){ if(!repoClips.has(key)) repoBad.add(key); speak(); } else fin(); };  // a clip the manifest lists only failed for the moment (network): try it again next time
-    try{ const a=AUD, my=++audTok;
+    const start=src=>{ try{ const a=AUD, my=++audTok;
       a.onended=()=>{ if(my===audTok) fin(); }; a.onerror=()=>{ if(my===audTok) fail(); };
       a.onloadedmetadata=()=>{ if(my===audTok&&!done&&isFinite(a.duration)&&a.duration>0) tm.push(setTimeout(fin,a.duration*1000+2500)); };
       a.src=src; curAudio=a;
       const p=a.play(); if(p&&p.catch)p.catch(e=>{ if(my!==audTok) return; if(e&&e.name==='NotAllowedError') fin(); else if(!(e&&e.name==='AbortError')) fail(); });
       tm.push(setTimeout(()=>{ if(my===audTok&&!done&&a.currentTime===0) fail(); },7000), setTimeout(fin,120000));
-    }catch(e){ fail(); }
+    }catch(e){ fail(); } };
+    if(fromRepo&&offMay(net)) offUrl(net).then(u=>{ if(done) return; own=u; start(u||src); }); else start(src);
   });
 }
 async function say(...keys){ stopAll(); const my=gen;
@@ -9036,7 +9045,7 @@ function chT(k,i){ const c=CLIPS[k], A=ALIGN[k];
   if(A&&A.cs&&A.cs.length===c.text.length&&!(PLAYK.key===k&&PLAYK.tts)) return A.cs[i]/100;
   return i/c.text.length*clipDur(k); }
 function alignLoad(keys){ keys.forEach(k=>{ if(ALIGN[k]!==undefined) return; ALIGN[k]=null;
-  try{ fetch('audio/align/'+k+'.json').then(r=>r.ok?r.json():null).then(j=>{ if(j){ if(typeof j.e==='string') j.ev=Uint8Array.from(j.e,ch=>ch.charCodeAt(0)-48); ALIGN[k]=j; } }).catch(()=>{}); }catch(e){} }); }
+  try{ offJson('audio/align/'+k+'.json').then(j=>{ if(j){ if(typeof j.e==='string') j.ev=Uint8Array.from(j.e,ch=>ch.charCodeAt(0)-48); ALIGN[k]=j; } }).catch(()=>{}); }catch(e){} }); }
 /* ---------- read along ----------
    Every spoken line of a tale (t2_*) stands at the bottom, cut into pieces that fit on one line; the word being spoken lights up.
    The voice needs "Ehfje", the book writes "Eefje" (as in bName). Capitals or mixed case as chosen in the parent area. */
@@ -33772,7 +33781,7 @@ function bMiniBg(it){ if(!it) return '#6a4620'; if(it.k==='kap') return `radial-
 function bName(it){ return it.k==='lesen'?'Lesen lernen mit Funkel':it.k==='advent'?'Funkels Adventskalender':(it.t.title||'').replace(/Ehfje/g,'Eefje'); }
 /* a round, gold-rimmed miniature of a page; tap = riffle there */
 function bMini(idx,big){ const it=bItems()[idx]; if(!it) return ''; const ic=it.k==='lesen'?'🦄':it.k==='advent'?'🎄':it.t.icon, done=it.k==='tale'&&!!S.tales[it.t.id];
-  return `<div class="bmi${done?' dn':it.k==='tale'?' nw':''}" data-go="${idx}"><i class="mm" style="background:${bMiniBg(it)}"><span>${ic}</span></i>${done?'<b class="ms">⭐</b>':''}${bmkKey()===bKey(it)?'<b class="mb"></b>':''}${big?`<em>${bName(it)}</em>`:''}</div>`; }
+  return `<div class="bmi${done?' dn':it.k==='tale'?' nw':''}${(it.k==='tale'||it.k==='advent')&&offPale(bKey(it))?' offl':''}" data-go="${idx}"><i class="mm" style="background:${bMiniBg(it)}"><span>${ic}</span></i>${done?'<b class="ms">⭐</b>':''}${bmkKey()===bKey(it)?'<b class="mb"></b>':''}${big?`<em>${bName(it)}</em>`:''}</div>`; }
 function bTocL(){ const N=bNav();
   return `<div class="toc"><div class="tth"><span class="ini">I</span>nhalt</div>${BORN}<div class="tl">${N.chaps.map(ch=>`<div class="tr" data-go="${ch.i}" style="--c:${ch.c.c}"><span class="tro">${ROEM[ch.n]||ch.n+1}</span><i class="tre">${ch.c.emo}</i><span class="trn">${ch.c.n}</span><span class="trd"></span><span class="trp">${ch.i+1}</span></div>`).join('')}</div></div>`; }
 function bTocR(){ const N=bNav(), neu=bMainTales().slice(-4).reverse().map(t=>N.items.findIndex(x=>x.t===t)).filter(k=>k>=0), bm=bmkIdx(), bi=N.items[bm];
@@ -34616,6 +34625,119 @@ $('btnTaleShelf').onclick=taleShelf;
 $('btnTaleRead').onclick=()=>{ S.read=!S.read; save(); readBtn(); readLoad(); chime(S.read?[880,1175]:[660]); };
 
 
+/* ================= OFFLINE =================
+   sw.js keeps the page itself, so the game starts without internet (with internet the newest version always wins).
+   Recordings are ~200 MB, so a parent chooses in the parent area what to download: OFF.ids holds 'advent' and tale ids; the games
+   and the book ('basis', everything that is not t2_*) always come along. audio/offline.json (tools/offline_list.py) lists every
+   recording with a checksum. A downloaded file is stored as <file>?h=<checksum>, so a replaced recording gets a new address and
+   offSync() fetches it at the next start with internet. Until then the older copy keeps playing. */
+const OFFC='lesereise-ton-1', OFFK=LS+'.offline';
+const OFF={ids:[],have:new Map(),list:null,parts:null,ready:null,run:false,again:false,err:'',ui:null,url:null,tried:new Set()};
+try{ const a=JSON.parse(localStorage.getItem(OFFK)||'[]'); if(Array.isArray(a)) OFF.ids=a.filter(x=>typeof x==='string'); }catch(e){}
+const offCan=()=>location.protocol.startsWith('http')&&'serviceWorker' in navigator&&'caches' in window&&!!(window.crypto&&crypto.subtle);
+const offHas=f=>OFF.have.has(f);
+const offMay=f=>OFF.ids.length>0&&(!OFF.ready.ok||offHas(f));                // may be downloaded (or we do not know yet, right after the start)
+const offPart=k=>{ const m=/^t2_([a-z0-9]+)_/.exec(k); return !m?'basis':/^tuer\d+$/.test(m[1])?'advent':m[1]; };
+/* which files are here? The cache itself is the only record of that */
+function offScan(){ const p=(async()=>{ if(!offCan()||!OFF.ids.length) return;
+    const c=await caches.open(OFFC), base=new URL('./',location.href).href; OFF.have.clear();
+    (await c.keys()).forEach(r=>{ if(r.url.startsWith(base)) OFF.have.set(r.url.slice(base.length).split('?')[0],r.url); }); })().catch(()=>{}).then(()=>{ p.ok=true; }); return OFF.ready=p; }
+async function offBlob(f){ try{ await OFF.ready; const u=OFF.have.get(f); if(!u) return null; const r=await (await caches.open(OFFC)).match(u);
+    if(r) return await r.blob(); if(OFF.have.get(f)===u) OFF.have.delete(f); }catch(e){} return null; }
+async function offUrl(f){ const b=await offBlob(f); if(!b) return null; const u=URL.createObjectURL(b.type==='audio/mpeg'?b:b.slice(0,b.size,'audio/mpeg')), o=OFF.url; OFF.url=u;
+  if(o) setTimeout(()=>URL.revokeObjectURL(o),1000); return u; }
+async function offJson(f){ if(offMay(f)){ const b=await offBlob(f); if(b) try{ return JSON.parse(await b.text()); }catch(e){} } const r=await fetch(f); return r.ok?r.json():null; }
+async function offList(){ const r=await fetch('audio/offline.json',{cache:'no-cache'}), j=r.ok?await r.json():null; if(!j||!j.clips) throw new Error('list');
+  const P={}; Object.entries(j.clips).forEach(([k,[h,n,ah,an]])=>{ const p=P[offPart(k)]=P[offPart(k)]||{size:0,files:[]};
+    p.files.push(['audio/'+k+'.mp3',h,n]); p.size+=n; if(ah){ p.files.push(['audio/align/'+k+'.json',ah,an]); p.size+=an; } });
+  OFF.list=j; OFF.parts=P; }
+const offWant=()=>OFF.ids.length?['basis',...OFF.ids].filter(id=>OFF.parts[id]):[];
+const offGot=id=>OFF.parts[id].files.reduce((s,[f,,n])=>s+(offHas(f)?n:0),0);
+const offDone=id=>OFF.parts[id].files.every(([f])=>offHas(f));
+const offAddr=(f,h)=>new URL(f+'?h='+h,location.href.replace(/[?#].*/,'')).href;
+async function offGet(c,[f,h]){
+  const r=await fetch(f+'?h='+h,{cache:'no-store'}); if(!r.ok) throw Object.assign(new Error('HTTP '+r.status),{http:r.status});
+  const b=await r.arrayBuffer(), d=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,10);
+  /* stored under what it really is: if the server still sent an older copy, the next start fetches it again */
+  const u=offAddr(f,d), old=OFF.have.get(f);
+  await c.put(u,new Response(b,{headers:{'content-type':f.endsWith('.mp3')?'audio/mpeg':'application/json'}})); OFF.have.set(f,u); if(old&&old!==u) await c.delete(old); }
+/* fetch what is missing or was replaced, remove what is no longer wanted; goes on by itself at the next start if it is interrupted */
+async function offSync(){ if(!offCan()) return; if(OFF.run){ OFF.again=true; return; } OFF.run=true; let lock=null;
+  try{ await OFF.ready; do{ OFF.again=false; OFF.err=''; OFF.tried.clear(); await offList(); const c=await caches.open(OFFC);
+      for(let fails=0;;){ const want=new Map(); offWant().forEach(id=>OFF.parts[id].files.forEach(x=>want.set(x[0],x)));
+        for(const [f,u] of [...OFF.have]) if(!want.has(f)){ OFF.have.delete(f); await c.delete(u); }
+        const ui=$('parent').classList.contains('on'), next=[];
+        for(const x of want.values()) if(OFF.have.get(x[0])!==offAddr(x[0],x[1])&&!OFF.tried.has(x[0]+x[1])){ next.push(x); if(next.length>=(ui?8:2)) break; }
+        if(!next.length) break;
+        if(ui&&!lock&&navigator.wakeLock) try{ lock=await navigator.wakeLock.request('screen'); }catch(e){}
+        const res=await Promise.allSettled(next.map(x=>offGet(c,x)));
+        for(let i=0;i<res.length;i++){ const e=res[i].reason; if(!e){ OFF.tried.add(next[i][0]+next[i][1]); fails=0; continue; }
+          if(e.name==='QuotaExceededError') throw e; if(e.http===404){ OFF.tried.add(next[i][0]+next[i][1]); continue; }
+          if(++fails>12) throw e; }
+        if(fails) await wait(600*Math.min(fails,8));
+        offDraw(); } }while(OFF.again);
+  }catch(e){ OFF.err=e&&e.name==='QuotaExceededError'?'voll':'netz'; }
+  finally{ OFF.run=false; if(lock) try{ lock.release(); }catch(e){} offDraw(); } }
+async function offSet(ids){ const was=OFF.ids.length; OFF.ids=[...new Set(ids)]; try{ localStorage.setItem(OFFK,JSON.stringify(OFF.ids)); }catch(e){}
+  if(!was) await offScan(); if(OFF.ids.length) try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+  offDraw(); offSync(); }
+/* in the book: without internet the stories that were not downloaded look pale */
+const offPale=id=>!navigator.onLine&&OFF.ids.length>0&&!OFF.ids.includes(id);
+
+/* ---- parent area ---- */
+const offMB=n=>n<1e5?'0 MB':(n/1e6).toLocaleString('de-DE',{maximumFractionDigits:n<1e7?1:0})+' MB';
+const offItems=()=>bNav().chaps.map(ch=>({c:ch.c,mem:ch.mem.map(k=>bItems()[k]).filter(x=>x.k!=='lesen').map(x=>({id:bKey(x),n:bName(x),ic:x.k==='advent'?'🎄':x.t.icon})).filter(x=>OFF.parts[x.id])})).filter(x=>x.mem.length);
+async function offOpen(){ const box=$('pOff'); if(!box) return; OFF.ui=null;
+  if(!offCan()){ box.innerHTML='<p>Das geht nur, wenn das Spiel über seine Internetadresse geöffnet wird.</p>'; return; }
+  if(!OFF.parts) box.innerHTML='<p>Liste wird geladen …</p>';
+  try{ await OFF.ready; if(!OFF.parts) await offList(); }catch(e){ if($('pOff')===box) box.innerHTML='<p>Die Liste konnte nicht geladen werden. Bitte mit Internet noch einmal versuchen.</p><div class="seg"><button class="btn" id="pOffRe">Noch einmal</button></div>', $('pOffRe').onclick=offOpen; return; }
+  if($('pOff')!==box) return;
+  const all=offItems(), ids=all.flatMap(x=>x.mem.map(m=>m.id)), sum=l=>l.reduce((s,id)=>s+OFF.parts[id].size,0);
+  box.innerHTML=`<p id="pOffSt"></p><div class="ofb"><i></i></div>
+    <p>Hier auswählen, was ohne Internet gehen soll, zum Beispiel im Auto. Die Spiele und das Buch selbst (${offMB(OFF.parts.basis.size)}) kommen automatisch dazu. Neue Aufnahmen holt das Spiel später von selbst nach.</p>
+    <p><b>Wichtig:</b> Bitte dort laden, wo auch gespielt wird. Das Symbol auf dem Home-Bildschirm und Safari haben getrennte Speicher.</p>
+    ${all.map(({c,mem},n)=>`<details class="ofc" data-n="${n}"${OFF.open&&OFF.open.has(n)?' open':''}><summary><span>${c.emo} ${c.n}</span><em></em></summary>
+      <div class="seg"><button class="btn" data-kap="${n}"></button></div>${mem.map(m=>`<button class="ofr" data-id="${m.id}"><span>${m.ic}</span><b>${m.n}</b><em></em></button>`).join('')}</details>`).join('')}
+    <div class="seg" style="margin-top:12px"><button class="btn pri" id="pOffAll">Alles laden (${offMB(sum(['basis',...ids]))})</button><button class="btn warn" id="pOffNone">Alles vom Gerät entfernen</button></div>
+    <p>Ohne Internet sind Geschichten, die hier nicht geladen wurden, im Buch blass. Dort spricht dann die Gerätestimme.</p>`;
+  OFF.ui={box,all}; OFF.open=OFF.open||new Set();
+  box.querySelectorAll('.ofc').forEach(d=>d.ontoggle=()=>{ d.open?OFF.open.add(+d.dataset.n):OFF.open.delete(+d.dataset.n); });
+  /* without internet nothing can be fetched again, so nothing is removed either */
+  const change=ids=>{ if(!navigator.onLine){ OFF.err='aus'; return offDraw(); } offSet(ids); };
+  box.onclick=e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.id){ const id=b.dataset.id; change(OFF.ids.includes(id)?OFF.ids.filter(x=>x!==id):[...OFF.ids,id]); }
+    else if(b.dataset.kap){ const m=all[+b.dataset.kap].mem.map(x=>x.id), on=m.every(x=>OFF.ids.includes(x)); change(on?OFF.ids.filter(x=>!m.includes(x)):[...OFF.ids,...m]); }
+    else if(b.id==='pOffAll') change([...OFF.ids,...ids]);
+    else if(b.id==='pOffNone'){ if(b.dataset.sure||!OFF.ids.length) change([]); else { b.dataset.sure=1; b.textContent='Wirklich alles entfernen?'; return; } }
+    const no=$('pOffNone'); if(no){ delete no.dataset.sure; no.textContent='Alles vom Gerät entfernen'; } };
+  offDraw(); if(OFF.ids.length&&navigator.onLine) offSync(); }
+async function offDraw(){ const U=OFF.ui; if(!U||!U.box.isConnected||!OFF.parts) return;
+  const want=offWant(), total=want.reduce((s,id)=>s+OFF.parts[id].size,0), got=want.reduce((s,id)=>s+offGot(id),0), done=want.every(offDone), st=$('pOffSt');
+  U.box.querySelectorAll('.ofr').forEach(b=>{ const id=b.dataset.id, on=OFF.ids.includes(id), ok=on&&offDone(id); b.classList.toggle('on',on); b.classList.toggle('ok',ok);
+    b.lastChild.textContent=ok?'✓ geladen':on?Math.floor(offGot(id)/OFF.parts[id].size*100)+' %':offMB(OFF.parts[id].size)+' · laden'; });
+  U.box.querySelectorAll('.ofc').forEach(d=>{ const m=U.all[+d.dataset.n].mem, n=m.filter(x=>OFF.ids.includes(x.id)&&offDone(x.id)).length, on=m.every(x=>OFF.ids.includes(x.id));
+    d.querySelector('summary em').textContent=n+' von '+m.length; d.querySelector('[data-kap]').textContent=on?'Ganzes Kapitel entfernen':'Ganzes Kapitel laden ('+offMB(m.reduce((s,x)=>s+OFF.parts[x.id].size,0))+')'; });
+  const bar=U.box.querySelector('.ofb'); bar.classList.toggle('on',!!want.length&&!done); bar.firstChild.style.width=(total?got/total*100:0)+'%';
+  const page=await caches.match(new URL('./',location.href).href).catch(()=>null); if(!st.isConnected) return;
+  st.className=OFF.err?'bad':want.length&&done&&page?'good':'';
+  const stories=OFF.ids.filter(id=>id!=='advent').length, was=['Spiele',stories?stories===1?'1 Geschichte':stories+' Geschichten':'',OFF.ids.includes('advent')?'Adventskalender':''].filter(Boolean).join(', ');
+  st.textContent=OFF.err==='voll'?'Der Speicher auf dem Gerät ist voll. Bitte etwas entfernen oder Platz schaffen.'
+    :OFF.err==='aus'?'Gerade ohne Internet. Die Auswahl lässt sich erst mit Internet wieder ändern.'
+    :!want.length?'Noch nichts geladen.'
+    :!done?(OFF.run?`Lädt … ${offMB(got)} von ${offMB(total)}. Bitte das Spiel offen lassen.`:OFF.err?`Die Verbindung war unterbrochen (${offMB(got)} von ${offMB(total)}). Es geht beim nächsten Öffnen mit Internet von selbst weiter.`:`Noch nicht vollständig: ${offMB(got)} von ${offMB(total)}.`)
+    :!page?'Fast fertig: Bitte das Spiel einmal schließen und mit Internet neu öffnen.'
+    :`✓ Bereit für unterwegs: ${was} (${offMB(total)}).`; if(done&&OFF.err==='netz') st.className=page?'good':''; }
+
+/* ---- start ---- */
+offScan();
+if(offCan()) addEventListener('load',()=>{ const SW=navigator.serviceWorker;
+  SW.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+  /* a newer version arrived after the stored one had been shown: reload, but only while the start screen waits for the first tap */
+  let tapped=false; addEventListener('pointerdown',()=>{ tapped=true; },{capture:true,once:true});
+  SW.addEventListener('message',e=>{ if(e.data==='neu'&&!tapped&&$('start').classList.contains('on')) location.reload(); });
+  const again=()=>{ if(OFF.ids.length&&navigator.onLine) offSync(); };
+  addEventListener('online',()=>{ if(!tapped&&SW.controller) SW.controller.postMessage('pruefen'); setTimeout(again,3000); });
+  setTimeout(again,8000); });
 
 /* parent gate: hold the gear for 1.5 s */
 let gearT=null;
@@ -34652,6 +34774,9 @@ function openParent(){
   <button class="x" id="pClose" aria-label="Schließen">×</button>
   <h1>Elternbereich</h1>
   <p>Funkels Lesereise · Sterne: ${S.stars}</p>
+
+  <h2>Für unterwegs (ohne Internet)</h2>
+  <div class="box" id="pOff"></div>
 
   <h2>Buchstaben-Stufe</h2>
   <div class="box"><div class="seg" id="pLevel"></div>
@@ -34727,7 +34852,7 @@ function openParent(){
 
   const lv=$('pLevel');
   SETS.forEach((s,i)=>{ const b=el('button',i===S.level?'sel':'', (i+1)+' · +'+s.split('').join(' ')); b.onclick=()=>{S.level=i;S.streak=0;save();openParent()}; lv.appendChild(b); });
-  drawHard();
+  drawHard(); offOpen();
   $('pCase').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.mixed=v==='1'; save(); openParent(); };
   $('pRead').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.read=v==='1'; save(); openParent(); };
   $('pSyl').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.sylAll=v==='1'; save(); openParent(); };
