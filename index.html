@@ -120,7 +120,15 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 @media (max-height:480px){ #game{padding-bottom:2vh} #stage{gap:2vh} .ask{min-height:0} }
 /* letter tracing (Glitzerstrand) */
 .trc{display:flex;align-items:center;justify-content:center;gap:4vw}
-.trcside{width:calc(var(--u)*16);display:flex;justify-content:center}
+.trcside{width:calc(var(--u)*16);display:flex;flex-direction:column;align-items:center;gap:4vh}
+.shells{display:grid;grid-template-columns:repeat(10,calc(var(--u)*8.4));gap:calc(var(--u)*1.7) calc(var(--u)*1)}
+.shell{position:relative;height:calc(var(--u)*10.4);font-size:calc(var(--u)*5.4);font-weight:800;color:#7a4a1c;white-space:nowrap;
+  background:radial-gradient(ellipse at 50% 30%,#fff8e4,#f0cf8c);border-radius:50% 50% 38% 38%/62% 62% 36% 36%;box-shadow:0 .7vh 0 #cfa968}
+.shell.mx{font-size:calc(var(--u)*4)} .shell:active{transform:scale(.94)}
+.shell.got{background:radial-gradient(ellipse at 50% 30%,#fff6c8,#ffc94d);color:#6a34b8}
+.shell.got::after{content:'★';position:absolute;right:-.1em;top:-.35em;font-size:.6em;color:#fff3b0;text-shadow:0 0 .5em #ff9a3a,0 0 .15em #c8741a}
+.shell.tip{animation:trctip 1.5s ease-in-out infinite;box-shadow:0 .7vh 0 #cfa968,0 0 0 .6vh var(--gold),0 0 4vh 1vh rgba(255,201,77,.7)}
+@keyframes trctip{50%{transform:translateY(-.9vh) scale(1.07)}}
 .trcpic{font-size:calc(var(--u)*12);line-height:1.2}
 .trcsv{height:min(74vh,60vw);width:min(74vh,60vw);touch-action:none;overflow:visible;background:radial-gradient(ellipse at 50% 40%,#fff3cf,#f3d79a);
   border-radius:calc(var(--u)*4);box-shadow:0 .9vh 0 #cfa968,0 0 5vh rgba(255,225,150,.3)}
@@ -3675,6 +3683,9 @@ const PROMPTS = {
   g_lob1:'Zauberhaft!', g_lob2:'Der Stern leuchtet!',
   p_nochmal:'Hör noch mal hin.',
   p_malen:'Fahr den Buchstaben mit dem Finger nach.',
+  p_muschel:'Such dir einen Buchstaben aus!',
+  /* rare letters of the Glitzerstrand: they have no sound of their own, so the name and a word are spoken */
+  abc_c:'Zeh, wie Clown.', abc_q:'Kuh, wie Qualle.', abc_v:'Vau, wie Vogel.', abc_x:'Iks, wie in Hexe.', abc_y:'Üpsilon, wie Yoga.', abc_ss:'Ess-Zett, wie in Fuß.',
   p_reim:'Was reimt sich darauf?',
   p_trommel:'Jetzt trommelst du!',
   /* the story */
@@ -3771,6 +3782,7 @@ let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0,read:true}
 try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
 S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(RZ_MAX,S.rz|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
 if(!S.lt||typeof S.lt!=='object'||Array.isArray(S.lt)) S.lt={};
+if(!S.tr||typeof S.tr!=='object'||Array.isArray(S.tr)) S.tr={};
 if(!S.deko||typeof S.deko!=='object'||Array.isArray(S.deko)) S.deko={};      // S.deko[number in HERD]=[[kind,x,y],…]
 Object.keys(S.deko).forEach(i=>{ const L=S.deko[i]; S.deko[i]=Array.isArray(L)?L.filter(d=>Array.isArray(d)&&Object.hasOwn(DEKO,d[0])&&isFinite(d[1])&&isFinite(d[2])):[]; });
 const save=()=>{ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){} };
@@ -4121,6 +4133,10 @@ const GLYPH={
   O:['M50 10 A36 40 0 0 0 50 90 A36 40 0 0 0 50 10'], P:['M28 10 V90','M28 10 H50 A21 21 0 0 1 50 52 H28'], R:['M28 10 V90','M28 10 H50 A21 21 0 0 1 50 52 H28','M46 52 L76 90'],
   S:['M75 24 C70 6 28 4 27 29 C26 54 77 45 77 69 C77 95 30 95 23 75'], T:['M50 10 V90','M18 10 H82'], U:['M22 10 V62 A28 28 0 0 0 78 62 V10'],
   W:['M12 10 L31 90 L50 26 L69 90 L88 10'], Z:['M22 10 H78 L22 90 H78'],
+  C:['M80 27 A36 40 0 1 0 80 73'], Q:['M50 10 A36 40 0 0 0 50 90 A36 40 0 0 0 50 10','M58 66 L82 93'], V:['M18 10 L50 90 L82 10'], X:['M22 10 L78 90','M78 10 L22 90'],
+  Y:['M20 10 L50 50','M80 10 L50 50 V90'], ß:['M34 72 V26 C34 3 67 3 67 23 C67 36 50 35 50 42 C50 49 71 48 71 60 C71 74 54 75 46 69'],
+  c:['M68 44 A20 18 0 1 0 68 64'], q:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 36 V98'], v:['M30 36 L50 72 L70 36'], x:['M32 36 L68 72','M68 36 L32 72'],
+  y:['M32 36 L52 72','M70 36 L40 98'],
   Ä:['M50 26 L20 90','M50 26 L80 90','M31 67 H69','.32 12','.68 12'], Ö:['M50 26 A34 32 0 0 0 50 90 A34 32 0 0 0 50 26','.35 11','.65 11'],
   Ü:['M24 28 V64 A26 26 0 0 0 76 64 V28','.36 11','.64 11'],
   a:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 36 V72'], b:['M32 8 V72','M32 48 C40 31 70 31 70 54 C70 77 40 77 32 60'],
@@ -4134,12 +4150,27 @@ const GLYPH={
   ä:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 36 V72','.38 18','.62 18'], ö:['M50 36 A20 18 0 0 0 50 72 A20 18 0 0 0 50 36','.39 18','.61 18'],
   ü:['M32 36 V56 C32 78 60 76 68 58','M68 36 V72','.39 18','.61 18']
 };
+/* letters that only live here: they are not in SETS, so the other stations and the letter level never see them */
+const RARE={C:'🤡',Q:'🪼',V:'🐦',X:'🧙‍♀️',Y:'🧘',ß:'🦶'};
+const SHELLS='ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß'.split('');
+const soundOf=L=>(RARE[L]?'abc_':'laut_')+keyOf(L);
+/* she picks a shell herself, from the whole alphabet; one letter that is good to practise glows. S.tr[L]=1: traced before (golden shell) */
 TASKS.malen=function(first){
-  const g=G, L=letters(); let t; do{ t=pickLetter(L) }while(t===G.last&&L.length>1); G.last=t;
-  G.firstTry=false;                                   // tracing always succeeds, so it must not push the reading level up
-  const ch=S.mixed&&Math.random()<.5? t.toLowerCase() : t, lk='laut_'+keyOf(t), NS='http://www.w3.org/2000/svg';
+  const g=G; g.firstTry=false;                        // tracing always succeeds, so it must not push the reading level up
+  const box=el('div','shells'), tip=pickLetter(letters().filter(l=>l!==g.last)); let taken=false;
+  const rem=reminder(()=>G===g&&box.isConnected,()=>say('p_muschel'));
+  SHELLS.forEach(L=>{ const b=el('button','shell'+(S.tr[L]?' got':'')+(S.mixed&&L!=='ß'?' mx':'')+(L===tip?' tip':''),L==='ß'?L:dLetter(L)); b.dataset.l=L;
+    b.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); g.last=L; glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceLetter(L); }; box.appendChild(b); });
+  $('stage').appendChild(box); rem.arm(); if(first) say('p_muschel');
+};
+function traceLetter(t){
+  const g=G, first=!g.told; g.told=true;
+  const ch=t==='ß'? t : S.mixed&&Math.random()<.5? t.toLowerCase() : t, lk=soundOf(t), NS='http://www.w3.org/2000/svg';
   const box=el('div','trc'), left=el('div','trcside'), right=el('div','trcside'); left.appendChild(speaker([lk],true));
-  const an=(ANLAUT[t]||[])[0]; if(an){ const b=el('button','trcpic',an[1]); b.onclick=()=>{ if(G===g&&!g.busy) say('wort_'+keyOf(an[0])); }; right.appendChild(b); }
+  const back=el('button','round spk sm','🐚'); back.setAttribute('aria-label','Anderer Buchstabe'); left.appendChild(back);
+  back.onclick=()=>{ if(G!==g||g.busy) return; stopAll(); $('stage').innerHTML=''; TASKS.malen(false); };
+  const an=RARE[t]? [null,RARE[t]] : (ANLAUT[t]||[])[0];
+  if(an){ const b=el('button','trcpic',an[1]); b.onclick=()=>{ if(G===g&&!g.busy) say(an[0]?'wort_'+keyOf(an[0]):lk); }; right.appendChild(b); }
   const sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 100 104'); sv.setAttribute('class','trcsv'); sv.dataset.ch=ch;
   const mk=(n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt) e.textContent=txt; sv.appendChild(e); return e; };
   const dOf=d=>d[0]==='.'? 'M'+d.slice(1)+' h.01' : d;
@@ -4162,7 +4193,7 @@ TASKS.malen=function(first){
   const strokeDone=()=>{ i=strokes[k].n; paint(); const r=sv.getBoundingClientRect(), q=strokes[k].pts[i];
     glitterBurst(r.left+q[0]*r.width/100,r.top+(q[1]-2)*r.width/100,8,9); pid=null; miss=0; k++; i=0;
     if(k<strokes.length){ chime([880+k*110]); place(); arm(0); return; }
-    clearTimeout(idle); mark.remove(); sv.classList.add('good'); correct(sv,[lk]); };
+    clearTimeout(idle); mark.remove(); sv.classList.add('good'); S.tr[t]=1; correct(sv,[lk]); };
   const at=e=>{ const m=sv.getScreenCTM(), p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()); return [p.x,p.y]; };
   /* move the ink on to the nearest point just ahead, if the finger is close enough to it */
   const pull=(x,y)=>{ const s=strokes[k]; let best=-1, bd=TOL; for(let j=i;j<=Math.min(s.n,i+LOOK);j++){ const d=Math.hypot(s.pts[j][0]-x,s.pts[j][1]-y); if(d<bd){ bd=d; best=j; } }
@@ -34905,7 +34936,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.deko={};S.rz=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.deko={};S.rz=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>
