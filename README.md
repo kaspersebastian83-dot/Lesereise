@@ -21,6 +21,9 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 2. **Mondwiese (Anlaut)** – Womit fängt das Wort an?
 3. **Zauberbrücke (Zusammenschieben)** – zwei Laute zu einer Silbe verbinden (M + A → MA)
 4. **Sternenturm (Wörter lesen)** – Wort in farbigen Silben lesen, passendes Bild antippen
+5. **Glitzerstrand (Buchstaben malen)** – Buchstaben mit dem Finger in den Sand malen, Strich für Strich in der richtigen Reihenfolge und Richtung.
+   Der grüne Punkt zeigt, wo es weitergeht; absetzen ist erlaubt, daneben malen wird nicht bestraft, und nach 7 s oder zwei Fehlversuchen zeigt ein 👆 den Weg.
+   Bei „Groß und klein“ kommen auch kleine Buchstaben. Das Malen zählt Sterne, aber nicht für den Aufstieg in die nächste Buchstaben-Stufe. Strichfolgen: `GLYPH`.
 
 Buchstaben kommen in fünf Stufen dazu: `M A L O I` → `S N E` → `R T U` → `D H P F` → `B K W G Z`.
 
