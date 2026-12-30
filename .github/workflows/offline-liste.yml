@@ -1,0 +1,20 @@
+name: Offline-Liste prüfen
+
+# audio/offline.json muss zu den Aufnahmen passen, sonst lädt das iPad neue Aufnahmen nicht für unterwegs.
+
+on:
+  pull_request:
+    paths: ["audio/**", "tools/offline_list.py"]
+  push:
+    branches: [main]
+    paths: ["audio/**", "tools/offline_list.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/offline_list.py --check
