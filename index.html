@@ -847,6 +847,7 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 #parent .seg button,#parent .btn{padding:10px 16px;border-radius:10px;background:#ece9f4;font-weight:700;font-size:15px}
 #parent .seg button.sel{background:#3f7fd9;color:#fff}
 #parent .btn.pri{background:#3f7fd9;color:#fff} #parent .btn.warn{background:#fbe3e1;color:#a5342b}
+#parent .hl{display:flex;align-items:center;gap:14px;padding:6px 0;border-bottom:1px solid #eee} #parent .hl>b{font-size:28px;line-height:1.2;min-width:34px;text-align:center;color:#a5342b}
 #parent textarea{width:100%;height:170px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid #d9d4e6;border-radius:10px;padding:10px}
 #parent .x{position:sticky;top:0;float:right;font-size:26px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(59,51,80,.2)}
 #parent code{background:#ece9f4;border-radius:5px;padding:1px 5px;font-size:14px}
@@ -3687,6 +3688,7 @@ const LS='funkelsLesereise.v1';
 let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
 S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
+if(!S.lt||typeof S.lt!=='object'||Array.isArray(S.lt)) S.lt={};
 const save=()=>{ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){} };
 
 /* ================= AUDIO ================= */
@@ -3766,7 +3768,21 @@ const letters=()=>SETS.slice(0,S.level+1).join('').split('');
 const newest=()=>SETS[S.level].split('');
 const dLetter=L=>S.mixed? L+'<span style="font-size:.8em;margin-left:.08em">'+L.toLowerCase()+'</span>' : L;
 const dSyl=(s,first)=>S.mixed? (first? s[0]+s.slice(1).toLowerCase() : s.toLowerCase()) : s;
-function pickLetter(pool){ const nw=pool.filter(l=>newest().includes(l)); return (nw.length&&Math.random()<.55)? rnd(nw):rnd(pool); }
+/* ---- difficult letters ----
+   S.lt[L]={r,v}: r = her last first answers for this letter ('1' right, '0' wrong, newest last), v = what she tapped instead of it.
+   A letter is hard while HARD_MIN of the last HARD_N answers were wrong, so it leaves the list by itself once she knows it. */
+const HARD_N=6, HARD_MIN=2;
+const ltOf=L=>{ const o=S.lt[L]; return {r:o&&typeof o.r==='string'?o.r:'', v:o&&typeof o.v==='string'?o.v:''}; };
+const missesOf=L=>ltOf(L).r.split('0').length-1;
+const hardLetters=()=>letters().filter(L=>missesOf(L)>=HARD_MIN).sort((a,b)=>missesOf(b)-missesOf(a));
+/* only the first answer of a task counts, and only letters of her level (the Zauberbrücke also shows later ones) */
+function noteLetter(L,ok,instead){ if(!G||!G.firstTry||!letters().includes(L)) return;
+  const o=ltOf(L), r=(o.r+(ok?'1':'0')).slice(-HARD_N), v=o.v+(ok?'':instead), n=r.split('0').length-1;
+  S.lt[L]={r, v:n?v.slice(-n):''}; save(); }                 // one entry in v per '0' in r
+/* a bit less than every second task goes to a hard letter, so easy ones stay in between; null = pick as usual */
+function pickHard(pool){ const h=hardLetters().filter(l=>pool.includes(l)&&l!==G.last); return h.length&&Math.random()<.45? rnd(h):null; }
+function pickLetter(pool){ const hd=pickHard(pool); if(hd) return hd;
+  const nw=pool.filter(l=>newest().includes(l)); return (nw.length&&Math.random()<.55)? rnd(nw):rnd(pool); }
 function others(target,pool,n){ return shuffle(pool.filter(x=>x!==target)).slice(0,n); }
 
 /* ================= MAGIC: chime, sky, story ================= */
@@ -3924,10 +3940,10 @@ async function finishRound(){
   chime([523,659,784,1047,1318]); say('g_fertig');
 }
 function speaker(keys,small){ const b=el('button','round orb spk'+(small?' sm':''),'🔊'); b.onclick=()=>{ if(!G||G.busy)return; say(...keys); }; return b; }
-function optionRow(items,render,isRight,onRight,replay){
+function optionRow(items,render,isRight,onRight,replay,onMiss){
   const row=el('div','opts');
   items.forEach(it=>{ const t=el('button','tile'+(render.pic?' pic':''),render(it));
-    t.onclick=()=>{ if(!G||G.busy)return; isRight(it)? onRight(t,it) : wrong(t,replay); }; row.appendChild(t); });
+    t.onclick=()=>{ if(!G||G.busy)return; if(isRight(it)) return onRight(t,it); if(onMiss) onMiss(it); wrong(t,replay); }; row.appendChild(t); });
   return row;
 }
 
@@ -3937,7 +3953,7 @@ const TASKS={
     const pool=letters(); let t; do{ t=pickLetter(pool) }while(t===G.last&&pool.length>1); G.last=t;
     const k='laut_'+keyOf(t), ask=el('div','ask'); ask.appendChild(speaker([k]));
     const f=x=>dLetter(x);
-    $('stage').append(ask, optionRow(shuffle([t,...others(t,pool,2)]), f, x=>x===t, (tile)=>correct(tile,[k]), ['p_nochmal',k]));
+    $('stage').append(ask, optionRow(shuffle([t,...others(t,pool,2)]), f, x=>x===t, (tile)=>{ noteLetter(t,true); correct(tile,[k]); }, ['p_nochmal',k], x=>noteLetter(t,false,x)));
     say(...(first?['p_laute']:[]),k);
   },
   /* 2 — picture + spoken word, find the first letter */
@@ -3946,7 +3962,7 @@ const TASKS={
     const [w,e]=rnd(ANLAUT[t]); const wk='wort_'+keyOf(w), lk='laut_'+keyOf(t);
     const ask=el('div','ask'); ask.append(el('div','bigpic',e), speaker([wk],true));
     const f=x=>dLetter(x);
-    $('stage').append(ask, optionRow(shuffle([t,...others(t,letters(),2)]), f, x=>x===t, (tile)=>correct(tile,[lk,wk]), ['p_nochmal',wk]));
+    $('stage').append(ask, optionRow(shuffle([t,...others(t,letters(),2)]), f, x=>x===t, (tile)=>{ noteLetter(t,true); correct(tile,[lk,wk]); }, ['p_nochmal',wk], x=>noteLetter(t,false,x)));
     say(...(first?['p_anlaut']:[]),wk);
   },
   /* 3 — slide consonant into vowel, then find the syllable */
@@ -3956,7 +3972,7 @@ const TASKS={
     const myC=letters().filter(l=>!VOW.includes(l)), myV=letters().filter(l=>VOW.includes(l));
     G.recent=G.recent||[]; let c,v,n=0;
     do{ const fam=S.sylAll!==false && Math.random()<.5;
-      c=fam? rnd(myC) : pickLetter(cons); v=fam? rnd(myV) : rnd(vows); n++;
+      c=pickHard(myC) || (fam? rnd(myC) : pickLetter(cons)); v=pickHard(myV) || (fam? rnd(myV) : rnd(vows)); n++;
     }while((c+v===G.last || G.recent.includes(c+v)) && n<40);
     G.last=c+v; G.recent=[c+v,...G.recent].slice(0,6);
     const sk='silbe_'+keyOf(c+v), ck='laut_'+keyOf(c), vk='laut_'+keyOf(v);
@@ -3981,7 +3997,10 @@ const TASKS={
       const av=shuffle(vows.filter(x=>x!==v).map(x=>c+x)), ac=shuffle(cons.filter(x=>x!==c).map(x=>x+v));
       const alts=(Math.random()<.5? av.concat(ac) : ac.concat(av)).slice(0,2);
       const f=s=>'<span class="cA">'+dSyl(s[0])+'</span><span class="cB">'+dSyl(s[1])+'</span>';
-      $('stage').append(ask, optionRow(shuffle([c+v,...alts]), f, s=>s===c+v, (tile)=>correct(tile,[sk]), ['p_nochmal',sk]));
+      $('stage').append(ask, optionRow(shuffle([c+v,...alts]), f, s=>s===c+v, (tile)=>{
+        /* only the half that had to be told apart was tested */
+        if(alts.some(s=>s[0]!==c)) noteLetter(c,true); if(alts.some(s=>s[1]!==v)) noteLetter(v,true); correct(tile,[sk]); },
+        ['p_nochmal',sk], s=>s[0]!==c? noteLetter(c,false,s[0]) : noteLetter(v,false,s[1])));
       say('p_blend2',sk);
     };
     say(...(first?['p_blend']:[]));
@@ -3990,7 +4009,8 @@ const TASKS={
   wort(first){
     const L=letters(), ok=WORDS.filter(w=>S.level>=w.min && w.word.split('').every(ch=>L.includes(ch)));
     const fresh=ok.filter(w=>w.word.split('').some(ch=>newest().includes(ch)));
-    let t; do{ t=(fresh.length&&Math.random()<.6)? rnd(fresh):rnd(ok) }while(t.word===G.last&&ok.length>1); G.last=t.word;
+    const hl=hardLetters(), hw=ok.filter(w=>w.word.split('').some(ch=>hl.includes(ch)));   // a wrong picture says nothing about a single letter, so words are only picked, not counted
+    let t; do{ t=(hw.length&&Math.random()<.45)? rnd(hw):(fresh.length&&Math.random()<.6)? rnd(fresh):rnd(ok) }while(t.word===G.last&&ok.length>1); G.last=t.word;
     const wk='wort_'+keyOf(t.word);
     const word=el('div','word'); word.style.setProperty('--ws',Math.min(1,6.5/t.word.length));
     t.syl.forEach((s,i)=>{ const b=el('button','tile '+(i%2?'cB':'cA'),dSyl(s,i===0));
@@ -34309,6 +34329,18 @@ function clipList(onlyMissing){
 }
 const BAD=new Set(); try{ JSON.parse(localStorage.getItem(LS+'.bad')||'[]').forEach(k=>BAD.add(k)); }catch(e){}
 const saveBad=()=>{ try{ localStorage.setItem(LS+'.bad',JSON.stringify([...BAD])); }catch(e){} };
+/* the letters she misses, with what she taps instead */
+function drawHard(){
+  const box=$('pHard'), hard=hardLetters(), rest=letters().filter(L=>!hard.includes(L)),
+    sure=rest.filter(L=>ltOf(L).r.length>=3), few=rest.filter(L=>ltOf(L).r.length<3);
+  const mixUp=L=>{ const n={}; ltOf(L).v.split('').forEach(x=>n[x]=(n[x]||0)+1); return Object.keys(n).filter(x=>n[x]>=2).sort((a,b)=>n[b]-n[a])[0]; };
+  box.innerHTML=(hard.length? hard.map(L=>{ const m=mixUp(L); return `<div class="hl"><b>${L}</b><span>${missesOf(L)} der letzten ${ltOf(L).r.length} Antworten falsch${m?`, tippt öfter auf <b>${m}</b>`:''}</span></div>`; }).join('')
+      : `<p><b>${sure.length?'Im Moment ist kein Buchstabe schwer.':'Noch zu wenige Antworten.'}</b></p>`)
+    +(sure.length?`<p>Klappt gut: <b>${sure.join(' ')}</b></p>`:'')+(few.length?`<p>Noch zu wenig geübt: <b>${few.join(' ')}</b></p>`:'')
+    +`<p>Schwere Buchstaben kommen in allen Lesespielen öfter dran und verschwinden von selbst aus der Liste, wenn sie wieder klappen. Gezählt wird nur die erste Antwort im Flüsterwald, auf der Mondwiese und auf der Zauberbrücke.</p>`
+    +(Object.keys(S.lt).length?'<div class="seg"><button class="btn" id="pHardClr">Liste neu beginnen</button></div>':'');
+  if($('pHardClr')) $('pHardClr').onclick=()=>{ S.lt={}; save(); drawHard(); };
+}
 function openParent(){
   stopAll(); show('parent');
   const total=Object.keys(CLIPS).length, have=Object.keys(clipUrl).length,
@@ -34322,6 +34354,9 @@ function openParent(){
   <h2>Buchstaben-Stufe</h2>
   <div class="box"><div class="seg" id="pLevel"></div>
     <p>Aktiv: <b>${letters().join(' ')}</b>. Die Stufe steigt automatisch nach 15 Aufgaben, die beim ersten Versuch richtig waren (aktuell ${S.streak}/15).</p></div>
+
+  <h2>Schwere Buchstaben</h2>
+  <div class="box" id="pHard"></div>
 
   <h2>Schrift</h2>
   <div class="box"><div class="seg" id="pCase">
@@ -34384,6 +34419,7 @@ function openParent(){
 
   const lv=$('pLevel');
   SETS.forEach((s,i)=>{ const b=el('button',i===S.level?'sel':'', (i+1)+' · +'+s.split('').join(' ')); b.onclick=()=>{S.level=i;S.streak=0;save();openParent()}; lv.appendChild(b); });
+  drawHard();
   $('pCase').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.mixed=v==='1'; save(); openParent(); };
   $('pSyl').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.sylAll=v==='1'; save(); openParent(); };
   $('pLen').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.roundLen=+v; save(); openParent(); };
@@ -34435,7 +34471,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>
