@@ -3062,3 +3062,9 @@ p_reim	Was reimt sich darauf?
 p_trommel	Jetzt trommelst du!
 g_echo	Das ist das Echotal. Hör mal: Hase, Nase! Das klingt fast gleich. Das reimt sich.
 g_trommel	Das ist die Zaubertrommel. Sie trommelt gern Wörter. Hör erst zu, dann trommelst du!
+g_pfl_bad	Das Einhorn möchte baden. Machst du ihm ganz viel Schaum?
+g_pfl_sauber	Platsch, platsch! Jetzt ist das Einhorn wieder ganz sauber.
+g_pfl_arzt	Oje, das Einhorn hat sich wehgetan. Machst du es wieder gesund?
+g_pfl_gesund	Danke! Jetzt geht es mir wieder gut.
+g_pfl_baby	Schau mal, ein kleines Fohlen! Es hat Hunger.
+g_pfl_satt	Mmmh! Jetzt ist das Fohlen satt.

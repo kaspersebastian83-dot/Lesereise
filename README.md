@@ -43,7 +43,10 @@ antippen = zu ihr gehen. Nach jeder richtigen Antwort fliegt ein Einhorn mit Gli
 **Einhörner pflegen** (Code zwischen `/*PFLEGE>*/` … `/*<PFLEGE*/`): freies Spiel ohne Punkte und ohne Falsch. Vom Regal zum Einhorn ziehen: Apfel, Karotte oder
 Erdbeere füttern, mit der Bürste die Flecken wegbürsten, Schleife, Blume, Krone und Schmetterling anstecken (sie bleiben, wo sie hingelegt werden, und das Einhorn trägt sie überall,
 auch in den Märchen; wieder wegziehen nimmt sie ab, höchstens 10), mit der Decke schlafen legen (Schlafmelodie, antippen weckt sie). Nur antippen geht auch: dann fliegt das Ding von selbst hin.
-Nach 7 s zeigt ein 👆 etwas, das noch nicht ausprobiert wurde. Benutzt nur vorhandene Aufnahmen. Gespeichert in `S.deko`.
+Nach 7 s zeigt ein 👆 etwas, das noch nicht ausprobiert wurde. Gespeichert in `S.deko`.
+Vier Orte (Bilder oben rechts), jeder mit eigenem Regal: **Wiese** (oben beschrieben); **Bad** (mit dem Schwamm einschäumen, abduschen, mit dem Handtuch abtrocknen, Quietscheenten in die Wanne setzen,
+drei Zauber-Shampoos färben Mähne und Schweif, dieselbe Flasche noch einmal = alte Farbe zurück, gespeichert in `S.farbe`); **Tierarzt** (Kratzer mit Pflastern zukleben, Fieber messen, mit Honig heilen, Herz abhören, Bein verbinden);
+**Fohlen** (jedes Einhorn hat eins in seinen Farben, `foalSVG`: Milchflasche, Schnuller, Rassel, Ball, Schmuck, schlafen legen; die Mama steht daneben).
 
 ## Zauberreise (🗺️)
 Einhorn aussuchen → Ort aussuchen (Zauberwald, Glitzermeer, Blumenwiese, Wolkenschloss, Zuckerland, Sternenreise) →
