@@ -296,6 +296,11 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 #tale{padding:0} #taleWorld{position:absolute;inset:0;overflow:hidden;transition:background 1s}
 #tale .bar{position:absolute;top:2vh;left:0;right:0;display:flex;align-items:center;gap:2vw;padding:0 2vw;z-index:6;pointer-events:none}
 #tale .bar button{pointer-events:auto}
+/* read along: the narration as a line of text, the spoken word lights up (never in the way of a finger) */
+#btnTaleRead{font-size:calc(var(--u)*3.4);font-weight:800;letter-spacing:.02em;color:var(--ink);background:rgba(255,248,231,.55)} #btnTaleRead.on{background:var(--gold);box-shadow:0 0 3vh rgba(255,201,77,.6)}
+#taleRead{position:absolute;left:50%;bottom:calc(1.6vh + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;pointer-events:none;max-width:97vw;white-space:nowrap;
+  font-size:max(calc(var(--u)*4.3),20px);font-weight:700;line-height:1.3;color:var(--ink);background:rgba(255,248,231,.95);border-radius:.6em;padding:.18em .45em;box-shadow:0 .4vh 2.5vh rgba(20,10,50,.35);opacity:0;transition:opacity .35s}
+#taleRead.on{opacity:1} #taleRead span{display:inline-block;padding:0 .14em;border-radius:.3em} #taleRead span.now{background:var(--gold);box-shadow:0 0 0 .06em var(--gold)}
 #taleDots{margin-left:auto;display:flex;gap:1.2vw;padding-right:1vw} #taleDots i{width:2.2vh;height:2.2vh;border-radius:50%;background:rgba(255,255,255,.3);box-shadow:0 0 1vh rgba(0,0,0,.3)}
 #taleDots i.done{background:var(--gold)} #taleDots i.next{animation:pulse 1s ease-in-out infinite;background:rgba(255,255,255,.75)} #taleDots i.now{background:#fff;box-shadow:0 0 2vh 1vh rgba(255,255,255,.7)}
 .tp{position:absolute;translate:-50% -50%;line-height:1;z-index:3;padding:.5vh;filter:drop-shadow(0 0 2vh rgba(255,245,210,.6));transition:opacity .6s,filter .8s}
@@ -3416,7 +3421,8 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 </section>
 <section id="tale" class="screen">
   <div id="taleWorld"></div>
-  <div class="bar"><button class="round hb" id="btnTaleHome" aria-label="Zurück">🏠</button><button class="round hb" id="btnTaleShelf" aria-label="Märchenbuch">📖</button><div id="taleDots"></div></div>
+  <div class="bar"><button class="round hb" id="btnTaleHome" aria-label="Zurück">🏠</button><button class="round hb" id="btnTaleShelf" aria-label="Märchenbuch">📖</button><button class="round hb" id="btnTaleRead" aria-label="Text zum Mitlesen">Aa</button><div id="taleDots"></div></div>
+  <div id="taleRead" aria-hidden="true"></div>
 </section>
 <section id="advScr" class="screen">
   <div id="advWorld"></div>
@@ -3684,7 +3690,7 @@ Object.values(ANLAUT).flat().forEach(([w])=>reg('wort_'+keyOf(w), w, null, 'Wör
 
 /* ================= STATE ================= */
 const LS='funkelsLesereise.v1';
-let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0};
+let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0,read:true};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
 S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
 const save=()=>{ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){} };
@@ -4410,7 +4416,7 @@ function fxBurst(x,y,n,cols,spd){ const u=vu(); for(let i=0;i<n;i++){ const a=Ma
   fxAdd({k:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-8*u,life:.7+Math.random()*.8,s:1.6+Math.random()*1.8,c:rnd(cols||['rgba(255,226,122,.9)','rgba(255,182,225,.9)','rgba(182,227,255,.9)'])}); } }
 function fxFlies(n,amb,sw){ const u=vu(); for(let i=0;i<n;i++) fxAdd({k:'fly',x:Math.random()*innerWidth,y:innerHeight*(.25+Math.random()*.6),vx:0,vy:0,life:1e9,
   s:1.1+Math.random()*.8,ph:Math.random()*6.283,amb:amb,sw:sw,c:'rgba(230,255,140,.75)'}); }
-function fxLoop(){ if(!FX.on) return; if(!taleOn()){ fxStop(); return; } requestAnimationFrame(fxLoop);
+function fxLoop(){ if(!FX.on) return; if(!taleOn()){ fxStop(); return; } requestAnimationFrame(fxLoop); readStep();
   const tn=now(), dt=Math.min(.05,(tn-FX.t)/1000); FX.t=tn;
   const c=FX.cv, cx=FX.cx, dpr=Math.min(1.5,devicePixelRatio||1), W=innerWidth, H=innerHeight, u=vu();
   if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){ c.width=Math.round(W*dpr); c.height=Math.round(H*dpr); }
@@ -4500,7 +4506,7 @@ function bLater(fn,ms){ const sc=TB&&TB.sc, run=tale&&tale.run; tLater(()=>{ if(
 /* ---------- running a tale ---------- */
 let TST={};
 function startTale2(t,opt){ tale={t,i:-1,pick:null,run:++taleRun,v2:true,adv:(opt&&opt.adv)||0}; TB=null; LST=Object.assign({awake:false,cand:false,lit:false},t.lst||{}); TST={};
-  const W=$('taleWorld'); W.innerHTML=''; W.className='v2'; W.style.background=''; show('tale'); fxStart();
+  const W=$('taleWorld'); W.innerHTML=''; W.className='v2'; W.style.background=''; show('tale'); fxStart(); readOff(); readBtn(); readLoad();
   $('taleDots').innerHTML=t.sc.map(()=>'<i></i>').join('');
   if(t.door||t.nobook){ FX.darkT=0; const run=tale.run; setTimeout(()=>{ if(tale&&tale.run===run&&taleOn()) nextScene2(); },150); return; }
   /* the book opens in 3D, then we fly into its first page */
@@ -4517,6 +4523,7 @@ function startTale2(t,opt){ tale={t,i:-1,pick:null,run:++taleRun,v2:true,adv:(op
 function nextScene2(){
   if(!tale||!tale.t||!tale.v2) return; tClear(); hideWord(); ghostOff(); tale.i++; const t=tale.t, run=tale.run;
   if(tale.i>=t.sc.length){ TB=null; return endTale(); }
+  readLoad();
   const sc=t.sc[tale.i], prev=TB&&TB.sc, W=$('taleWorld'), same=prev&&prev.set===sc.set;
   $('taleDots').innerHTML=t.sc.map((_,k)=>`<i class="${k<tale.i?'done':k===tale.i?'now':''}"></i>`).join('');
   const old=TB&&TB.st, st=buildStage(sc); W.appendChild(st);
@@ -8738,11 +8745,37 @@ function talkingNow(){ try{ return !!((curAudio&&!curAudio.paused&&!curAudio.end
 function clipT(k){ if(PLAYK.key!==k) return -1; if(!PLAYK.tts&&curAudio===AUD){ return AUD.ended?1e6:(AUD.currentTime||0); } return (now()-PLAYK.t0)/1000; }
 function clipDur(k){ const c=CLIPS[k]; if(PLAYK.key===k&&!PLAYK.tts&&curAudio===AUD&&isFinite(AUD.duration)&&AUD.duration>0) return AUD.duration;
   const A=ALIGN[k]; if(A&&A.d) return A.d; return c?c.text.length/(PLAYK.tts?11:12.6):1; }
-function phT(k,ph,after){ const c=CLIPS[k]; if(!c) return 0; const i=ph?Math.max(0,c.text.indexOf(ph,after?Math.max(0,c.text.indexOf(after)):0)):0, A=ALIGN[k];
+function phT(k,ph,after){ const c=CLIPS[k]; if(!c) return 0; return chT(k,ph?Math.max(0,c.text.indexOf(ph,after?Math.max(0,c.text.indexOf(after)):0)):0); }
+/* when the clip reaches character i of its text */
+function chT(k,i){ const c=CLIPS[k], A=ALIGN[k];
   if(A&&A.cs&&A.cs.length===c.text.length&&!(PLAYK.key===k&&PLAYK.tts)) return A.cs[i]/100;
   return i/c.text.length*clipDur(k); }
 function alignLoad(keys){ keys.forEach(k=>{ if(ALIGN[k]!==undefined) return; ALIGN[k]=null;
   try{ fetch('audio/align/'+k+'.json').then(r=>r.ok?r.json():null).then(j=>{ if(j){ if(typeof j.e==='string') j.ev=Uint8Array.from(j.e,ch=>ch.charCodeAt(0)-48); ALIGN[k]=j; } }).catch(()=>{}); }catch(e){} }); }
+/* ---------- read along ----------
+   Every spoken line of a tale (t2_*) stands at the bottom, cut into pieces that fit on one line; the word being spoken lights up.
+   The voice needs "Ehfje", the book writes "Eefje" (as in bName). Capitals or mixed case as chosen in the parent area. */
+const READ={k:null,ws:[],ln:-1,w:-1,off:0,key:''};
+function readWords(text){ const ws=[]; for(const m of text.matchAll(/\S+/g)){ if(/[\p{L}\p{N}]/u.test(m[0])||!ws.length) ws.push({i:m.index,t:m[0]}); else ws[ws.length-1].t+=' '+m[0]; }
+  ws.forEach((w,n)=>{ if(/^Eh/.test(w.t)&&(/^Ehfje/.test(w.t)||(ws[n+1]&&/^fje/.test(ws[n+1].t)))) w.t='Ee'+w.t.slice(2); w.t=w.t.replace(/Ehfje/g,'Eefje'); if(!S.mixed) w.t=w.t.toUpperCase(); }); return ws; }
+/* the best cut into lines: full lines, ending with a sentence, at least with a comma */
+function readLines(ws){ const R=$('taleRead'), cs=getComputedStyle(R), fs=parseFloat(cs.fontSize), g=(READ.cx=READ.cx||document.createElement('canvas').getContext('2d')); g.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+  const max=Math.min(innerWidth*.95,fs*22)-fs, W=ws.map(w=>g.measureText(w.t+' ').width+fs*.28), end=ws.map(w=>/[.!?…:]$/.test(w.t)?0:/[,–]$/.test(w.t)?.3:.9), n=ws.length, best=[0], from=[0];
+  for(let b=1;b<=n;b++){ best[b]=1e9; for(let a=b-1,x=0,mid=0;a>=0;a--){ x+=W[a]; if(a<b-1&&!end[a]) mid++; if(x>max&&a<b-1) break;
+      const c=best[a]+Math.pow(1-Math.min(1,x/max),2)*.8+end[b-1]+mid*.3; if(c<best[b]){ best[b]=c; from[b]=a; } } }
+  for(let b=n;b>0;b=from[b]) for(let i=from[b];i<b;i++) ws[i].a=from[b]; }
+function readBtn(){ $('btnTaleRead').classList.toggle('on',!!S.read); $('btnTaleRead').textContent=S.mixed?'Aa':'ABC'; }
+function readOff(){ $('taleRead').classList.remove('on'); READ.k=null; READ.ln=READ.w=-1; READ.off=0; }
+function readLoad(){ if(!S.read||!tale||!tale.t) return; const p=[tale.i+1,tale.i+2].map(n=>'t2_'+tale.t.id+'_'+n); alignLoad(Object.keys(CLIPS).filter(k=>p.some(q=>k.startsWith(q)&&!/^\d/.test(k.slice(q.length))))); }
+function readStep(){ const R=$('taleRead'), k=curRes&&S.read&&PLAYK.key&&PLAYK.key.startsWith('t2_')?PLAYK.key:null;
+  if(!k){ if(!READ.k) return; if(!S.read||(PLAYK.key!==READ.k)) return readOff();      // another sound: away; the line is over: stay a moment
+    if(READ.w>=0){ READ.w=-1; const o=R.querySelector('.now'); if(o) o.classList.remove('now'); } if(!READ.off) READ.off=now()+1300; else if(now()>READ.off) readOff(); return; }
+  const key=k+'|'+PLAYK.t0+'|'+S.mixed+innerWidth+'x'+innerHeight;
+  if(READ.key!==key||READ.k!==k){ alignLoad([k]); READ.key=key; READ.k=k; READ.ln=READ.w=-1; READ.off=0; READ.ws=readWords(CLIPS[k].text); readLines(READ.ws); }
+  const t=clipT(k), ws=READ.ws; if(t<0) return; let w=-1; while(w+1<ws.length&&chT(k,ws[w+1].i)<=t+.05) w++;
+  const nx=ws[w+1], a=nx&&nx.a===w+1&&chT(k,nx.i)<=t+.2?nx.a:ws[Math.max(0,w)].a;      // the next line is there a blink before its first word
+  if(a!==READ.ln){ READ.ln=a; READ.w=-1; R.textContent=''; ws.forEach((q,i)=>{ if(q.a!==a) return; if(R.firstChild) R.append(' '); const s=document.createElement('span'); s.textContent=q.t; s.dataset.i=i; R.append(s); }); R.classList.add('on'); }
+  if(w!==READ.w&&w>=a){ READ.w=w; [...R.children].forEach(s=>s.classList.toggle('now',+s.dataset.i===w)); } }
 /* run fn when the narration reaches a phrase (in this scene's clip, or its sfx clip: 'd2', 'h' …) */
 function onPh(ph,fn,sfx){ if(!TB) return; (TB.cues=TB.cues||[]).push({k:TB.n(sfx||''),ph,fn}); }
 /* a character talks while the narration speaks its words: from phrase a to phrase b (null = to the end) */
@@ -34292,6 +34325,7 @@ async function endTale(){ const t=tale.t, run=tale.run; tClear(); hideWord(); if
 $('btnTale').onclick=()=>{ trip=null; openBook(null,'back'); };
 $('btnTaleHome').onclick=()=>{ taleShelf(); trip=null; };
 $('btnTaleShelf').onclick=taleShelf;
+$('btnTaleRead').onclick=()=>{ S.read=!S.read; save(); readBtn(); readLoad(); chime(S.read?[880,1175]:[660]); };
 
 
 
@@ -34327,6 +34361,12 @@ function openParent(){
   <div class="box"><div class="seg" id="pCase">
     <button data-v="0" class="${S.mixed?'':'sel'}">GROSSBUCHSTABEN</button>
     <button data-v="1" class="${S.mixed?'sel':''}">Groß und klein</button></div></div>
+
+  <h2>Mitlesen in den Geschichten</h2>
+  <div class="box"><div class="seg" id="pRead">
+    <button data-v="1" class="${S.read?'sel':''}">Text zeigen</button>
+    <button data-v="0" class="${S.read?'':'sel'}">Ohne Text</button></div>
+    <p>Unten im Bild steht, was gerade erzählt wird, und das gesprochene Wort leuchtet auf. In der Geschichte schaltet der Knopf „${S.mixed?'Aa':'ABC'}“ den Text an und aus.</p></div>
 
   <h2>Silben-Brücke</h2>
   <div class="box"><div class="seg" id="pSyl">
@@ -34385,6 +34425,7 @@ function openParent(){
   const lv=$('pLevel');
   SETS.forEach((s,i)=>{ const b=el('button',i===S.level?'sel':'', (i+1)+' · +'+s.split('').join(' ')); b.onclick=()=>{S.level=i;S.streak=0;save();openParent()}; lv.appendChild(b); });
   $('pCase').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.mixed=v==='1'; save(); openParent(); };
+  $('pRead').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.read=v==='1'; save(); openParent(); };
   $('pSyl').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.sylAll=v==='1'; save(); openParent(); };
   $('pLen').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.roundLen=+v; save(); openParent(); };
   $('pClose').onclick=()=>{ if(parentFrom==='bookScr') openBook(null,'back'); else if(parentFrom==='start') show('start'); else goHome(); };

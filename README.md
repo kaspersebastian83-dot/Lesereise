@@ -78,6 +78,12 @@ gedrückt halten zum Luftholen), Nebel wegrubbeln, bis ein Bild darunter auftauc
 (spätestens nach 45 s). Was das Kind tut, löst das Nächste aus; die Erzählung danach ist in Stücke geteilt, damit Bild und
 Stimme genau zusammenpassen. Aufnahmen: `t2_<märchen>_<szene>` (Erzählung), `…h` (Hinweis), `…d1, d2 …` (was passiert ist).
 
+**Mitlesen.** Unten im Bild steht als eine Zeile, was gerade erzählt wird; das gesprochene Wort leuchtet auf. Der Knopf „ABC“ (bzw. „Aa“) oben in der
+Geschichte oder der Elternbereich schaltet den Text an und aus. Groß- oder Gemischtschreibung richtet sich nach „Schrift“ im Elternbereich. Gezeigt wird
+„Eefje“, auch wenn der Sprechtext „Ehfje“ schreibt. Die Zeile verschwindet kurz nach dem letzten Wort und hält keinen Finger auf. Code: `READ`, `readStep`.
+Die Wortzeiten kommen aus `audio/align/<name>.json` („Stimmen erzeugen“ schreibt sie für alle `t2_`-Aufnahmen mit). Fehlen sie, rechnet
+`tools/align_offline.py` sie ohne ElevenLabs aus dem Ton nach (`--test` misst die Genauigkeit).
+
 ## Funkels Adventskalender
 Gleich nach dem Lesespiel kommt im Zauberbuch der Adventskalender: ein Lebkuchenhaus mit 24 Fenstertürchen. Die Türchen
 gehen nach dem Datum des Geräts auf (1.–24. Dezember): das Türchen von heute leuchtet, verpasste dürfen nachgeholt werden,
