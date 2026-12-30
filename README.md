@@ -34,7 +34,12 @@ Die Liste steht im Elternbereich, auch mit dem Buchstaben, auf den stattdessen �
 ## Einhörner
 Funkel und 15 Einhorn-Freundinnen. Nach jeder geschafften Runde kommt eine neue dazu – jede mit eigener kleiner
 Geschichte und Animation (aus der Wolke, vom Regenbogen, hinter dem Mond …). Auf der Einhornwiese (🦄-Knopf) wohnen alle;
-antippen = Name hören. Nach jeder richtigen Antwort fliegt ein Einhorn mit Glitzerspur vorbei.
+antippen = zu ihr gehen. Nach jeder richtigen Antwort fliegt ein Einhorn mit Glitzerspur vorbei.
+
+**Einhörner pflegen** (Code zwischen `/*PFLEGE>*/` … `/*<PFLEGE*/`): freies Spiel ohne Punkte und ohne Falsch. Vom Regal zum Einhorn ziehen: Apfel, Karotte oder
+Erdbeere füttern, mit der Bürste die Flecken wegbürsten, Schleife, Blume, Krone und Schmetterling anstecken (sie bleiben, wo sie hingelegt werden, und das Einhorn trägt sie überall,
+auch in den Märchen; wieder wegziehen nimmt sie ab, höchstens 10), mit der Decke schlafen legen (Schlafmelodie, antippen weckt sie). Nur antippen geht auch: dann fliegt das Ding von selbst hin.
+Nach 7 s zeigt ein 👆 etwas, das noch nicht ausprobiert wurde. Benutzt nur vorhandene Aufnahmen. Gespeichert in `S.deko`.
 
 ## Zauberreise (🗺️)
 Einhorn aussuchen → Ort aussuchen (Zauberwald, Glitzermeer, Blumenwiese, Wolkenschloss, Zuckerland, Sternenreise) →
