@@ -5434,6 +5434,37 @@
      "say": "Kuscheln"
     }
    ]
+  },
+  {
+   "id": "w_x094_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Öhrchen. Überraschung.",
+   "items": [
+    {
+     "key": "wort_oehrchen",
+     "say": "Öhrchen"
+    },
+    {
+     "key": "wort_ueberraschung",
+     "say": "Überraschung"
+    }
+   ]
+  },
+  {
+   "id": "w_x094_v3_r1",
+   "model": "eleven_v3",
+   "text": "Lies mit: Öhrchen. Überraschung.",
+   "items": [
+    {
+     "key": "wort_oehrchen",
+     "say": "Öhrchen"
+    },
+    {
+     "key": "wort_ueberraschung",
+     "say": "Überraschung"
+    }
+   ],
+   "seed": 53263
   }
  ]
 }
