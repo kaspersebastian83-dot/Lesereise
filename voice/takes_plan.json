@@ -5451,38 +5451,6 @@
    ]
   },
   {
-   "id": "w_x023_v3_r1",
-   "model": "eleven_v3",
-   "text": "Lies mit: Koala. Gorilla. Nilpferd. Biber. Kuh. Ziege.",
-   "items": [
-    {
-     "key": "wort_koala",
-     "say": "Koala"
-    },
-    {
-     "key": "wort_gorilla",
-     "say": "Gorilla"
-    },
-    {
-     "key": "wort_nilpferd",
-     "say": "Nilpferd"
-    },
-    {
-     "key": "wort_biber",
-     "say": "Biber"
-    },
-    {
-     "key": "wort_kuh",
-     "say": "Kuh"
-    },
-    {
-     "key": "wort_ziege",
-     "say": "Ziege"
-    }
-   ],
-   "seed": 45895
-  },
-  {
    "id": "w_x094_v3_r1",
    "model": "eleven_v3",
    "text": "Lies mit: Öhrchen. Überraschung.",
