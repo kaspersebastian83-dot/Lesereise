@@ -116,6 +116,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .word .tile{min-width:0;font-size:calc(var(--u)*13*var(--ws,1));padding:0 calc(var(--u)*2.6*var(--ws,1))}
 .arrow{font-size:calc(var(--u)*8);width:calc(var(--u)*14);height:calc(var(--u)*14);animation:pulse 1.4s infinite}
 .blend{display:flex;align-items:center;gap:6vw;position:relative}
+/* phone lying on its side: the answer tiles stay fully on the screen */
+@media (max-height:480px){ #game{padding-bottom:2vh} #stage{gap:2vh} .ask{min-height:0} }
 /* letter tracing (Glitzerstrand) */
 .trc{display:flex;align-items:center;justify-content:center;gap:4vw}
 .trcside{width:calc(var(--u)*16);display:flex;justify-content:center}
@@ -3736,7 +3738,9 @@ function playOne(key){
     const src = clipUrl[key] || (repoBad.has(key) ? null : 'audio/'+key+'.mp3');
     if(!src) return speak();
     const fromRepo=!clipUrl[key];
-    const fail=()=>{ if(done||failed) return; failed=true; tm.forEach(clearTimeout); tm.length=0; if(fromRepo){ repoBad.add(key); speak(); } else fin(); };
+    const fail=()=>{ if(done||failed) return; failed=true; tm.forEach(clearTimeout); tm.length=0;
+      if(curAudio===AUD){ audTok++; try{ AUD.pause(); }catch(e){} curAudio=null; }      // a clip that arrives late must not talk into the device voice
+      if(fromRepo){ if(!repoClips.has(key)) repoBad.add(key); speak(); } else fin(); };  // a clip the manifest lists only failed for the moment (network): try it again next time
     try{ const a=AUD, my=++audTok;
       a.onended=()=>{ if(my===audTok) fin(); }; a.onerror=()=>{ if(my===audTok) fail(); };
       a.onloadedmetadata=()=>{ if(my===audTok&&!done&&isFinite(a.duration)&&a.duration>0) tm.push(setTimeout(fin,a.duration*1000+2500)); };
@@ -4608,12 +4612,15 @@ function done2(){ if(!TB||TB.done) return; TB.done=true; TB.live=false; TB.it.fo
 (function(){ const W=$('taleWorld'); const live=()=>tale&&tale.v2&&TB&&taleOn();
   W.addEventListener('pointerdown',e=>{ if(!live()) return; if(TB.pd&&TB.pd.id!==e.pointerId) return; e.preventDefault();
     try{ W.setPointerCapture(e.pointerId); }catch(_){}
-    TB.pd={id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,t:now()};
+    TB.pd={id:e.pointerId,x:e.clientX,y:e.clientY,cx:e.clientX,cy:e.clientY,t:now(),early:!TB.live};
     if(!TB.live){ idleTap(e.clientX,e.clientY); return; } const g=G2[TB.a.t]; if(g.down) g.down(e.clientX,e.clientY); });
   W.addEventListener('pointermove',e=>{ if(!live()||!TB.pd||TB.pd.id!==e.pointerId) return; TB.pd.cx=e.clientX; TB.pd.cy=e.clientY;
-    if(!TB.live) return; const g=G2[TB.a.t]; if(g.move) g.move(e.clientX,e.clientY); });
+    if(!TB.live) return; const g=G2[TB.a.t], pd=TB.pd;
+    /* the finger came down before the scene was ready: the gesture starts here, as soon as it moves (move or up without a down confused some gestures) */
+    if(pd.early){ if(Math.hypot(e.clientX-pd.x,e.clientY-pd.y)<vu()*1.5) return; pd.early=false; pd.x=e.clientX; pd.y=e.clientY; pd.t=now(); if(g.down) g.down(e.clientX,e.clientY); return; }
+    if(g.move) g.move(e.clientX,e.clientY); });
   const up=e=>{ if(!live()||!TB.pd||TB.pd.id!==e.pointerId) return; const pd=TB.pd; TB.pd=null;
-    if(!TB.live) return; const g=G2[TB.a.t]; if(g.up) g.up(e.clientX,e.clientY,pd); };
+    if(!TB.live||pd.early) return; const g=G2[TB.a.t]; if(g.up) g.up(e.clientX,e.clientY,pd); };
   W.addEventListener('pointerup',up); W.addEventListener('pointercancel',up); })();
 function idleTap(x,y){ const area=id=>{ const r=TB.els[id].getBoundingClientRect(); return r.width*r.height; };
   const ids=Object.keys(TB.els).filter(k=>k!=='lan'&&TB.els[k]&&TB.els[k].isConnected).sort((a,b)=>area(a)-area(b)); for(const id of ids){ const b=TB.els[id];
@@ -13569,7 +13576,8 @@ Object.assign(G2,{
    down(x,y){ const s=TB.mt; if(s.fin||s.auto) return; if(!this.inZ(x,y)){ miss2(); return; } s.dn=true; s.mv=0; s.lx=x; s.ly=y; this.mash(x,y); },
    move(x,y){ const s=TB.mt; if(!s.dn||s.fin||s.auto) return; s.mv+=Math.hypot(x-s.lx,y-s.ly); s.lx=x; s.ly=y; if(s.mv>vu()*10&&this.inZ(x,y)){ s.mv=0; this.mash(x,y); } },
    up(){ if(TB.mt) TB.mt.dn=false; },
-   mash(x,y){ const s=TB.mt; if(s.fin) return; const t=now(); if(t-s.last<260) return; s.last=t; s.k++; const n=TB.a.n||6, p=Math.min(1,s.k/n), P=TB.els[TB.a.id];
+   mash(x,y){ const s=TB.mt; if(s.fin) return; const t=now(); if(t-s.last<260&&!s.auto) return; s.last=t; s.k++; const n=TB.a.n||6,   // auto() counts its strokes: none may get lost, or the scene never ends
+       p=Math.min(1,s.k/n), P=TB.els[TB.a.id];
      const [px,py]=relEl(P,[.5,.6]); eikFork(x==null?px:x*.4+px*.6,py); eikMatsch(px); chimeAt([392+s.k*66],px); poke2();
      P.dataset.s=p>=.99?3:p>=.6?2:p>=.25?1:0; P.style.setProperty('--m',p.toFixed(2)); sqs(P); if(TB.sc.mashed) TB.sc.mashed(s.k,p);
      if(s.k>=n){ s.fin=true; P.classList.remove('g2hint'); glitterBurst(px,py,22,18); bLater(()=>done2(),600); } },
@@ -34036,7 +34044,9 @@ function bHint(){ const w=$('bookWrap'), n=bItems().length, dir=BOOK.i<n-1?1:-1,
   const r=w.getBoundingClientRect(), f=$('bkFinger'), x0=dir>0?r.right-r.width*.08:r.left+r.width*.08, y=r.top+r.height*.62, x1=x0-dir*r.width*.28;
   try{ f.animate([{transform:`translate(${x0}px,${y+40}px)`,opacity:0},{transform:`translate(${x0}px,${y}px)`,opacity:1,offset:.2},{transform:`translate(${x1}px,${y-10}px)`,opacity:1,offset:.75},{transform:`translate(${x1}px,${y-10}px)`,opacity:0}],{duration:1900,easing:'ease-in-out'}); }catch(e){}
   if(BOOK.busy) return; const L=bLeafMake(dir); if(!L) return; BOOK.busy=true; L.classList.add('anim');
-  setTimeout(()=>bLeafAngle(dir>0?55:125),380); setTimeout(()=>bLeafAngle(dir>0?0:180),1500); setTimeout(()=>{ bLeafEnd(false); },2300); }
+  BOOK.hint=[setTimeout(()=>bLeafAngle(dir>0?55:125),380),setTimeout(()=>bLeafAngle(dir>0?0:180),1500),setTimeout(()=>{ BOOK.hint=null; bLeafEnd(false); },2300)]; }
+/* she touches the book while the hint is still showing: the leaf falls back at once and her finger counts */
+function bHintOff(){ if(!BOOK.hint) return; BOOK.hint.forEach(clearTimeout); BOOK.hint=null; $('bkFinger').getAnimations().forEach(a=>a.cancel()); bLeafEnd(false); }
 function bLeafMake(dir){ const n=bItems().length, i=BOOK.i, j=i+dir; if(j<0||j>=n) return null;
   const L=el('div','leaf',`<div class="lf"></div><div class="lb"></div>`); L.dataset.dir=dir;
   if(dir>0){ L.querySelector('.lf').innerHTML=bPageR(i); L.querySelector('.lb').innerHTML=bPageL(j); bSet('R',j); L.style.transform='rotateY(0deg)'; }
@@ -34064,7 +34074,7 @@ function bOpen(){ if(BOOK.open||BOOK.opening) return Promise.resolve(); BOOK.ope
     setTimeout(()=>{ bSet('L',BOOK.i); L.remove(); BOOK.open=true; BOOK.opening=false; bDots(); res(); },1250); },700)); }
 /* mode 'start': closed book, greeting; 'back': open at page i */
 function openBook(i,mode){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); }catch(e){} tale=null; TA=null; TB=null; G=null; storyQ=null; hideWord();
-  const run=++BOOK.run, n=bItems().length; BOOK.i=Math.max(0,Math.min(n-1,i!=null?i:bStartIdx())); BOOK.busy=false; BOOK.drag=null; BOOK.leaf=null; BOOK.hints=0; BOOK.opening=false; clearTimeout(BOOK.idle);
+  const run=++BOOK.run, n=bItems().length; BOOK.i=Math.max(0,Math.min(n-1,i!=null?i:bStartIdx())); BOOK.busy=false; BOOK.drag=null; BOOK.leaf=null; BOOK.hints=0; BOOK.opening=false; clearTimeout(BOOK.idle); if(BOOK.hint){ BOOK.hint.forEach(clearTimeout); BOOK.hint=null; }
   const w=$('bookWrap'), bk=$('bk'); w.classList.remove('go'); bk.querySelectorAll('.leaf').forEach(l=>l.remove()); $('owl').className=''; $('owl').style.transform='';
   $('bookScr').insertBefore($('owl'),$('bkFinger')); bSet('R',BOOK.i); bSet('L',BOOK.i); bDots(); show('bookScr');
   bMotes();
@@ -34087,7 +34097,7 @@ function bGo(){ if(!BOOK.open||BOOK.busy) return; const it=bItems()[BOOK.i], w=$
     else if(it.k==='advent'){ if(S.herd===0){ trip={uni:0}; openAdv(); } else { tripPick(()=>openAdv()); trip.book=true; } }
     else { const t=it.t; if(S.herd===0){ trip={uni:0}; startTale(t); } else { tripPick(()=>startTale(t)); trip.book=true; } } },600); }
 /* one finger: drag a page to turn it (it follows the finger), tap the corner to turn, tap anywhere else to open the page */
-(function(){ const w=$('bookWrap');
+(function(){ const w=$('bookWrap'); w.addEventListener('pointerdown',bHintOff,true);
   w.addEventListener('pointerdown',e=>{ if(BOOK.drag) return; e.preventDefault(); try{ w.setPointerCapture(e.pointerId); }catch(_){}
     BOOK.drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:now(),dir:0,moved:0,go:e.target.closest&&e.target.closest('[data-go]')}; clearTimeout(BOOK.idle); });
   w.addEventListener('pointermove',e=>{ const d=BOOK.drag; if(!d||d.id!==e.pointerId||!BOOK.open) return; const dx=e.clientX-d.x; d.moved=Math.max(d.moved,Math.abs(dx),Math.abs(e.clientY-d.y));
@@ -34343,7 +34353,7 @@ async function endTale(){ const t=tale.t, run=tale.run; tClear(); hideWord(); if
   const g=el('div','gift','⭐'); $('taleWorld').appendChild(g); chime([523,659,784,1047,1318]); glitterBurst(innerWidth/2,innerHeight/2,60,40); rainDown(['✦','✧','★','💖'],3000,40);
   await say('m_ende'); await wait(1200); if(!tale||tale.run!==run||!taleOn()) return; taleShelf(); }
 $('btnTale').onclick=()=>{ trip=null; openBook(null,'back'); };
-$('btnTaleHome').onclick=()=>{ taleShelf(); trip=null; };
+$('btnTaleHome').onclick=()=>{ const adv=tale&&tale.adv; taleShelf(); if(!adv) trip=null; };      // back in the calendar her unicorn stays with her
 $('btnTaleShelf').onclick=taleShelf;
 $('btnTaleRead').onclick=()=>{ S.read=!S.read; save(); readBtn(); readLoad(); chime(S.read?[880,1175]:[660]); };
 
