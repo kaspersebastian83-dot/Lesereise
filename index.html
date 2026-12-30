@@ -91,10 +91,10 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #letterSky button.off{color:rgba(255,255,255,.22);text-shadow:none;font-size:calc(var(--u)*3);animation:none;pointer-events:none}
 #letterSky button.new{animation:wake 1.2s ease-out backwards,float 3.4s ease-in-out 1.2s infinite}
 #home .funkel{width:min(19vw,24vh);margin-bottom:1vh;animation:float 3s ease-in-out infinite;position:relative}
-#home .row{display:flex;gap:calc(var(--u)*3);align-items:flex-end;justify-content:center;position:relative}
+#home .row{display:flex;gap:calc(var(--u)*1.6);align-items:flex-end;justify-content:center;position:relative}
 .station{display:flex;flex-direction:column;align-items:center;gap:1vh}
-.station .round{width:calc(var(--u)*15.5);height:calc(var(--u)*15.5);font-size:calc(var(--u)*7.8)}
-.station .lbl{font-size:calc(var(--u)*4.2);font-weight:800;letter-spacing:.06em;color:var(--light);text-shadow:0 0 1.5vh rgba(0,0,0,.6)}
+.station .round{width:calc(var(--u)*12);height:calc(var(--u)*12);font-size:calc(var(--u)*6.2)}
+.station .lbl{font-size:calc(var(--u)*3.5);font-weight:800;letter-spacing:.06em;color:var(--light);text-shadow:0 0 1.5vh rgba(0,0,0,.6)}
 .station.fresh .round{animation:pulse 1.8s infinite;border-color:var(--gold)}
 
 /* game */
@@ -132,6 +132,18 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .trcsv.good{animation:hop .5s;box-shadow:0 0 0 .8vh var(--gold),0 0 7vh 2vh rgba(255,201,77,.6)}
 .trcsv.good .tp0{stroke:#ffb52e} .trcsv.good .tp1{stroke:#fff3b0}
 @keyframes trcpls{50%{transform:scale(1.3)}}
+/* rhymes (Echotal) and syllable drum (Zaubertrommel): both work by ear alone */
+.rmpic{border-radius:calc(var(--u)*4);padding:calc(var(--u)*1) calc(var(--u)*2);transition:transform .2s}
+.rmpic.lit,.tile.lit{transform:scale(1.14);filter:drop-shadow(0 0 2.5vh rgba(255,201,77,.95))}
+.rmpic.good{animation:hop .5s 3}
+.tile.hint,.trmdrum.hint{animation:pulse .9s infinite;filter:drop-shadow(0 0 3vh rgba(255,201,77,1))}
+.trmbeads{display:flex;gap:calc(var(--u)*2.4);justify-content:center}
+.trmbeads i{width:calc(var(--u)*6.5);height:calc(var(--u)*6.5);border-radius:50%;background:rgba(255,255,255,.12);border:.5vh solid rgba(255,225,160,.55);transition:transform .15s,background .15s}
+.trmbeads i.on{background:radial-gradient(circle at 35% 30%,#fff6d6,#ffc94d 60%,#e9a93a);border-color:#fff3b0;transform:scale(1.22);box-shadow:0 0 3vh rgba(255,201,77,.9)}
+.trm{display:flex;align-items:center;justify-content:center;gap:4vw}
+.trmdrum{width:calc(var(--u)*36);height:calc(var(--u)*32);touch-action:none}
+.trmdrum svg{width:100%;height:100%;overflow:visible;pointer-events:none}
+.trmdrum.good{animation:hop .5s 2;filter:drop-shadow(0 0 4vh rgba(255,201,77,1))}
 .blend.merged{gap:0}
 .blend.merged .arrow{display:none}
 .blend.merged .tile{min-width:0;padding:0 calc(var(--u)*1.2);box-shadow:none;background:transparent}
@@ -3656,6 +3668,8 @@ const PROMPTS = {
   g_lob1:'Zauberhaft!', g_lob2:'Der Stern leuchtet!',
   p_nochmal:'Hör noch mal hin.',
   p_malen:'Fahr den Buchstaben mit dem Finger nach.',
+  p_reim:'Was reimt sich darauf?',
+  p_trommel:'Jetzt trommelst du!',
   /* the story */
   g_intro1:'Es war einmal ein kleines Einhorn. Es heißt Funkel. Jede Nacht schaute Funkel hinauf zu den Buchstabensternen. Sie leuchteten so schön!',
   g_intro2:'Doch eines Nachts kam ein wilder Wind. Huiii! Er pustete alle Buchstabensterne vom Himmel.',
@@ -3666,6 +3680,8 @@ const PROMPTS = {
   g_bruecke:'Das ist die Zauberbrücke. Sie ist zerbrochen! Wenn du zwei Laute zusammenschiebst, wächst sie wieder zusammen.',
   g_turm:'Das ist der Sternenturm. Hier wohnen die Zauberwörter. Wer sie liest, bringt den Turm zum Leuchten.',
   g_strand:'Das ist der Glitzerstrand. Hier malst du Buchstaben in den Sand, und sie fangen an zu leuchten.',
+  g_echo:'Das ist das Echotal. Hör mal: Hase, Nase! Das klingt fast gleich. Das reimt sich.',
+  g_trommel:'Das ist die Zaubertrommel. Sie trommelt gern Wörter. Hör erst zu, dann trommelst du!',
   g_fertig:'Geschafft! Deine Sterne fliegen zurück an den Himmel.',
   g_level:'Schau mal! Neue Buchstabensterne sind aufgewacht.',
   g_herde:'Das ist die Einhornwiese. Hier wohnen alle deine Einhörner. Tippe sie an!',
@@ -3710,7 +3726,9 @@ const STATIONS = [
   {id:'anlaut',icon:'🌙', lbl:'A…',   tale:'g_wiese',   art:'<span class="emo">🌙</span><span class="emo sm">🍎</span><span class="emo sm">🐭</span>'},
   {id:'blend', icon:'🌉', lbl:'M→A',  tale:'g_bruecke', art:'<span class="emo">🌉</span><span class="emo sm">✨</span>'},
   {id:'wort',  icon:'🏰', lbl:'MAMA', tale:'g_turm',    art:'<span class="emo">🏰</span><span class="emo sm">📖</span>'},
-  {id:'malen', icon:'🏖️', lbl:'✏️',   tale:'g_strand',  art:'<span class="emo">🏖️</span><span class="emo sm">✨</span><span class="emo">🐚</span>'}
+  {id:'malen', icon:'🏖️', lbl:'✏️',   tale:'g_strand',  art:'<span class="emo">🏖️</span><span class="emo sm">✨</span><span class="emo">🐚</span>'},
+  {id:'reim',  icon:'⛰️', lbl:'🐰👃', tale:'g_echo',    art:'<span class="emo">🐰</span><span class="emo sm">🎶</span><span class="emo">👃</span>'},
+  {id:'trommel',icon:'🥁',lbl:'👏',   tale:'g_trommel', art:'<span class="emo">🥁</span><span class="emo sm">🎶</span><span class="emo sm">🍌</span>'}
 ];
 const funkel=()=>uniSVG(HERD[0],{cls:'uni funkel'});
 const skyLetters=(cls)=>['M','A','L','O','I','S','N'].map((l,i)=>
@@ -3741,10 +3759,10 @@ WORDS.forEach(w=>{ w.syl.forEach(s=>reg('silbe_'+keyOf(s), sylVoice(s), s.toLowe
 Object.values(ANLAUT).flat().forEach(([w])=>reg('wort_'+keyOf(w), w, null, 'Wörter'));
 
 /* ================= STATE ================= */
-const LS='funkelsLesereise.v1';
+const LS='funkelsLesereise.v1', RZ_3=6, RZ_MAX=9;      // S.rz: how sure she is with rhymes; from RZ_3 on she gets three pictures instead of two
 let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0,read:true};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
-S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
+S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(RZ_MAX,S.rz|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
 if(!S.lt||typeof S.lt!=='object'||Array.isArray(S.lt)) S.lt={};
 if(!S.deko||typeof S.deko!=='object'||Array.isArray(S.deko)) S.deko={};      // S.deko[number in HERD]=[[kind,x,y],…]
 Object.keys(S.deko).forEach(i=>{ const L=S.deko[i]; S.deko[i]=Array.isArray(L)?L.filter(d=>Array.isArray(d)&&Object.hasOwn(DEKO,d[0])&&isFinite(d[1])&&isFinite(d[2])):[]; });
@@ -4153,6 +4171,83 @@ TASKS.malen=function(first){
   sv.onpointerup=sv.onpointercancel=e=>{ if(e.pointerId!==pid) return; pid=null; if(!moved&&++miss>=2){ miss=0; show1(); } };
   place(); arm(0); setTimeout(show1,first?900:500);
   say(...(first?['p_malen']:[]),lk);
+};
+
+/* ================= RHYMES (Echotal) AND SYLLABLE DRUM (Zaubertrommel) =================
+   For the ear only: nothing to read, every picture is spoken. Both use the wort_ and silbe_ recordings and never move the letter level
+   (G.firstTry=false, as in the Glitzerstrand).
+   RHYMES: [stressed vowel, [word, picture], …]. Only pure rhymes with the same vowel length. The vowel keeps half-rhymes
+   ("Hahn" – "Hase") from standing next to each other. */
+const RHYMES=[
+  ['a',['Hase','🐰'],['Nase','👃'],['Blase','🫧']], ['o',['Hose','👖'],['Dose','🥫'],['Rose','🌹']], ['au',['Maus','🐭'],['Haus','🏠']],
+  ['u',['Hund','🐶'],['Mund','👄']], ['u',['Wurm','🪱'],['Turm','🗼']], ['a',['Kanne','🫖'],['Tanne','🌲'],['Pfanne','🍳']],
+  ['a',['Zahn','🦷'],['Hahn','🐓'],['Kran','🏗️']], ['ei',['Bein','🦵'],['Stein','🪨'],['Schwein','🐷']], ['ei',['Ei','🥚'],['Hai','🦈']],
+  ['ei',['Eis','🍦'],['Mais','🌽']], ['a',['Wal','🐳'],['Schal','🧣']], ['i',['Wind','🌬️'],['Kind','🧒']], ['o',['Boot','⛵'],['Brot','🍞']],
+  ['a',['Affe','🐒'],['Giraffe','🦒']], ['ü',['Mütze','🧢'],['Pfütze','💦']], ['u',['Nudel','🍝'],['Pudel','🐩']],
+  ['o',['Socke','🧦'],['Glocke','🔔'],['Flocke','❄️']], ['e',['Besen','🧹'],['Lesen','📖']], ['i',['Tiger','🐯'],['Flieger','✈️']],
+  ['a',['Banane','🍌'],['Fahne','🚩']], ['o',['Krone','👑'],['Melone','🍉'],['Zitrone','🍋']], ['e',['Rakete','🚀'],['Trompete','🎺']],
+  ['a',['Salat','🥗'],['Pirat','🏴‍☠️']], ['u',['Bus','🚌'],['Nuss','🌰']], ['e',['Fee','🧚'],['Schnee','🌨️']]
+].map(([v,...ws],g)=>ws.map(([w,e])=>({w,e,v,g,k:'wort_'+keyOf(w)})));
+/* a few reminders with growing gaps, then silence: a forgotten iPad must not talk on and on */
+function reminder(alive,fn){ let t=null, n=0; const arm=()=>{ clearTimeout(t); if(n<4) t=setTimeout(async()=>{ if(!alive()) return; n++; await fn(n); if(alive()) arm(); },7000+n*4000); };
+  return {arm:()=>{ n=0; arm(); }, stop:()=>{ n=9; clearTimeout(t); }}; }
+TASKS.reim=function(first){
+  const g=G; g.firstTry=false; g.used=g.used||[]; if(g.used.length>=RHYMES.length) g.used=[];
+  const grp=rnd(RHYMES.filter(r=>!g.used.includes(r[0].g))); g.used.push(grp[0].g);
+  const [t,right]=shuffle(grp), n=S.rz>=RZ_3?2:1, wrongs=[];
+  /* a wrong picture has another vowel and another first letter, so it is clearly no rhyme; the wrong ones differ from each other too */
+  shuffle(RHYMES.flat()).forEach(x=>{ if(wrongs.length<n&&[t,right,...wrongs].every(y=>y.v!==x.v&&y.e!==x.e)&&x.w[0]!==t.w[0]) wrongs.push(x); });
+  let misses=0, tok=0, round=0;                                              // tok: the picture that glows, round: the reading-out that is running
+  const pic=el('button','bigpic rmpic',t.e), again=el('button','round orb spk sm','🔊'), ask=el('div','ask'), row=el('div','opts');
+  const tiles=shuffle([right,...wrongs]).map(it=>({it,b:el('button','tile pic',it.e)}));
+  const alive=()=>G===g&&pic.isConnected&&!g.busy, unlit=()=>[pic,...tiles.map(x=>x.b)].forEach(b=>b.classList.remove('lit'));
+  const lit=async(b,k)=>{ const my=++tok; unlit(); b.classList.add('lit'); const ok=await say(k); if(my===tok) b.classList.remove('lit'); return ok&&my===tok&&alive(); };
+  /* the word, the question, then every picture by name */
+  const tour=async()=>{ const my=++round, on=()=>my===round&&alive(); if(!await lit(pic,t.k)||!on()||!await say('p_reim')||!on()) return; await wait(150);
+    for(const x of tiles){ if(!on()) return; if(x.b.classList.contains('dim')) continue; if(!await lit(x.b,x.it.k)) return; await wait(200); } };
+  const hint=()=>tiles.find(x=>x.it===right).b.classList.add('hint');
+  const idle=reminder(alive,k=>{ if(k>1) hint(); return tour(); });
+  const go=()=>{ idle.arm(); tour(); };
+  pic.onclick=()=>{ if(alive()){ round++; idle.arm(); lit(pic,t.k); } }; again.onclick=()=>{ if(alive()) go(); };
+  tiles.forEach(({it,b})=>{ b.dataset.w=it.w; b.onclick=()=>{ if(!alive()) return; round++; tok++; unlit();
+    if(it===right){ idle.stop(); if(!misses) S.rz=Math.min(RZ_MAX,S.rz+1); b.classList.remove('hint'); pic.classList.add('good'); correct(b,[t.k,right.k]); return; }
+    if(!misses++) S.rz=Math.max(0,S.rz-2); save(); if(misses>=n) hint();
+    idle.arm(); wrong(b,['p_nochmal',t.k,it.k]); }; row.appendChild(b); });
+  ask.append(pic,again); $('stage').append(ask,row); go();
+};
+/* words for the drum: their syllables are clear to hear and all recorded */
+const TRM_W='BANANE TOMATE MELONE HASE NASE SONNE ROSE TIGER ELEFANT GIRAFFE KROKODIL AFFE IGEL KATZE KAMEL LÖWE KÄFER BIENE AMEISE PAPAGEI RAKETE AUTO ROLLER TORTE NUDEL ZITRONE KAROTTE KÄSE LATERNE TROMMEL TROMPETE HAMSTER PUDEL HUND MAUS BALL BAUM REGENBOGEN'
+  .split(' ').map(w=>WORDS.find(x=>x.word===w)).filter(Boolean);
+const drumSVG=()=>`<svg viewBox="0 0 180 160"><g stroke="#5a2f3a" stroke-width="5" stroke-linejoin="round"><path d="M14 48 L24 128 C40 158 140 158 156 128 L166 48Z" fill="#d8506a"/>
+  <path d="M18 60 L46 144 L68 72 L90 152 L112 72 L134 144 L162 60" fill="none" stroke="#ffe27a" stroke-width="5"/><path d="M22 116 L24 130 C40 160 140 160 156 130 L158 116 C136 144 44 144 22 116Z" fill="#ffc94d"/>
+  <ellipse cx="90" cy="46" rx="80" ry="32" fill="#ffc94d"/><ellipse cx="90" cy="42" rx="68" ry="24" fill="#fff6e2"/></g><path d="M90 28 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="#ffd98a"/></svg>`;
+function drumHit(){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+  const o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime; o.type='sine'; o.frequency.setValueAtTime(210,t); o.frequency.exponentialRampToValueAtTime(75,t+.16);
+  g.gain.setValueAtTime(.4,t); g.gain.exponentialRampToValueAtTime(.001,t+.32); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+.35); }catch(e){} }
+TASKS.trommel=function(first){
+  const g=G; g.firstTry=false; g.used=g.used||[]; let pool=TRM_W.filter(w=>!g.used.includes(w)); if(!pool.length){ g.used=[]; pool=TRM_W; }
+  const other=pool.filter(w=>w.syl.length!==g.last), t=rnd(other.length?other:pool); g.used.push(t); g.last=t.syl.length;      // long and short words take turns
+  const wk='wort_'+keyOf(t.word), sk=t.syl.map(s=>'silbe_'+keyOf(s));
+  const beads=el('div','trmbeads',t.syl.map(()=>'<i></i>').join('')), row=el('div','trm'), left=el('div','trcside'), right=el('div','trcside');
+  const pic=el('button','bigpic rmpic',t.emoji), drum=el('button','trmdrum',drumSVG()), again=el('button','round orb spk sm','🔊');
+  let n=0, tok=0, last=0, fin=false;                                        // n: beats she has done; tok: counts up when something else takes over
+  const alive=()=>G===g&&drum.isConnected&&!g.busy&&!fin, paint=k=>[...beads.children].forEach((b,i)=>b.classList.toggle('on',i<k));
+  const beat=()=>{ drumHit(); try{ drum.firstChild.animate([{transform:'scale(1)'},{transform:'scale(1.06,.9) translateY(4%)'},{transform:'scale(1)'}],{duration:190}); }catch(e){} };
+  /* Funkel's turn: the word, then beat by beat */
+  const demo=async ask=>{ const my=++tok, on=()=>my===tok&&alive(); n=0; paint(0);
+    let ok=await say(wk); if(ok&&on()) await wait(200);
+    for(let k=0;ok&&k<sk.length&&on();k++){ beat(); paint(k+1); ok=await say(sk[k]); }
+    if(on()){ if(ok) await wait(350); if(on()) paint(0); } if(ok&&ask&&on()) await say('p_trommel'); };
+  const idle=reminder(alive,()=>{ drum.classList.add('hint'); return n? say('p_trommel') : demo(true); });
+  drum.onpointerdown=e=>{ if(G!==g) return; e.preventDefault(); beat(); if(!alive()) return;
+    const at=performance.now(); if(at-last<260) return; last=at;              // a very fast second hit sounds, but does not skip a syllable
+    tok++; idle.arm(); drum.classList.remove('hint'); n++; paint(n);
+    const said=say(sk[n-1]); if(n<sk.length) return;
+    idle.stop(); fin=true; said.then(()=>{ if(G===g&&drum.isConnected) correct(drum,[wk]); }); };
+  pic.onclick=()=>{ if(!alive()) return; tok++; idle.arm(); paint(n); say(wk); };
+  again.onclick=()=>{ if(!alive()) return; idle.arm(); demo(true); };
+  left.appendChild(pic); right.appendChild(again); row.append(left,drum,right); $('stage').append(beads,row);
+  idle.arm(); if(g.i<2) demo(true); else say(wk);                             // the first two words are drummed for her, then she starts by herself
 };
 
 /* ================= HOME / NAV ================= */
@@ -34625,7 +34720,7 @@ function openParent(){
 
   <h2>Geschichte</h2>
   <div class="box"><button class="btn" id="pStory">Geschichte noch einmal von vorn erzählen</button> <span id="pStoryMsg"></span>
-    <p>Die Einleitung und die fünf Orte werden beim nächsten Start wieder vorgestellt.</p></div>
+    <p>Die Einleitung und die sieben Orte werden beim nächsten Start wieder vorgestellt.</p></div>
 
   <h2>Zurücksetzen</h2>
   <div class="box"><button class="btn warn" id="pReset">Sterne, Stufe, Einhörner und Reise-Geschenke zurücksetzen</button> <span id="pResetMsg"></span></div>`;
@@ -34685,7 +34780,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.deko={};save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.deko={};S.rz=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>

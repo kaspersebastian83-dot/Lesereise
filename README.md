@@ -24,11 +24,15 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 5. **Glitzerstrand (Buchstaben malen)** – Buchstaben mit dem Finger in den Sand malen, Strich für Strich in der richtigen Reihenfolge und Richtung.
    Der grüne Punkt zeigt, wo es weitergeht; absetzen ist erlaubt, daneben malen wird nicht bestraft, und nach 7 s oder zwei Fehlversuchen zeigt ein 👆 den Weg.
    Bei „Groß und klein“ kommen auch kleine Buchstaben. Das Malen zählt Sterne, aber nicht für den Aufstieg in die nächste Buchstaben-Stufe. Strichfolgen: `GLYPH`.
+6. **Echotal (Reime)** – „Hase“ hören und „Nase“ finden. Nur mit den Ohren: jedes Bild wird vorgesprochen, es gibt nichts zu lesen. Erst zwei Bilder, wenn es sicher klappt drei (`S.rz`).
+   Nach einem Fehltipp hört sie beide Wörter noch einmal, dann leuchtet das richtige Bild. Neue Reime: `RHYMES` (nur reine Reime mit gleicher Vokallänge, mit vorhandener `wort_`-Aufnahme).
+7. **Zaubertrommel (Silben)** – ein Wort in Silben trommeln: Ba-na-ne. Jeder Schlag spricht die nächste Silbe, die Kreise zeigen, wie viele es sind. Falsch machen kann man nichts;
+   die ersten zwei Wörter einer Runde werden vorgetrommelt. Wörter: `TRM_W`. Beide Hörspiele zählen Sterne, aber nicht für die Buchstaben-Stufe.
 
 Buchstaben kommen in fünf Stufen dazu: `M A L O I` → `S N E` → `R T U` → `D H P F` → `B K W G Z`.
 
 **Schwere Buchstaben:** Das Spiel merkt sich je Buchstabe die letzten 6 ersten Antworten (`S.lt`, aus Flüsterwald, Mondwiese und Zauberbrücke, nur Buchstaben der aktiven Stufen).
-Sind mindestens 2 davon falsch, gilt der Buchstabe als schwer und kommt in allen fünf Stationen öfter dran (knapp jede zweite Aufgabe), bis er wieder klappt.
+Sind mindestens 2 davon falsch, gilt der Buchstabe als schwer und kommt in allen fünf Buchstaben-Stationen öfter dran (knapp jede zweite Aufgabe), bis er wieder klappt.
 Die Liste steht im Elternbereich, auch mit dem Buchstaben, auf den stattdessen öfter getippt wird. Sternenturm und Glitzerstrand üben mit, zählen aber nicht.
 
 ## Einhörner
