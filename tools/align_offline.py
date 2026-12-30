@@ -100,6 +100,11 @@ def learn(clips, pool):
     return {u: (g, d) for u, g, d in pool.map(fit, [(u, np.vstack(s), [len(f) for f in s]) for u, s in seg.items()])}
 
 
+def use_model(m):
+    global M
+    M = m
+
+
 def place(a):
     """best cut of the clip into its units: how each piece sounds, plus how long such a piece usually is"""
     k, t = a
@@ -149,7 +154,7 @@ if __name__ == "__main__":
     held = have[::23]
     with Pool() as p:
         M = learn([c for c in have if c not in set(held)][::3], p)
-    with Pool() as p:  # fresh workers that know M
+    with Pool(initializer=use_model, initargs=(M,)) as p:
         res = p.imap_unordered(place, held if test else todo, 2)
         if test:
             T, err, prop = dict(held), [], []
