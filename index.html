@@ -84,9 +84,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .stars{font-size:calc(var(--u)*5);font-weight:800;display:flex;align-items:center;gap:.4em}
 .stars b{color:var(--gold);font-size:1.25em;text-shadow:0 0 2vh rgba(255,201,77,.8)}
 .gear{width:calc(var(--u)*7);height:calc(var(--u)*7);opacity:.4;font-size:calc(var(--u)*3.8)}
-#letterSky{position:absolute;inset:0}
-#letterSky button{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:calc(var(--u)*6);color:var(--gold);
-  width:calc(var(--u)*9);height:calc(var(--u)*9);
+#letterSky{position:absolute;left:0;right:0;top:calc(2vh + var(--u)*12);height:calc(100vh - 8vh - var(--u)*28.5 - min(19vw,24vh)*.86)}   /* between the round buttons and Funkel */
+#letterSky button{position:absolute;translate:-50% -50%;line-height:1;font-weight:800;font-size:min(calc(var(--u)*6),6.6vh);color:var(--gold);
+  width:calc(var(--u)*8);height:calc(var(--u)*7);
   text-shadow:0 0 1.6vh rgba(255,201,77,.95),0 0 4vh rgba(255,201,77,.5);animation:float 3.4s ease-in-out infinite}
 #letterSky button.off{color:rgba(255,255,255,.22);text-shadow:none;font-size:calc(var(--u)*3);animation:none;pointer-events:none}
 #letterSky button.new{animation:wake 1.2s ease-out backwards,float 3.4s ease-in-out 1.2s infinite}
@@ -3876,7 +3876,7 @@ if(!S.tr||typeof S.tr!=='object'||Array.isArray(S.tr)) S.tr={};
 S.kiste=Math.max(0,Math.min(6,S.kiste|0)); S.fest=!!S.fest;      // chests she has opened (one for every five golden shells), beach party seen
 if(!S.deko||typeof S.deko!=='object'||Array.isArray(S.deko)) S.deko={};      // S.deko[number in HERD, or 'b'+number for her foal]=[[kind,x,y],…]
 if(!S.farbe||typeof S.farbe!=='object'||Array.isArray(S.farbe)) S.farbe={};
-Object.keys(S.deko).forEach(i=>{ const L=S.deko[i]; S.deko[i]=Array.isArray(L)?L.filter(d=>Array.isArray(d)&&Object.hasOwn(DEKO,d[0])&&isFinite(d[1])&&isFinite(d[2])):[]; });
+Object.keys(S.deko).forEach(i=>{ const L=S.deko[i]; S.deko[i]=Array.isArray(L)?L.filter(d=>Array.isArray(d)&&Object.prototype.hasOwnProperty.call(DEKO,d[0])&&isFinite(d[1])&&isFinite(d[2])):[]; });
 const save=()=>{ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){} };
 
 /* ================= AUDIO ================= */
@@ -4444,7 +4444,7 @@ TASKS.trommel=function(first){
 
 /* ================= HOME / NAV ================= */
 /* every letter is a star in the sky; found ones glow and can be tapped to hear them */
-const SKYPOS=(()=>{ const all=SETS.join('').split(''), rows=[[6,16,78,15],[9,8,90,28],[9,8,90,41]], out={}; let n=0;
+const SKYPOS=(()=>{ const all=SETS.join('').split(''), rows=[[6,16,78,14],[9,8,90,50],[9,8,90,86]], out={}; let n=0;
   rows.forEach(([cnt,x0,x1,y])=>{ for(let i=0;i<cnt;i++,n++) out[all[n]]=[x0+(x1-x0)*i/(cnt-1), y+((n*37)%7-3)]; }); return out; })();
 let skyShown=-1;
 function drawSky(){ const box=$('letterSky'), have=letters(); box.innerHTML='';
@@ -4618,7 +4618,7 @@ function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P
     if(!moved) return pflSelf(t,f,b);
     const [ux,uy]=pflIn(x,y); if(t.rub||!pflNear(ux,uy,12)) return pflBack(f,b,x,y);
     pflUse(t,f,ux,uy); };
-  const D={off:()=>{ off(); f.remove(); }}; P.d=D;
+  const D={off:()=>{ off(); f.remove(); if(old) old.re(); }}; P.d=D;      // she leaves in the middle of a drag: the ornament goes back on
   window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }
 function pflMove(f,x,y,tx,ty,ms,then){ const P=PFL, a=f.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'}); let done=false;
   const fin=()=>{ if(done) return; done=true; if(PFL!==P) return f.remove(); then(); }; a.onfinish=fin; setTimeout(fin,ms+300); }
@@ -35205,7 +35205,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.deko={};S.farbe={};S.rz=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.deko={};S.farbe={};S.rz=0;strandNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>
