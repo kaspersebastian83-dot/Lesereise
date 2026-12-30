@@ -91,9 +91,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 #letterSky button.off{color:rgba(255,255,255,.22);text-shadow:none;font-size:calc(var(--u)*3);animation:none;pointer-events:none}
 #letterSky button.new{animation:wake 1.2s ease-out backwards,float 3.4s ease-in-out 1.2s infinite}
 #home .funkel{width:min(19vw,24vh);margin-bottom:1vh;animation:float 3s ease-in-out infinite;position:relative}
-#home .row{display:flex;gap:calc(var(--u)*3.5);align-items:flex-end;justify-content:center;position:relative}
+#home .row{display:flex;gap:calc(var(--u)*3);align-items:flex-end;justify-content:center;position:relative}
 .station{display:flex;flex-direction:column;align-items:center;gap:1vh}
-.station .round{width:calc(var(--u)*17);height:calc(var(--u)*17);font-size:calc(var(--u)*8.5)}
+.station .round{width:calc(var(--u)*15.5);height:calc(var(--u)*15.5);font-size:calc(var(--u)*7.8)}
 .station .lbl{font-size:calc(var(--u)*4.2);font-weight:800;letter-spacing:.06em;color:var(--light);text-shadow:0 0 1.5vh rgba(0,0,0,.6)}
 .station.fresh .round{animation:pulse 1.8s infinite;border-color:var(--gold)}
 
@@ -116,6 +116,20 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .word .tile{min-width:0;font-size:calc(var(--u)*13*var(--ws,1));padding:0 calc(var(--u)*2.6*var(--ws,1))}
 .arrow{font-size:calc(var(--u)*8);width:calc(var(--u)*14);height:calc(var(--u)*14);animation:pulse 1.4s infinite}
 .blend{display:flex;align-items:center;gap:6vw;position:relative}
+/* letter tracing (Glitzerstrand) */
+.trc{display:flex;align-items:center;justify-content:center;gap:4vw}
+.trcside{width:calc(var(--u)*16);display:flex;justify-content:center}
+.trcpic{font-size:calc(var(--u)*12);line-height:1.2}
+.trcsv{height:min(74vh,60vw);width:min(74vh,60vw);touch-action:none;overflow:visible;background:radial-gradient(ellipse at 50% 40%,#fff3cf,#f3d79a);
+  border-radius:calc(var(--u)*4);box-shadow:0 .9vh 0 #cfa968,0 0 5vh rgba(255,225,150,.3)}
+.trcsv path{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.trcsv .tg{stroke:#dfb873;stroke-width:13} .trcsv .td{stroke:#fff8e0;stroke-width:1.6;stroke-dasharray:.1 5}
+.trcsv .tp0{stroke:#8a4dd6;stroke-width:11} .trcsv .tp1{stroke:#ff9ad5;stroke-width:5}
+.trcsv .ts{pointer-events:none;transform-box:fill-box;transform-origin:center;animation:trcpls 1.2s ease-in-out infinite}
+.trcsv .tf{pointer-events:none;font-size:15px}
+.trcsv.good{animation:hop .5s;box-shadow:0 0 0 .8vh var(--gold),0 0 7vh 2vh rgba(255,201,77,.6)}
+.trcsv.good .tp0{stroke:#ffb52e} .trcsv.good .tp1{stroke:#fff3b0}
+@keyframes trcpls{50%{transform:scale(1.3)}}
 .blend.merged{gap:0}
 .blend.merged .arrow{display:none}
 .blend.merged .tile{min-width:0;padding:0 calc(var(--u)*1.2);box-shadow:none;background:transparent}
@@ -3583,6 +3597,7 @@ const PROMPTS = {
   p_lob1:'Super!', p_lob2:'Toll gemacht!', p_lob3:'Genau!', p_lob4:'Juhu!',
   g_lob1:'Zauberhaft!', g_lob2:'Der Stern leuchtet!',
   p_nochmal:'Hör noch mal hin.',
+  p_malen:'Fahr den Buchstaben mit dem Finger nach.',
   /* the story */
   g_intro1:'Es war einmal ein kleines Einhorn. Es heißt Funkel. Jede Nacht schaute Funkel hinauf zu den Buchstabensternen. Sie leuchteten so schön!',
   g_intro2:'Doch eines Nachts kam ein wilder Wind. Huiii! Er pustete alle Buchstabensterne vom Himmel.',
@@ -3592,6 +3607,7 @@ const PROMPTS = {
   g_wiese:'Das ist die Mondwiese. Im Gras liegen lauter Dinge. Jedes kennt den Stern, mit dem es anfängt.',
   g_bruecke:'Das ist die Zauberbrücke. Sie ist zerbrochen! Wenn du zwei Laute zusammenschiebst, wächst sie wieder zusammen.',
   g_turm:'Das ist der Sternenturm. Hier wohnen die Zauberwörter. Wer sie liest, bringt den Turm zum Leuchten.',
+  g_strand:'Das ist der Glitzerstrand. Hier malst du Buchstaben in den Sand, und sie fangen an zu leuchten.',
   g_fertig:'Geschafft! Deine Sterne fliegen zurück an den Himmel.',
   g_level:'Schau mal! Neue Buchstabensterne sind aufgewacht.',
   g_herde:'Das ist die Einhornwiese. Hier wohnen alle deine Einhörner. Tippe sie an!',
@@ -3635,7 +3651,8 @@ const STATIONS = [
   {id:'laute', icon:'🌲', lbl:'M',    tale:'g_wald',    art:'<span class="emo">🌲</span><span class="emo sm">✨</span><span class="emo">🌳</span>'},
   {id:'anlaut',icon:'🌙', lbl:'A…',   tale:'g_wiese',   art:'<span class="emo">🌙</span><span class="emo sm">🍎</span><span class="emo sm">🐭</span>'},
   {id:'blend', icon:'🌉', lbl:'M→A',  tale:'g_bruecke', art:'<span class="emo">🌉</span><span class="emo sm">✨</span>'},
-  {id:'wort',  icon:'🏰', lbl:'MAMA', tale:'g_turm',    art:'<span class="emo">🏰</span><span class="emo sm">📖</span>'}
+  {id:'wort',  icon:'🏰', lbl:'MAMA', tale:'g_turm',    art:'<span class="emo">🏰</span><span class="emo sm">📖</span>'},
+  {id:'malen', icon:'🏖️', lbl:'✏️',   tale:'g_strand',  art:'<span class="emo">🏖️</span><span class="emo sm">✨</span><span class="emo">🐚</span>'}
 ];
 const funkel=()=>uniSVG(HERD[0],{cls:'uni funkel'});
 const skyLetters=(cls)=>['M','A','L','O','I','S','N'].map((l,i)=>
@@ -3983,6 +4000,78 @@ const TASKS={
     $('stage').append(word, optionRow(pics, f, w=>w===t, (tile)=>correct(tile,[wk]), ['p_nochmal']));
     if(first) say('p_wort'); else stopAll();
   }
+};
+
+/* ================= LETTER TRACING (Glitzerstrand) =================
+   GLYPH: strokes of every letter in German print-writing order and direction, in a 100×104 box
+   (capitals 10–90; small letters: ascender 8, x-height 36, baseline 72, descender 98). A stroke starting with '.' is a dot: 'x y'. */
+const GLYPH={
+  A:['M50 10 L18 90','M50 10 L82 90','M30 62 H70'], B:['M26 10 V90','M26 10 H48 A19 19 0 0 1 48 48 H26','M26 48 H52 A21 21 0 0 1 52 90 H26'],
+  D:['M26 10 V90','M26 10 H40 A40 40 0 0 1 40 90 H26'], E:['M28 10 V90','M28 10 H74','M28 50 H66','M28 90 H74'], F:['M30 10 V90','M30 10 H74','M30 50 H66'],
+  G:['M80 27 A36 40 0 1 0 84 58 H56'], H:['M24 10 V90','M76 10 V90','M24 50 H76'], I:['M50 10 V90'], J:['M64 10 V66 A21 24 0 0 1 22 66'],
+  K:['M28 10 V90','M76 10 L28 56','M44 41 L78 90'], L:['M30 10 V90 H74'], M:['M18 10 V90','M18 10 L50 62 L82 10 V90'], N:['M22 10 V90','M22 10 L78 90 V10'],
+  O:['M50 10 A36 40 0 0 0 50 90 A36 40 0 0 0 50 10'], P:['M28 10 V90','M28 10 H50 A21 21 0 0 1 50 52 H28'], R:['M28 10 V90','M28 10 H50 A21 21 0 0 1 50 52 H28','M46 52 L76 90'],
+  S:['M75 24 C70 6 28 4 27 29 C26 54 77 45 77 69 C77 95 30 95 23 75'], T:['M50 10 V90','M18 10 H82'], U:['M22 10 V62 A28 28 0 0 0 78 62 V10'],
+  W:['M12 10 L31 90 L50 26 L69 90 L88 10'], Z:['M22 10 H78 L22 90 H78'],
+  Ä:['M50 26 L20 90','M50 26 L80 90','M31 67 H69','.32 12','.68 12'], Ö:['M50 26 A34 32 0 0 0 50 90 A34 32 0 0 0 50 26','.35 11','.65 11'],
+  Ü:['M24 28 V64 A26 26 0 0 0 76 64 V28','.36 11','.64 11'],
+  a:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 36 V72'], b:['M32 8 V72','M32 48 C40 31 70 31 70 54 C70 77 40 77 32 60'],
+  d:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 8 V72'], e:['M31 54 H70 C70 30 30 30 30 54 C30 77 60 77 68 64'],
+  f:['M64 13 C54 4 42 10 42 24 V72','M28 36 H60'], g:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 36 V82 C68 100 38 101 32 89'],
+  h:['M32 8 V72','M32 50 C40 32 68 32 68 52 V72'], i:['M50 36 V72','.50 18'], j:['M56 36 V84 C56 99 42 99 34 92','.56 18'],
+  k:['M34 8 V72','M64 36 L34 57','M45 49 L66 72'], l:['M50 8 V72'], m:['M18 36 V72','M18 50 C24 31 50 31 50 52 V72','M50 50 C56 31 82 31 82 52 V72'],
+  n:['M32 36 V72','M32 50 C40 32 68 32 68 52 V72'], o:['M50 36 A20 18 0 0 0 50 72 A20 18 0 0 0 50 36'], p:['M32 36 V98','M32 48 C40 31 70 31 70 54 C70 77 40 77 32 60'],
+  r:['M38 36 V72','M38 50 C42 36 56 32 65 39'], s:['M66 43 C60 31 35 31 35 44 C35 57 67 50 67 62 C67 76 40 76 33 66'], t:['M46 14 V62 C46 74 58 74 65 68','M30 36 H62'],
+  u:['M32 36 V56 C32 78 60 76 68 58','M68 36 V72'], w:['M20 36 L35 72 L50 42 L65 72 L80 36'], z:['M32 36 H68 L32 72 H68'],
+  ä:['M68 46 C60 31 30 31 30 54 C30 77 60 77 68 60','M68 36 V72','.38 18','.62 18'], ö:['M50 36 A20 18 0 0 0 50 72 A20 18 0 0 0 50 36','.39 18','.61 18'],
+  ü:['M32 36 V56 C32 78 60 76 68 58','M68 36 V72','.39 18','.61 18']
+};
+TASKS.malen=function(first){
+  const g=G, L=letters(); let t; do{ t=pickLetter(L) }while(t===G.last&&L.length>1); G.last=t;
+  G.firstTry=false;                                   // tracing always succeeds, so it must not push the reading level up
+  const ch=S.mixed&&Math.random()<.5? t.toLowerCase() : t, lk='laut_'+keyOf(t), NS='http://www.w3.org/2000/svg';
+  const box=el('div','trc'), left=el('div','trcside'), right=el('div','trcside'); left.appendChild(speaker([lk],true));
+  const an=(ANLAUT[t]||[])[0]; if(an){ const b=el('button','trcpic',an[1]); b.onclick=()=>{ if(G===g&&!g.busy) say('wort_'+keyOf(an[0])); }; right.appendChild(b); }
+  const sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 100 104'); sv.setAttribute('class','trcsv'); sv.dataset.ch=ch;
+  const mk=(n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt) e.textContent=txt; sv.appendChild(e); return e; };
+  const dOf=d=>d[0]==='.'? 'M'+d.slice(1)+' h.01' : d;
+  const defs=GLYPH[ch]; defs.forEach(d=>mk('path',{d:dOf(d),class:'tg'})); defs.forEach(d=>{ if(d[0]!=='.') mk('path',{d,class:'td'}); });
+  box.append(left,sv,right); $('stage').appendChild(box);
+  const strokes=defs.map(d=>{ const dot=d[0]==='.', p0=mk('path',{d:dOf(d),class:'tp0',visibility:'hidden'}), p1=mk('path',{d:dOf(d),class:'tp1',visibility:'hidden'}), len=dot?0:p0.getTotalLength(), n=Math.round(len);
+    const pts=[]; for(let i=0;i<=n;i++){ const q=p0.getPointAtLength(n?len*i/n:0); pts.push([q.x,q.y]); }
+    return {dot,p0,p1,len,n,pts}; });
+  const mark=mk('circle',{r:4.6,class:'ts',fill:'#2fbf71',stroke:'#fff','stroke-width':1.4});
+  let k=0, i=0, pid=null, px=0, py=0, miss=0, moved=false, idle=null, demo=0, lastFx=0;
+  const alive=()=>G===g&&sv.isConnected, TOL=14, LOOK=13;
+  const place=()=>{ const q=strokes[k].pts[i]; mark.setAttribute('cx',q[0]); mark.setAttribute('cy',q[1]); };
+  const paint=()=>{ const s=strokes[k]; [s.p0,s.p1].forEach(p=>{ p.setAttribute('visibility',s.dot||i>0?'visible':'hidden'); if(!s.dot) p.setAttribute('stroke-dasharray',(s.len*i/s.n)+' 999'); }); };
+  /* a finger glides once along the rest of the stroke */
+  const show1=()=>{ if(!alive()||g.busy||pid!==null||demo) return; const s=strokes[k], from=i, f=mk('text',{class:'tf'},'👆'), t0=performance.now(), ms=s.dot?900:700+(s.n-from)*16;
+    demo=1; const step=now=>{ if(!alive()||g.busy||pid!==null||now-t0>ms+300){ f.remove(); demo=0; return; }
+      const q=s.pts[Math.min(s.n,Math.round(from+(s.n-from)*Math.min(1,Math.max(0,(now-t0)/ms))))]; f.setAttribute('x',q[0]-6); f.setAttribute('y',q[1]+13); requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  const arm=n=>{ clearTimeout(idle); idle=setTimeout(()=>{ if(!alive()||g.busy) return; if(pid===null){ show1(); if(n===1) say('p_malen'); } arm(n+1); },7000); };
+  const strokeDone=()=>{ i=strokes[k].n; paint(); const r=sv.getBoundingClientRect(), q=strokes[k].pts[i];
+    glitterBurst(r.left+q[0]*r.width/100,r.top+(q[1]-2)*r.width/100,8,9); pid=null; miss=0; k++; i=0;
+    if(k<strokes.length){ chime([880+k*110]); place(); arm(0); return; }
+    clearTimeout(idle); mark.remove(); sv.classList.add('good'); correct(sv,[lk]); };
+  const at=e=>{ const m=sv.getScreenCTM(), p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()); return [p.x,p.y]; };
+  /* move the ink on to the nearest point just ahead, if the finger is close enough to it */
+  const pull=(x,y)=>{ const s=strokes[k]; let best=-1, bd=TOL; for(let j=i;j<=Math.min(s.n,i+LOOK);j++){ const d=Math.hypot(s.pts[j][0]-x,s.pts[j][1]-y); if(d<bd){ bd=d; best=j; } }
+    if(best>i){ i=best; moved=true; if(i>=s.n-4){ strokeDone(); return true; } } return false; };
+  sv.onpointerdown=e=>{ if(!alive()||g.busy||k>=strokes.length) return; const [x,y]=at(e), s=strokes[k], q=s.pts[i];
+    if(Math.hypot(q[0]-x,q[1]-y)>TOL+4){ if(pid===null&&++miss>=2){ miss=0; show1(); } return; }   // a resting palm elsewhere never takes over
+    e.preventDefault(); pid=e.pointerId; px=x; py=y; moved=false; try{ sv.setPointerCapture(pid); }catch(_){}
+    arm(0); if(s.dot){ strokeDone(); return; } if(!pull(x,y)){ paint(); place(); } };
+  sv.onpointermove=e=>{ if(e.pointerId!==pid||!alive()||g.busy) return;
+    const [x,y]=at(e), n=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/3)), x0=px, y0=py; px=x; py=y;
+    for(let j=1;j<=n;j++) if(pull(x0+(x-x0)*j/n,y0+(y-y0)*j/n)) return;
+    paint(); place(); arm(0);
+    if(e.timeStamp-lastFx>70){ lastFx=e.timeStamp; const u=vu(); particle(rnd(['✦','✧']),e.clientX,e.clientY,u*(1.4+Math.random()*1.8),rnd(GLC),(x,y)=>[
+      {transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+(Math.random()-.5)*8*u}px,${y+7*u}px) scale(.2)`,opacity:0}],800); } };
+  sv.onpointerup=sv.onpointercancel=e=>{ if(e.pointerId!==pid) return; pid=null; if(!moved&&++miss>=2){ miss=0; show1(); } };
+  place(); arm(0); setTimeout(show1,first?900:500);
+  say(...(first?['p_malen']:[]),lk);
 };
 
 /* ================= HOME / NAV ================= */
@@ -34288,7 +34377,7 @@ function openParent(){
 
   <h2>Geschichte</h2>
   <div class="box"><button class="btn" id="pStory">Geschichte noch einmal von vorn erzählen</button> <span id="pStoryMsg"></span>
-    <p>Die Einleitung und die vier Orte werden beim nächsten Start wieder vorgestellt.</p></div>
+    <p>Die Einleitung und die fünf Orte werden beim nächsten Start wieder vorgestellt.</p></div>
 
   <h2>Zurücksetzen</h2>
   <div class="box"><button class="btn warn" id="pReset">Sterne, Stufe, Einhörner und Reise-Geschenke zurücksetzen</button> <span id="pResetMsg"></span></div>`;
