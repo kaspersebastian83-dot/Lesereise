@@ -1,10 +1,14 @@
 /* "Ich muss mal!": the world stands still and goes on where it was, call, stickers, reminder, button on every screen.
    Run: node tests/bescheid-sagen.js [folder for pictures]   (needs playwright with chromium) */
 const { chromium } = require('playwright');
-const PAGE = 'file://' + require('path').resolve(__dirname, '../index.html'), PIC = process.argv[2];
+const fs = require('fs'), path = require('path'), ROOT = path.resolve(__dirname, '..'), PIC = process.argv[2]; let PAGE;
+/* over http: on file:// Chromium shows an init script an empty storage after a reload */
+const srv = require('http').createServer((q, r) => { const f = path.join(ROOT, path.normalize(decodeURIComponent(q.url.split('?')[0])));
+  fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': f.endsWith('.html') ? 'text/html; charset=utf-8' : f.endsWith('.js') ? 'text/javascript' : 'application/octet-stream' }); r.end(e ? '' : d); }); });
 let bad = 0; const errors = [];
 const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(info)); };
 (async () => {
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); PAGE = `http://127.0.0.1:${srv.address().port}/index.html`;
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   async function open(pp, size, zeit) {
     const c = await b.newContext({ viewport: size || { width: 1180, height: 820 }, hasTouch: true, deviceScaleFactor: PIC ? 2 : 1 }), p = await c.newPage(); p.setDefaultTimeout(10000);

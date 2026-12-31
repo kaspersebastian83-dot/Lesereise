@@ -35512,7 +35512,7 @@ const PPS=['🦄','🌈','⭐','🦋','🌸','🐞','🍓','🐬','🦊','🐰',
 const PP={min:120,knopf:true,last:0,st:[]};
 const PV={on:false,an:0,t:[],tok:0,offen:0,weg:0,still:0,spiel:0,tick:now(),plus:false};      // of this visit only
 try{ const o=JSON.parse(localStorage.getItem(PPK)||'null'); if(o&&typeof o==='object'){ if(o.min===0||PPMIN.includes(o.min)) PP.min=o.min; if(o.knopf===false) PP.knopf=false;
-    if(Number.isFinite(o.last)&&o.last<=Date.now()) PP.last=o.last; if(Array.isArray(o.st)) PP.st=o.st.filter(x=>PPS.includes(x)).slice(-600); } }catch(e){}
+    if(Number.isFinite(o.last)&&o.last<=Date.now()) PP.last=o.last; if(Array.isArray(o.st)) PP.st=o.st.filter(x=>PPS.includes(x)); } }catch(e){}
 const ppSave=()=>{ try{ localStorage.setItem(PPK,JSON.stringify(PP)); }catch(e){} };
 const PAUD=new Audio(); PAUD.preload='auto';      // a second element: the recording of the game waits in the first one
 ['pointerdown','touchend','click'].forEach(t=>document.addEventListener(t,function un(){ if(PV.frei) return; PV.frei=true; try{ if(!PAUD.src){ PAUD.src=silentWav(); const p=PAUD.play(); if(p&&p.catch) p.catch(()=>{ PV.frei=false; }); } }catch(e){} },{capture:true,passive:true}));
