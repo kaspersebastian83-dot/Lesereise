@@ -132,6 +132,15 @@ Dann schlafen die Einhörner, und es bleibt ein ruhiges Nachtbild. Wecken könne
 Gezählt wird nur sichtbare Spielzeit (nicht Startbildschirm und Elternbereich). Der Stand liegt getrennt vom Spielstand in `funkelsLesereise.v1.zeit`; neu öffnen ändert nichts, um 4 Uhr morgens beginnt ein neuer Tag.
 Eine Nacht, die niemand beantwortet hat, bleibt auch am nächsten Tag stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/spielzeit.js`.
 
+## „Ich muss mal!“
+Zum Üben fürs Bescheidsagen (Block `PIPI` in `index.html`). Der Knopf 🚽 steht auf jeder Spielseite: Das Spiel bleibt genau dort stehen, das Einhorn ruft „Mama! Papa! Ich muss mal!“,
+und mit dem Pfeil geht es an derselben Stelle weiter. Nur zum Spaß tippen schadet nichts.
+Sticker geben nur Eltern (Stern gedrückt halten): fürs Bescheidsagen und fürs Probieren, nie fürs Ergebnis. Es wird nie etwas weggenommen oder als fehlend gezeigt.
+Pipi-Wecker: Das Einhorn muss selbst mal und fragt, ob sie auch muss (alle 30, 60, 90, 120 (Standard) Minuten oder aus, Uhrzeit statt Spielzeit; frühestens nach 3 Minuten Spielen, nur in ruhigen Momenten).
+Einstellungen im Elternbereich. Stand in `funkelsLesereise.v1.pipi`, „Zurücksetzen“ lässt die Sticker stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/bescheid-sagen.js`.
+
+Das Anhalten macht `HALT` (ganz oben im Skript): Alle `setTimeout`, `setInterval`, `requestAnimationFrame` und `now()` laufen darüber. Was während der Pause laufen soll, nimmt `HALT.timer`.
+
 ## Für unterwegs (ohne Internet)
 Im Elternbereich ganz oben auswählen, welche Geschichten auf das Gerät geladen werden (einzeln, kapitelweise oder alles). Spiele und Buch
 kommen automatisch dazu. Auf dem iPad dort laden, wo auch gespielt wird: Home-Bildschirm-Symbol und Safari haben getrennte Speicher.
