@@ -258,7 +258,7 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 #pflege.schlaf #pflUni .in{animation-duration:5.5s}
 #pflege.schlaf #pflUni .wing{animation-duration:6s}
 #pflUni .deko{cursor:grab}
-#sky.pfl .moon{right:auto;left:36vw}
+#sky.pfl .moon{opacity:0}
 #pflOrte{position:absolute;top:2vh;right:3vw;display:flex;gap:calc(var(--u)*1.4);z-index:4}
 #pflOrte .round{width:calc(var(--u)*9.6);height:calc(var(--u)*9.6);background:rgba(255,243,214,.9);border:.4vh solid rgba(120,80,50,.35)}
 #pflOrte .round svg{width:70%;height:70%;overflow:visible;pointer-events:none}
@@ -284,6 +284,34 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
   display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*10);line-height:1;filter:drop-shadow(0 1vh 1vh rgba(0,0,0,.35))}
 #pflSchatz{position:absolute;left:calc(var(--u)*2);top:calc(2vh + var(--u)*13);display:flex;flex-direction:column;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);z-index:3;background:linear-gradient(180deg,#c47a3a,#8a4a24);border-radius:calc(var(--u)*3);box-shadow:0 .8vh 0 #452616,0 0 0 .5vh #ffc93f}
 #pflSchatz[hidden]{display:none} #pflSchatz .pflt{width:min(calc(var(--u)*8.6),calc((100vh - var(--u)*31)/6.6));height:min(calc(var(--u)*8.6),calc((100vh - var(--u)*31)/6.6))}
+#pflSchatz{display:grid;grid-template-columns:1fr 1fr}
+#pflSchatz .pflt{width:min(calc(var(--u)*8.6),calc((100vh - var(--u)*31)/3.4));height:min(calc(var(--u)*8.6),calc((100vh - var(--u)*31)/3.4))}
+#pflBlase{position:absolute;left:0;top:0;width:calc(var(--u)*16);height:calc(var(--u)*14);margin:calc(var(--u)*-7) 0 0 calc(var(--u)*-8);z-index:4;touch-action:none;display:none}
+#pflBlase.da{display:block;animation:pflblase .5s cubic-bezier(.3,1.5,.5,1),pflschweb 3s ease-in-out .5s infinite} #pflBlase.weg{display:block;animation:pflplopp .35s ease-in forwards;pointer-events:none}
+@keyframes pflblase{from{transform:scale(0)}} @keyframes pflplopp{40%{transform:scale(1.2);opacity:1}to{transform:scale(1.5);opacity:0}} @keyframes pflschweb{50%{transform:translateY(-4%)}}
+#pflBlase svg.wolke{position:absolute;inset:0;width:100%;height:100%;overflow:visible} #pflBlase.li svg.wolke{transform:scaleX(-1)}
+#pflBlase .ding{position:absolute;left:24%;top:14%;width:52%;height:58%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*6.6);line-height:1} #pflBlase .ding svg{width:100%;height:100%;overflow:visible}
+#pflUni .in.dreh{animation:pfldreh .8s ease-in-out 2} @keyframes pfldreh{0%{transform:rotateY(0)}50%{transform:translateY(-9%) rotateY(180deg)}100%{transform:rotateY(360deg)}}
+#pflUni .in.hicks{animation:pflhicks .45s ease-out} @keyframes pflhicks{30%{transform:translateY(-7%) rotate(-2deg)}}
+#pflOv .weh{transform-box:fill-box;transform-origin:center;animation:pflweh 2.4s linear infinite} @keyframes pflweh{to{transform:rotate(360deg)}}
+#pflOv .dorn{pointer-events:auto;cursor:grab} #pflOv .dorn .rot{animation:aura 1.2s ease-in-out infinite}
+/* the garden: she stands behind four beds */
+#pflBeet{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*13.5);width:min(94vw,calc(var(--u)*92));height:calc(var(--u)*22);z-index:3;pointer-events:none} #pflege.garten #pflBeet{display:block}
+#pflBeet .beet{position:absolute;bottom:0;height:100%;aspect-ratio:100/130;transform:translateX(-50%);pointer-events:auto;touch-action:none} #pflBeet .beet svg{width:100%;height:100%;overflow:visible} #pflBeet .pfl{transform-box:view-box;transform-origin:50px 106px}
+#pflBeet .reif .pfl{animation:pflreif 1.6s ease-in-out infinite;cursor:grab} @keyframes pflreif{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+#pflege.garten #pflUni{bottom:calc(var(--u)*22);width:min(74vw,calc((100vh - var(--u)*36)*1.166))}
+/* the tea party: guests behind the table, plate and cup in front of each */
+#pflTee{display:none;position:absolute;inset:0;z-index:2} #pflege.tee #pflTee{display:block} #pflege.tee #pflUni{display:none}
+#pflTee .wimpel{position:absolute;left:0;top:calc(2vh + var(--u)*11.5);width:100%;height:calc(var(--u)*9);overflow:visible;pointer-events:none}
+#pflTee .gast{position:absolute;bottom:calc(var(--u)*24);width:min(36vw,calc((100vh - var(--u)*40)*1.166));aspect-ratio:252/216;transform:translateX(-50%);touch-action:none}
+#pflTee .gast.zwei{width:min(46vw,calc((100vh - var(--u)*40)*1.166))}
+#pflTee .gast .in{position:absolute;inset:0;animation:pflbreath 3.6s ease-in-out infinite} #pflTee .gast svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible} #pflTee .gast.li .sp{position:absolute;inset:0;transform:scaleX(-1)}
+#pflTee .in.kau{animation:pflkau .28s ease-in-out 5} #pflTee .in.hops{animation:hop .55s ease-in-out 2} #pflTee .in.tanz{animation:pfltanz .86s ease-in-out infinite}
+@keyframes pfltanz{0%,100%{transform:rotate(-5deg)}25%{transform:translateY(-6%)}50%{transform:rotate(5deg)}75%{transform:translateY(-6%)}}
+#pflTee .tisch{position:absolute;left:2vw;bottom:calc(var(--u)*14);width:96vw;height:calc(var(--u)*19);overflow:visible;pointer-events:none}
+#pflTee .teller,#pflTee .tasse{position:absolute;bottom:calc(var(--u)*24.6);transform:translateX(-50%);touch-action:none} #pflTee .teller{width:calc(var(--u)*12);height:calc(var(--u)*5)} #pflTee .tasse{width:calc(var(--u)*9);height:calc(var(--u)*8)}
+#pflTee .teller svg,#pflTee .tasse svg{width:100%;height:100%;overflow:visible} #pflTee .tee,#pflTee .dampf{opacity:0;transition:opacity .6s} #pflTee .voll .tee,#pflTee .voll .dampf{opacity:1} #pflTee .voll .dampf path{animation:pflschweb 1.8s ease-in-out infinite}
+#pflTee .tasse.trink{animation:pfltrink 1.5s ease-in-out} @keyframes pfltrink{25%,75%{transform:translate(var(--tx),var(--ty)) translateX(-50%) rotate(var(--tr))}}
 #pflFinger{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font-size:calc(var(--u)*8);opacity:0}
 /* story scenes */
 #storyArt.scenehost{display:block;position:relative;align-self:stretch}
@@ -3522,6 +3550,9 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
   <div id="pflOrte"></div>
   <div id="pflMama"></div>
   <div id="pflUni"></div>
+  <div id="pflTee"></div>
+  <div id="pflBeet"></div>
+  <div id="pflBlase"></div>
   <div id="pflShelf"></div>
   <div id="pflSchatz" hidden></div>
   <div id="pflFinger">👆</div>
@@ -3802,6 +3833,16 @@ const PROMPTS = {
   g_pfl_gesund:'Danke! Jetzt geht es mir wieder gut.',
   g_pfl_baby:'Schau mal, ein kleines Fohlen! Es hat Hunger.',
   g_pfl_satt:'Mmmh! Jetzt ist das Fohlen satt.',
+  g_pfl_wunsch:'Schau mal in die Blase! Das wünscht sich das Einhorn.',
+  g_pfl_danke:'Oh, danke! Genau das habe ich mir gewünscht.',
+  g_pfl_lieb:'Mmmh! Das ist mein Lieblingsessen!',
+  g_pfl_hicks:'Hicks! Das Einhorn hat Schluckauf. Gibst du ihm Wasser?',
+  g_pfl_bauch:'Oje, der Bauch tut weh. Die Wärmflasche macht ihn schön warm.',
+  g_pfl_splitter:'Autsch, ein Splitter im Huf! Ziehst du ihn heraus?',
+  g_pfl_tee:'Willkommen zur Teeparty! Schenkst du allen Tee ein?',
+  g_pfl_fest:'Hurra! Das war die schönste Teeparty der Welt!',
+  g_pfl_garten:'Im Garten wächst etwas Leckeres. Steckst du einen Samen in die Erde?',
+  g_pfl_reif:'Juhu, fertig gewachsen! Jetzt darfst du ernten.',
   g_fertig:'Geschafft! Deine Sterne fliegen zurück an den Himmel.',
   g_level:'Schau mal! Neue Buchstabensterne sind aufgewacht.',
   g_herde:'Das ist die Einhornwiese. Hier wohnen alle deine Einhörner. Tippe sie an!',
@@ -3891,6 +3932,7 @@ S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(
 if(!S.lt||typeof S.lt!=='object'||Array.isArray(S.lt)) S.lt={};
 if(!S.tr||typeof S.tr!=='object'||Array.isArray(S.tr)) S.tr={};
 S.kiste=Math.max(0,Math.min(6,S.kiste|0)); S.fest=!!S.fest; if(!S.nm||typeof S.nm!=='object'||Array.isArray(S.nm)) S.nm={};      // chests she has opened (one for every five golden shells), beach party seen
+S.beet=[0,1,2,3].map(k=>{ const b=Array.isArray(S.beet)?S.beet[k]:0; return Array.isArray(b)&&['m','e','b'].includes(b[0])&&[1,2,3,4].includes(b[1])?[b[0],b[1]]:0; });      // the garden: [kind, stage] or 0
 if(!S.deko||typeof S.deko!=='object'||Array.isArray(S.deko)) S.deko={};      // S.deko[number in HERD, or 'b'+number for her foal]=[[kind,x,y],…]
 if(!S.farbe||typeof S.farbe!=='object'||Array.isArray(S.farbe)) S.farbe={};
 Object.keys(S.deko).forEach(i=>{ const L=S.deko[i]; S.deko[i]=Array.isArray(L)?L.filter(d=>Array.isArray(d)&&Object.prototype.hasOwnProperty.call(DEKO,d[0])&&isFinite(d[1])&&isFinite(d[2])):[]; });
@@ -4529,11 +4571,13 @@ $('btnMeadowHome').onclick=goHome;
 /* ================= CARING FOR THE UNICORNS: free play, nothing to win and nothing to get wrong =================
    Everything on the shelf is dragged onto the unicorn; a plain tap sends it there by itself. Food goes to the mouth, the brush cleans the
    spots off, the ornaments stay where she puts them (S.deko, drag them off again), the blanket puts her to sleep, a tap wakes her.
-   Four places (PFL.o, the pictures top right): wiese = meadow, bad = bath, arzt = doctor, baby = her foal. Each has its own shelf (o). */
+   Six places (PFL.o, the pictures top right): wiese = meadow, bad = bath, arzt = doctor, baby = her foal, tee = tea party with guests, garten = garden. Each has its own shelf (o). */
 const ENTE='<g stroke="#8a5a14" stroke-width="2" stroke-linejoin="round"><path d="M-17 -2 C-10 2 -6 0 -3 -4 C-8 -18 12 -22 13 -8 C14 -3 10 0 9 2 C16 8 8 16 -3 15 C-14 14 -19 8 -17 -2Z" fill="#ffd93f"/><path d="M12 -10 L21 -7 L12 -4Z" fill="#ff8a3c"/></g><circle cx="6" cy="-10" r="2" fill="#3b2a5a"/>';
 const PLAST={pherz:'<g stroke="#8a4a5a" stroke-width="1.6"><rect x="-19" y="-7.5" width="38" height="15" rx="7.5" fill="#ffb3cc"/><rect x="-7" y="-7.5" width="14" height="15" fill="#fff" fill-opacity=".75" stroke="none"/></g><path d="M0 5 C-8 -1 -5 -6 0 -2.500 C5 -6 8 -1 0 5Z" fill="#ff4f86"/>',pstern:'<g stroke="#8a4a5a" stroke-width="1.6"><rect x="-19" y="-7.5" width="38" height="15" rx="7.5" fill="#9fd6ff"/><rect x="-7" y="-7.5" width="14" height="15" fill="#fff" fill-opacity=".75" stroke="none"/></g><path d="M0 -6 L1.800 -2 L6 -1.800 L2.800 1 L4 5 L0 2.800 L-4 5 L-2.800 1 L-6 -1.800 L-1.800 -2Z" fill="#ffb52e"/>'};
 const THERMO='<g stroke="#6a74a0" stroke-width="2.2"><rect x="-20" y="-4.5" width="34" height="9" rx="4.5" fill="#fff"/><circle cx="15" r="7" fill="#ff4f5f"/></g><path class="queck" d="M12 0 H-14" stroke="#ff4f5f" stroke-width="3.600" stroke-linecap="round"/>';
 const NUCKEL='<g stroke="#a84a78" stroke-width="2.2"><circle cx="8" r="6.5" fill="none" stroke="#7fb8ff" stroke-width="3.600"/><ellipse rx="6.5" ry="12" fill="#ff9ec7"/><circle r="3.200" fill="#fff"/></g>';
+const TKANNE='<svg viewBox="-26 -22 52 44"><g stroke="#5a2f6a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-14 -4 C-27 -8 -27 12 -12 9" fill="none" stroke-width="4.4"/><path d="M13 6 C20 5 18 -6 25 -8 L22 -11 C14 -10 15 -3 11 -3Z" fill="#ff9ec7"/><path d="M-15 2 C-15 -14 15 -14 15 2 C15 12 9 17 0 17 C-9 17 -15 12 -15 2Z" fill="#ff9ec7"/><path d="M-9 -9.500 C-7 -14 7 -14 9 -9.500Z" fill="#fff"/><circle cy="-15" r="3" fill="#ffd24a"/></g><path d="M0 10 C-9 4 -5 -3 0 1 C5 -3 9 4 0 10Z" fill="#fff"/></svg>';
+const THUT='<g stroke="#5a2f6a" stroke-width="2" stroke-linejoin="round"><path d="M-13 6 L0 -24 L13 6 C6 10 -6 10 -13 6Z" fill="#5fd0e8"/><path d="M-9.500 -2 L7 -8 M-12 4 L11 -1" stroke="#ffe27a" stroke-width="3.4"/><circle cy="-24" r="4.6" fill="#ff6fb5"/></g>';
 const PFL_T=[
   {o:'wiese',id:'apfel',  k:'essen', e:'🍎', say:'wort_apfel'},
   {o:'wiese',id:'karotte',k:'essen', e:'🥕', say:'wort_karotte'},
@@ -4559,6 +4603,20 @@ const PFL_T=[
   {o:'baby',id:'schnuller',k:'schnuller',svg:`<svg viewBox="-20 -18 40 36">${NUCKEL}</svg>`},
   {o:'baby',id:'rassel',k:'rassel',rub:1,svg:'<svg viewBox="-22 -24 44 48"><g transform="rotate(25)" stroke="#5a3a8a" stroke-width="2.2"><path d="M0 2 V16" stroke="#ffd24a" stroke-width="6" stroke-linecap="round"/><circle cy="19" r="4" fill="none" stroke="#ffd24a" stroke-width="3"/><circle cy="-9" r="12" fill="#ff9ec7"/><path d="M-11.500 -11 H11.500 M-11.500 -6 H11.5" stroke="#fff" stroke-width="2.5"/></g></svg>'},
   {o:'baby',id:'ball',k:'ball',say:'wort_ball',svg:'<svg viewBox="-20 -20 40 40"><circle r="16" fill="#ff5f6d" stroke="#7a2a4a" stroke-width="2.4"/><path d="M-15 -4 C-6 3 6 3 15 -4 L15 4 C6 11 -6 11 -15 4Z" fill="#ffe27a"/><circle cx="-5" cy="-8" r="3" fill="#fff" opacity=".8"/></svg>'},
+  {o:'arzt',id:'wasser',k:'wasser',say:'wort_wasser',svg:'<svg viewBox="-22 -24 44 48"><path d="M-13 -17 H13 L9 19 H-9Z" fill="#fff" fill-opacity=".85" stroke="#4a6a9a" stroke-width="2.6" stroke-linejoin="round"/><path class="milch" d="M-11.500 -6 Q-5 -10 0 -6 T11.500 -6 L8.500 17 H-8.500Z" fill="#6fc4ff"/><path d="M4 -17 L10 -27" stroke="#ff6fb5" stroke-width="3.4" stroke-linecap="round"/></svg>'},
+  {o:'arzt',id:'waerme',k:'waerme',svg:'<svg viewBox="-22 -26 44 52"><g stroke="#8a2a3a" stroke-width="2.4" stroke-linejoin="round"><rect x="-6" y="-24" width="12" height="7" rx="2" fill="#ffd24a"/><path d="M-5 -17 H5 V-11 C17 -10 16 -4 15 4 V14 C15 23 -15 23 -15 14 V4 C-16 -4 -17 -10 -5 -11Z" fill="#ff6f7a"/></g><path d="M0 12 C-11 4 -7 -4 0 1 C7 -4 11 4 0 12Z" fill="#fff"/></svg>'},
+  {o:'garten',id:'smoehre',k:'saat',say:'wort_karotte',svg:'<svg viewBox="-22 -26 44 52"><path d="M-16 -20 H16 V22 H-16Z" fill="#ffe0a8" stroke="#5a3418" stroke-width="2.6" stroke-linejoin="round"/><path d="M-16 -20 L-11 -24 L-5 -20 L0 -24 L5 -20 L11 -24 L16 -20 V-13 H-16Z" fill="#fff" stroke="#5a3418" stroke-width="2.2" stroke-linejoin="round"/><g transform="translate(0 5)"><g stroke="#5a2f1a" stroke-width="1.8" stroke-linejoin="round"><path d="M0 -6 L-6 -13 M0 -6 V-15 M0 -6 L6 -13" stroke="#2c9a3a" stroke-width="3" stroke-linecap="round"/><path d="M-6 -6 H6 C6 4 3 10 0 14 C-3 10 -6 4 -6 -6Z" fill="#ff8a2a"/></g></g></svg>'},
+  {o:'garten',id:'sbeere',k:'saat',say:'wort_beere',svg:'<svg viewBox="-22 -26 44 52"><path d="M-16 -20 H16 V22 H-16Z" fill="#ffd0dc" stroke="#5a3418" stroke-width="2.6" stroke-linejoin="round"/><path d="M-16 -20 L-11 -24 L-5 -20 L0 -24 L5 -20 L11 -24 L16 -20 V-13 H-16Z" fill="#fff" stroke="#5a3418" stroke-width="2.2" stroke-linejoin="round"/><g transform="translate(0 5)"><path d="M0 13 C-14 3 -11 -8 0 -5 C11 -8 14 3 0 13Z" fill="#ff3f55" stroke="#8a1a3a" stroke-width="2"/><path d="M-7 -6 L0 -2 L7 -6 L2 -11 H-2Z" fill="#4fae5a" stroke="#2c7a3a" stroke-width="1.5"/></g></svg>'},
+  {o:'garten',id:'sblume',k:'saat',say:'wort_blume',svg:`<svg viewBox="-22 -26 44 52"><path d="M-16 -20 H16 V22 H-16Z" fill="#d6e4ff" stroke="#5a3418" stroke-width="2.6" stroke-linejoin="round"/><path d="M-16 -20 L-11 -24 L-5 -20 L0 -24 L5 -20 L11 -24 L16 -20 V-13 H-16Z" fill="#fff" stroke="#5a3418" stroke-width="2.2" stroke-linejoin="round"/><g transform="translate(0 5)"><g transform="scale(.62)">${dekoSVG('blume')}</g></g></svg>`},
+  {o:'garten',id:'giess',k:'giess',svg:'<svg viewBox="-28 -22 54 44"><g stroke="#2a5a8a" stroke-width="2.6" stroke-linejoin="round"><path d="M12 -8 C26 -14 28 10 13 12" fill="none" stroke-width="4.4"/><path d="M-10 6 L-22 -8" stroke-width="7" stroke-linecap="round"/><path d="M-27 -5 L-18 -14 L-15 -10 L-24 -2Z" fill="#ffd24a"/><path d="M-11 -8 H13 L15 17 H-13Z" fill="#6fc4ff"/><path d="M-8 -8 C-6 -20 8 -20 10 -8" fill="none" stroke-width="4"/></g><circle cx="1" cy="5" r="4" fill="#fff"/></svg>'},
+  {o:'garten',id:'sonne',k:'sonne',say:'wort_sonne',svg:'<svg viewBox="-24 -24 48 48"><g stroke="#e8902a" stroke-width="4" stroke-linecap="round"><path d="M0 -21 V-16 M0 21 V16 M-21 0 H-16 M21 0 H16 M-15 -15 L-11 -11 M15 15 L11 11 M-15 15 L-11 11 M15 -15 L11 -11"/></g><circle r="12.5" fill="#ffd93f" stroke="#e8902a" stroke-width="2.4"/><path d="M-5 -2 v1 M5 -2 v1 M-5 4 Q0 8 5 4" fill="none" stroke="#7a4a1a" stroke-width="2.4" stroke-linecap="round"/></svg>'},
+  {o:'tee',id:'kanne',k:'kanne',say:'wort_kanne',svg:TKANNE},
+  {o:'tee',id:'torte',k:'schmaus',e:'🍰',say:'wort_torte'},
+  {o:'tee',id:'keks',k:'schmaus',e:'🍪',say:'wort_keks'},
+  {o:'tee',id:'tbeere',k:'schmaus',e:'🍓',say:'wort_beere'},
+  {o:'tee',id:'zucker',k:'zucker',say:'wort_zucker',svg:'<svg viewBox="-22 -20 44 40"><g stroke="#8a93b8" stroke-width="2.2" stroke-linejoin="round" fill="#fff"><path d="M-17 2 L-8 -2 L1 2 V13 L-8 17 L-17 13Z"/><path d="M-17 2 L-8 6 L1 2 M-8 6 V17" fill="none"/><path d="M0 -10 L9 -14 L18 -10 V1 L9 5 L0 1Z"/><path d="M0 -10 L9 -6 L18 -10 M9 -6 V5" fill="none"/></g></svg>'},
+  {o:'tee',id:'hut',k:'hut',say:'wort_hut',svg:`<svg viewBox="-20 -30 40 40">${THUT}</svg>`},
+  {o:'tee',id:'musik',k:'musik',svg:'<svg viewBox="-22 -22 44 44"><g stroke="#5a2f6a" stroke-width="2.4" stroke-linejoin="round"><rect x="-18" y="-2" width="36" height="20" rx="4" fill="#ff9ec7"/><path d="M-18 6 H18" stroke="#fff" stroke-width="3"/><path d="M-4 -4 V-18 L10 -21 V-7" fill="none" stroke-width="3.4"/><ellipse cx="-8" cy="-4" rx="5" ry="3.8" fill="#8f7bff"/><ellipse cx="6" cy="-7" rx="5" ry="3.8" fill="#8f7bff"/></g></svg>'},
 ].map(t=>({z:t.k==='deko'?.5:0,...t})).sort((a,b)=>a.z-b.z);      // blanket last, ornaments before it
 /* the coat in the unicorn's own drawing: [x,y,radius]; ornaments and spots stay on it */
 const PFL_MAX=10, PFL_GEO={
@@ -4569,11 +4627,13 @@ const PFL_FELL=PFL_GEO.uni.fell;
 const PFL_O=[['wiese','<svg viewBox="-20 -20 40 40"><path d="M-2 4 h4 v13 h-4z" fill="#8a5a3a"/><circle cy="-4" r="12" fill="#4fae6a"/><circle cx="-8" cy="1" r="8" fill="#5fc07a"/><circle cx="8" cy="1" r="8" fill="#5fc07a"/><g fill="#ff5f6d"><circle cx="-6" cy="-3" r="2.400"/><circle cx="4" cy="-9" r="2.400"/><circle cx="8" cy="2" r="2.400"/></g></svg>'],
   ['bad','<svg viewBox="-20 -20 40 40"><path d="M-18 2 H18 C18 14 12 16 8 16 H-8 C-12 16 -18 14 -18 2Z" fill="#fff" stroke="#6a8ab8" stroke-width="2.400"/><path d="M-18 2 H18" stroke="#6a8ab8" stroke-width="4" stroke-linecap="round"/><g fill="#d6f0ff" stroke="#6ab8e8" stroke-width="1.600"><circle cx="-8" cy="-4" r="5.5"/><circle cx="1" cy="-8" r="6.5"/><circle cx="10" cy="-4" r="5"/><circle cx="8" cy="-15" r="2.5"/></g></svg>'],
   ['arzt','<svg viewBox="-20 -20 40 40"><path d="M-6 -11 C-6 -17 6 -17 6 -11" fill="none" stroke="#7a2a4a" stroke-width="3"/><rect x="-17" y="-11" width="34" height="26" rx="6" fill="#ff6f86" stroke="#7a2a4a" stroke-width="2.200"/><path d="M0 -6 V10 M-8 2 H8" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>'],
-  ['baby',PFL_T.find(t=>t.id==='flasche').svg]];
+  ['baby',PFL_T.find(t=>t.id==='flasche').svg],
+  ['tee',TKANNE],
+  ['garten','<svg viewBox="-22 -34 44 66"><g transform="rotate(24)"><path d="M0 -8 L-9 -24 M0 -8 V-28 M0 -8 L9 -24" stroke="#3aa84a" stroke-width="6" stroke-linecap="round"/><path d="M-11 -8 C-8 -13 8 -13 11 -8 C11 8 5 22 0 30 C-5 22 -11 8 -11 -8Z" fill="#ff8a2a" stroke="#5a2f1a" stroke-width="2.400"/></g></svg>']];
 const PFL_AUA=[[108,142],[150,112],[72,112]];
 const PFL_DEKO0={schleife:[162,92],blume:[176,44],krone:[186,34],falter:[92,122],muschel:[128,112],stern:[70,72],brille:[200,68],herz:[104,140],regenbogen:[140,130],zauberhut:[182,38]};
 let PFL=null;      // {i: number in HERD, o: place, g: PFL_GEO, d: the running drag, used: tools she already knows, flies: tools on their way}
-const pflBg=o=>o==='wiese'?pflWiese():pflRaum(o);
+const pflBg=o=>o==='wiese'||o==='tee'||o==='garten'?pflWiese():pflRaum(o);
 const pflWiese=()=>`<svg id="pflBg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice"><defs>
   <linearGradient id="pflG1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6fb0"/><stop offset="1" stop-color="#2f4a86"/></linearGradient>
   <linearGradient id="pflG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fbf7f"/><stop offset="1" stop-color="#2c6a5c"/></linearGradient>
@@ -4594,12 +4654,15 @@ function pflRaum(o){ const [w1,w2,b1,b2]={bad:['#9fdcf0','#6fbfe0','#f6fbff','#c
   return `<svg id="pflBg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="pflR1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${w2}"/><stop offset="1" stop-color="${w1}"/></linearGradient><linearGradient id="pflR2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b2}"/></linearGradient></defs>
     <rect y="-900" width="1000" height="1400" fill="url(#pflR1)"/><path d="${li.join('')}" stroke="${o==='bad'?'#fff':'#4a2c1c'}" stroke-width="3" opacity=".28"/>${things}<rect y="484" width="1000" height="216" fill="url(#pflR2)"/><path d="M0 484 H1000" stroke="${o==='baby'?'#4a2c1c':'#fff'}" stroke-width="9" opacity=".7"/>${heu}<ellipse cx="500" cy="590" rx="330" ry="52" fill="${o==='baby'?'#b98030':'#6a8ab8'}" opacity=".18"/></svg>`; }
 /* spots, closed eye, bed and blanket lie over the unicorn in the same drawing units */
+const PFL_DORN='<path d="M-3 -4 L18 12 L20 9 L1 -8Z" fill="#a8703a" stroke="#5a3418" stroke-width="2" stroke-linejoin="round"/>';
 const pflOv=(u,fl,P)=>`<svg id="pflOv" viewBox="-6 -8 252 216">
   ${fl.map(([x,y,r])=>`<g class="fleck" transform="translate(${x} ${y}) rotate(${r})"><path d="M-9 1 C-10 -7 -3 -6 0 -9 C5 -9 5 -4 9 -3 C12 3 5 5 3 9 C-2 9 -3 5 -9 1Z" fill="#8a6a4a" opacity=".85"/><circle cx="12" cy="7" r="2.4" fill="#8a6a4a" opacity=".85"/></g>`).join('')}
-  ${P.aua.map(([x,y])=>`<path class="aua" d="M${x-8} ${y-4} l12 -4 M${x-9} ${y+3} l15 -5 M${x-5} ${y+8} l11 -4" stroke="#f0506a" stroke-width="2.800" stroke-linecap="round"/>`).join('')}
+  ${(P.o==='arzt'?P.aua:[]).map(([x,y])=>`<path class="aua" d="M${x-8} ${y-4} l12 -4 M${x-9} ${y+3} l15 -5 M${x-5} ${y+8} l11 -4" stroke="#f0506a" stroke-width="2.800" stroke-linecap="round"/>`).join('')}
+  ${P.o==='arzt'&&P.bauch?'<g transform="translate(112 146)"><g class="weh"><path d="M0 0 C6 -5 10 4 2 8 C-8 12 -15 1 -8 -8 C0 -17 16 -12 16 2" fill="none" stroke="#7a5cff" stroke-width="4" stroke-linecap="round"/></g></g>':''}
+  ${P.o==='arzt'&&P.dorn?'<g class="dorn" transform="translate(178 184)"><circle r="26" fill="#fff" fill-opacity="0"/><circle class="rot" r="11" fill="#ff3f5f" opacity=".55"/>'+PFL_DORN+'</g>':''}
   ${P.o==='arzt'?`<g class="fieber" style="${P.fieber?'':'opacity:0;animation:none'}"><ellipse cx="208" cy="88" rx="15" ry="10" fill="#ff3f5f" opacity=".6"/><ellipse cx="190" cy="50" rx="16" ry="8" fill="#ff3f5f" opacity=".35"/></g>`:''}
-  <g class="binde" style="${P.binde?'':'display:none'}"><path d="M144 164 V186" stroke="#9a90b8" stroke-width="25" /><path d="M144 166 V184" stroke="#fff" stroke-width="21"/><path d="M134 173 l20 -5 M134 181 l20 -5" stroke="#cfc8e4" stroke-width="2"/></g>
-  ${P.plast.map(([k,x,y,a],i)=>`<g class="plast" data-i="${i}" transform="translate(${x} ${y}) rotate(${a})">${PLAST[k]}</g>`).join('')}
+  <g class="binde" style="${P.binde&&P.o!=='baby'?'':'display:none'}"><path d="M144 164 V186" stroke="#9a90b8" stroke-width="25" /><path d="M144 166 V184" stroke="#fff" stroke-width="21"/><path d="M134 173 l20 -5 M134 181 l20 -5" stroke="#cfc8e4" stroke-width="2"/></g>
+  ${(P.o==='baby'?[]:P.plast).map(([k,x,y,a],i)=>`<g class="plast" data-i="${i}" transform="translate(${x} ${y}) rotate(${a})">${PLAST[k]}</g>`).join('')}
   <g class="tropfen">${P.nass.map(pflTropf).join('')}</g><g class="schaum">${P.schaum.map(pflFlocke).join('')}</g>
   <g class="lid" ${P.o==='baby'?'transform="translate(-61.500 -4) scale(1.13 1.3)"':''}><ellipse cx="201" cy="67" rx="11" ry="13" fill="${u.body}"/><path d="M191 68 Q200 77 210 68 M193 72 l-3 4 M200 74 v5 M207 72 l3 4" fill="none" stroke="#3b2a5a" stroke-width="2.8" stroke-linecap="round"/></g>
   <g class="zudecke" ${P.o==='baby'?'transform="translate(12 48) scale(.72)"':''} stroke="#3f4a8a" stroke-width="4" stroke-linejoin="round"><path d="M56 112 C80 86 132 88 162 108 C178 128 180 160 176 190 H50 C44 160 44 130 56 112Z" fill="#8f9bff"/><path d="M56 112 C80 86 132 88 162 108 L166 122 C134 104 82 102 52 126Z" fill="#dfe4ff"/>
@@ -4622,26 +4685,34 @@ const pflQuak=()=>[0,190].forEach(a=>pflTon(720,430,150,.09,'sawtooth',a));
 function pflKnusper(){ try{ if(!AC) chime([1]); if(AC.state==='suspended') AC.resume(); const n=Math.floor(AC.sampleRate*.07), b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n)**2;
   for(let k=0;k<4;k++){ const q=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); q.buffer=b; f.type='bandpass'; f.frequency.value=1500+k*250; g.gain.value=.3; q.connect(f); f.connect(g); g.connect(AC.destination); q.start(AC.currentTime+k*.28); } }catch(e){} }
+/* what ails her stays with each unicorn while the game is open (PFL_K), plasters and bandage too. She falls ill again only when the child
+   comes back to her from the herd after she was made well. leid = what she has, in the order the bubble asks for it */
+const PFL_K={}, PFL_KF=['leid','aua','plast','fieber','binde','hicks','bauch','dorn','heil','wieder'];
+function pflKrank(i,o,bleibt){ let K=PFL_K[i]; if(K&&K.heil&&!bleibt) K.wieder=true;
+  if(o==='arzt'&&(!K||!K.leid.length||K.wieder)){ const alle=['aua','hicks','bauch','dorn','fieber'], alt=K?K.leid:[], neu=Object.values(PFL_K).some(k=>k.leid.length);
+    const leid=neu?shuffle(alle.filter(k=>!alt.includes(k))).slice(0,2):['aua','fieber'];
+    K={leid,aua:leid.includes('aua')?shuffle(PFL_AUA).slice(0,neu?2:3).map(p=>p.slice()):[],plast:[],binde:false,heil:false,wieder:false}; ['fieber','hicks','bauch','dorn'].forEach(k=>K[k]=leid.includes(k)); }
+  return PFL_K[i]=K||{leid:[],aua:[],plast:[],binde:false,heil:false,wieder:false,fieber:false,hicks:false,bauch:false,dorn:false}; }
 function openPflege(i,o){ const alt=PFL&&PFL.i===i?PFL:null; o=o||'wiese'; stopAll(); stopScene(); pflClose(); const u=HERD[i];
   PFL={i,o,g:PFL_GEO[o==='baby'?'baby':'uni'],dk:o==='baby'?'b'+i:i,d:null,used:alt?alt.used:new Set(),flies:new Set(),rub:0,schlaf:false,
-    aua:o==='arzt'?PFL_AUA.map(p=>p.slice()):[],plast:[],fieber:o==='arzt',binde:false,schaum:[],nass:[],enten:[],nuckel:false,fl:alt?alt.fl:null};
+    ...pflKrank(i,o,!!alt),w:null,wz:0,wr:0,schaum:[],nass:[],enten:[],nuckel:false,fl:alt?alt.fl:null};
   if(!PFL.fl){ PFL.fl=shuffle(PFL_FELL.slice(0,5)).slice(0,4).map(([x,y,r])=>[Math.round(x+(Math.random()-.5)*r*.7),Math.round(y+(Math.random()-.5)*r*.7),Math.random()*360|0,1]);
     PFL.fl.forEach(f=>{ if(Math.hypot(f[0]-201,f[1]-67)<20) f[0]=176; }); }      // never on her eye
-  $('sky').classList.add('pfl'); $('pflBgBox').innerHTML=pflBg(o); show('pflege'); $('pflege').className='screen on '+o; pflDraw();
+  $('sky').classList.add('pfl'); $('pflBgBox').innerHTML=pflBg(o); show('pflege'); $('pflege').className='screen on '+o; if(o==='tee') teeAuf(); $('pflBeet').innerHTML=''; if(o==='garten') beetAuf(); pflDraw();
   $('pflMama').innerHTML=o==='baby'?`<div class="in">${uniSVG(u,{cls:'uni'})}</div>`:'';
   const Sh=$('pflShelf'); Sh.innerHTML='';
   PFL_T.filter(t=>t.o.split(' ').includes(o)).forEach(t=>{ const b=el('button','pflt',t.e||t.svg); b.dataset.t=t.id; b.setAttribute('aria-label',t.id);
-    b.onpointerdown=e=>{ if(!PFL||PFL.d||PFL.flies.has(t.id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sh.appendChild(b); });
+    b.onpointerdown=e=>{ if(!pflFrei()||PFL.flies.has(t.id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sh.appendChild(b); });
   /* what came out of the treasure chest has its own shelf at the side of the meadow */
   const Sc=$('pflSchatz'); Sc.innerHTML=''; Sc.hidden=o!=='wiese'||!S.kiste;
   if(!Sc.hidden) SCHATZ.slice(0,S.kiste).forEach(id=>{ const t=PFL_T.find(t=>t.id===id), b=el('button','pflt',t.svg); b.dataset.t=id; b.setAttribute('aria-label',id);
-    b.onpointerdown=e=>{ if(!PFL||PFL.d||PFL.flies.has(id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sc.appendChild(b); });
-  const Or=$('pflOrte'); Or.innerHTML=''; PFL_O.forEach(([k,svg])=>{ const b=el('button','round'+(k===o?' an':''),svg); b.dataset.o=k; b.setAttribute('aria-label',k); b.onpointerdown=e=>{ e.preventDefault(); if(PFL&&!PFL.d&&PFL.o!==k) openPflege(PFL.i,k); }; Or.appendChild(b); });
-  chime([988,1318]); say(o==='wiese'?'u_'+keyOf(u.name):'g_pfl_'+o); later(()=>{ if(PFL) glitterBurst(...centerOf($('pflUni')),24,26); },200); pflIdle(); }
-function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
-function pflDraw(){ const P=PFL, u=HERD[P.i], b=P.o==='baby'; $('pflUni').innerHTML=`<div class="in">${b?foalSVG(P.i):uniSVG(u,{cls:'uni'})}${pflOv(u,b?[]:P.fl,P)}</div>${pflVorn(P)}`; pflFlecken(); }
+    b.onpointerdown=e=>{ if(!pflFrei()||PFL.flies.has(id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sc.appendChild(b); });
+  const Or=$('pflOrte'); Or.innerHTML=''; PFL_O.forEach(([k,svg])=>{ const b=el('button','round'+(k===o?' an':''),svg); b.dataset.o=k; b.setAttribute('aria-label',k); b.onpointerdown=e=>{ e.preventDefault(); if(pflFrei()&&PFL.o!==k) openPflege(PFL.i,k); }; Or.appendChild(b); });
+  chime([988,1318]); say(o==='wiese'||o==='arzt'&&PFL.heil?'u_'+keyOf(u.name):o==='arzt'?pflKlage(pflLeid()):'g_pfl_'+o); later(()=>{ if(PFL) glitterBurst(...centerOf($(o==='tee'?'pflTee':'pflUni')),24,26); },200); pflIdle(); pflWunsch(o==='wiese'?1800:4200); if(PFL.hicks&&o==='arzt') later(pflHicks,1500); }
+function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); const K={}; PFL_KF.forEach(k=>K[k]=PFL[k]); PFL_K[PFL.i]=K; $('pflBlase').className=''; $('pflTee').innerHTML=''; PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
+function pflDraw(){ const P=PFL; if(P.o==='tee') return; const u=HERD[P.i], b=P.o==='baby'; $('pflUni').innerHTML=`<div class="in">${b?foalSVG(P.i):uniSVG(u,{cls:'uni'})}${pflOv(u,b?[]:P.fl,P)}</div>${pflVorn(P)}`; pflFlecken(); }
 function pflFlecken(){ document.querySelectorAll('#pflOv .fleck').forEach((g,k)=>g.style.opacity=Math.max(0,PFL.fl[k][3])); }
-function pflAct(cls,ms){ const n=$('pflUni').querySelector('.in'); if(!n) return; n.classList.remove('kau','hops','lach'); void n.offsetWidth; n.classList.add(cls); later(()=>n.classList.remove(cls),ms); }
+function pflAct(cls,ms,wer){ const n=(wer||$('pflUni')).querySelector('.in'); if(!n) return; n.classList.remove('kau','hops','lach','dreh','hicks'); void n.offsetWidth; n.classList.add(cls); later(()=>n.classList.remove(cls),ms); }
 /* screen <-> the unicorn's drawing units */
 const pflIn=(cx,cy)=>{ const r=$('pflUni').getBoundingClientRect(); return [(cx-r.left)/r.width*252-6,(cy-r.top)/r.height*216-8]; };
 const pflOut=(x,y)=>{ const r=$('pflUni').getBoundingClientRect(); return [r.left+(x+6)/252*r.width,r.top+(y+8)/216*r.height]; };
@@ -4650,19 +4721,27 @@ const pflNear=(x,y,m)=>x>-6-m&&x<246+m&&y>-8-m&&y<208+m;
 function pflOnCoat(x,y){ let best=null; PFL.g.fell.forEach(([a,b,r])=>{ const d=Math.hypot(x-a,y-b), o=Math.max(0,d-r); if(!best||o<best[0]) best=[o,a,b,r,d]; });
   const [o,a,b,r,d]=best; return o?[a+(x-a)/d*r,b+(y-b)/d*r]:[x,y]; }
 function pflFly(t,x,y){ const f=el('div','pflfly',t.e||t.svg); f.style.transform=`translate(${x}px,${y}px)`; document.body.appendChild(f); return f; }
-/* one finger drags one thing; a second finger is ignored until it is dropped. old = an ornament taken off the unicorn */
-function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P=PFL; let x=x0,y=y0,moved=!!old; clearTimeout(pflIT); $('pflFinger').getAnimations().forEach(a=>a.cancel());
+/* a finger or palm that only rests somewhere must not block the other hand: what it holds goes back and the new touch counts */
+const pflFrei=()=>{ if(!PFL) return false; if(PFL.d){ if(!PFL.d.still()) return false; PFL.d.off(); } return !!PFL; };
+/* one finger drags one thing; a second finger is ignored while the first one moves. old = an ornament taken off the unicorn */
+function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P=PFL; let x=x0,y=y0,moved=!!old,tz=performance.now(); clearTimeout(pflIT); $('pflFinger').getAnimations().forEach(a=>a.cancel());
   if(P.schlaf) pflWach();
   const f=pflFly(t,x,y); if(b) b.classList.add('weg'); chime([660]);
-  const mv=ev=>{ if(ev.pointerId!==id) return; const dx=ev.clientX-x, dy=ev.clientY-y; x=ev.clientX; y=ev.clientY; if(Math.hypot(x-x0,y-y0)>vu()*2) moved=true;
+  const mv=ev=>{ if(ev.pointerId!==id) return; const dx=ev.clientX-x, dy=ev.clientY-y; x=ev.clientX; y=ev.clientY; if(Math.hypot(dx,dy)>1.5) tz=performance.now(); if(Math.hypot(x-x0,y-y0)>vu()*2) moved=true;
     f.style.transform=`translate(${x}px,${y}px)`; if(t.rub) pflRub(t,x,y,Math.hypot(dx,dy)); };
   const off=()=>{ ['pointermove','pointerup','pointercancel'].forEach(n=>window.removeEventListener(n,n==='pointermove'?mv:up)); if(b) b.classList.remove('weg'); if(P.d===D) P.d=null; };
   const up=ev=>{ if(ev.pointerId!==id) return; off(); if(PFL!==P){ f.remove(); return; } pflIdle();
     if(ev.type==='pointercancel'){ f.remove(); if(old) old.re(); return; }
     if(!moved) return pflSelf(t,f,b);
-    const [ux,uy]=pflIn(x,y); if(t.rub||!pflNear(ux,uy,12)) return pflBack(f,b,x,y);
+    if(t.k==='dorn'){ f.remove(); return pflDornRaus(x,y); }
+    if(P.o==='garten'&&!(old&&old.ernte)&&t.k!=='deko'){ const [bx,by]=beetXY(beetNah(x)); return Math.hypot((bx-x)/2,by-y)>vu()*32||y>$('pflShelf').getBoundingClientRect().top?pflBack(f,b,x,y):beetUse(t,f,beetNah(x),x,y); }
+    if(P.o==='tee') return y>$('pflShelf').getBoundingClientRect().top?pflBack(f,b,x,y):teeUse(t,f,teeNah(x));
+    const [ux,uy]=pflIn(x,y), nah=pflNear(ux,uy,12);
+    if(old&&old.ernte&&(!nah||Math.hypot(x-x0,y-y0)<vu()*9)){      // a harvested thing: tapped it goes to her by itself, dropped elsewhere it is back in its bed
+      if(Math.hypot(x-x0,y-y0)>vu()*9){ f.remove(); old.re(); chime([523]); return; } const z=pflZiel(t); P.flies.add(t.id); return pflMove(f,x,y,...pflOut(...z),600,()=>{ P.flies.delete(t.id); pflUse(t,f,...z); }); }
+    if(t.rub||!nah) return pflBack(f,b,x,y);
     pflUse(t,f,ux,uy); };
-  const D={off:()=>{ off(); f.remove(); if(old) old.re(); }}; P.d=D;      // she leaves in the middle of a drag: the ornament goes back on
+  const D={still:()=>performance.now()-tz>600,off:()=>{ off(); f.remove(); if(old) old.re(); }}; P.d=D;      // she leaves in the middle of a drag: the ornament goes back on
   window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }
 function pflMove(f,x,y,tx,ty,ms,then){ const P=PFL, a=f.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'}); let done=false;
   const fin=()=>{ if(done) return; done=true; if(PFL!==P) return f.remove(); then(); }; a.onfinish=fin; setTimeout(fin,ms+300); }
@@ -4671,22 +4750,24 @@ function pflBack(f,b,x,y){ if(!b){ f.remove(); chime([523]); return; } pflMove(f
 function pflSelf(t,f,b){ const P=PFL, [x,y]=centerOf(b); P.flies.add(t.id); const fin=()=>P.flies.delete(t.id);
   if(t.rub){ const pts=pflWeg(t), go=(k,cx,cy)=>{ if(k>=pts.length) return pflMove(f,cx,cy,x,y,350,()=>{ f.remove(); fin(); });
       const [tx,ty]=pflOut(...pts[k]); pflMove(f,cx,cy,tx,ty,380,()=>{ for(let n=0;n<5;n++) pflRub(t,tx+(n%2?1:-1)*vu()*3,ty,vu()*5); go(k+1,tx,ty); }); }; return go(0,x,y); }
+  if(P.o==='garten'){ const k=beetZiel(t); if(k<0){ fin(); f.remove(); chime([523]); BEET_X.forEach((_,q)=>beetEl(q).querySelector('.pfl').animate([{rotate:'0deg'},{rotate:'6deg'},{rotate:'-6deg'},{rotate:'0deg'}],{duration:400})); return; } return pflMove(f,x,y,...beetPx(t,k),550,()=>{ fin(); beetUse(t,f,k,...beetPx(t,k)); }); }
+  if(P.o==='tee'){ const g=teeZiel(t); return pflMove(f,x,y,...teePx(t,g),550,()=>{ fin(); teeUse(t,f,g); }); }
   const q=pflZiel(t);
   pflMove(f,x,y,...pflOut(...q),550,()=>{ fin(); pflUse(t,f,...q); }); }
 /* where a tapped thing goes, and the way a tapped sponge, shower, towel, brush or rattle takes */
 const pflOffen=()=>PFL.aua.find(([x,y])=>!PFL.plast.some(p=>Math.hypot(p[1]-x,p[2]-y)<14));
-function pflZiel(t){ const g=PFL.g; if(['essen','thermo','honig','flasche','schnuller'].includes(t.k)) return g.maul; if(t.k==='hoerer') return g.herz; if(t.k==='ente') return [60+Math.random()*130,140]; if(t.k==='verband') return [144,175];
+function pflZiel(t){ const g=PFL.g; if(['essen','thermo','honig','flasche','schnuller'].includes(t.k)) return g.maul; if(t.k==='wasser') return g.maul; if(t.k==='waerme') return [112,146]; if(t.k==='hoerer') return g.herz; if(t.k==='ente') return [60+Math.random()*130,140]; if(t.k==='verband') return [144,175];
   if(t.k==='plast'){ const a=pflOffen(); if(a) return a; const [x,y,r]=rnd(g.fell.slice(1,4)); return [x+(Math.random()-.5)*r,y+(Math.random()-.5)*r]; }
   if(t.k==='deko') return ((g.deko0||PFL_DEKO0)[t.id]).map(v=>v+(Math.random()-.5)*14); return g.mitte; }
 function pflWeg(t){ const P=PFL, xy=q=>q.slice(0,2); if(t.k==='rassel') return [[150,60],[180,70],[150,60],[180,70]]; if(t.k==='dusche'&&P.schaum.length) return [[186,40],[160,80],[130,100],[95,100],[60,60]];
   if(t.k==='handtuch'&&P.nass.length) return P.nass.map(xy); if(t.k==='schwamm') return [...P.fl.filter(q=>q[3]>0).map(xy),[178,40],[158,92],[130,118],[95,120],[66,66]]; return [...P.fl.filter(q=>q[3]>0).map(xy),[164,98],[95,126]]; }
 function pflStill(f){ f.getAnimations().forEach(a=>a.cancel()); }
-function pflUse(t,f,x,y){ PFL.used.add(t.k); const g=PFL.g;
+function pflUse(t,f,x,y){ PFL.used.add(t.k); pflErf(t); const g=PFL.g;
   if(pflMehr(t,f,x,y)) return;
   if(t.k==='deko'){ f.remove(); return pflPin([t.id,...pflOnCoat(x,y).map(Math.round)],true); }
   if(t.k==='decke'){ f.remove(); return pflSchlaf(); }
   const m=pflOut(...g.maul), P=PFL; f.style.transform=`translate(${m[0]}px,${m[1]}px)`; f.getAnimations().forEach(a=>a.cancel()); pflAct('kau',1500); pflKnusper(); say(t.say);
-  [.75,.5,.25,0].forEach((z,k)=>later(()=>{ if(PFL!==P||!f.isConnected) return; if(!z){ f.remove(); hearts(...pflOut(200,40),6); chime([784,988,1175]); return; }
+  [.75,.5,.25,0].forEach((z,k)=>later(()=>{ if(PFL!==P||!f.isConnected) return; if(!z){ f.remove(); pflSchmeckt(t); return; }
     f.style.transform=`translate(${m[0]}px,${m[1]}px) scale(${z})`; glitterBurst(...m,5,7); },300*(k+1))); }
 /* the things of bath, doctor and foal; true = done here */
 function pflMehr(t,f,x,y){ const P=PFL, at=(px,py,cls)=>{ const [a,b]=pflOut(px,py); pflStill(f); f.style.transform=`translate(${a}px,${b}px)`; return [a,b]; }, ok=fn=>()=>{ if(PFL===P) fn(); else f.remove(); };
@@ -4701,6 +4782,10 @@ function pflMehr(t,f,x,y){ const P=PFL, at=(px,py,cls)=>{ const [a,b]=pflOut(px,
     later(ok(()=>{ P.flies.delete(t.id); pflBack(f,$('pflShelf').querySelector('[data-t="thermo"]'),a,b); }),2900); return true; }
   if(t.k==='hoerer'){ const [a,b]=at(...P.g.herz); P.flies.add(t.id); for(let k=0;k<4;k++){ pflTon(95,48,150,.5,'sine',k*800); pflTon(80,42,170,.4,'sine',k*800+230); later(ok(()=>{ pflAct('kau',300); hearts(a,b,2); }),k*800); }
     later(ok(()=>{ P.flies.delete(t.id); pflBack(f,$('pflShelf').querySelector('[data-t="hoerer"]'),a,b); }),3300); return true; }
+  if(t.k==='wasser'){ const m=at(P.g.maul[0]+12,P.g.maul[1]+8), mi=f.querySelector('.milch'); P.flies.add(t.id); mi.style.transformBox='fill-box'; mi.style.transformOrigin='50% 100%'; mi.animate([{transform:'scaleY(1)'},{transform:'scaleY(0)'}],{duration:1800,fill:'forwards'}); pflAct('kau',1500); say(t.say); [200,550,900,1250,1600].forEach(d=>pflTon(320,180,120,.14,'sine',d)); const war=P.hicks; P.hicks=false;
+    later(ok(()=>{ f.remove(); P.flies.delete(t.id); hearts(...m,6); chime([784,988,1175]); if(war) pflGesund(); }),2100); return true; }
+  if(t.k==='waerme'){ const [a,b]=at(112,146), war=P.bauch; P.flies.add(t.id); [0,700,1400].forEach(d=>later(ok(()=>particle('♥',a,b-4*vu(),vu()*5,'#ff8f9f',(x,y)=>[{transform:`translate(${x}px,${y}px) scale(.5)`,opacity:.9},{transform:`translate(${x+3*vu()}px,${y-16*vu()}px) scale(1.1)`,opacity:0}],1500)),d)); pflTon(260,390,1500,.07,'sine');
+    later(ok(()=>{ P.bauch=false; pflDraw(); }),1500); later(ok(()=>{ P.flies.delete(t.id); pflBack(f,$('pflShelf').querySelector('[data-t="waerme"]'),a,b); hearts(a,b,6); chime([784,988,1175]); if(war) pflGesund(); }),2500); return true; }
   if(t.k==='honig'){ const m=at(...P.g.maul); P.flies.add(t.id); pflAct('kau',1500); [200,600,1000].forEach(d=>pflTon(300,170,130,.12,'sine',d)); 
     later(ok(()=>{ f.remove(); P.flies.delete(t.id); P.fieber=false; pflDraw(); hearts(...m,6); chime([784,988,1175]); if(!pflGesund()) say(t.say); }),1400); return true; }
   if(t.k==='flasche'){ if(P.nuckel){ P.nuckel=false; pflDraw(); } const [a,b]=pflOut(P.g.maul[0]+13,P.g.maul[1]+12), R='rotate(-58deg)'; pflStill(f); f.style.transform=`translate(${a}px,${b}px) ${R}`; P.flies.add(t.id); say(t.say); pflAct('kau',1500); later(ok(()=>pflAct('kau',1500)),1500);
@@ -4711,9 +4796,9 @@ function pflMehr(t,f,x,y){ const P=PFL, at=(px,py,cls)=>{ const [a,b]=pflOut(px,
     const A=f.animate([{transform:`translate(${a}px,${b}px) rotate(0)`,easing:'ease-out'},{transform:`translate(${a+W*.1}px,${b-26*u}px) rotate(200deg)`,easing:'ease-in',offset:.25},{transform:`translate(${a+W*.18}px,${b}px) rotate(360deg)`,easing:'ease-out',offset:.5},{transform:`translate(${a+W*.09}px,${b-13*u}px) rotate(180deg)`,easing:'ease-in',offset:.72},{transform:`translate(${a}px,${b}px) rotate(0)`}],{duration:2400,delay:300});
     later(ok(()=>pflTon(200,100,130,.16)),1500); later(ok(()=>{ P.flies.delete(t.id); hearts(...pflOut(170,50),4); pflBack(f,$('pflShelf').querySelector('[data-t="ball"]'),a,b); }),2800); return true; }
   return false; }
-function pflGesund(){ const P=PFL; if(P.heil||P.fieber||pflOffen()) return false; P.heil=true; later(()=>{ if(PFL!==P) return; pflAct('hops',1100); hearts(...pflOut(150,60),10); glitterBurst(...pflOut(130,100),40,30); chime(); say('g_pfl_gesund'); },500); return true; }
+function pflGesund(){ const P=PFL; if(P.heil||P.o!=='arzt'||P.fieber||P.hicks||P.bauch||P.dorn||pflOffen()) return false; P.heil=true; later(()=>{ if(PFL!==P) return; pflAct('hops',1100); hearts(...pflOut(150,60),10); glitterBurst(...pflOut(130,100),40,30); chime(); say('g_pfl_gesund'); },500); return true; }
 /* everything that is rubbed over her: brush, sponge, shower, towel, rattle */
-function pflRub(t,cx,cy,dist){ const P=PFL; if(!P) return; if(t.k==='buerste') return pflBuerste(cx,cy,dist); const [x,y]=pflIn(cx,cy), u=vu();
+function pflRub(t,cx,cy,dist){ const P=PFL; if(!P) return; if(P.o!=='tee') later(()=>{ if(PFL===P) pflReib(t,cx,cy,dist); },0); if(t.k==='buerste') return pflBuerste(cx,cy,dist); const [x,y]=pflIn(cx,cy), u=vu();
   if(t.k==='rassel'){ P.used.add('rassel'); P.rub+=dist; if(P.rub>u*9){ P.rub=0; for(let k=0;k<3;k++) pflZisch(5200+k*500,60,.22); chime([rnd([1318,1568,1760])]); P.rs=(P.rs||0)+1; if(P.rs%3===0&&pflNear(x,y,60)){ pflAct('lach',1100); hearts(...pflOut(170,50),3); } } return; }
   if(!pflNear(x,y,t.k==='dusche'?40:0)) return; P.used.add(t.k); P.rub+=dist;
   if(t.k==='schwamm'){ let hit=false; P.fl.forEach(f=>{ if(f[3]>0&&Math.hypot(f[0]-x,f[1]-y)<28){ f[3]-=dist/(u*14); if(f[3]<=.12) f[3]=0; hit=true; } }); if(hit) pflFlecken();
@@ -4733,25 +4818,148 @@ function pflBuerste(cx,cy,dist){ const P=PFL; if(!P) return; const [x,y]=pflIn(c
     chime([rnd([784,880,988,1175])]); P.gl=(P.gl||0)+1; if(P.gl%9===0) hearts(...pflOut(150,60),4); } }
 /* bedtime: a slow little tune in 3/4, the eyes close, a tap (or the next thing from the shelf) wakes her */
 const PFL_LIED=[[392,0],[392,1],[466,2],[392,4],[392,5],[466,6],[392,8],[466,9],[622,10],[587,11],[523,12.500],[523,13.500],[466,14.500]];
-function pflSchlaf(){ if(PFL.schlaf) return; const P=PFL; P.schlaf=true; $('pflege').classList.add('schlaf'); say('wort_schlafen');
+function pflSchlaf(){ if(PFL.schlaf) return; const P=PFL; P.schlaf=true; pflBlaseWeg(); $('pflege').classList.add('schlaf'); say('wort_schlafen');
   P.tm=PFL_LIED.map(([f,t])=>setTimeout(()=>{ if(PFL===P&&P.schlaf) chime([f]); },1300+t*430));
   const z=()=>{ if(PFL!==P||!P.schlaf) return; const [x,y]=pflOut(...PFL.g.zzz), u=vu(); particle('z',x,y,u*5,'#dfe4ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:0},{transform:`translate(${a+5*u}px,${b-8*u}px) scale(1)`,opacity:.9,offset:.5},{transform:`translate(${a+3*u}px,${b-18*u}px) scale(1.2)`,opacity:0}],3000);
     P.tm.push(setTimeout(z,2200)); }; P.tm.push(setTimeout(z,1500)); }
-function pflWach(){ const P=PFL; P.schlaf=false; (P.tm||[]).forEach(clearTimeout); $('pflege').classList.remove('schlaf'); pflAct('hops',1100); chime([784,988,1318]); }
+function pflWach(){ const P=PFL; P.schlaf=false; (P.tm||[]).forEach(clearTimeout); $('pflege').classList.remove('schlaf'); pflAct('hops',1100); chime([784,988,1318]); pflWunsch(3000); }
 /* touching her: an ornament comes along with the finger, everything else is petting */
-$('pflUni').onpointerdown=e=>{ if(!PFL||PFL.d) return; e.preventDefault(); if(PFL.schlaf){ pflWach(); hearts(e.clientX,e.clientY,5); return pflIdle(); }
+$('pflUni').onpointerdown=e=>{ if(!pflFrei()) return; e.preventDefault(); if(PFL.schlaf){ pflWach(); hearts(e.clientX,e.clientY,5); return pflIdle(); }
   const g=e.target.closest&&e.target.closest('.deko');
+  if(e.target.closest&&e.target.closest('.dorn')){ const P=PFL; P.dorn=false; pflDraw(); return pflDrag(e,{id:'dorn',k:'dorn',svg:`<svg viewBox="-10 -14 40 36">${PFL_DORN}</svg>`},null,{re:()=>{ P.dorn=true; pflDraw(); }}); }
   const en=e.target.closest&&e.target.closest('.ente'), pl=e.target.closest&&e.target.closest('.plast');
   if(en){ pflQuak(); glitterBurst(e.clientX,e.clientY,8,8); return pflIdle(); }
   if(pl){ const P=PFL, d=P.plast.splice(+pl.dataset.i,1)[0]; pflDraw(); return pflDrag(e,PFL_T.find(t=>t.id===d[0]),null,{re:()=>{ P.plast.push(d); pflDraw(); }}); }
   if(g){ const L=S.deko[PFL.dk], d=L.splice(+g.dataset.i,1)[0]; save(); pflDraw(); return pflDrag(e,PFL_T.find(t=>t.id===d[0]),null,{re:()=>pflPin(d)}); }
   hearts(e.clientX,e.clientY,4); chime([rnd([659,784,880])]); pflAct('hops',1100); pflIdle(); };
-$('pflMama').onpointerdown=e=>{ if(!PFL||PFL.d) return; e.preventDefault(); const n=$('pflMama').querySelector('.in'); n.classList.remove('hops'); void n.offsetWidth; n.classList.add('hops'); hearts(e.clientX,e.clientY,4); if(!PFL.schlaf) say('u_'+keyOf(HERD[PFL.i].name)); };
+$('pflMama').onpointerdown=e=>{ if(!pflFrei()) return; e.preventDefault(); const n=$('pflMama').querySelector('.in'); n.classList.remove('hops'); void n.offsetWidth; n.classList.add('hops'); hearts(e.clientX,e.clientY,4); if(!PFL.schlaf) say('u_'+keyOf(HERD[PFL.i].name)); };
 /* after a while a finger shows something she has not tried yet; when she knows everything it stays away */
 let pflIT=0;
-function pflIdle(){ clearTimeout(pflIT); pflIT=setTimeout(()=>{ const P=PFL; if(!P||P.d||P.schlaf) return; const t=PFL_T.find(t=>t.o.split(' ').includes(P.o)&&!P.used.has(t.k)); if(!t) return;
-    const F=$('pflFinger'), [x,y]=centerOf($('pflShelf').querySelector(`[data-t="${t.id}"]`)), [a,b]=pflOut(...(t.rub?[130,100]:pflZiel(t))), T=(p,q)=>`translate(${p-vu()*2}px,${q}px)`;
+function pflIdle(){ clearTimeout(pflIT); pflIT=setTimeout(()=>{ const P=PFL; if(!P||P.d||P.schlaf) return; const w=P.w&&(P.wf||0)<2, t=w?pflDing(P.w):PFL_T.find(t=>t.o.split(' ').includes(P.o)&&!P.used.has(t.k)); if(!t) return; if(w) P.wf=(P.wf||0)+1;
+    const F=$('pflFinger'), gb=P.o==='garten'?beetVon(t.id):-1, [x,y]=t.id==='dorn'?pflOut(184,188):gb>=0?beetXY(gb):centerOf($('pflShelf').querySelector(`[data-t="${t.id}"]`)), [a,b]=t.id==='dorn'?pflOut(236,196):P.o==='tee'?teePx(t,teeZiel(t)):P.o==='garten'&&gb<0?beetPx(t,Math.max(0,beetZiel(t))):pflOut(...(t.rub?[130,100]:pflZiel(t))), T=(p,q)=>`translate(${p-vu()*2}px,${q}px)`;
     F.animate([{transform:T(x,y),opacity:0},{transform:T(x,y),opacity:1,offset:.2},{transform:T(a,b),opacity:1,offset:.8},{transform:T(a,b),opacity:0}],{duration:2600,easing:'ease-in-out'}); pflIdle(); },7000); }
+/* ---------- wishes: a bubble shows what she would like next. Anything else is welcome too, the bubble just stays ---------- */
+const PFL_FEIN=['apfel','karotte','beere']; let pflW1=true;      // her favourite food is PFL_FEIN[i%3]; pflW1 = the bubble has not been explained yet
+const PFL_WDORN={id:'dorn',k:'dorn',svg:`<svg viewBox="-24 -22 48 46"><path d="M-15 -16 L-11 6 C-16 14 -8 19 0 19 C8 19 16 14 11 6 L15 -16Z" fill="#f6c9ff" stroke="#5a2f6a" stroke-width="2.4" stroke-linejoin="round"/><g transform="translate(4 6)">${PFL_DORN}</g></svg>`};
+const pflDing=id=>id==='dorn'?PFL_WDORN:PFL_T.find(t=>t.id===id);
+const pflLeid=()=>PFL.leid.find(k=>k==='aua'?pflOffen():PFL[k]);
+const pflKlage=k=>({hicks:'g_pfl_hicks',bauch:'g_pfl_bauch',dorn:'g_pfl_splitter'})[k]||'g_pfl_arzt';
+function pflWahl(){ const P=PFL, frei=L=>{ const M=L.filter(k=>k!==P.wa); return rnd(M.length?M:L); };
+  if(P.o==='tee') return teeWahl(); if(P.o==='garten') return beetWahl();
+  if(P.o==='arzt'){ const k=pflLeid(); return k?({aua:rnd(['pherz','pstern']),fieber:'honig',hicks:'wasser',bauch:'waerme',dorn:'dorn'})[k]:P.wa==='hoerer'?null:'hoerer'; }
+  if(P.o==='bad'){ if(P.schaum.length) return 'dusche'; if(P.nass.length) return 'handtuch'; if(!P.wz||P.fl.some(f=>f[3]>0)) return 'schwamm'; return frei(['ente','rosa','blau','bunt','schwamm'].filter(k=>S.farbe[P.i]!==k)); }
+  const an=(S.deko[P.dk]||[]).map(d=>d[0]), schmuck=PFL_T.filter(t=>t.k==='deko'&&t.o.split(' ').includes(P.o)&&!an.includes(t.id)).map(t=>t.id);
+  if(P.o==='baby') return P.wz?frei(['flasche','schnuller','rassel','ball',...schmuck,...(P.wz>2?['decke']:[])]):'flasche';
+  return P.wz===1&&P.fl.some(f=>f[3]>0)?'buerste':frei([...PFL_FEIN,...(P.wz?['buerste',...schmuck.slice(0,2)]:[]),...(P.wz>3?['decke']:[])]); }
+function pflWunsch(ms){ const P=PFL; if(!P) return; clearTimeout(P.wT); P.wT=setTimeout(()=>{ if(PFL!==P||P.schlaf||P.w) return;
+  if(P.d||P.flies.size) return pflWunsch(900);
+  P.w=pflWahl(); if(!P.w) return; P.wa=P.w; P.wr=0; P.wf=0; const t=pflDing(P.w);
+  $('pflBlase').innerHTML=`<svg class="wolke" viewBox="0 0 160 140"><g fill="#fff" stroke="#b9aee0" stroke-width="4"><circle cx="17" cy="131" r="6"/><circle cx="33" cy="114" r="9"/><path d="M40 98 C14 98 8 68 28 58 C20 34 48 18 64 28 C76 6 112 8 116 28 C142 22 156 50 142 64 C158 82 140 104 118 98 C102 114 58 114 40 98Z"/></g></svg><div class="ding">${t.e||t.svg}</div>`;
+  $('pflBlase').className='da'; pflBlaseHin(); chime([1175,1568]);
+  if(P.o==='arzt'){ if(P.wz){ const k=pflLeid(), c=pflKlage(k); if(c!=='g_pfl_arzt') say(c); else if(t.say) say(t.say); } }
+  else if(pflW1&&P.o!=='tee'){ pflW1=false; say('g_pfl_wunsch'); } else if(P.wz&&t.say) say(t.say);
+  pflIdle(); },ms); }
+function pflBlaseHin(){ const P=PFL; if(!P||!P.w) return; const B=$('pflBlase'), u=Math.min(innerWidth/100,innerHeight*.016), li=P.o==='tee'&&P.gaeste[P.wg].li; let [x,y]=P.o==='tee'?teeKopf(P.wg):pflOut(P.o==='baby'?204:226,P.o==='baby'?28:8);
+  x+=(li?-1:1)*u*(P.o==='tee'?7:9.5); if(P.o==='tee') y-=u*4; x=Math.max(u*9,Math.min(innerWidth-u*9,x)); y=Math.max(innerHeight*.02+u*(P.o==='tee'?18:19),y); B.classList.toggle('li',!!li); B.style.left=x+'px'; B.style.top=y+'px'; }
+addEventListener('resize',pflBlaseHin);
+function pflBlaseWeg(){ if(PFL) PFL.w=null; $('pflBlase').className=''; }
+/* t was used: was it the wish? (gi = guest at the tea party) */
+function pflErf(t,gi){ const P=PFL; if(!P.w||(t.id!==P.w&&!(t.k==='plast'&&pflDing(P.w).k==='plast'))||(gi!=null&&P.w!=='musik'&&gi!==P.wg)) return; const B=$('pflBlase'), [x,y]=centerOf(B); P.w=null; P.wz++; B.className='weg'; glitterBurst(x,y,18,16); chime([1318,1568,2093]);
+  const lang={thermo:3200,hoerer:3600,flasche:3400,ball:3100,waerme:2900,wasser:2500,honig:1900,essen:1700,kanne:1900,schmaus:2600}[t.k]||900;
+  if(P.o!=='arzt'&&t.k!=='decke') later(()=>{ if(PFL!==P||P.schlaf) return; if(P.o!=='tee'){ pflAct('hops',1100); hearts(...pflOut(150,60),7); } if((P.wz===1&&t.k!=='flasche'||P.wz%4===0)&&!P.lieb&&!P.spricht) say('g_pfl_danke'); P.lieb=false; },lang);
+  if(t.k!=='decke') pflWunsch(lang+(P.o==='arzt'?2600:P.o==='garten'?2400:4600)); }
+/* rubbed things fulfil a wish when they have done their work */
+function pflReib(t,cx,cy,dist){ const P=PFL; if(P.w!==t.id) return; const q=pflIn(cx,cy); if(!pflNear(q[0],q[1],t.k==='dusche'?40:t.k==='rassel'?60:0)) return; P.wr+=dist; const u=vu(), dreck=P.fl.some(f=>f[3]>0);
+  if(t.k==='schwamm'?P.schaum.length>=10||P.wr>u*55:t.k==='dusche'?P.wr>u*20&&!P.schaum.length:t.k==='handtuch'?P.wr>u*8&&!P.nass.length:t.k==='buerste'?P.wr>u*40&&!dreck:P.wr>u*40) pflErf(t); }
+/* every food tastes different, and one is her favourite */
+function pflSchmeckt(t){ const P=PFL, [x,y]=pflOut(200,40);
+  if(PFL_FEIN[P.i%3]===t.id){ pflAct('dreh',1600); hearts(x,y,12); glitterBurst(...pflOut(130,90),36,30); chime([784,988,1175,1568,2093]); ['♪','♫','♪'].forEach((c,k)=>later(()=>particle(c,x,y,vu()*7,rnd(GLC),(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:1},{transform:`translate(${a+(k-1)*14*vu()}px,${b-20*vu()}px) scale(1.2)`,opacity:0}],1600),k*250));
+    if(!P.fein){ P.fein=true; P.lieb=true; say('g_pfl_lieb'); } return; }
+  hearts(x,y,6); if(t.id==='apfel'){ pflKnusper(); pflAct('kau',1500); chime([784,988]); } else if(t.id==='karotte'){ pflAct('hops',1100); chime([659,880,1175]); } else { pflAct('lach',1100); [0,160,320,480].forEach(d=>pflTon(900,1250,110,.05,'sine',d)); } }
+function pflHicks(){ const P=PFL; if(!P||P.o!=='arzt'||!P.hicks) return; if(!P.flies.has('wasser')){ pflAct('hicks',450); pflTon(420,980,130,.13,'triangle'); const [x,y]=pflOut(232,84); particle('○',x,y,vu()*4,'#dff1ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:1},{transform:`translate(${a+8*vu()}px,${b-14*vu()}px) scale(1.3)`,opacity:0}],1300); } later(pflHicks,2300); }
+function pflDornRaus(x,y){ const P=PFL; P.dorn=false; pflDraw(); glitterBurst(x,y,14,12); pflTon(500,1300,160,.12,'triangle'); chime([784,1047]); pflErf(PFL_WDORN); pflAct('hops',1100); hearts(...pflOut(178,176),5); pflGesund(); }
+/* a tap on the bubble: the word again, and the finger shows where the thing is */
+$('pflBlase').onpointerdown=e=>{ if(!pflFrei()||!PFL.w) return; e.preventDefault(); const t=pflDing(PFL.w); if(PFL.o==='arzt'&&pflLeid()) say(pflKlage(pflLeid())); else if(t.say) say(t.say); chime([1175]);
+  const b=$('pflShelf').querySelector(`[data-t="${t.id}"]`)||$('pflSchatz').querySelector(`[data-t="${t.id}"]`); if(b) b.animate([{transform:'none'},{transform:'translateY(-22%) scale(1.15)'},{transform:'none'}],{duration:500,iterations:3,easing:'ease-in-out'}); pflIdle(); };
+
+/* ---------- tea party: she and up to two others behind a table. Food goes on the plate, tea into the cup, then they help themselves ---------- */
+const TEE_X={2:[30,70],3:[18,49.5,82]};
+const TEE_TASSE='<svg viewBox="0 0 90 80"><g class="dampf" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" ><path d="M30 14 q-8 -10 0 -19 q7 -8 0 -17"/><path d="M48 14 q-8 -10 0 -19 q7 -8 0 -17"/></g><ellipse cx="40" cy="70" rx="38" ry="8" fill="#fff" stroke="#8a93b8" stroke-width="3"/><path d="M66 32 C90 28 88 56 60 54" fill="none" stroke="#8a93b8" stroke-width="7"/><path d="M10 24 H70 C70 54 60 68 40 68 C20 68 10 54 10 24Z" fill="#fff" stroke="#8a93b8" stroke-width="3"/><ellipse cx="40" cy="24" rx="30" ry="8" fill="#f1ecff" stroke="#8a93b8" stroke-width="3"/><ellipse class="tee" cx="40" cy="25" rx="26" ry="5.500" fill="#d98a3a"/><path d="M40 60 C28 52 33 43 40 48 C47 43 52 52 40 60Z" fill="#ff9ec7"/></svg>';
+function teeAuf(){ const P=PFL, da=k=>(S.deko[k]||[]).length?1:0; $('pflUni').innerHTML='';
+  const L=shuffle(HERD.map((_,k)=>k).filter(k=>k<=S.herd&&k!==P.i)).sort((a,b)=>da(b)-da(a)).slice(0,2).map(k=>({i:k})); L.splice(L.length>1?1:0,0,{i:P.i}); if(L.length<3) L.push({i:P.i,b:1});
+  P.gaeste=L.map((g,k)=>({...g,li:k===L.length-1,voll:false,satt:0,trank:0,hut:false}));
+  const X=TEE_X[L.length], fahnen=[...Array(13)].map((_,k)=>{ const x=20+k*76, y=6+Math.sin(k/12*Math.PI)*34; return `<path d="M${x} ${y} h48 l-24 46z" fill="${['#ff9ec7','#ffe27a','#8fe0d0','#b9a6ff'][k%4]}" stroke="#5a2f6a" stroke-width="3" stroke-linejoin="round"/>`; }).join('');
+  $('pflTee').innerHTML=`<svg class="wimpel" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 0 Q500 80 1000 0" fill="none" stroke="#fff" stroke-width="4"/>${fahnen}</svg>`
+    +P.gaeste.map((g,k)=>`<div class="gast${g.li?' li':''}${L.length<3?' zwei':''}" data-g="${k}" style="left:${X[k]}%"></div>`).join('')
+    +`<svg class="tisch" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M40 60 H960 L985 190 H15Z" fill="#ff9ec7"/><path d="M30 44 C30 14 970 14 970 44 V84 ${[...Array(10)].map((_,k)=>`q-47 44 -94 0`).join(' ')} Z" fill="#fff" stroke="#e0b6d6" stroke-width="4"/><ellipse cx="500" cy="44" rx="470" ry="30" fill="#fff6fb"/></svg>`
+    +P.gaeste.map((g,k)=>`<div class="teller" data-g="${k}" style="left:calc(${X[k]}% ${g.li?'-':'+'} var(--u)*5)"><svg viewBox="0 0 120 50"><ellipse cx="60" cy="27" rx="57" ry="20" fill="#e4f4ff" stroke="#7fa6d0" stroke-width="4"/><ellipse cx="60" cy="25" rx="36" ry="11" fill="#fff"/></svg></div><div class="tasse" data-g="${k}" style="left:calc(${X[k]}% ${g.li?'+':'-'} var(--u)*7)">${TEE_TASSE}</div>`).join('');
+  P.gaeste.forEach((g,k)=>teeMal(k)); }
+const teeEl=(c,k)=>$('pflTee').querySelector(`.${c}[data-g="${k}"]`);
+function teeMal(k){ const g=PFL.gaeste[k], u=HERD[g.i], [x,y]=g.b?[132,46]:[182,34]; teeEl('gast',k).innerHTML=`<div class="in"><div class="sp">${g.b?foalSVG(g.i):uniSVG(u,{cls:'uni'})}${g.hut?`<svg viewBox="-6 -8 252 216"><g transform="translate(${x} ${y}) rotate(-12) scale(1.25)">${THUT}</g></svg>`:''}</div></div>`; }
+const teeAn=(k,x,y)=>{ const r=teeEl('gast',k).getBoundingClientRect(), f=(x+6)/252; return [r.left+(PFL.gaeste[k].li?1-f:f)*r.width,r.top+(y+8)/216*r.height]; };
+const teeMaul=k=>teeAn(k,...PFL_GEO[PFL.gaeste[k].b?'baby':'uni'].maul), teeKopf=k=>PFL.gaeste[k].b?teeAn(k,170,30):teeAn(k,200,8);
+const teeNah=x=>PFL.gaeste.map((g,k)=>[Math.abs(centerOf(teeEl('gast',k))[0]-x),k]).sort((a,b)=>a[0]-b[0])[0][1];
+const teePx=(t,k)=>{ const u=vu(); if(t.k==='kanne'||t.k==='zucker'){ const [x,y]=centerOf(teeEl('tasse',k)); return [x-(t.k==='kanne'?9*u:0),y-9*u]; } if(t.k==='schmaus'){ const [x,y]=centerOf(teeEl('teller',k)); return [x,y-3*u]; } if(t.k==='hut') return teeKopf(k); return [innerWidth/2,innerHeight/2]; };
+/* a tapped thing goes to the one who wishes for it, else to one who has none yet */
+function teeZiel(t){ const P=PFL, G=P.gaeste; if(P.w===t.id) return P.wg; const o=G.map((g,k)=>k).filter(k=>t.k==='kanne'?!G[k].voll&&!G[k].trank:t.k==='schmaus'?!G[k].satt&&!G[k].isst:t.k==='hut'?!G[k].hut:true); return o.length?o[0]:rnd(G.map((g,k)=>k)); }
+function teeWahl(){ const P=PFL, G=P.gaeste, all=shuffle(G.map((g,k)=>k)), d=all.find(k=>!G[k].trank&&!G[k].voll), h=all.find(k=>!G[k].satt&&!G[k].isst);
+  if(d!=null&&(h==null||P.wa!=='kanne')){ P.wg=d; return 'kanne'; } if(h!=null){ P.wg=h; return rnd(['torte','keks','tbeere'].filter(k=>k!==P.wa)); }
+  P.wg=all[0]; return rnd(['torte','keks','tbeere','musik','zucker',...(G[P.wg].hut?[]:['hut'])].filter(k=>k!==P.wa)); }
+function teeUse(t,f,k){ const P=PFL, g=P.gaeste[k], G=teeEl('gast',k), u=vu(), da=()=>PFL===P; P.used.add(t.k); pflErf(t,k); pflStill(f); const [x,y]=teePx(t,k), setz=x2=>f.style.transform=x2; setz(`translate(${x}px,${y}px)`);
+  if(t.k==='kanne'){ P.flies.add(t.id); say(t.say); const s=f.querySelector('svg'); s.animate([{transform:'none'},{transform:'rotate(38deg)',offset:.25},{transform:'rotate(38deg)',offset:.85},{transform:'none'}],{duration:1500}); for(let n=0;n<4;n++) later(()=>{ if(da()){ pflZisch(1300+n*180,220,.16); particle('●',x+8*u,y+3*u,u*2,'#d98a3a',(a,b)=>[{transform:`translate(${a}px,${b}px)`,opacity:1},{transform:`translate(${a+u}px,${b+7*u}px)`,opacity:.7}],350); } },300+n*230);
+    later(()=>{ if(!da()) return f.remove(); g.voll=true; teeEl('tasse',k).classList.add('voll'); chime([988,1318]); },1000);
+    later(()=>{ P.flies.delete(t.id); if(!da()) return f.remove(); pflBack(f,$('pflShelf').querySelector('[data-t="kanne"]'),x,y); },1500); later(()=>{ if(da()) teeTrink(k); },3400); return; }
+  if(t.k==='schmaus'){ g.isst=(g.isst||0)+1; say(t.say); chime([784,988]); setz(`translate(${x}px,${y}px) scale(.8)`);
+    later(()=>{ if(!da()) return f.remove(); const [a,b]=teeMaul(k); f.animate([{transform:`translate(${x}px,${y}px) scale(.8)`},{transform:`translate(${a}px,${b}px) scale(.7)`}],{duration:450,fill:'forwards',easing:'ease-in-out'}); },900);
+    later(()=>{ if(!da()) return f.remove(); const [a,b]=teeMaul(k); pflStill(f); pflAct('kau',1500,G); pflKnusper(); [.55,.4,.22,0].forEach((z,n)=>later(()=>{ if(!da()||!z){ f.remove(); if(da()){ g.isst--; g.satt++; hearts(...teeKopf(k),6); chime([784,988,1175]); teeFest(); } return; } setz(`translate(${a}px,${b}px) scale(${z})`); glitterBurst(a,b,5,7); },300*n)); },1400); return; }
+  if(t.k==='zucker'){ setz(`translate(${x}px,${y}px) scale(.6)`); const [a,b]=centerOf(teeEl('tasse',k)); say(t.say); pflMove(f,x,y,a,b-3*u,320,()=>{ f.remove(); pflTon(700,300,140,.15,'sine'); glitterBurst(a,b-3*u,16,12); chime([1318,1760]); }); return; }
+  if(t.k==='hut'){ f.remove(); g.hut=!g.hut; teeMal(k); pflAct('hops',1100,G); glitterBurst(x,y,16,14); chime([1047,1318,1568]); say(t.say); return; }
+  if(t.k==='musik'){ const b=$('pflShelf').querySelector('[data-t="musik"]'); pflBack(f,b,x,y); P.flies.add(t.id); P.spricht=true; const N=[523,659,784,659,698,880,784,0,587,698,880,784,659,784,1047,1047]; P.gaeste.forEach((_,n)=>teeEl('gast',n).querySelector('.in').classList.add('tanz'));
+    N.forEach((n,q)=>later(()=>{ if(!da()) return; if(n) chime([n]); if(q%2===0){ const w=q/2%P.gaeste.length, [a,b]=teeKopf(w); particle(rnd(['♪','♫']),a,b,u*7,rnd(GLC),(c,d)=>[{transform:`translate(${c}px,${d}px) scale(.5)`,opacity:1},{transform:`translate(${c+(Math.random()-.5)*20*u}px,${d-16*u}px) scale(1.2)`,opacity:0}],1500); } },300+q*430));
+    later(()=>{ P.flies.delete(t.id); P.spricht=false; if(da()) P.gaeste.forEach((_,n)=>teeEl('gast',n).querySelector('.in').classList.remove('tanz')); },300+N.length*430); } }
+function teeTrink(k){ const P=PFL, g=P.gaeste[k], c=teeEl('tasse',k); if(!g.voll) return; g.voll=false; const [a,b]=centerOf(c), [x,y]=teeMaul(k), u=vu();
+  c.style.setProperty('--tx',x-a+'px'); c.style.setProperty('--ty',y-b+2*u+'px'); c.style.setProperty('--tr',(g.li?24:-24)+'deg'); c.classList.remove('trink'); void c.offsetWidth; c.classList.add('trink'); [400,650,900].forEach(d=>pflTon(300,170,130,.13,'sine',d));
+  later(()=>{ if(PFL===P&&!g.voll) c.classList.remove('voll'); },800); later(()=>{ if(PFL!==P) return; c.classList.remove('trink'); g.trank++; hearts(...teeKopf(k),6); chime([784,988,1175]); teeFest(); },1500); }
+/* everybody has had tea and something to eat: a little firework, and the next round may begin */
+function teeFest(){ const P=PFL; if(P.gaeste.some(g=>!g.trank||!g.satt)) return; P.gaeste.forEach(g=>g.trank=g.satt=0); P.spricht=true; later(()=>{ P.spricht=false; },7000);
+  later(()=>{ if(PFL!==P) return; chime(); say('g_pfl_fest'); P.gaeste.forEach((g,k)=>pflAct('hops',1100,teeEl('gast',k))); for(let n=0;n<6;n++) later(()=>{ if(PFL===P) glitterBurst(innerWidth*(.12+Math.random()*.76),innerHeight*(.25+Math.random()*.3),30,28); },n*350); },900); }
+$('pflTee').onpointerdown=e=>{ if(!pflFrei()) return; const c=e.target.closest('.tasse'), g=e.target.closest('.gast'), v=c||g; if(!v) return; e.preventDefault(); const k=+v.dataset.g; pflIdle();
+  if(c){ if(PFL.gaeste[k].voll) teeTrink(k); else { chime([1568]); c.animate([{rotate:'0deg'},{rotate:'8deg'},{rotate:'-8deg'},{rotate:'0deg'}],{duration:350}); } return; }
+  hearts(e.clientX,e.clientY,4); pflAct('hops',1100,g); if(!PFL.gaeste[k].b) say('u_'+keyOf(HERD[PFL.gaeste[k].i].name)); };
+/* ---------- garden: a seed into the earth, water or sun makes it grow (whichever she likes), then she picks it and gives it to her unicorn.
+   S.beet = four beds [kind, stage 1–4] or 0, the same for all unicorns, and still there tomorrow ---------- */
+const BEET={m:{t:'karotte',s:'smoehre'},e:{t:'beere',s:'sbeere'},b:{t:'blume',s:'sblume'}}, BEET_X=[14,38,62,86];
+const MOEHRE='<g stroke="#5a2f1a" stroke-width="2.4" stroke-linejoin="round"><path d="M0 -8 C-10 -30 -16 -26 -12 -12 M0 -8 C-4 -34 6 -36 2 -10 M0 -8 C10 -30 17 -24 10 -10" fill="#5fc05a" stroke="#2c7a3a"/><path d="M-11 -8 C-8 -13 8 -13 11 -8 C11 8 5 22 0 30 C-5 22 -11 8 -11 -8Z" fill="#ff8a2a"/></g><path d="M-8 0 h7 M2 7 h6 M-4 14 h5" stroke="#d8621a" stroke-width="2.4" stroke-linecap="round"/>';
+const EBEERE=(x,y,q)=>`<g transform="translate(${x} ${y}) scale(${q})"><path d="M0 14 C-14 4 -12 -8 0 -6 C12 -8 14 4 0 14Z" fill="#ff3f55" stroke="#8a1a3a" stroke-width="2"/><path d="M-8 -7 L0 -3 L8 -7 L3 -11 H-3Z" fill="#4fae5a" stroke="#2c7a3a" stroke-width="1.500"/><path d="M-4 1 v1 M4 1 v1 M0 6 v1" stroke="#ffe27a" stroke-width="2" stroke-linecap="round"/></g>`;
+/* one bed, drawn in 100 × 130, the earth line at y 104 */
+function beetSVG(b){ const [k,n]=b||[0,0], blatt=(q)=>`<g fill="#5fc05a" stroke="#2c7a3a" stroke-width="2.6" stroke-linejoin="round" transform="translate(50 104) scale(${q})"><path d="M0 0 C-2 -14 -2 -20 0 -30" fill="none" stroke-width="4"/><path d="M0 -18 C-18 -20 -22 -34 -20 -38 C-6 -38 0 -30 0 -18Z"/><path d="M0 -22 C16 -24 22 -36 20 -42 C6 -42 0 -34 0 -22Z"/></g>`;
+  const kraut='<g fill="none" stroke="#2c7a3a" stroke-width="7" stroke-linecap="round"><path d="M50 100 C46 80 34 70 28 58 M50 100 C50 78 50 66 50 48 M50 100 C54 80 66 70 72 58"/></g><g fill="none" stroke="#6fd06a" stroke-width="3.400" stroke-linecap="round"><path d="M50 100 C46 80 34 70 28 58 M50 100 C50 78 50 66 50 48 M50 100 C54 80 66 70 72 58"/></g>', busch='<g fill="#5fc05a" stroke="#2c7a3a" stroke-width="3"><circle cx="32" cy="86" r="17"/><circle cx="68" cy="86" r="17"/><circle cx="50" cy="72" r="20"/></g>', stiel='<path d="M50 104 V48" stroke="#2c7a3a" stroke-width="6" stroke-linecap="round"/><path d="M50 86 C34 86 26 76 26 70 C40 68 50 76 50 86Z M50 78 C66 78 74 68 74 62 C60 60 50 68 50 78Z" fill="#5fc05a" stroke="#2c7a3a" stroke-width="2.600"/>';
+  const reif={m:'<g transform="translate(50 90) scale(1.25)">'+MOEHRE+'</g>',e:busch+EBEERE(34,84,1)+EBEERE(64,90,1)+EBEERE(52,68,1.1),b:stiel+`<g transform="translate(50 40) scale(1.7)">${dekoSVG('blume')}</g>`}[k], halb={m:kraut,e:busch,b:stiel+'<ellipse cx="50" cy="44" rx="9" ry="12" fill="#fff" stroke="#5a2f6a" stroke-width="2.600"/>'}[k];
+  const p=!n?'':n===1?'<ellipse cx="50" cy="101" rx="6" ry="4" fill="#ffe2a8" stroke="#6a4028" stroke-width="2"/>':n===2?blatt(.9):n===3?halb:reif;
+  return `<svg viewBox="0 0 100 130"><ellipse cx="50" cy="110" rx="45" ry="15" fill="#5a3420"/><g class="pfl">${p}</g><path d="M5 108 C20 100 32 114 50 107 C68 100 80 114 95 108 C96 128 4 128 5 108Z" fill="#7a4a2c"/><g fill="#9a6440"><circle cx="24" cy="117" r="3"/><circle cx="62" cy="119" r="3.500"/><circle cx="80" cy="114" r="2.500"/></g></svg>`; }
+const beetEl=k=>$('pflBeet').querySelector(`[data-b="${k}"]`);
+function beetAuf(){ $('pflBeet').innerHTML=BEET_X.map((x,k)=>`<div class="beet" data-b="${k}" style="left:${x}%"></div>`).join(''); BEET_X.forEach((x,k)=>beetMal(k)); }
+function beetMal(k,neu){ const e=beetEl(k), b=S.beet[k]; e.innerHTML=beetSVG(b); e.classList.toggle('reif',!!b&&b[1]===4); if(neu) e.querySelector('.pfl').animate([{transform:'scale(.5,.2)'},{transform:'scale(.92,1.15)',offset:.7},{transform:'none'}],{duration:800,easing:'ease-out'}); }
+const beetXY=k=>{ const r=beetEl(k).getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height*.62]; };
+const beetVon=id=>S.beet.findIndex(b=>b&&b[1]===4&&BEET[b[0]].t===id), beetNah=(x,ok)=>BEET_X.map((_,k)=>k).filter(ok||(()=>true)).sort((a,b)=>Math.abs(beetXY(a)[0]-x)-Math.abs(beetXY(b)[0]-x))[0];
+function beetPx(t,k){ const [x,y]=beetXY(k), u=vu(); return t.k==='saat'?[x,y]:t.k==='giess'?[x+9*u,y-17*u]:[x,y-22*u]; }
+/* where a tapped thing goes: seeds to a free bed, water and sun to the plant that needs it most */
+function beetZiel(t){ const L=BEET_X.map((_,k)=>k); if(t.k==='saat'){ const f=L.find(k=>!S.beet[k]); return f==null?-1:f; } const w=L.filter(k=>S.beet[k]&&S.beet[k][1]<4).sort((a,b)=>S.beet[b][1]-S.beet[a][1]); return w.length?w[0]:rnd(L); }
+function beetWahl(){ const P=PFL, reif=S.beet.filter(b=>b&&b[1]===4).map(b=>BEET[b[0]].t); if(reif.length) return rnd(reif); if(S.beet.some(b=>b)) return P.wa==='giess'?'sonne':'giess'; return rnd(['smoehre','sbeere','sblume'].filter(k=>k!==P.wa)); }
+function beetUse(t,f,k,x,y){ const P=PFL, da=()=>PFL===P, b=$('pflShelf').querySelector(`[data-t="${t.id}"]`); P.used.add(t.k); pflStill(f);
+  if(t.k==='saat'){ if(k>=0&&S.beet[k]) k=beetNah(x,q=>!S.beet[q]); if(k==null||k<0){ chime([523]); return pflBack(f,b,x,y); }
+    pflErf(t); f.remove(); S.beet[k]=[{smoehre:'m',sbeere:'e',sblume:'b'}[t.id],1]; save(); beetMal(k,true); glitterBurst(...beetXY(k),10,9); pflTon(520,240,160,.13,'sine'); say(t.say); return; }
+  const [a,c]=beetPx(t,k), u=vu(); P.flies.add(t.id); f.style.transform=`translate(${a}px,${c}px)`; if(t.say) say(t.say);
+  if(t.k==='giess'){ f.querySelector('svg').animate([{transform:'none'},{transform:'rotate(-32deg)',offset:.25},{transform:'rotate(-32deg)',offset:.8},{transform:'none'}],{duration:1500});
+    for(let n=0;n<8;n++) later(()=>{ if(!da()) return; if(n%2===0) pflZisch(1700,200,.14); particle('💧',a-7*u+(Math.random()-.5)*6*u,c+3*u,u*2.6,'#7fd0ff',(p,q)=>[{transform:`translate(${p}px,${q}px)`,opacity:1},{transform:`translate(${p-2*u}px,${q+14*u}px)`,opacity:.3}],500); },300+n*110); }
+  else { f.animate([{transform:`translate(${a}px,${c}px) rotate(0) scale(1)`},{transform:`translate(${a}px,${c}px) rotate(90deg) scale(1.35)`,offset:.5},{transform:`translate(${a}px,${c}px) rotate(180deg) scale(1)`}],{duration:1500,easing:'ease-in-out'}); chime([523,659,784,1047]); for(let n=0;n<8;n++) later(()=>{ if(da()) particle('✦',a+(Math.random()-.5)*12*u,c+5*u,u*3,'#ffe27a',(p,q)=>[{transform:`translate(${p}px,${q}px)`,opacity:1},{transform:`translate(${p}px,${q+15*u}px)`,opacity:0}],700); },n*130); }
+  later(()=>{ if(!da()) return; const p=S.beet[k]; if(!p||p[1]>3) return; p[1]++; save(); beetMal(k,true); pflTon(300,700,350,.1,'sine'); if(p[1]===4){ glitterBurst(...beetXY(k),30,22); chime(); if(!P.reif){ P.reif=true; say('g_pfl_reif'); } } },1200);
+  later(()=>{ P.flies.delete(t.id); if(!da()) return f.remove(); pflBack(f,b,a,c); pflErf(t); },1550); }
+$('pflBeet').onpointerdown=e=>{ const v=e.target.closest('.beet'); if(!v||!pflFrei()) return; e.preventDefault(); const k=+v.dataset.b, b=S.beet[k]; pflIdle();
+  if(!b||b[1]<4){ chime([b?784:523]); v.animate([{transform:'translateX(-50%)'},{transform:'translateX(-50%) rotate(4deg)'},{transform:'translateX(-50%) rotate(-4deg)'},{transform:'translateX(-50%)'}],{duration:350}); return; }
+  const t={...PFL_T.find(t=>t.id===BEET[b[0]].t)}; if(b[0]==='m'){ t.e=''; t.svg=`<svg viewBox="-28 -38 56 72">${MOEHRE}</svg>`; } S.beet[k]=0; save(); beetMal(k); glitterBurst(...beetXY(k),12,10); pflTon(260,620,180,.14,'triangle');
+  pflDrag(e,t,null,{ernte:1,re:()=>{ S.beet[k]=b; save(); if(PFL&&PFL.o==='garten') beetMal(k); }}); };
+
 $('btnPflHome').onclick=goHome;
 $('btnPflHerd').onclick=()=>{ stopAll(); stopScene(); pflClose(); drawMeadow(); show('meadow'); };
 /*<PFLEGE*/
@@ -35249,7 +35457,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.nm={};Object.keys(namStand).forEach(k=>delete namStand[k]);S.deko={};S.farbe={};S.rz=0;strandNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.nm={};Object.keys(namStand).forEach(k=>delete namStand[k]);S.deko={};S.farbe={};S.beet=[0,0,0,0];S.rz=0;strandNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>
