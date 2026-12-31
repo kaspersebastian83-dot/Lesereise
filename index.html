@@ -28,6 +28,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* night sky behind everything */
 #sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #sky i{position:absolute;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite}
+body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her beach sit there */
 #sky .moon{position:absolute;right:9vw;top:5vh;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;
   background:radial-gradient(circle at 35% 35%,#fffdf0,#ffe9a8 60%,#f5cf78);box-shadow:0 0 6vh 1.5vh rgba(255,225,150,.35)}
 #sky .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:34vh}
@@ -139,11 +140,23 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .zumstrand svg,.stkiste svg{display:block;width:100%;overflow:visible}
 .perlen{display:flex;justify-content:center;gap:calc(var(--u)*.6)} .perlen b{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);border-radius:50% 50% 46% 46%;background:rgba(120,80,40,.3)} .perlen b.an{background:radial-gradient(circle at 40% 30%,#fff6c8,#ffb52e);box-shadow:0 0 0 .25vh #b9721a}
 .glanz{opacity:0;transition:opacity .4s} .deckel{transform-origin:8px 44px;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.strand{position:absolute;left:0;right:0;bottom:0;top:calc(2vh + var(--u)*11);display:grid;grid-template:auto auto/1fr auto 1fr;grid-template-areas:'uni mitte kiste' 'fr fr fr';align-content:space-evenly;align-items:end;justify-items:center;
+.strand{position:absolute;left:0;right:0;bottom:0;top:calc(2vh + var(--u)*11);display:grid;grid-template:auto auto/1fr auto 1fr;grid-template-areas:'uni fam kiste' 'fr fr fr';align-content:space-evenly;align-items:end;justify-items:center;
   padding-bottom:calc(2vh + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent 0 17%,#ffeebc 17.2%,#e9b968);touch-action:manipulation}
 .stmeer{position:absolute;left:-4%;right:-4%;top:5%;height:14%;background:linear-gradient(180deg,#2c6fb8,#5fd0dc);border-bottom:.9vh solid rgba(255,255,255,.8);border-radius:0 0 50% 50%/0 0 26% 26%;animation:stmeer 5s ease-in-out infinite} @keyframes stmeer{50%{height:16.5%}}
 .stuni{grid-area:uni;position:relative;width:calc(var(--u)*21)} .stuni svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
-.stkiste{grid-area:kiste;position:relative;width:calc(var(--u)*15)} .stkiste .perlen{margin-top:calc(var(--u)*.8)} .stmitte{grid-area:mitte;position:relative;display:flex;gap:calc(var(--u)*3);align-self:center} .stmitte [hidden]{display:none}
+.stkiste{grid-area:kiste;position:relative;width:calc(var(--u)*15)} .stkiste .perlen{margin-top:calc(var(--u)*.8)} .stmitte{position:absolute;right:2vw;top:calc(var(--u)*-11);display:flex;flex-direction:row-reverse;gap:calc(var(--u)*2)} .stmitte .round{width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5.4)}
+.stmitte .round:not(.orb){background:#3b2a78}
+.stfam{grid-area:fam;position:relative;display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*.6)} .stfig{display:block;height:calc(var(--u)*var(--h))} .stfig>span,.stfig .bb{display:block;height:100%} .stfig svg{display:block;height:100%!important;width:auto!important;pointer-events:none}
+.strand.fest .stfig>span{animation:sttanz .58s ease-in-out infinite} .strand.fest .stfig:nth-child(2n)>span{animation-delay:-.29s}
+/* whole names: the faces beside the beach button, the name above the letter, the finished name */
+.trcfuss{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2)} .trcfuss .zumstrand{padding:calc(var(--u)*.8) calc(var(--u)*1.6);gap:calc(var(--u)*1)} .trcfuss .perlen{gap:calc(var(--u)*.4)} .trcfuss .perlen b{width:calc(var(--u)*1.8);height:calc(var(--u)*1.8)}
+.namen{display:flex;gap:calc(var(--u)*1)} .namb{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*2.6);font-weight:800;line-height:1.15;color:#fff3d0}
+.namb i{display:block;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:50%;overflow:hidden;background:#fff3cf;box-shadow:0 .5vh 0 #cfa968,0 0 0 .4vh #e8c98a} .namb.got i{background:#ffe27a;box-shadow:0 .5vh 0 #c8841a,0 0 0 .5vh var(--gold),0 0 2.5vh rgba(255,201,77,.7)} .namb:active{transform:scale(.94)}
+.namb span,.namb .bb{display:block;width:100%;height:100%;animation:none!important} .namb svg{display:block;width:100%;height:100%;overflow:hidden!important;pointer-events:none}
+.namwort{display:flex;justify-content:center;gap:calc(var(--u)*1);font-weight:800;font-size:calc(var(--u)*8);line-height:1.1;color:rgba(255,255,255,.28)} .namwort b{transition:color .3s} .namwort b.an{color:var(--gold);text-shadow:0 0 2vh rgba(255,201,77,.8);animation:hop .5s} .namwort b.jetzt{color:#fff;border-bottom:.6vh solid var(--gold)}
+#stage:has(>.trc.nm){gap:2vh} .trc.nm .trcsv{height:min(56vh,60vw);width:min(56vh,60vw)} .trc.nm .trcpic{width:calc(var(--u)*15)} .trcpic .bb,.trcpic span,.namfig .bb,.namfig span{display:block} .trcpic svg,.namfig svg{display:block;max-width:100%;max-height:44vh;margin:0 auto;pointer-events:none}
+.namgross{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--u)*4)} .namgross .namwort{font-size:calc(var(--u)*19);color:var(--gold);align-self:center} .namgross .namwort b{text-shadow:0 0 3vh rgba(255,201,77,.9);animation:namwelle 1.1s ease-in-out infinite} @keyframes namwelle{30%{transform:translateY(-14%) scale(1.06);color:#fff6d0}}
+.namfig{height:44vh;animation:hop .55s ease-in-out 4} .namfig>span,.namfig .bb{height:100%} .namfig svg{height:100%;width:auto} .stmitte [hidden]{display:none}
 .stkiste.voll svg{animation:stwackel 1.1s ease-in-out infinite;filter:drop-shadow(0 0 1.6vh #ffd23f)} @keyframes stwackel{0%,40%,100%{transform:none}10%,30%{transform:rotate(-5deg)}20%{transform:rotate(5deg)}}
 .stkiste.offen .deckel{transform:rotate(-62deg)} .stkiste.offen .glanz{opacity:.75} .lockt{animation:pulse 1.8s infinite}
 .stfr{grid-area:fr;position:relative;display:grid;grid-template-columns:repeat(10,calc(var(--u)*9.6));grid-auto-rows:calc(var(--u)*10.4)}
@@ -152,7 +165,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .stkette{position:absolute;left:-2%;top:-6%;width:104%;pointer-events:none;opacity:0;transition:opacity .8s} .strand.fest .stkette{opacity:1} .stkette circle{animation:stlampe 1.6s ease-in-out infinite} .stkette circle:nth-child(2n){animation-delay:-.8s} @keyframes stlampe{50%{opacity:.45}}
 .strand.fest .stf b{animation:sttanz .58s ease-in-out infinite} .strand.fest .stf:nth-child(2n) b{animation-delay:-.29s} .strand.fest .stuni{animation:sttanz .58s ease-in-out infinite}
 @keyframes sttanz{0%,100%{transform:rotate(-9deg)}25%{transform:translateY(-16%)}50%{transform:rotate(9deg)}75%{transform:translateY(-16%)}}
-@media (min-aspect-ratio:17/10){ .strand{grid-template:1fr auto/1fr auto 1fr;grid-template-areas:'uni fr kiste' '. mitte .';align-items:center} .stuni{width:calc(var(--u)*18)} .stfr{grid-template-columns:repeat(10,calc(var(--u)*8));grid-auto-rows:calc(var(--u)*9.8)} .stf{font-size:calc(var(--u)*7)} }
+@media (min-aspect-ratio:17/10){ .strand{align-content:center;row-gap:calc(var(--u)*1)} .stuni{width:calc(var(--u)*18)} .stfr{grid-template-columns:repeat(10,calc(var(--u)*8));grid-auto-rows:calc(var(--u)*9.2)} .stf{font-size:calc(var(--u)*7)} }
 .trcpic{font-size:calc(var(--u)*12);line-height:1.2}
 .trcsv{height:min(74vh,60vw);width:min(74vh,60vw);touch-action:none;overflow:visible;background:radial-gradient(ellipse at 50% 40%,#fff3cf,#f3d79a);
   border-radius:calc(var(--u)*4);box-shadow:0 .9vh 0 #cfa968,0 0 5vh rgba(255,225,150,.3)}
@@ -3758,6 +3771,10 @@ const PROMPTS = {
   p_nochmal:'Hör noch mal hin.',
   p_malen:'Fahr den Buchstaben mit dem Finger nach.',
   p_muschel:'Such dir einen Buchstaben aus!',
+  g_namen:'Oder tipp auf ein Gesicht, dann malst du seinen Namen!',
+  g_name_da:'Da steht:',
+  name_eefje:'Ehfje!',
+  name_boris:'Boris!',
   g_strand_neu:'Schau, dein neuer Freund zieht an deinen Strand!',
   g_kiste_da:'Deine Schatzkiste ist voll! Tipp sie an.',
   g_kiste_auf:'Neuer Schmuck für deine Einhörner! Du findest ihn auf der Einhornwiese.',
@@ -3873,7 +3890,7 @@ try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
 S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(RZ_MAX,S.rz|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
 if(!S.lt||typeof S.lt!=='object'||Array.isArray(S.lt)) S.lt={};
 if(!S.tr||typeof S.tr!=='object'||Array.isArray(S.tr)) S.tr={};
-S.kiste=Math.max(0,Math.min(6,S.kiste|0)); S.fest=!!S.fest;      // chests she has opened (one for every five golden shells), beach party seen
+S.kiste=Math.max(0,Math.min(6,S.kiste|0)); S.fest=!!S.fest; if(!S.nm||typeof S.nm!=='object'||Array.isArray(S.nm)) S.nm={};      // chests she has opened (one for every five golden shells), beach party seen
 if(!S.deko||typeof S.deko!=='object'||Array.isArray(S.deko)) S.deko={};      // S.deko[number in HERD, or 'b'+number for her foal]=[[kind,x,y],…]
 if(!S.farbe||typeof S.farbe!=='object'||Array.isArray(S.farbe)) S.farbe={};
 Object.keys(S.deko).forEach(i=>{ const L=S.deko[i]; S.deko[i]=Array.isArray(L)?L.filter(d=>Array.isArray(d)&&Object.prototype.hasOwnProperty.call(DEKO,d[0])&&isFinite(d[1])&&isFinite(d[2])):[]; });
@@ -4096,7 +4113,7 @@ function startRound(mode){
   show('game'); nextTask(true);
 }
 function nextTask(first){
-  if(G.mode==='malen'&&strandNeu.length){ G.busy=false; return strand(()=>nextTask(first)); }      // the new friend moves onto her beach first
+  if(G.mode==='malen'&&(strandNeu.length||famNeu.length)){ G.busy=false; return strand(()=>nextTask(first)); }      // the new friend moves onto her beach first
   if(G.i>=S.roundLen) return finishRound();
   G.busy=false; G.firstTry=true;
   $('stage').innerHTML='';
@@ -4248,30 +4265,51 @@ const RARE={C:1,Q:1,V:1,X:1,Y:1,ß:1};
 const SHELLS='ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß'.split('');
 const soundOf=L=>(RARE[L]?'abc_':'laut_')+keyOf(L);
 const freundKey=L=>FREUND[L][0]?'wort_'+keyOf(FREUND[L][0]):soundOf(L);
+/* whole names, letter by letter: the face in the shell picker starts one, S.nm[id]=1: written once, so the figure stands on her beach.
+   n: as written on screen, k: clip, c: css class of the figure (poses come from the stories), kopf: crop of the drawing for the face, h: height on the beach */
+const NAMEN={
+  eefje:{n:'Eefje',k:'name_eefje',c:'eef',svg:()=>eefjeSVG(),box:'34 14 92 142',kopf:'37 6 86 86',h:13},
+  mama:{n:'Mama',k:'wort_mama',c:'famp',svg:()=>mamaSVG(),box:'20 0 120 260',kopf:'42 0 78 78',h:18},
+  papa:{n:'Papa',k:'wort_papa',c:'famp fampa',svg:()=>papaSVG(),box:'20 0 120 260',kopf:'43 6 74 74',h:19},
+  boris:{n:'Boris',k:'name_boris',c:'famdog',svg:()=>borisSVG(),box:'0 0 200 150',kopf:'112 22 84 84',h:10},
+  socke:{n:'Socke',k:'wort_socke',c:'sck',svg:()=>sockeSVG(),box:'0 0 80 84',kopf:'12 0 56 56',h:9}};
+const namFig=(id,kopf)=>{ const N=NAMEN[id]; return `<span class="${N.c}" data-mood="happy" data-arm="dn"><span class="bb">${N.svg().replace(/viewBox="[^"]*"/,`viewBox="${kopf?N.kopf:N.box}"`)}</span></span>`; };
+const namStand={}, famNeu=[];      // letters of an unfinished name, so she can go on where she stopped; figures that still have to arrive on the beach
 /* she picks a shell herself, from the whole alphabet; one letter that is good to practise glows. S.tr[L]=1: traced before (golden shell) */
 TASKS.malen=function(first){
   const g=G; g.firstTry=false;                        // tracing always succeeds, so it must not push the reading level up
   const box=el('div','shells'), tip=pickLetter(letters().filter(l=>l!==g.last)); let taken=false;
-  const rem=reminder(()=>G===g&&box.isConnected,()=>say(kisteVoll()?'g_kiste_da':'p_muschel'));
+  const rem=reminder(()=>G===g&&box.isConnected,n=>say(kisteVoll()?'g_kiste_da':n===2?'g_namen':'p_muschel'));
   SHELLS.forEach(L=>{ const b=el('button','shell'+(S.tr[L]?' got':'')+(S.mixed&&L!=='ß'?' mx':'')+(L===tip?' tip':''),L==='ß'?L:dLetter(L)); b.dataset.l=L;
     b.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); g.last=L; glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceLetter(L); }; box.appendChild(b); });
   $('stage').appendChild(box);
   const zum=el('button','zumstrand'+(kisteVoll()?' voll':''),`<span>🏝️</span>${kistePerlen()}<i>${kisteSVG()}</i>`); zum.setAttribute('aria-label','Zu deinem Strand');
-  zum.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); strand(()=>{ $('stage').innerHTML=''; TASKS.malen(false); },true); }; $('stage').appendChild(zum);
+  zum.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); strand(()=>{ $('stage').innerHTML=''; TASKS.malen(false); },true); };
+  const fuss=el('div','trcfuss'), nam=el('div','namen'); fuss.append(zum,nam); $('stage').appendChild(fuss);
+  Object.keys(NAMEN).forEach(id=>{ const b=el('button','namb'+(S.nm[id]?' got':''),`<i>${namFig(id,true)}</i>${NAMEN[id].n}`); b.dataset.n=id;
+    b.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceName(id); }; nam.appendChild(b); });
   rem.arm(); if(first) say('p_muschel');
 };
-function traceLetter(t){
+function traceName(id){ const k=namStand[id]||0; traceLetter(NAMEN[id].n[k].toUpperCase(),{id,k}); }
+/* the whole name is written: it glitters big, and its owner jumps for joy */
+function nameFertig(id){ const N=NAMEN[id], box=el('div','namgross'), w=el('div','namwort',[...N.n].map((c,i)=>`<b style="animation-delay:${i*.12}s">${c}</b>`).join('')), f=el('div','namfig',namFig(id)), a=f.firstChild;
+  delete namStand[id]; if(!S.nm[id]) famNeu.push(id); S.nm[id]=1; a.dataset.arm='up'; a.dataset.mood='laugh'; if(id==='boris') a.classList.add('famwag');
+  $('stage').innerHTML=''; box.append(f,w); $('stage').appendChild(box); G.busy=false; glitterBurst(innerWidth/2,innerHeight/2,46,44); setTimeout(()=>{ if(w.isConnected) glitterBurst(...centerOf(w),30,34); },1200);
+  correct(w,['g_name_da',N.k]); }
+/* nm: the letter belongs to a name, {id, k: which letter of it} */
+function traceLetter(t,nm){
   const g=G, first=!g.told; g.told=true;
-  const ch=t==='ß'? t : S.mixed&&Math.random()<.5? t.toLowerCase() : t, lk=soundOf(t), NS='http://www.w3.org/2000/svg';
-  const box=el('div','trc'), left=el('div','trcside'), right=el('div','trcside'); left.appendChild(speaker([lk],true));
+  const ch=nm? NAMEN[nm.id].n[nm.k] : t==='ß'? t : S.mixed&&Math.random()<.5? t.toLowerCase() : t, lk=nm&&t==='C'?'laut_k':soundOf(t), NS='http://www.w3.org/2000/svg';
+  const box=el('div','trc'+(nm?' nm':'')), left=el('div','trcside'), right=el('div','trcside'); left.appendChild(speaker([lk],true));
   const back=el('button','round spk sm','🐚'); back.setAttribute('aria-label','Anderer Buchstabe'); left.appendChild(back);
   back.onclick=()=>{ if(G!==g||g.busy) return; stopAll(); $('stage').innerHTML=''; TASKS.malen(false); };
-  const fr=el('button','trcpic',FREUND[t][1]), fk=freundKey(t); fr.onclick=()=>{ if(G===g&&!g.busy) say(fk); }; right.appendChild(fr);
+  const fr=el('button','trcpic',nm?namFig(nm.id):FREUND[t][1]), fk=nm?NAMEN[nm.id].k:freundKey(t);
+  const wort=nm&&el('div','namwort',[...NAMEN[nm.id].n].map((c,i)=>`<b class="${i<nm.k?'an':i===nm.k?'jetzt':''}">${c}</b>`).join('')); fr.onclick=()=>{ if(G===g&&!g.busy) say(fk); }; right.appendChild(fr);
   const sv=document.createElementNS(NS,'svg'); sv.setAttribute('viewBox','0 0 100 104'); sv.setAttribute('class','trcsv'); sv.dataset.ch=ch;
   const mk=(n,a,txt)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(txt) e.textContent=txt; sv.appendChild(e); return e; };
   const dOf=d=>d[0]==='.'? 'M'+d.slice(1)+' h.01' : d;
   const defs=GLYPH[ch]; defs.forEach(d=>mk('path',{d:dOf(d),class:'tg'})); defs.forEach(d=>{ if(d[0]!=='.') mk('path',{d,class:'td'}); });
-  box.append(left,sv,right); $('stage').appendChild(box);
+  box.append(left,sv,right); if(wort) $('stage').appendChild(wort); $('stage').appendChild(box);
   const strokes=defs.map(d=>{ const dot=d[0]==='.', p0=mk('path',{d:dOf(d),class:'tp0',visibility:'hidden'}), p1=mk('path',{d:dOf(d),class:'tp1',visibility:'hidden'}), len=dot?0:p0.getTotalLength(), n=Math.round(len);
     const pts=[]; for(let i=0;i<=n;i++){ const q=p0.getPointAtLength(n?len*i/n:0); pts.push([q.x,q.y]); }
     return {dot,p0,p1,len,n,pts}; });
@@ -4290,6 +4328,8 @@ function traceLetter(t){
     glitterBurst(r.left+q[0]*r.width/100,r.top+(q[1]-2)*r.width/100,8,9); pid=null; miss=0; k++; i=0;
     if(k<strokes.length){ chime([880+k*110]); place(); arm(0); return; }
     clearTimeout(idle); mark.remove(); sv.classList.add('good'); if(!S.tr[t]) strandNeu.push(t); S.tr[t]=1;
+    if(nm){ g.busy=true; const n=nm.k+1; namStand[nm.id]=n; save(); wort.children[nm.k].className='an'; glitterBurst(...centerOf(wort.children[nm.k]),14,12); chime([784,988,1318]);
+      setTimeout(()=>{ if(!sv.isConnected||G!==g) return; g.busy=false; if(n>=NAMEN[nm.id].n.length) return nameFertig(nm.id); $('stage').innerHTML=''; traceName(nm.id); },950); return; }
     /* the letter comes alive: its friend hops out of it */
     fr.style.visibility='hidden'; const f=el('div','trcfr',`<b>${FREUND[t][1]}</b>`); f.style.left=(r.left+r.width/2)+'px'; f.style.top=(r.top+r.height*.62)+'px'; $('stage').appendChild(f);
     correct(sv,fk===lk?[lk]:[lk,fk]); };
@@ -4309,7 +4349,7 @@ function traceLetter(t){
       {transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+(Math.random()-.5)*8*u}px,${y+7*u}px) scale(.2)`,opacity:0}],800); } };
   sv.onpointerup=sv.onpointercancel=e=>{ if(e.pointerId!==pid) return; pid=null; if(!moved&&++miss>=2){ miss=0; show1(); } };
   place(); arm(0); setTimeout(show1,first?900:500);
-  say(...(first?['p_malen']:[]),lk);
+  say(...(nm&&!nm.k?[fk]:[]),...(first?['p_malen']:[]),lk);
 };
 
 /* ================= HER BEACH: the letter friends, the treasure chest and the party =================
@@ -4323,14 +4363,17 @@ const kisteSVG=()=>`<svg viewBox="-4 -22 128 118"><g stroke="#4a2614" stroke-wid
 /* the string of lamps at the party */
 const STKETTE=`<svg viewBox="0 0 400 34" style="display:block;width:100%;overflow:visible"><path d="M0 4 Q50 26 100 4 Q150 26 200 4 Q250 26 300 4 Q350 26 400 4" fill="none" stroke="#fff3d0" stroke-width="1.200"/>${Array.from({length:21},(_,i)=>{ const t=(i%5)/5; return `<circle cx="${i*20}" cy="${4+44*t*(1-t)+4}" r="4.200" fill="${['#ff5f6d','#ffd24a','#6bdc8a','#5fb8ff','#ff9ad5'][i%5]}"/>`; }).join('')}</svg>`;
 function strand(next,besuch){
-  const g=G, neu=strandNeu.splice(0).filter(L=>S.tr[L]), box=el('div','strand'), on=()=>G===g&&box.isConnected; $('stage').innerHTML='';
+  const g=G, neu=strandNeu.splice(0).filter(L=>S.tr[L]), figNeu=famNeu.splice(0).filter(id=>S.nm[id]), box=el('div','strand'), on=()=>G===g&&box.isConnected; $('stage').innerHTML='';
   const uni=el('button','stuni'), kiste=el('button','stkiste'), los=el('button','round orb spk sm',!besuch&&g.i>=S.roundLen?'⭐':'🐚'), feier=el('button','round spk sm','🎉'), mitte=el('div','stmitte'), fr=el('div','stfr');
   const u=HERD[S.herd], uneu=()=>{ uni.innerHTML=uniSVG(u,{cls:'uni'}); }; uneu();
   const kneu=()=>{ kiste.innerHTML=kisteSVG()+kistePerlen(); kiste.classList.toggle('voll',kisteVoll()); }; kneu();
   uni.setAttribute('aria-label',u.name); kiste.setAttribute('aria-label','Schatzkiste'); los.setAttribute('aria-label','Weiter'); feier.setAttribute('aria-label','Strandfest');
   SHELLS.forEach(L=>{ const b=el('button','stf',S.tr[L]?`<b>${FREUND[L][1]}</b>`:''); b.dataset.l=L; b.disabled=!S.tr[L]; if(neu.includes(L)) b.style.visibility='hidden';
     b.onclick=()=>{ if(!on()) return; huepf(b); hearts(...centerOf(b),2); say(freundKey(L)); }; fr.appendChild(b); });
-  mitte.append(los,feier); box.append(el('div','stmeer'),el('div','stkette',STKETTE),uni,mitte,kiste,fr); $('stage').appendChild(box);
+  /* everyone whose whole name she has written */
+  const fam=el('div','stfam'); ['papa','mama','eefje','boris','socke'].filter(id=>S.nm[id]).forEach(id=>{ const b=el('button','stfig',namFig(id)); b.dataset.n=id; b.setAttribute('aria-label',NAMEN[id].n); b.style.setProperty('--h',NAMEN[id].h); if(figNeu.includes(id)) b.style.visibility='hidden';
+    b.onclick=()=>{ if(!on()) return; huepf(b); hearts(...centerOf(b),4); say(NAMEN[id].k); }; fam.appendChild(b); });
+  mitte.append(los,feier); box.append(el('div','stmeer'),el('div','stkette',STKETTE),uni,fam,kiste,fr,mitte); $('stage').appendChild(box);
   const huepf=b=>{ b.classList.remove('huepf'); void b.offsetWidth; b.classList.add('huepf'); };
   let blei=!!besuch, weg=false, auf=false, fest=0, ruhe=null;
   const weiter=()=>{ if(!on()||weg||auf) return; weg=true; clearTimeout(ruhe); rem.stop(); stopAll(); next(); };
@@ -4356,11 +4399,12 @@ function strand(next,besuch){
     for(let i=0;i<48;i++){ if(!on()||my!==fest) return; const f=lied[i%16]; if(f&&i>10) chime([f/2]); if(i%12===6) glitterBurst(Math.random()*innerWidth,innerHeight*(.2+Math.random()*.3),26,26); await wait(290); }
     if(!on()) return; box.classList.remove('fest'); fest=0; feier.hidden=false; rem.arm(); bald(); };
   (async()=>{ await wait(350);
-    for(const L of neu){ if(!on()||weg) return; const b=fr.querySelector(`[data-l="${L}"]`), [x,y]=centerOf(b), u=vu(); b.style.visibility='';
+    const ms=neu.length+figNeu.length>2?1150:1700;
+    for(const b of [...neu.map(L=>fr.querySelector(`[data-l="${L}"]`)),...figNeu.map(id=>fam.querySelector(`[data-n="${id}"]`))]){ if(!on()||weg) return; const [x,y]=centerOf(b), u=vu(); b.style.visibility='';
       const n=b.firstChild, dx=innerWidth/2-x, dy=-(y-innerHeight*.2), J=(t,h)=>`translate(${dx*(1-t)}px,${dy*(1-t)-h*u}px) scale(${1.7-.7*t})`;
-      try{ n.animate([{transform:J(0,0),opacity:0},{transform:J(.05,8),opacity:1,offset:.12},{transform:J(.35,0),offset:.32},{transform:J(.55,16),offset:.48},{transform:J(.75,0),offset:.64},{transform:J(.9,11),offset:.8},{transform:J(1,0)}],{duration:1700,easing:'linear'}); }catch(e){}
-      if(!strandGesagt){ strandGesagt=true; say('g_strand_neu'); }
-      await wait(1700); if(!on()||weg) return; glitterBurst(...centerOf(b),16,14); chime([784,1047]); huepf(b); }
+      try{ n.animate([{transform:J(0,0),opacity:0},{transform:J(.05,8),opacity:1,offset:.12},{transform:J(.35,0),offset:.32},{transform:J(.55,16),offset:.48},{transform:J(.75,0),offset:.64},{transform:J(.9,11),offset:.8},{transform:J(1,0)}],{duration:ms,easing:'linear'}); }catch(e){}
+      if(b.dataset.n) say(NAMEN[b.dataset.n].k); else if(!strandGesagt){ strandGesagt=true; say('g_strand_neu'); }
+      await wait(ms); if(!on()||weg) return; glitterBurst(...centerOf(b),16,14); chime([784,1047]); huepf(b); }
     if(!S.fest&&goldene()===SHELLS.length){ await wait(500); if(on()&&!weg) await feiern(); }
     if(!on()||weg||auf) return; if(kisteVoll()) say('g_kiste_da'); rem.arm(); bald(); })();
 }
@@ -35205,7 +35249,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.deko={};S.farbe={};S.rz=0;strandNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.nm={};Object.keys(namStand).forEach(k=>delete namStand[k]);S.deko={};S.farbe={};S.rz=0;strandNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>
