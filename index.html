@@ -3512,6 +3512,34 @@ body.zwarn #owl{visibility:hidden}
 #zFrage .zwahl{display:grid;gap:10px} #zFrage p{margin:0 0 6px;color:#5b5570}
 @media (max-height:420px){ #zFrage .zbox{padding:10px 14px} #zFrage button{min-height:38px} #zFrage .zsum{font-size:24px;margin:0 0 6px} #zFrage .ztast{grid-template-columns:repeat(4,1fr)} }
 /*<SPIELZEIT*/
+/*PIPI>*/
+#ppBtn{position:fixed;z-index:8;right:2vw;top:2vh;width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5.4);background:rgba(224,244,255,.94);border:.4vh solid #8fd0ff;box-shadow:0 0 2.5vh rgba(143,208,255,.45)}
+#ppBtn[hidden]{display:none}
+#ppBtn[data-s=home],#ppBtn[data-s=bookScr]{right:calc(3vw + var(--u)*8.5)} #ppBtn[data-s=trip]{right:calc(2vw + var(--u)*12)} #ppBtn[data-s=ride],#ppBtn[data-s=pflege]{top:calc(2vh + var(--u)*12)}
+#ppBtn[data-s=tale]{right:auto;left:calc(8vw + var(--u)*30)}
+body.ppauf #fx{z-index:58}
+#pipi{--q:min(1vw,1.35vh);position:fixed;inset:0;z-index:55;overflow:hidden;touch-action:none;color:#3b3350;background:linear-gradient(180deg,#bfe6ff 0%,#e6f6ff 68%,#fff 68%,#dcebf5 100%);animation:fadein .5s;transition:opacity .4s}
+#pipi[hidden]{display:none}
+#pipi .ppwand{position:absolute;inset:0 0 32% 0;opacity:.5;background:repeating-linear-gradient(0deg,#fff 0 .3vh,transparent .3vh 11vh),repeating-linear-gradient(90deg,#fff 0 .3vh,transparent .3vh 11vh)}
+#pipi .ppuni{position:absolute;left:5%;bottom:21%;width:calc(var(--q)*34);aspect-ratio:252/216} #pipi .ppuni svg{width:100%;height:100%;overflow:visible}
+#pipi.muss .ppuni{animation:ppzappel .42s ease-in-out infinite} @keyframes ppzappel{0%,100%{transform:translate(-1%,0) rotate(-1.6deg)}50%{transform:translate(1%,-4%) rotate(1.6deg)}}
+#pipi .ppblase{position:absolute;left:6%;top:6%;max-width:46%;background:#fff;border-radius:calc(var(--q)*3);padding:calc(var(--q)*1.6) calc(var(--q)*2.6);font-weight:800;font-size:calc(var(--q)*4);line-height:1.2;box-shadow:0 .6vh 2vh rgba(60,90,140,.2)}
+#pipi .ppblase::after{content:'';position:absolute;left:55%;top:99%;border:calc(var(--q)*1.6) solid transparent;border-top-color:#fff;border-bottom:0}
+#pipi .ppre{position:absolute;right:4%;top:6%;width:calc(var(--q)*42);bottom:27%;display:flex;align-items:center;justify-content:center}
+#pipi .ppklo{font-size:calc(var(--q)*26);line-height:1;filter:drop-shadow(0 1vh 1.4vh rgba(60,90,140,.25))}
+#ppAlbum{width:100%;background:#fffaf0;border-radius:calc(var(--q)*2.4);padding:calc(var(--q)*1.6);display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--q)*1);box-shadow:0 .8vh 2.6vh rgba(60,90,140,.22)}
+#ppAlbum i{font-style:normal;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:calc(var(--q)*6.4);line-height:1;border-radius:50%;background:#f3ece0} #ppAlbum i.da{background:none} #ppAlbum i.neu{animation:ppkleb .7s cubic-bezier(.3,1.6,.5,1)} @keyframes ppkleb{0%{transform:scale(3);opacity:0}100%{transform:none;opacity:1}}
+#pipi .ppfuss{position:absolute;left:0;right:0;bottom:3vh;display:flex;justify-content:center;align-items:center;gap:calc(var(--q)*6)}
+#pipi.wahl .ppfuss{gap:calc(var(--q)*2.5);left:24%} #pipi .ppfuss .orb{width:calc(var(--q)*16);height:calc(var(--q)*16);font-size:calc(var(--q)*9)} #pipi .ppfuss svg{width:50%}
+#pipi .ppwahl{background:#fffaf0;border:.5vh solid #ffd66b;border-radius:50%;width:calc(var(--q)*18);height:calc(var(--q)*18);font-size:calc(var(--q)*10);line-height:1;animation:pulse 1.8s infinite}
+#ppStern{position:absolute;right:4%;bottom:3vh;width:max(calc(var(--q)*20),120px);text-align:center;font-size:max(12px,calc(var(--q)*1.7));line-height:1.25;color:#5b5570;touch-action:none}
+#ppStern svg{display:block;width:calc(var(--q)*9);margin:0 auto .4vh;overflow:visible} #ppStern .zr{fill:none;stroke:#3f7fd9;stroke-width:6;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;transform:rotate(-90deg);transform-origin:50px 50px}
+#ppStern.halt .zr{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s linear}
+#ppEltern{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(40,60,100,.55)} #ppEltern[hidden]{display:none}
+#ppEltern div{background:#fff;border-radius:18px;padding:18px 20px;width:min(340px,92vw);display:grid;gap:10px;text-align:center;font-size:16px} #ppEltern p{margin:0;color:#5b5570}
+#ppEltern button{min-height:46px;border-radius:10px;background:#ece9f4;font-weight:700;font-size:18px} #ppEltern button.pri{background:#3f7fd9;color:#fff}
+@media (orientation:portrait){ #pipi{--q:min(1.15vw,1vh)} #pipi .ppblase{max-width:80%;font-size:calc(var(--q)*5)} #pipi .ppre{top:22%;bottom:auto;right:0;left:0;margin:auto;width:calc(var(--q)*62)} #ppAlbum i{font-size:calc(var(--q)*9.5)} #pipi .ppuni{left:4%;bottom:20%} }
+/*<PIPI*/
 </style>
 </head>
 <body>
@@ -3618,6 +3646,8 @@ body.zwarn #owl{visibility:hidden}
 </section>
 <div id="bigWord"></div>
 
+<button id="ppBtn" class="round" aria-label="Ich muss mal!" hidden>🚽</button>
+<div id="pipi" hidden></div>
 <div id="zWarn"></div>
 <div id="schlaf" hidden></div>
 
@@ -3625,6 +3655,30 @@ body.zwarn #owl{visibility:hidden}
 
 <script>
 "use strict";
+/*HALT>*/
+/* ================= STOP THE WORLD =================
+   HALT.stop() freezes the running game exactly where it is (timers, frames, animations, the recording, now()), HALT.go() lets it
+   go on from there. Every setTimeout/setInterval/requestAnimationFrame of the game runs through here; what must work while
+   the world stands still (PIPI) uses HALT.timer. An interval starts its period anew after a stop. */
+const HALT=(()=>{ const W=window, sT=W.setTimeout.bind(W), cT=W.clearTimeout.bind(W), sI=W.setInterval.bind(W), cI=W.clearInterval.bind(W), rA=W.requestAnimationFrame.bind(W);
+  const T=new Map(); let id=0, frames=[], anims=[], t0=0;
+  const H={on:false,off:0,aud:false,timer:(f,ms)=>sT(f,ms),untimer:h=>cT(h)};
+  const arm=o=>{ if(o.iv) o.h=sI(o.f,o.ms); else { o.due=performance.now()+o.ms; o.h=sT(()=>{ T.delete(o.id); o.f(); },o.ms); } };
+  const add=(f,ms,a,iv)=>{ const o={id:++id,f:()=>f(...a),ms:Math.max(0,+ms||0),iv,h:0}; T.set(o.id,o); if(!H.on) arm(o); return o.id; };
+  W.setTimeout=(f,ms,...a)=>add(f,ms,a,false); W.setInterval=(f,ms,...a)=>add(f,ms,a,true);
+  W.clearTimeout=W.clearInterval=i=>{ const o=T.get(i); if(!o) return; T.delete(i); (o.iv?cI:cT)(o.h); };
+  W.requestAnimationFrame=f=>H.on?frames.push(f):rA(t=>{ H.on?frames.push(f):f(t); });
+  H.now=()=>(H.on?t0:performance.now())-H.off;
+  H.stop=()=>{ if(H.on) return; t0=performance.now(); H.on=true;
+    T.forEach(o=>{ if(o.iv) cI(o.h); else { cT(o.h); o.ms=Math.max(0,o.due-t0); } });
+    try{ anims=document.getAnimations().filter(a=>a.playState==='running'); anims.forEach(a=>{ try{ a.pause(); }catch(e){} }); }catch(e){ anims=[]; }
+    H.aud=!!curRes&&!AUD.paused&&!AUD.ended; if(H.aud) AUD.pause();
+    try{ if(speechSynthesis.speaking) speechSynthesis.cancel(); }catch(e){} };      // a sentence of the device voice cannot be held on iPad, it is left out
+  H.go=()=>{ if(!H.on) return; H.off+=performance.now()-t0; H.on=false; T.forEach(arm); frames.splice(0).forEach(f=>W.requestAnimationFrame(f));
+    anims.splice(0).forEach(a=>{ try{ if(a.playState==='paused') a.play(); }catch(e){} });
+    if(H.aud){ H.aud=false; const p=AUD.play(); if(p&&p.catch) p.catch(()=>{ if(curRes) curRes(); }); } };      // not allowed to go on: next sentence instead of silence
+  return H; })();
+/*<HALT*/
 /* ================= UNICORNS ================= */
 /* every unicorn is drawn from one design with its own colours; gradients get unique ids per drawing */
 const HERD = [
@@ -3880,6 +3934,13 @@ const PROMPTS = {
   z_schlaf:'Die Einhörner sind müde und kuscheln sich ein. Schön war es mit dir!',
   z_psst:'Leise! Die Einhörner schlafen.',
   z_wach:'Guck mal, die Einhörner sind wieder wach!',
+  pp_ruf:'Mama! Papa! Ich muss mal!',
+  pp_super:'Super, dass du Bescheid sagst! Geht schnell los, ich warte hier.',
+  pp_frage:'Ich muss mal! Spür mal in deinen Bauch: Musst du auch?',
+  pp_nein:'Alles klar! Und wenn du mal musst, sag laut: Ich muss mal!',
+  pp_gesagt:'Du hast Bescheid gesagt, das war toll! Such dir einen Sticker aus!',
+  pp_probiert:'Du hast es probiert, das war toll! Such dir einen Sticker aus!',
+  pp_da:'Da bist du ja wieder! Weiter geht es!',
   g_fertig:'Geschafft! Deine Sterne fliegen zurück an den Himmel.',
   g_level:'Schau mal! Neue Buchstabensterne sind aufgewacht.',
   g_herde:'Das ist die Einhornwiese. Hier wohnen alle deine Einhörner. Tippe sie an!',
@@ -5203,7 +5264,7 @@ const TBG={wald:TRIPS[0].bg, meer:TRIPS[1].bg, wiese:TRIPS[2].bg, schloss:TRIPS[
    again and the hint line is spoken; after 2 failed tries it shows it at once; after 22 s without success the scene solves itself
    with the same movement, and after 45 s at the latest no matter what. */
 let TB=null, LST=null, LANC=0;
-const now=()=>performance.now();
+const now=()=>HALT.now();
 function lanternSVG(){ const id='ln'+(++LANC);
   return `<svg viewBox="0 0 100 140"><defs>
    <radialGradient id="${id}h"><stop offset="0" stop-color="#fff3c0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffc25a" stop-opacity=".4"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
@@ -35440,6 +35501,76 @@ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) return; 
 setInterval(zTick,400); zTick();
 /*<SPIELZEIT*/
 
+/*PIPI>*/
+/* ================= "ICH MUSS MAL!" =================
+   For learning to tell. The toilet button stops the game where it is (HALT), the unicorn calls "Mama! Papa! Ich muss mal!" for her,
+   and the arrow brings her back at any time. Every PP.min minutes of the day (not of play) the unicorn says it itself and asks her to feel
+   whether she has to go; "no" is a fine answer. Stickers are for telling and for trying, never for the result, and only a grown-up gives
+   them (hold the star). Nothing is ever taken away or shown as missed. Kept outside S. Tests: LS+'.pipi'='{"min":0}' = no reminder. */
+const PPK=LS+'.pipi', PPMIN=[30,60,90,120], PPSEITE=12, PPVOR=180;      // PPVOR: seconds in the game before the first question of a visit
+const PPS=['🦄','🌈','⭐','🦋','🌸','🐞','🍓','🐬','🦊','🐰','🌻','🍦','🎈','👑','🐱','🐶','🧁','🐢','🐥','🍉'];
+const PP={min:120,knopf:true,last:0,st:[]};
+const PV={on:false,an:0,t:[],tok:0,offen:0,weg:0,still:0,spiel:0,tick:now(),plus:false};      // of this visit only
+try{ const o=JSON.parse(localStorage.getItem(PPK)||'null'); if(o&&typeof o==='object'){ if(o.min===0||PPMIN.includes(o.min)) PP.min=o.min; if(o.knopf===false) PP.knopf=false;
+    if(Number.isFinite(o.last)&&o.last<=Date.now()) PP.last=o.last; if(Array.isArray(o.st)) PP.st=o.st.filter(x=>PPS.includes(x)); } }catch(e){}
+const ppSave=()=>{ try{ localStorage.setItem(PPK,JSON.stringify(PP)); }catch(e){} };
+const PAUD=new Audio(); PAUD.preload='auto';      // a second element: the recording of the game waits in the first one
+['pointerdown','touchend','click'].forEach(t=>document.addEventListener(t,function un(){ if(PV.frei) return; PV.frei=true; try{ if(!PAUD.src){ PAUD.src=silentWav(); const p=PAUD.play(); if(p&&p.catch) p.catch(()=>{ PV.frei=false; }); } }catch(e){} },{capture:true,passive:true}));
+AUD.addEventListener('play',()=>{ if(HALT.on){ AUD.pause(); HALT.aud=true; } });      // a recording that was still loading
+const ppWait=ms=>new Promise(r=>PV.t.push(HALT.timer(r,ms)));
+function ppStumm(){ PV.tok++; PV.t.splice(0).forEach(HALT.untimer); try{ PAUD.pause(); }catch(e){} try{ if(PV.tts) speechSynthesis.cancel(); }catch(e){} PV.tts=false; }
+/* true when the sentence was said to its end and nothing else came in between */
+async function ppSay(key){ const my=++PV.tok, net='audio/'+key+'.mp3'; let own=null;
+  if(!clipUrl[key]&&offHas(net)){ const b=await offBlob(net); if(my!==PV.tok) return false; if(b) own=URL.createObjectURL(b.slice(0,b.size,'audio/mpeg')); }
+  const ok=await new Promise(res=>{ PV.t.push(HALT.timer(()=>res(true),15000));
+    const tts=()=>{ if(my!==PV.tok) return res(false); try{ PV.tts=true; const u=new SpeechSynthesisUtterance(CLIPS[key].tts); u.lang='de-DE'; u.rate=.8; u.pitch=1.15; if(deVoice) u.voice=deVoice; u.onend=u.onerror=()=>res(true); speechSynthesis.speak(u);
+      PV.t.push(HALT.timer(()=>res(true),2500+CLIPS[key].tts.length*110)); }catch(e){ res(true); } };
+    PAUD.onended=()=>res(true); PAUD.onpause=()=>{ if(my!==PV.tok) res(false); }; PAUD.src=clipUrl[key]||own||net;
+    const p=PAUD.play(); if(p&&p.catch) p.catch(e=>{ if(my!==PV.tok||(e&&e.name==='AbortError')) return res(false); e&&e.name==='NotAllowedError'?res(true):tts(); }); });
+  if(own) URL.revokeObjectURL(own); return ok&&my===PV.tok; }
+const ppAlbum=neu=>{ const n=PP.st.length, s=n?Math.floor((n-1)/PPSEITE)*PPSEITE:0, L=PP.st.slice(s);
+  return `<div id="ppAlbum">${Array.from({length:PPSEITE},(_,k)=>L[k]?`<i class="da${neu&&k===L.length-1?' neu':''}">${L[k]}</i>`:'<i></i>').join('')}</div>`; };
+const PPGO='<button class="round orb" id="ppWeiter" aria-label="Weiterspielen"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button>';
+function ppBild(muss,text,rechts,fuss,stern){ const N=$('pipi'); N.className=muss?'muss':'';
+  N.innerHTML=`<div class="ppwand"></div><div class="ppuni">${uniSVG(HERD[0],{cls:'uni'})}</div>${text?`<div class="ppblase">${text}</div>`:''}<div class="ppre">${rechts}</div><div class="ppfuss">${fuss}</div>`
+    +(stern?`<button id="ppStern" aria-label="Für Eltern: gedrückt halten"><svg viewBox="-4 -4 108 108"><circle cx="50" cy="50" r="48" fill="#fffaf0"/><path d="M50 16l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#ffc94d" stroke="#e0a020" stroke-width="3" stroke-linejoin="round"/><circle class="zr" cx="50" cy="50" r="48"/></svg>Für Eltern: Stern halten, Sticker geben</button><div id="ppEltern" hidden></div>`:'');
+  N.hidden=false; if($('ppWeiter')) $('ppWeiter').onclick=()=>ppZu(); if(stern) ppHalten(); }
+function ppHalten(){ const M=$('ppStern'); let ht=null; const los=()=>{ HALT.untimer(ht); ht=null; M.classList.remove('halt'); };
+  M.onpointerdown=e=>{ e.preventDefault(); los(); try{ M.setPointerCapture(e.pointerId); }catch(x){} void M.offsetWidth; M.classList.add('halt'); ht=HALT.timer(()=>{ los(); if(M.isConnected) ppEltern(); },1400); };
+  M.onpointerup=M.onpointercancel=los; M.oncontextmenu=e=>e.preventDefault(); }
+function ppAuf(){ if(PV.on) return false; HALT.stop(); PV.on=true; PV.offen=performance.now(); PV.plus=false; document.body.classList.add('ppauf'); $('pipi').style.opacity=''; return true; }
+/* the unicorn has to go itself and asks */
+function ppFrage(){ if(!ppAuf()) return; PP.last=Date.now(); ppSave(); chime([659,784,988]);
+  ppBild(true,'Ich muss mal!<br>Musst du auch?','<div class="ppklo">🚽</div>',`<button class="ppwahl" id="ppJa" aria-label="Ja, ich muss mal">🚽</button>${PPGO}`,false);
+  $('ppJa').onclick=()=>ppRuf(); $('ppWeiter').onclick=async()=>{ ppStumm(); $('ppWeiter').onclick=()=>ppZu(); $('ppJa').onclick=()=>ppRuf(); $('pipi').classList.remove('muss'); if(await ppSay('pp_nein')) ppZu(); };
+  ppSay('pp_frage'); }
+/* she tells: the call, praise for telling, once more after a while if nobody has touched the screen */
+async function ppRuf(){ ppAuf(); ppStumm(); chime([784,988,784,988]); ppBild(true,'Mama! Papa!<br>Ich muss mal!',ppAlbum(),PPGO,true);
+  const my=PV.an=performance.now(), da=()=>PV.on&&PV.an===my;
+  if(!await ppSay('pp_ruf')||!da()||!await ppSay('pp_super')||!da()) return; $('pipi').classList.remove('muss'); await ppWait(15000); if(da()&&!document.hidden) ppSay('pp_ruf'); }
+function ppEltern(){ PV.an=0; ppStumm(); const F=$('ppEltern'); F.innerHTML=`<div><p>Wofür gibt es einen Sticker?</p><button class="pri" data-p="g">Sie hat Bescheid gesagt</button><button class="pri" data-p="p">Sie hat es probiert</button><button class="pri" data-p="gp">Beides (zwei Sticker)</button><button data-p="">Zurück</button></div>`; F.hidden=false;
+  F.onclick=e=>{ const p=e.target.dataset.p; if(p==null) return; F.hidden=true; if(p) ppSticker(p); }; }
+function ppSticker(p){ PP.last=Date.now(); ppSave(); let n=p.length; PV.plus=true; const los=()=>{ const drei=shuffle(PPS.filter(x=>!PP.st.slice(-8).includes(x))).slice(0,3);
+    ppBild(false,'',ppAlbum(n<p.length),drei.map(x=>`<button class="ppwahl" data-x="${x}">${x}</button>`).join(''),false);
+    $('pipi').classList.add('wahl'); $('pipi').querySelectorAll('.ppwahl').forEach(b=>b.onclick=()=>{ const [x,y]=centerOf(b); PP.st.push(b.dataset.x); n--; ppSave(); chime([784,988,1175,1568]); glitterBurst(x,y,18,16);      // saved first, then celebrated
+      if(n>0) return los(); ppBild(false,'',ppAlbum(true),PPGO,false); glitterBurst(...centerOf($('ppAlbum').querySelector('.neu')),22,18); }); };
+  los(); chime([523,659,784,1047]); ppSay(p[0]==='g'?'pp_gesagt':'pp_probiert'); }
+/* back to the game; after a real break (or a sticker) the unicorn is glad to see her */
+async function ppZu(){ if(PV.zu) return; PV.zu=true; PV.an=0; ppStumm(); const weg=PV.plus||performance.now()-PV.offen>25000, N=$('pipi'); if(weg){ PP.last=Date.now(); ppSave(); }
+  if($('ppWeiter')) $('ppWeiter').style.visibility='hidden'; if(weg) await Promise.race([ppSay('pp_da'),new Promise(r=>HALT.timer(r,6000))]); ppStumm();
+  N.style.opacity=0; await new Promise(r=>HALT.timer(r,400)); N.hidden=true; N.innerHTML=''; document.body.classList.remove('ppauf'); PV.on=PV.zu=false; PV.still=0; HALT.go(); }
+$('ppBtn').onclick=e=>{ e.stopPropagation(); if(!zAn) ppRuf(); };
+$('ppBtn').onpointerdown=e=>e.stopPropagation();
+/* where the button stands, and when the unicorn asks: a quiet moment, no finger on the screen, not while Ulla ends the play time */
+function ppTick(){ const t=now(), dt=Math.min(2,(t-PV.tick)/1000), scr=(document.querySelector('.screen.on')||{}).id, B=$('ppBtn'); PV.tick=t;
+  const im=!!scr&&scr!=='start'&&scr!=='parent'&&!zAn; B.hidden=!im||!PP.knopf; if(im&&B.dataset.s!==scr) B.dataset.s=scr;
+  if(!im||document.hidden) return; PV.spiel+=dt; let tts=false; try{ tts=speechSynthesis.speaking; }catch(e){}
+  PV.still=curRes||tts||ZL.tok>=0||ZL.finger.size||BOOK.busy?0:PV.still+dt;
+  if(PP.min&&PV.spiel>=PPVOR&&PV.still>=1.4&&scr!=='ride'&&!(Z.min&&Z.p)&&!document.body.classList.contains('zwarn')&&Date.now()-PP.last>=PP.min*6e4) ppFrage(); }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&PV.on) try{ PAUD.pause(); }catch(e){} });
+setInterval(ppTick,300); ppTick();
+/*<PIPI*/
+
 /* ================= PARENT AREA ================= */
 function clipList(onlyMissing){
   return Object.entries(CLIPS).filter(([k])=>!onlyMissing||!clipUrl[k]).map(([k,c])=>k+'.mp3\t'+c.text).join('\n');
@@ -35472,6 +35603,13 @@ function openParent(){ if(zAn) return;
   <div class="box"><div class="seg" id="pZeit">${ZMIN.map(n=>`<button data-v="${n}" class="${Z.min===n?'sel':''}">${n} Minuten</button>`).join('')}<button data-v="0" class="${Z.min?'':'sel'}">Aus</button></div>
     <p>${Z.min?`<b>${zRest()}</b> `:''}Zwei Minuten vor Schluss gähnt Ulla. Danach darf die Geschichte oder der Buchstabe noch fertig werden (höchstens ${ZNACH/60} Minuten), dann schlafen die Einhörner ein. Wecken können nur Eltern: den Mond gedrückt halten und eine kleine Aufgabe rechnen.</p>
     <p>Gezählt wird nur, wenn das Spiel zu sehen ist. Schließen und neu öffnen ändert nichts, jeder Tag beginnt mit voller Zeit. Eine Minutenzahl antippen startet die Zeit neu.</p></div>
+
+  <h2>„Ich muss mal!“</h2>
+  <div class="box"><div class="seg" id="pPipi"><button data-k="1" class="${PP.knopf?'sel':''}">Knopf 🚽 zeigen</button><button data-k="0" class="${PP.knopf?'':'sel'}">Ohne Knopf</button></div>
+    <p>Der Knopf hält das Spiel an und ruft euch laut. Danach geht es genau dort weiter. Sticker gibt es fürs Bescheidsagen und fürs Probieren, auch wenn nichts kam und auch wenn sie es ohne das Spiel gesagt hat: Knopf antippen, dann den Stern gedrückt halten. Bisher: <b>${PP.st.length}</b> Sticker.</p>
+    <p><b>Pipi-Wecker:</b> Das Einhorn muss selbst mal und fragt, ob sie auch muss.</p>
+    <div class="seg" id="pPipiMin">${PPMIN.map(n=>`<button data-v="${n}" class="${PP.min===n?'sel':''}">alle ${n} Minuten</button>`).join('')}<button data-v="0" class="${PP.min?'':'sel'}">Aus</button></div>
+    <p>Er fragt nur, solange das Spiel offen ist, frühestens nach ${PPVOR/60} Minuten Spielen und erst, wenn gerade nichts erzählt wird. Euren eigenen Wecker ersetzt er nicht.</p></div>
 
   <h2>Für unterwegs (ohne Internet)</h2>
   <div class="box" id="pOff"></div>
@@ -35552,6 +35690,8 @@ function openParent(){ if(zAn) return;
   SETS.forEach((s,i)=>{ const b=el('button',i===S.level?'sel':'', (i+1)+' · +'+s.split('').join(' ')); b.onclick=()=>{S.level=i;S.streak=0;save();openParent()}; lv.appendChild(b); });
   drawHard(); offOpen();
   $('pZeit').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; Z.min=+v; zNeu(); openParent(); };
+  $('pPipi').onclick=e=>{ const k=e.target.dataset.k; if(k==null)return; PP.knopf=k==='1'; ppSave(); openParent(); };
+  $('pPipiMin').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; PP.min=+v; ppSave(); openParent(); };
   $('pCase').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.mixed=v==='1'; save(); openParent(); };
   $('pRead').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.read=v==='1'; save(); openParent(); };
   $('pSyl').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.sylAll=v==='1'; save(); openParent(); };
