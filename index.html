@@ -4695,7 +4695,7 @@ function pflKrank(i,o,bleibt){ let K=PFL_K[i]; if(K&&K.heil&&!bleibt) K.wieder=t
   return PFL_K[i]=K||{leid:[],aua:[],plast:[],binde:false,heil:false,wieder:false,fieber:false,hicks:false,bauch:false,dorn:false}; }
 function openPflege(i,o){ const alt=PFL&&PFL.i===i?PFL:null; o=o||'wiese'; stopAll(); stopScene(); pflClose(); const u=HERD[i];
   PFL={i,o,g:PFL_GEO[o==='baby'?'baby':'uni'],dk:o==='baby'?'b'+i:i,d:null,used:alt?alt.used:new Set(),flies:new Set(),rub:0,schlaf:false,
-    ...pflKrank(i,o,!!alt),w:null,wz:0,wr:0,schaum:[],nass:[],enten:[],nuckel:false,fl:alt?alt.fl:null};
+    ...pflKrank(i,o,!!alt),w:null,wz:0,wr:0,heim:new Set(),schaum:[],nass:[],enten:[],nuckel:false,fl:alt?alt.fl:null};
   if(!PFL.fl){ PFL.fl=shuffle(PFL_FELL.slice(0,5)).slice(0,4).map(([x,y,r])=>[Math.round(x+(Math.random()-.5)*r*.7),Math.round(y+(Math.random()-.5)*r*.7),Math.random()*360|0,1]);
     PFL.fl.forEach(f=>{ if(Math.hypot(f[0]-201,f[1]-67)<20) f[0]=176; }); }      // never on her eye
   $('sky').classList.add('pfl'); $('pflBgBox').innerHTML=pflBg(o); show('pflege'); $('pflege').className='screen on '+o; if(o==='tee') teeAuf(); $('pflBeet').innerHTML=''; if(o==='garten') beetAuf(); pflDraw();
@@ -4709,7 +4709,7 @@ function openPflege(i,o){ const alt=PFL&&PFL.i===i?PFL:null; o=o||'wiese'; stopA
     b.onpointerdown=e=>{ if(!pflFrei()||PFL.flies.has(id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sc.appendChild(b); });
   const Or=$('pflOrte'); Or.innerHTML=''; PFL_O.forEach(([k,svg])=>{ const b=el('button','round'+(k===o?' an':''),svg); b.dataset.o=k; b.setAttribute('aria-label',k); b.onpointerdown=e=>{ e.preventDefault(); if(pflFrei()&&PFL.o!==k) openPflege(PFL.i,k); }; Or.appendChild(b); });
   chime([988,1318]); say(o==='wiese'||o==='arzt'&&PFL.heil?'u_'+keyOf(u.name):o==='arzt'?pflKlage(pflLeid()):'g_pfl_'+o); later(()=>{ if(PFL) glitterBurst(...centerOf($(o==='tee'?'pflTee':'pflUni')),24,26); },200); pflIdle(); pflWunsch(o==='wiese'?1800:4200); if(PFL.hicks&&o==='arzt') later(pflHicks,1500); }
-function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); const K={}; PFL_KF.forEach(k=>K[k]=PFL[k]); PFL_K[PFL.i]=K; $('pflBlase').className=''; $('pflTee').innerHTML=''; PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
+function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); PFL.heim.forEach(re=>re()); const K={}; PFL_KF.forEach(k=>K[k]=PFL[k]); PFL_K[PFL.i]=K; $('pflBlase').className=''; $('pflTee').innerHTML=''; PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
 function pflDraw(){ const P=PFL; if(P.o==='tee') return; const u=HERD[P.i], b=P.o==='baby'; $('pflUni').innerHTML=`<div class="in">${b?foalSVG(P.i):uniSVG(u,{cls:'uni'})}${pflOv(u,b?[]:P.fl,P)}</div>${pflVorn(P)}`; pflFlecken(); }
 function pflFlecken(){ document.querySelectorAll('#pflOv .fleck').forEach((g,k)=>g.style.opacity=Math.max(0,PFL.fl[k][3])); }
 function pflAct(cls,ms,wer){ const n=(wer||$('pflUni')).querySelector('.in'); if(!n) return; n.classList.remove('kau','hops','lach','dreh','hicks'); void n.offsetWidth; n.classList.add(cls); later(()=>n.classList.remove(cls),ms); }
@@ -4738,7 +4738,7 @@ function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P
     if(P.o==='tee') return y>$('pflShelf').getBoundingClientRect().top?pflBack(f,b,x,y):teeUse(t,f,teeNah(x));
     const [ux,uy]=pflIn(x,y), nah=pflNear(ux,uy,12);
     if(old&&old.ernte&&(!nah||Math.hypot(x-x0,y-y0)<vu()*9)){      // a harvested thing: tapped it goes to her by itself, dropped elsewhere it is back in its bed
-      if(Math.hypot(x-x0,y-y0)>vu()*9){ f.remove(); old.re(); chime([523]); return; } const z=pflZiel(t); P.flies.add(t.id); return pflMove(f,x,y,...pflOut(...z),600,()=>{ P.flies.delete(t.id); pflUse(t,f,...z); }); }
+      if(Math.hypot(x-x0,y-y0)>vu()*9){ f.remove(); old.re(); chime([523]); return; } const z=pflZiel(t); P.flies.add(t.id); P.heim.add(old.re); return pflMove(f,x,y,...pflOut(...z),600,()=>{ P.heim.delete(old.re); P.flies.delete(t.id); pflUse(t,f,...z); }); }
     if(t.rub||!nah) return pflBack(f,b,x,y);
     pflUse(t,f,ux,uy); };
   const D={still:()=>performance.now()-tz>600,off:()=>{ off(); f.remove(); if(old) old.re(); }}; P.d=D;      // she leaves in the middle of a drag: the ornament goes back on
@@ -4958,7 +4958,7 @@ function beetUse(t,f,k,x,y){ const P=PFL, da=()=>PFL===P, b=$('pflShelf').queryS
 $('pflBeet').onpointerdown=e=>{ const v=e.target.closest('.beet'); if(!v||!pflFrei()) return; e.preventDefault(); const k=+v.dataset.b, b=S.beet[k]; pflIdle();
   if(!b||b[1]<4){ chime([b?784:523]); v.animate([{transform:'translateX(-50%)'},{transform:'translateX(-50%) rotate(4deg)'},{transform:'translateX(-50%) rotate(-4deg)'},{transform:'translateX(-50%)'}],{duration:350}); return; }
   const t={...PFL_T.find(t=>t.id===BEET[b[0]].t)}; if(b[0]==='m'){ t.e=''; t.svg=`<svg viewBox="-28 -38 56 72">${MOEHRE}</svg>`; } S.beet[k]=0; save(); beetMal(k); glitterBurst(...beetXY(k),12,10); pflTon(260,620,180,.14,'triangle');
-  pflDrag(e,t,null,{ernte:1,re:()=>{ S.beet[k]=b; save(); if(PFL&&PFL.o==='garten') beetMal(k); }}); };
+  pflDrag(e,t,null,{ernte:1,re:()=>{ if(!S.beet[k]) S.beet[k]=b; save(); if(PFL&&PFL.o==='garten') beetMal(k); }}); };
 
 $('btnPflHome').onclick=goHome;
 $('btnPflHerd').onclick=()=>{ stopAll(); stopScene(); pflClose(); drawMeadow(); show('meadow'); };
