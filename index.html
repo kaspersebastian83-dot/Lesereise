@@ -4123,7 +4123,7 @@ async function correct(tile, afterKeys){
   if(G.busy) return; G.busy=true; const g=G;
   if(tile) tile.classList.add('good');
   chime(); flyStar(tile||$('stage'), $('prog').children[G.i]); flyby();
-  S.stars++; let levelUp=false;
+  if(!g.star) S.stars++; g.star=false; let levelUp=false;      // g.star: this star is already counted (nameZaehlt)
   if(G.firstTry){ S.streak++; if(S.streak>=15 && S.level<SETS.length-1){ S.level++; S.streak=0; levelUp=true; } }
   save();
   await say(rnd(['p_lob1','p_lob2','p_lob3','p_lob4','g_lob1','g_lob2']), ...(afterKeys||[]));
@@ -4291,9 +4291,11 @@ TASKS.malen=function(first){
   rem.arm(); if(first) say('p_muschel');
 };
 function traceName(id){ const k=namStand[id]||0; traceLetter(NAMEN[id].n[k].toUpperCase(),{id,k}); }
+/* the last letter is done: name, figure and star count at once, so going home during the celebration loses nothing and leaves no half name behind */
+function nameZaehlt(id){ delete namStand[id]; if(!S.nm[id]) famNeu.push(id); S.nm[id]=1; S.stars++; G.star=true; save(); }
 /* the whole name is written: it glitters big, and its owner jumps for joy */
 function nameFertig(id){ const N=NAMEN[id], box=el('div','namgross'), w=el('div','namwort',[...N.n].map((c,i)=>`<b style="animation-delay:${i*.12}s">${c}</b>`).join('')), f=el('div','namfig',namFig(id)), a=f.firstChild;
-  delete namStand[id]; if(!S.nm[id]) famNeu.push(id); S.nm[id]=1; a.dataset.arm='up'; a.dataset.mood='laugh'; if(id==='boris') a.classList.add('famwag');
+  a.dataset.arm='up'; a.dataset.mood='laugh'; if(id==='boris') a.classList.add('famwag');
   $('stage').innerHTML=''; box.append(f,w); $('stage').appendChild(box); G.busy=false; glitterBurst(innerWidth/2,innerHeight/2,46,44); setTimeout(()=>{ if(w.isConnected) glitterBurst(...centerOf(w),30,34); },1200);
   correct(w,['g_name_da',N.k]); }
 /* nm: the letter belongs to a name, {id, k: which letter of it} */
@@ -4328,7 +4330,7 @@ function traceLetter(t,nm){
     glitterBurst(r.left+q[0]*r.width/100,r.top+(q[1]-2)*r.width/100,8,9); pid=null; miss=0; k++; i=0;
     if(k<strokes.length){ chime([880+k*110]); place(); arm(0); return; }
     clearTimeout(idle); mark.remove(); sv.classList.add('good'); if(!S.tr[t]) strandNeu.push(t); S.tr[t]=1;
-    if(nm){ g.busy=true; const n=nm.k+1; namStand[nm.id]=n; save(); wort.children[nm.k].className='an'; glitterBurst(...centerOf(wort.children[nm.k]),14,12); chime([784,988,1318]);
+    if(nm){ g.busy=true; const n=nm.k+1; if(n<NAMEN[nm.id].n.length){ namStand[nm.id]=n; save(); } else nameZaehlt(nm.id); wort.children[nm.k].className='an'; glitterBurst(...centerOf(wort.children[nm.k]),14,12); chime([784,988,1318]);
       setTimeout(()=>{ if(!sv.isConnected||G!==g) return; g.busy=false; if(n>=NAMEN[nm.id].n.length) return nameFertig(nm.id); $('stage').innerHTML=''; traceName(nm.id); },950); return; }
     /* the letter comes alive: its friend hops out of it */
     fr.style.visibility='hidden'; const f=el('div','trcfr',`<b>${FREUND[t][1]}</b>`); f.style.left=(r.left+r.width/2)+'px'; f.style.top=(r.top+r.height*.62)+'px'; $('stage').appendChild(f);
