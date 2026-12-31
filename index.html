@@ -4150,7 +4150,7 @@ let G=null;      // {mode, i, got, first, busy, lastKey}
 function startRound(mode){
   if(!S.seen[mode]){ const st=STATIONS.find(x=>x.id===mode); S.seen[mode]=true; save();
     return story([{say:[st.tale], art:st.art+funkel()}], ()=>startRound(mode)); }
-  G={mode,i:0,busy:false,last:null};
+  G={mode,i:0,busy:false,last:null,uni:S.herd};      // uni: the unicorn on her beach, the new one is only shown after the round
   const p=$('prog'); p.innerHTML=''; for(let i=0;i<S.roundLen;i++) p.appendChild(el('span','','★'));
   show('game'); nextTask(true);
 }
@@ -4167,6 +4167,7 @@ async function correct(tile, afterKeys){
   chime(); flyStar(tile||$('stage'), $('prog').children[G.i]); flyby();
   if(!g.star) S.stars++; g.star=false; let levelUp=false;      // g.star: this star is already counted (nameZaehlt)
   if(G.firstTry){ S.streak++; if(S.streak>=15 && S.level<SETS.length-1){ S.level++; S.streak=0; levelUp=true; } }
+  if(G.i+1>=S.roundLen) neuesEinhorn(g);
   save();
   await say(rnd(['p_lob1','p_lob2','p_lob3','p_lob4','g_lob1','g_lob2']), ...(afterKeys||[]));
   await wait(350);
@@ -4183,9 +4184,10 @@ function wrong(tile, replay){
   say(...replay);
 }
 let nextChapter=null;
+/* the last star of the round brings a new unicorn at once, so going home during the praise does not lose it */
+function neuesEinhorn(g){ if(g.neu) return; g.neu=true; if(S.herd<HERD.length-1){ S.herd++; nextChapter=S.herd; } else nextChapter=0; }
 async function finishRound(){
-  G=null; show('done'); $('doneStars').textContent='★'.repeat(S.roundLen);
-  if(S.herd<HERD.length-1){ S.herd++; nextChapter=S.herd; } else nextChapter=0; save();
+  neuesEinhorn(G); save(); G=null; show('done'); $('doneStars').textContent='★'.repeat(S.roundLen);
   for(let i=0;i<24;i++){ const c=el('div','conf',rnd(['⭐','✨','🌟','⭐'])); c.style.left=Math.random()*96+'vw';
     c.style.animationDuration=(2.6+Math.random()*2.5)+'s'; c.style.animationDelay=Math.random()*1.2+'s';
     $('done').appendChild(c); setTimeout(()=>c.remove(),6500); }
@@ -4409,7 +4411,7 @@ const STKETTE=`<svg viewBox="0 0 400 34" style="display:block;width:100%;overflo
 function strand(next,besuch){
   const g=G, neu=strandNeu.splice(0).filter(L=>S.tr[L]), figNeu=famNeu.splice(0).filter(id=>S.nm[id]), box=el('div','strand'), on=()=>G===g&&box.isConnected; $('stage').innerHTML='';
   const uni=el('button','stuni'), kiste=el('button','stkiste'), los=el('button','round orb spk sm',!besuch&&g.i>=S.roundLen?'⭐':'🐚'), feier=el('button','round spk sm','🎉'), mitte=el('div','stmitte'), fr=el('div','stfr');
-  const u=HERD[S.herd], uneu=()=>{ uni.innerHTML=uniSVG(u,{cls:'uni'}); }; uneu();
+  const ui=g.uni, u=HERD[ui], uneu=()=>{ uni.innerHTML=uniSVG(u,{cls:'uni'}); }; uneu();
   const kneu=()=>{ kiste.innerHTML=kisteSVG()+kistePerlen(); kiste.classList.toggle('voll',kisteVoll()); }; kneu();
   uni.setAttribute('aria-label',u.name); kiste.setAttribute('aria-label','Schatzkiste'); los.setAttribute('aria-label','Weiter'); feier.setAttribute('aria-label','Strandfest');
   SHELLS.forEach(L=>{ const b=el('button','stf',S.tr[L]?`<b>${FREUND[L][1]}</b>`:''); b.dataset.l=L; b.disabled=!S.tr[L]; if(neu.includes(L)) b.style.visibility='hidden';
@@ -4429,13 +4431,14 @@ function strand(next,besuch){
   uni.onclick=()=>{ if(!on()) return; huepf(uni); hearts(...centerOf(uni),5); say('u_'+keyOf(u.name)); };
   kiste.onclick=async()=>{ if(!on()||auf||weg) return;
     if(!kisteVoll()){ huepf(kiste); if(S.kiste>=6){ glitterBurst(...centerOf(kiste),20,18); chime(); } else say('g_kiste_zu'); return; }
-    auf=true; clearTimeout(ruhe); const id=SCHATZ[S.kiste++]; save(); kiste.classList.remove('voll'); kiste.classList.add('offen'); chime([523,659,784,1047,1318]); glitterBurst(...centerOf(kiste),40,34);
+    auf=true; clearTimeout(ruhe); const id=SCHATZ[S.kiste++];
+    /* her unicorn wears it, unless it is already full of ornaments. Kept at once, she may go home before it has flown there */
+    const L=S.deko[ui]=S.deko[ui]||[]; if(L.length<PFL_MAX) L.push([id,...PFL_DEKO0[id]]); save(); kiste.classList.remove('voll'); kiste.classList.add('offen'); chime([523,659,784,1047,1318]); glitterBurst(...centerOf(kiste),40,34);
     const d=el('div','stschatz',`<svg viewBox="-26 -24 52 48">${dekoSVG(id)}</svg>`), [x,y]=centerOf(kiste), [a,b]=[innerWidth/2,innerHeight*.45], [c,e]=centerOf(uni), T=(p,q,z)=>`translate(${p}px,${q}px) translate(-50%,-50%) scale(${z})`; box.appendChild(d);
     d.animate([{transform:T(x,y,.1)},{transform:T(a,b,1),offset:.4,easing:'linear'},{transform:T(a,b,1.08)}],{duration:1800,easing:'cubic-bezier(.3,1.3,.5,1)',fill:'forwards'});
     await Promise.all([say('g_kiste_auf'),wait(2600)]); if(!on()) return;
     d.animate([{transform:T(a,b,1.08)},{transform:T(c,e,.3)}],{duration:700,easing:'ease-in',fill:'forwards'}); await wait(720); d.remove(); if(!on()) return;
-    /* her unicorn wears it at once, unless it is already full of ornaments */
-    const L=S.deko[S.herd]=S.deko[S.herd]||[]; if(L.length<PFL_MAX){ L.push([id,...PFL_DEKO0[id]]); save(); uneu(); } huepf(uni); hearts(...centerOf(uni),8);
+    uneu(); huepf(uni); hearts(...centerOf(uni),8);
     kiste.classList.remove('offen'); kneu(); auf=false; rem.arm(); if(!kisteVoll()) blei=!!besuch; bald(); };
   feier.hidden=goldene()<SHELLS.length; feier.onclick=()=>{ if(on()&&!fest&&!weg&&!auf) feiern(); };
   const feiern=async()=>{ const my=++fest; box.classList.add('fest'); feier.hidden=true; S.fest=true; save(); say('g_strandfest'); rainDown(['🎉','🎈','⭐','🌸','🐚'],13000,46);
@@ -4711,7 +4714,8 @@ function openPflege(i,o){ const alt=PFL&&PFL.i===i?PFL:null; o=o||'wiese'; stopA
     b.onpointerdown=e=>{ if(!pflFrei()||PFL.flies.has(id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sc.appendChild(b); });
   const Or=$('pflOrte'); Or.innerHTML=''; PFL_O.forEach(([k,svg])=>{ const b=el('button','round'+(k===o?' an':''),svg); b.dataset.o=k; b.setAttribute('aria-label',k); b.onpointerdown=e=>{ e.preventDefault(); if(pflFrei()&&PFL.o!==k) openPflege(PFL.i,k); }; Or.appendChild(b); });
   chime([988,1318]); say(o==='wiese'||o==='arzt'&&PFL.heil?'u_'+keyOf(u.name):o==='arzt'?pflKlage(pflLeid()):'g_pfl_'+o); later(()=>{ if(PFL) glitterBurst(...centerOf($(o==='tee'?'pflTee':'pflUni')),24,26); },200); pflIdle(); pflWunsch(o==='wiese'?1800:4200); if(PFL.hicks&&o==='arzt') later(pflHicks,1500); }
-function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); PFL.heim.forEach(re=>re()); const K={}; PFL_KF.forEach(k=>K[k]=PFL[k]); PFL_K[PFL.i]=K; $('pflBlase').className=''; $('pflTee').innerHTML=''; PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
+function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); PFL.heim.forEach(re=>re()); const K={}; PFL_KF.forEach(k=>K[k]=PFL[k]); if(PFL.o==='arzt'&&!pflLeid()) K.heil=true;      // left before the last treatment was over: well all the same
+  PFL_K[PFL.i]=K; $('pflBlase').className=''; $('pflTee').innerHTML=''; PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
 function pflDraw(){ const P=PFL; if(P.o==='tee') return; const u=HERD[P.i], b=P.o==='baby'; $('pflUni').innerHTML=`<div class="in">${b?foalSVG(P.i):uniSVG(u,{cls:'uni'})}${pflOv(u,b?[]:P.fl,P)}</div>${pflVorn(P)}`; pflFlecken(); }
 function pflFlecken(){ document.querySelectorAll('#pflOv .fleck').forEach((g,k)=>g.style.opacity=Math.max(0,PFL.fl[k][3])); }
 function pflAct(cls,ms,wer){ const n=(wer||$('pflUni')).querySelector('.in'); if(!n) return; n.classList.remove('kau','hops','lach','dreh','hicks'); void n.offsetWidth; n.classList.add(cls); later(()=>n.classList.remove(cls),ms); }
@@ -5132,8 +5136,8 @@ async function tapThing(b,w,tk){
 async function endQuest(tk){
   const adv=Q.adv, who=Q.who, els=Q.els; hideWord(); Q.active=false; Q.intro=true;
   who.classList.add('party'); chime([523,659,784,1047,1318]); hearts(...centerOf(who),10); glitterBurst(...centerOf(who),40,30); rainDown(['✦','✧','★','💖'],2500,36);
+  const first=!S.loot[adv.id]; S.loot[adv.id]=true; save();      // the gift is hers now, even when she leaves during the thank-you
   await say('a_'+adv.id+'_out'); if(trip!==tk||!landOn()||!Q) return;
-  const first=!S.loot[adv.id]; S.loot[adv.id]=true; save();
   const g=el('div','gift',adv.gift); $('landWorld').appendChild(g); chime([784,988,1175,1568]); later(()=>glitterBurst(innerWidth/2,innerHeight/2,50,34),350);
   await say('s_'+adv.id); await wait(900); if(trip!==tk||!landOn()||!Q) return;
   g.classList.add('away'); setTimeout(()=>g.remove(),900);
@@ -8859,10 +8863,11 @@ Object.assign(G2,{
    down(x,y){ TB.cu0=[x,y]; TB.cuMv=0; if(TB.cuAuto||TB.cuBusy||TB.done) return; const F=TB.els[TB.a.form];
      if(nearEl(F,x,y,vu()*3)||this.on(x,y)){ const i=this.pick(x,y); if(i>=0) this.press(i); return; } fxBurst(x,y,5,['rgba(255,255,255,.8)']); miss2(); },
    move(x,y){ if(TB.cu0) TB.cuMv=Math.max(TB.cuMv,Math.hypot(x-TB.cu0[0],y-TB.cu0[1])); },
-   press(i){ if(TB.cuBusy||TB.cus[i].classList.contains('cut')) return; TB.cuBusy=true; const a=TB.a, F=TB.els[a.form], [sx,sy]=this.spot(i), k=TB.cuk;
+   press(i){ if(TB.cuBusy||TB.cus[i].classList.contains('cut')) return; TB.cuBusy=true; const a=TB.a, F=TB.els[a.form], [sx,sy]=this.spot(i);
      F.classList.remove('g2hint'); putAt(F,sx,sy); poke2(); chime([660]);
      bLater(()=>{ F.classList.remove('press'); void F.offsetWidth; F.classList.add('press'); },260);
-     bLater(()=>{ TB.cus[i].classList.add('cut'); const T=TB.els[a.id], h=el('div','chole',holeSVG()); h.style.left=a.spots[i][0]*100+'%'; h.style.top=a.spots[i][1]*100+'%'; T.appendChild(h);
+     bLater(()=>{ if(TB.cus[i].classList.contains('cut')) return; const k=TB.cuk;      // counted now: the helping hand may press while her own press is still running
+       TB.cus[i].classList.add('cut'); const T=TB.els[a.id], h=el('div','chole',holeSVG()); h.style.left=a.spots[i][0]*100+'%'; h.style.top=a.spots[i][1]*100+'%'; T.appendChild(h);
        const gold=k===a.gold, c=prop(gold?'KEKSG':'KEKS',0,0,8.4,'tp2 keks2'+(gold?' gold':'')); TB.act.appendChild(c); putAt(c,sx,sy); TB.els['keks'+k]=c;
        const B=TB.els[a.tray], [tx,ty]=relEl(B,(a.slots||[[.2,.2],[.4,.2],[.6,.2],[.8,.2]])[k]||[.5,.2]), u=vu();
        try{ c.animate([{transform:'scale(.6)'},{transform:`translate(${(tx-sx)/2}px,${Math.min(0,ty-sy)-u*16}px) scale(1.25) rotate(160deg)`},{transform:`translate(${tx-sx}px,${ty-sy}px) rotate(360deg)`}],{duration:750,easing:'ease-in-out'}); }catch(e){}
@@ -9510,7 +9515,7 @@ function openAdv(o){ o=o||{}; stopAll(); stopScene(); try{ qClear(); tClear(); f
     <div class="athr"></div>${advHouseHTML(false,I)}<div class="auni"><div class="ub">${uniSVG(u,{cls:'uni'})}</div></div><div class="asnow">${sn}</div><div id="advFinger">👆</div><div id="advFlash"></div>`;
   W.appendChild($('owl')); $('owl').className=''; $('owl').style.transform='';
   show('advScr'); requestAnimationFrame(()=>advThread());
-  (async()=>{ await wait(o.back?500:600); if(!aLive(run)) return;
+  (async()=>{ await wait(o.back?500:600); if(!aLive(run)){ if(o.fin){ S.adv.done[o.back]=true; save(); } return; }      // played to the end: the star is hers, even when she is off again at once
     if(o.back&&o.fin){ await advReward(o.back,run); if(!aLive(run)) return; }
     else { owlDo('wave',2000);
       if(first) await owlSay('adv_hallo'); if(!aLive(run)) return;
@@ -35104,7 +35109,7 @@ let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
 function tLater(fn,ms){ taleT.push(setTimeout(fn,ms)); }
 function tClear(){ taleT.forEach(clearTimeout); taleT=[]; }
-function taleShelf(){ if(tale&&tale.adv) return openAdv({back:tale.adv}); const k=tale&&tale.t?bItems().findIndex(x=>x.t===tale.t):-1; openBook(k>=0?k:null,'back'); }
+function taleShelf(){ if(tale&&tale.adv) return openAdv({back:tale.adv,fin:tale.aus}); const k=tale&&tale.t?bItems().findIndex(x=>x.t===tale.t):-1; openBook(k>=0?k:null,'back'); }
 function startTale(t){ if(!trip) trip={uni:0}; if(t.v2) return startTale2(t); fxStop(); TB=null; $('taleWorld').className=''; tale={t,i:-1,pick:null,run:++taleRun}; show('tale'); nextScene(); }
 function tEl(id){ return TA&&TA.els[id]; }
 function nextScene(){
@@ -35170,7 +35175,7 @@ function sceneDone(){ if(!TA||TA.done) return; TA.done=true; TA.live=false; tCle
   chime([784,988,1175,1568]); hearts(...centerOf(TA.els.uni),4);
   tLater(nextScene, a.t==='choose'||(a.t==='all'&&a.w) ? 2300 : 1800); }
 async function endTale(){ const t=tale.t, run=tale.run; tClear(); hideWord(); if(!t.door&&!t.wip) S.tales[t.id]=true; save();
-  if(tale.adv){ const d=tale.adv; S.adv.open[d]=true; save(); await wait(600); if(!tale||tale.run!==run||!taleOn()) return; return openAdv({back:d,fin:1}); }
+  if(tale.adv){ const d=tale.adv; tale.aus=1; S.adv.open[d]=true; save(); await wait(600); if(!tale||tale.run!==run||!taleOn()) return; return openAdv({back:d,fin:1}); }
   const g=el('div','gift','⭐'); $('taleWorld').appendChild(g); chime([523,659,784,1047,1318]); glitterBurst(innerWidth/2,innerHeight/2,60,40); rainDown(['✦','✧','★','💖'],3000,40);
   await say('m_ende'); await wait(1200); if(!tale||tale.run!==run||!taleOn()) return; taleShelf(); }
 $('btnTale').onclick=()=>{ trip=null; openBook(null,'back'); };
@@ -35459,7 +35464,7 @@ function openParent(){
     const ok=await micAsk(); S.mic=ok; save(); openParent(); $('pMicMsg').textContent=ok?'Mikrofon erlaubt. Beim Pusten hört Flaumi zu.':'Das Mikrofon wurde nicht erlaubt – Wischen mit dem Finger geht trotzdem.'; };
   $('pHerd').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.herd=+v; save(); openParent(); };
   $('pStory').onclick=()=>{ S.seen={}; save(); $('pStoryMsg').textContent='Wird beim nächsten Start erzählt.'; };
-  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.nm={};Object.keys(namStand).forEach(k=>delete namStand[k]);S.deko={};S.farbe={};S.beet=[0,0,0,0];S.rz=0;strandNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
+  $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.nm={};Object.keys(namStand).forEach(k=>delete namStand[k]);S.deko={};S.farbe={};S.beet=[0,0,0,0];S.rz=0;strandNeu.length=famNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 </script>
 </body>
