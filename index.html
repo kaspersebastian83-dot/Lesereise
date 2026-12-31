@@ -3482,6 +3482,36 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
   background:repeating-linear-gradient(180deg,rgba(90,55,20,.18) 0 .32vh,transparent .32vh 2.5vh)}
 /*<BUCHNAVCSS*/
 /*<OLDBOOKCSS*/
+/*SPIELZEIT>*/
+#zWarn{position:fixed;left:1.5%;bottom:3vh;width:min(23vw,33vh);z-index:10;pointer-events:none;transform:translateX(-140%);transition:transform .8s cubic-bezier(.3,1.2,.5,1);visibility:hidden}
+#zWarn.oben{bottom:auto;top:16vh;width:min(16vw,24vh)} #zWarn.on{transform:none;visibility:visible} #zWarn svg,#schlaf .zowl svg{width:100%;display:block;overflow:visible}
+body.zwarn #owl{visibility:hidden}
+#zWarn .obd,#schlaf .obd{transform-box:view-box;transform-origin:60px 128px;animation:zatmen 4.5s ease-in-out infinite} @keyframes zatmen{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+#zWarn .bkL{transform-box:view-box;transform-origin:60px 68px} #zWarn.gaehn .bkL{animation:zgaehn 2.2s ease-in-out} @keyframes zgaehn{0%,100%{transform:none}35%,70%{transform:translateY(5px) scale(1.5,3)}}
+#zWarn.gaehn .obd{animation:zstreck 2.2s ease-in-out} @keyframes zstreck{0%,100%{transform:none}40%,65%{transform:scale(.96,1.07) rotate(-3deg)}}
+#zWarn .oj{display:none} #zWarn.gaehn .oj{display:inline} #zWarn.gaehn .oe{display:none}
+#zWarn.spricht .bkL{animation:beak .17s ease-in-out infinite alternate}
+#schlaf{--z:min(.72vw,1vh);position:fixed;inset:0;z-index:60;overflow:hidden;touch-action:none;background:linear-gradient(180deg,#070620 0%,#17123f 55%,#2e2360 100%);animation:fadein 2.2s;transition:opacity 1s}
+#schlaf[hidden]{display:none}
+#schlaf::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffd9a0,#ffb8c8 60%,#cfe6ff);opacity:0;mix-blend-mode:soft-light;transition:opacity 1.6s} #schlaf.wach::after{opacity:1}
+#schlaf>i{position:absolute;border-radius:50%;background:#fff;animation:twinkle ease-in-out infinite}
+#zMond{position:absolute;right:9vw;top:5vh;width:min(20vw,27vh);aspect-ratio:1;border-radius:50%;touch-action:none;background:radial-gradient(circle at 35% 35%,#fffdf0,#ffe9a8 60%,#f5cf78);box-shadow:0 0 8vh 2vh rgba(255,225,150,.3)}
+#zMond svg{position:absolute;inset:-9%;width:118%;height:118%;pointer-events:none}
+#zMond .zr{fill:none;stroke:#8fd0ff;stroke-width:4;stroke-linecap:round;stroke-dasharray:302;stroke-dashoffset:302;transform:rotate(-90deg);transform-origin:50px 50px}
+#zMond.halt .zr{stroke-dashoffset:0;transition:stroke-dashoffset 1.6s linear}
+#zText{position:absolute;right:2vw;top:calc(7vh + min(20vw,27vh));width:calc(14vw + min(20vw,27vh));text-align:center;font-size:max(13px,1.9vh);color:#cfc6f2}
+#schlaf .zuni{position:absolute;aspect-ratio:252/216;animation:zatmen 5s ease-in-out infinite;transform-origin:50% 100%;filter:brightness(.82)} #schlaf .zuni svg{width:100%;height:100%;overflow:visible} #schlaf .zuni *{animation-play-state:paused}
+#schlaf .zwo{position:absolute;filter:brightness(.72) saturate(.9)} #schlaf .zwo svg{width:100%;display:block}
+#schlaf .zowl{position:absolute;left:3vw;bottom:3vh;width:min(17vw,25vh);filter:brightness(.8)} #schlaf .oe{display:none} #schlaf .oj path{transform-box:fill-box;transform-origin:center;transform:scaleY(-1)} #schlaf.wach .oe{display:inline} #schlaf.wach .oj{display:none}
+#schlaf .zz{position:absolute;font-weight:800;color:#dfe4ff;opacity:0;font-size:4.5vh;animation:zzz 5s ease-out infinite} @keyframes zzz{0%{opacity:0;transform:translate(0,2vh) scale(.5)}35%{opacity:.85}100%{opacity:0;transform:translate(4vh,-13vh) scale(1.25)}}
+#schlaf.wach .zz{display:none} #schlaf .zlid{opacity:1} #schlaf.wach .zlid{opacity:0} #schlaf.wach .zuni,#schlaf.wach .zowl{filter:none}
+#zFrage{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:rgba(7,6,32,.72)} #zFrage[hidden]{display:none}
+#zFrage .zbox{background:#fff;color:#3b3350;border-radius:18px;padding:18px 20px;width:min(340px,92vw);max-height:96vh;overflow:auto;text-align:center;font-size:16px}
+#zFrage .zsum{font-size:32px;font-weight:800;margin:4px 0 10px} #zFrage .ztast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#zFrage button{min-height:46px;border-radius:10px;background:#ece9f4;font-weight:700;font-size:19px} #zFrage button.pri{background:#3f7fd9;color:#fff}
+#zFrage .zwahl{display:grid;gap:10px} #zFrage p{margin:0 0 6px;color:#5b5570}
+@media (max-height:420px){ #zFrage .zbox{padding:10px 14px} #zFrage button{min-height:38px} #zFrage .zsum{font-size:24px;margin:0 0 6px} #zFrage .ztast{grid-template-columns:repeat(4,1fr)} }
+/*<SPIELZEIT*/
 </style>
 </head>
 <body>
@@ -3587,6 +3617,9 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
   <div class="bar"><button class="round hb" id="btnAdvBook" aria-label="Zauberbuch">📖</button></div>
 </section>
 <div id="bigWord"></div>
+
+<div id="zWarn"></div>
+<div id="schlaf" hidden></div>
 
 <section id="parent" class="screen"><div class="wrap" id="parentWrap"></div></section>
 
@@ -3843,6 +3876,10 @@ const PROMPTS = {
   g_pfl_fest:'Hurra! Das war die schönste Teeparty der Welt!',
   g_pfl_garten:'Im Garten wächst etwas Leckeres. Steckst du einen Samen in die Erde?',
   g_pfl_reif:'Juhu, fertig gewachsen! Jetzt darfst du ernten.',
+  z_muede:'Uaaah! Ich werde langsam müde. Eine Sache machen wir noch!',
+  z_schlaf:'Die Einhörner sind müde und kuscheln sich ein. Schön war es mit dir!',
+  z_psst:'Leise! Die Einhörner schlafen.',
+  z_wach:'Guck mal, die Einhörner sind wieder wach!',
   g_fertig:'Geschafft! Deine Sterne fliegen zurück an den Himmel.',
   g_level:'Schau mal! Neue Buchstabensterne sind aufgewacht.',
   g_herde:'Das ist die Einhornwiese. Hier wohnen alle deine Einhörner. Tippe sie an!',
@@ -3940,7 +3977,7 @@ const save=()=>{ try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){} };
 
 /* ================= AUDIO ================= */
 const clipUrl={};           // key -> object URL of imported audio
-let gen=0, curAudio=null, curRes=null, deVoice=null;
+let gen=0, curAudio=null, curRes=null, deVoice=null, zAn=false;      // zAn: the unicorns sleep (SPIELZEIT), the game itself is silent
 function pickVoice(){ try{ const v=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));
   deVoice=v.find(v=>/de[-_]DE/i.test(v.lang))||v[0]||null; }catch(e){} }
 try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }catch(e){}
@@ -3960,7 +3997,7 @@ function unlockAudio(){ if(audUnlocked) return; audUnlocked=true;
   try{ if(!AUD.src){ AUD.src=silentWav(); const p=AUD.play(); if(p&&p.catch) p.catch(()=>{}); } }catch(e){}
   try{ speechSynthesis.speak(new SpeechSynthesisUtterance('')); }catch(e){} }
 ['pointerdown','touchend','click'].forEach(t=>document.addEventListener(t,unlockAudio,{capture:true,passive:true}));
-function playOne(key){
+function playOne(key){ if(zAn) return wait(300);
   return new Promise(res=>{
     let done=false, failed=false; const tm=[];
     const fin=()=>{ if(!done){ done=true; tm.forEach(clearTimeout); if(curRes===fin)curRes=null; res(); } };
@@ -4038,7 +4075,7 @@ function others(target,pool,n){ return shuffle(pool.filter(x=>x!==target)).slice
 
 /* ================= MAGIC: chime, sky, story ================= */
 let AC=null;
-function chime(notes){ try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
+function chime(notes,z){ if(zAn&&!z) return; try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume();
   (notes||[880,1108,1318,1760]).forEach((f,i)=>{ const o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+i*.09;
     o.type='sine'; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.12,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.9);
     o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+1); }); }catch(e){} }
@@ -4157,6 +4194,7 @@ function startRound(mode){
 function nextTask(first){
   if(G.mode==='malen'&&(strandNeu.length||famNeu.length)){ G.busy=false; return strand(()=>nextTask(first)); }      // the new friend moves onto her beach first
   if(G.i>=S.roundLen) return finishRound();
+  if(zPause()) return;
   G.busy=false; G.firstTry=true;
   $('stage').innerHTML='';
   TASKS[G.mode](first);
@@ -35306,6 +35344,102 @@ let parentFrom='home';
   gear.onpointerup=gear.onpointerleave=gear.onpointercancel=()=>clearTimeout(gearT);
   gear.oncontextmenu=e=>e.preventDefault(); });
 
+/*SPIELZEIT>*/
+/* ================= PLAY TIME =================
+   A parent sets the minutes. Z.p: '' playing, 'warn' Ulla has yawned, 'aus' time is up and she finishes what she is in (at most
+   ZNACH seconds), 'schlaf' the unicorns sleep until a parent wakes them, 'fertig' done for today (opens by itself the next day).
+   Z.used/Z.bis are seconds of play, only counted while the game is visible. Kept outside S, so closing the game or the reset
+   button changes nothing. Tests: localStorage['funkelsLesereise.v1.zeit']='{"min":0}' switches it off. */
+const ZK=LS+'.zeit', ZMIN=[10,15,20,30], ZWARN=120, ZNACH=300;
+const Z={min:20,used:0,bis:1200,nach:0,p:'',day:''};
+const zDay=()=>{ const d=new Date(Date.now()-4*36e5); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };      // a day starts at 4 in the morning
+const zSave=()=>{ try{ localStorage.setItem(ZK,JSON.stringify(Z)); }catch(e){} };
+function zNeu(){ Object.assign(Z,{used:0,bis:Z.min*60,nach:0,p:'',day:zDay()}); ZL.sag=0; zSave(); }
+const ZL={last:now(),still:0,sag:0,tok:-1,g:null,i:0,finger:new Set(),saved:0,psst:0};      // of this visit only
+try{ const o=JSON.parse(localStorage.getItem(ZK)||'null'); if(o&&typeof o==='object'){ if(o.min===0||ZMIN.includes(o.min)) Z.min=o.min;
+    Z.bis=Z.min*60; ['used','bis','nach'].forEach(k=>{ if(Number.isFinite(o[k])&&o[k]>=0) Z[k]=o[k]; });
+    if(['','warn','aus','schlaf','fertig'].includes(o.p)) Z.p=o.p; if(typeof o.day==='string') Z.day=o.day; } }catch(e){}
+if(!Z.min) Z.p=''; if(!Z.day) zNeu();
+const zRest=()=>{ const m=Math.ceil((Z.bis-Z.used)/60); return m<=0?'Die Zeit ist um.':m===1?'Noch 1 Minute.':`Noch ${m} Minuten.`; };
+/* Ulla's lines run on the one audio element but outside the game's own queue: they start only while nothing else speaks, and
+   if the game starts to speak, it simply takes over. No story ever loses its thread. */
+async function zSay(key){ const net='audio/'+key+'.mp3', b=clipUrl[key]?null:await offBlob(net); if(curRes) return false;
+  const own=b?URL.createObjectURL(b.slice(0,b.size,'audio/mpeg')):null, a=AUD, my=ZL.tok=++audTok; let ok=false;
+  try{ a.onended=()=>{ ok=true; }; a.onerror=null; a.onloadedmetadata=null; a.src=clipUrl[key]||own||net; curAudio=null; await a.play();      // curAudio stays empty: nobody in the story moves the mouth to Ulla's voice
+   
+    while(!ok&&my===audTok&&!a.paused) await wait(100); ok=ok||a.ended; }
+  catch(e){ if(my===audTok&&!curRes&&!(e&&(e.name==='NotAllowedError'||e.name==='AbortError'))) ok=await new Promise(res=>{ try{      // no recording: the device voice
+      const u=new SpeechSynthesisUtterance(CLIPS[key].tts); u.lang='de-DE'; u.rate=.8; u.pitch=1.15; if(deVoice) u.voice=deVoice; u.onend=()=>res(true); u.onerror=()=>res(false);
+      speechSynthesis.speak(u); setTimeout(()=>res(true),7000); }catch(e){ res(true); } }); }
+  if(ZL.tok===my) ZL.tok=-1; if(own) URL.revokeObjectURL(own); return ok; }
+/* Ulla yawns; without her voice while a story is being told (she says it at the next quiet moment) */
+async function zWarn(voice){ const W=$('zWarn'); if(!W.firstChild) W.innerHTML=owlSVG();
+  document.body.classList.add('zwarn'); W.className=$('game').classList.contains('on')?'oben':''; void W.offsetWidth; W.classList.add('on'); await wait(500);      // in the games the answers are at the bottom
+  W.classList.add('gaehn');
+  if(voice){ const p=zSay('z_muede'); await wait(2200); W.classList.remove('gaehn'); if(ZL.tok>=0) W.classList.add('spricht'); if(await p) ZL.sag=0; }
+  else await wait(2400);
+  W.classList.remove('gaehn','spricht'); await wait(500); W.classList.remove('on'); await wait(800); document.body.classList.remove('zwarn'); }
+/* after a finished task: may the next one still start? The last one of a round may, a new friend is waiting behind it */
+function zPause(){ if(Z.p!=='aus') return false; if(ZL.g!==G){ ZL.g=G; ZL.i=G.i; return false; }
+  if(G.i<=ZL.i||G.i===S.roundLen-1) return false; zSchlaf(); return true; }
+function zReif(scr){ const still=ZL.still>=1&&!ZL.finger.size;
+  if(Z.nach>=ZNACH||(Z.nach>=ZNACH-30&&still)) return true;
+  if(['home','meadow','bookScr','trip','advScr'].includes(scr)) return true;
+  if(scr==='pflege') return still||Z.nach>=20;
+  if(scr==='land') return !Q&&still;
+  return false; }                                   // tale, game (see zPause), ride, story, done: she may finish it
+function zTick(){ const t=now(), dt=Math.min(2,(t-ZL.last)/1000); ZL.last=t; if(document.hidden||!Z.min) return;
+  if(Z.day!==zDay()&&Z.p!=='schlaf'){ if(Z.p==='fertig') zZu(); zNeu(); }
+  if(Z.p==='schlaf'||Z.p==='fertig'){ if(!zAn) zBild(); return; }
+  const scr=(document.querySelector('.screen.on')||{}).id; if(!scr||scr==='parent') return;
+  if(scr==='start'){ if(Z.p==='aus') zSchlaf(); return; }
+  let tts=false; try{ tts=speechSynthesis.speaking; }catch(e){}
+  ZL.still=curRes||tts||ZL.tok>=0?0:ZL.still+dt;
+  if(Z.p==='aus') Z.nach+=dt; else Z.used+=dt;
+  const left=Z.bis-Z.used, still=ZL.still>=1.2;
+  if(!Z.p&&left<=ZWARN&&(still||left<=60)){ Z.p='warn'; ZL.sag=2; zSave(); if(!still) zWarn(false); }
+  if(Z.p==='warn'&&left<=0){ Z.p='aus'; Z.nach=0; ZL.g=G; ZL.i=G?G.i:0; zSave(); }
+  if(ZL.sag&&still&&!document.body.classList.contains('zwarn')&&(Z.p==='warn'||(Z.p==='aus'&&!zReif(scr)))){ ZL.sag--; zWarn(true); }
+  if(Z.p==='aus'&&zReif(scr)) return zSchlaf();
+  if(t-ZL.saved>4000){ ZL.saved=t; zSave(); } }
+function zSchlaf(){ const scr=(document.querySelector('.screen.on')||{}).id; ZL.buch=scr==='tale'||scr==='bookScr'||scr==='advScr';
+  Z.p='schlaf'; zSave(); if(scr!=='start'){ hideWord(); try{ micStop(); }catch(e){} Q=null; trip=null; goHome(); }
+  zBild(); chime([784,659,523,392],1); wait(900).then(()=>{ if(zAn&&Z.p==='schlaf') zSay('z_schlaf'); }); }
+/* the quiet night picture */
+function zBild(){ zAn=true; const N=$('schlaf'), zu=v=>v.replace('<ellipse cx="208" cy="88"',
+    m=>'<g class="zlid"><circle cx="200" cy="67" r="13.5" fill="#fff"/><path d="M190 67 q10 9 19 0 M193 71 l-3 4 M200 73 v5 M206 71 l3 4" fill="none" stroke="#3b2a5a" stroke-width="3" stroke-linecap="round"/></g>'+m);
+  const st=Array.from({length:46},()=>{ const z=1+Math.random()*2.4; return `<i style="left:${Math.random()*100}%;top:${Math.random()*60}%;width:${z}px;height:${z}px;animation-duration:${3+Math.random()*5}s;animation-delay:${-Math.random()*5}s"></i>`; }).join('');
+  const who=[0,...shuffle(HERD.map((_,i)=>i).slice(1,S.herd+1)).slice(0,2)], pos=[[36,9,44],[63,5,36],[19,17,30]], ord=who.map((_,k)=>k).reverse();
+  N.className=''; N.style.opacity='';
+  N.innerHTML=st+`<button id="zMond" aria-label="Für Eltern: gedrückt halten"><svg viewBox="0 0 100 100"><path d="M30 48 q7 6 13 0 M57 48 q7 6 13 0 M43 64 q7 5 14 0" fill="none" stroke="#a87a2a" stroke-width="2.6" stroke-linecap="round"/><circle cx="29" cy="58" r="4.5" fill="#ffb98a" opacity=".55"/><circle cx="71" cy="58" r="4.5" fill="#ffb98a" opacity=".55"/><circle class="zr" cx="50" cy="50" r="48"/></svg></button><div id="zText"></div>`
+    +ord.map(k=>{ const [x,y,w]=pos[k]; return `<div class="zuni" data-u="${who[k]}" style="left:${x}vw;bottom:calc(var(--z)*${y});width:calc(var(--z)*${w});animation-delay:${-k*1.4}s">${zu(uniSVG(HERD[who[k]],{cls:'uni'}))}</div>`
+      +`<div class="zwo" style="left:calc(${x}vw - var(--z)*${w*.125});bottom:calc(var(--z)*${y-7});width:calc(var(--z)*${w*1.25})">${CLOUD('#cfd3f5')}</div><b class="zz" style="left:calc(${x}vw + var(--z)*${w*.86});bottom:calc(var(--z)*${y+w*.62});animation-delay:${-k*1.7}s">z</b>`; }).join('')
+    +`<div class="zowl">${owlSVG()}</div><div id="zFrage" hidden></div>`;
+  N.hidden=false; zText();
+  const M=$('zMond'); let ht=null; const los=()=>{ clearTimeout(ht); ht=null; M.classList.remove('halt'); };
+  M.onpointerdown=e=>{ e.preventDefault(); los(); try{ M.setPointerCapture(e.pointerId); }catch(x){} void M.offsetWidth; M.classList.add('halt'); ht=setTimeout(()=>{ los(); zFrage(); },1600); };
+  M.onpointerup=M.onpointercancel=los; M.oncontextmenu=e=>e.preventDefault();
+  N.onpointerdown=e=>{ if(e.target.closest('#zMond,#zFrage')||N.classList.contains('wach')||now()-ZL.psst<6000||ZL.tok>=0) return; ZL.psst=now(); zSay('z_psst'); }; }
+function zText(){ $('zText').innerHTML=(Z.p==='fertig'?'Fertig für heute. Morgen geht es weiter.<br>':'')+'Für Eltern: Mond gedrückt halten'; }
+function zZu(){ $('schlaf').hidden=true; $('schlaf').innerHTML=''; clearTimeout(ZL.ft); zAn=false; }
+/* the sum: always a two-digit result; a wrong answer brings a new sum, and it closes by itself */
+function zFrage(){ const F=$('zFrage'); if(!F) return; let a,b,v=''; const weg=()=>{ clearTimeout(ZL.ft); if(F.isConnected){ F.hidden=true; F.innerHTML=''; } }, uhr=()=>{ clearTimeout(ZL.ft); ZL.ft=setTimeout(weg,30000); };
+  const neu=()=>{ do{ a=3+Math.floor(Math.random()*7); b=3+Math.floor(Math.random()*7); }while(a+b<11); v=''; };
+  const mal=msg=>{ F.innerHTML=`<div class="zbox"><p>${msg}</p><div class="zsum">${a} + ${b} = <span>${v||'?'}</span></div><div class="ztast">${[1,2,3,4,5,6,7,8,9,'←',0,'×'].map(n=>`<button data-n="${n}"${n==='×'?' aria-label="Schließen"':n==='←'?' aria-label="Löschen"':''}>${n}</button>`).join('')}</div></div>`; };
+  neu(); mal('Für Eltern: Bitte ausrechnen.'); F.hidden=false; uhr();
+  F.onclick=e=>{ const n=e.target.dataset.n; if(n==null) return; uhr(); if(n==='×') return weg(); if(n==='←') v=''; else v+=n;
+    if(v.length<2) return mal('Für Eltern: Bitte ausrechnen.'); if(+v===a+b) return wahl(); neu(); mal('Das stimmt nicht. Neue Aufgabe:'); };
+  const wahl=()=>{ const tag=Z.day!==zDay(), opt=[...(tag&&Z.min!==15?[Z.min]:[]),...(tag?[15,5]:[5,15])];
+    F.innerHTML=`<div class="zbox"><p>${tag?'Ein neuer Tag. Wie lange darf gespielt werden?':'Die Spielzeit ist um. Wie geht es weiter?'}</p><div class="zwahl">${opt.map(m=>`<button class="pri" data-m="${m}">${tag?'':'Noch '}${m} Minuten</button>`).join('')}<button data-m="0">Fertig für heute</button></div></div>`;
+    F.onclick=e=>{ const m=e.target.dataset.m; if(m==null) return; weg(); if(+m) return zWeck(+m); Z.p='fertig'; Z.day=zDay(); zSave(); zText(); }; }; }
+async function zWeck(min){ Object.assign(Z,{used:0,bis:min*60,nach:0,p:'',day:zDay()}); ZL.sag=0; zSave(); const N=$('schlaf'); N.classList.add('wach'); chime([523,659,784,1047],1);
+  await wait(500); await Promise.race([zSay('z_wach'),wait(6000)]); await wait(300); N.style.opacity=0; await wait(900); zZu();
+  if($('home').classList.contains('on')&&ZL.buch) openBook(null,'back'); }
+['pointerdown','pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{ t==='pointerdown'?ZL.finger.add(e.pointerId):ZL.finger.delete(e.pointerId); },{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) return; ZL.finger.clear(); zSave(); if(zAn){ try{ AUD.pause(); }catch(e){} } }); addEventListener('pagehide',zSave);
+setInterval(zTick,400); zTick();
+/*<SPIELZEIT*/
+
 /* ================= PARENT AREA ================= */
 function clipList(onlyMissing){
   return Object.entries(CLIPS).filter(([k])=>!onlyMissing||!clipUrl[k]).map(([k,c])=>k+'.mp3\t'+c.text).join('\n');
@@ -35324,7 +35458,7 @@ function drawHard(){
     +(Object.keys(S.lt).length?'<div class="seg"><button class="btn" id="pHardClr">Liste neu beginnen</button></div>':'');
   if($('pHardClr')) $('pHardClr').onclick=()=>{ S.lt={}; save(); drawHard(); };
 }
-function openParent(){
+function openParent(){ if(zAn) return;
   stopAll(); show('parent');
   const total=Object.keys(CLIPS).length, have=Object.keys(clipUrl).length,
     inRepo=Object.keys(CLIPS).filter(k=>repoClips.has(k)).length;
@@ -35333,6 +35467,11 @@ function openParent(){
   <button class="x" id="pClose" aria-label="Schließen">×</button>
   <h1>Elternbereich</h1>
   <p>Funkels Lesereise · Sterne: ${S.stars}</p>
+
+  <h2>Spielzeit</h2>
+  <div class="box"><div class="seg" id="pZeit">${ZMIN.map(n=>`<button data-v="${n}" class="${Z.min===n?'sel':''}">${n} Minuten</button>`).join('')}<button data-v="0" class="${Z.min?'':'sel'}">Aus</button></div>
+    <p>${Z.min?`<b>${zRest()}</b> `:''}Zwei Minuten vor Schluss gähnt Ulla. Danach darf die Geschichte oder der Buchstabe noch fertig werden (höchstens ${ZNACH/60} Minuten), dann schlafen die Einhörner ein. Wecken können nur Eltern: den Mond gedrückt halten und eine kleine Aufgabe rechnen.</p>
+    <p>Gezählt wird nur, wenn das Spiel zu sehen ist. Schließen und neu öffnen ändert nichts, jeder Tag beginnt mit voller Zeit. Eine Minutenzahl antippen startet die Zeit neu.</p></div>
 
   <h2>Für unterwegs (ohne Internet)</h2>
   <div class="box" id="pOff"></div>
@@ -35412,6 +35551,7 @@ function openParent(){
   const lv=$('pLevel');
   SETS.forEach((s,i)=>{ const b=el('button',i===S.level?'sel':'', (i+1)+' · +'+s.split('').join(' ')); b.onclick=()=>{S.level=i;S.streak=0;save();openParent()}; lv.appendChild(b); });
   drawHard(); offOpen();
+  $('pZeit').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; Z.min=+v; zNeu(); openParent(); };
   $('pCase').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.mixed=v==='1'; save(); openParent(); };
   $('pRead').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.read=v==='1'; save(); openParent(); };
   $('pSyl').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.sylAll=v==='1'; save(); openParent(); };

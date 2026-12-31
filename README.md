@@ -125,6 +125,13 @@ alle Türchen freischalten, Türchen wieder schließen).
 ## Elternbereich
 Zahnrad auf dem Startbildschirm 1,5 Sekunden gedrückt halten: Stufe, schwere Buchstaben, Schrift (GROSS / Groß-klein), Rundenlänge, Stimme.
 
+## Spielzeit
+Im Elternbereich ganz oben: 10, 15, 20 (Standard), 30 Minuten oder aus (Block `SPIELZEIT` in `index.html`). Zwei Minuten vor Schluss gähnt Ulla („Eine Sache machen wir noch!“).
+Ist die Zeit um, darf die Geschichte oder der Buchstabe noch fertig werden, höchstens 5 Minuten. Fehlt nur noch die letzte Aufgabe einer Runde, kommt sie auch noch, samt neuer Einhorn-Freundin.
+Dann schlafen die Einhörner, und es bleibt ein ruhiges Nachtbild. Wecken können nur Eltern: Mond gedrückt halten, Aufgabe rechnen, dann 5 oder 15 Minuten mehr oder „Fertig für heute“.
+Gezählt wird nur sichtbare Spielzeit (nicht Startbildschirm und Elternbereich). Der Stand liegt getrennt vom Spielstand in `funkelsLesereise.v1.zeit`; neu öffnen ändert nichts, um 4 Uhr morgens beginnt ein neuer Tag.
+Eine Nacht, die niemand beantwortet hat, bleibt auch am nächsten Tag stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/spielzeit.js`.
+
 ## Für unterwegs (ohne Internet)
 Im Elternbereich ganz oben auswählen, welche Geschichten auf das Gerät geladen werden (einzeln, kapitelweise oder alles). Spiele und Buch
 kommen automatisch dazu. Auf dem iPad dort laden, wo auch gespielt wird: Home-Bildschirm-Symbol und Safari haben getrennte Speicher.
