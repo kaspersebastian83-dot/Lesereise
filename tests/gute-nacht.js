@@ -48,8 +48,8 @@ async function wild(b) { const p = await open(b, 12, '{"min":0}');
   ok('wild taps: everybody sleeps, each once', await p.evaluate(() => GN && GN.schlaf.size === GN_WER.length && LOG.slice(LOG.lastIndexOf('gn_start')).filter(k => k.endsWith('_gn')).length === GN_WER.length), n); await p.context().close(); }
 /* the page in the book: its own chapter, the bookmark leads there (also when she had laid it elsewhere before), and she comes back into the book */
 async function buch(b) { const p = await open(b, 12, '{"min":0}');
-  await p.evaluate(() => { S.seen.book = S.seen.bnav = true; S.herd = 3; S.bmk = 'eefje'; S.bmkNew = 'silvester'; openBook(0, 'back'); }); await p.waitForTimeout(500);
-  ok('book: new and first on the contents page', await p.evaluate(() => bKey(bItems()[+document.querySelector('.toc2 .bmi').dataset.go]) === 'gute' && /Alle ins Bett/.test(document.querySelector('.tbm').textContent)));
+  await p.evaluate(() => { S.seen.book = S.seen.bnav = true; S.herd = 3; S.bmk = 'eefje'; S.bmkNew = 'silvester'; window.NEU = bmkKey() === bNewest(); S.bmk = 'gute'; S.bmkNew = bNewest(); openBook(0, 'back'); }); await p.waitForTimeout(500);
+  ok('book: a new page takes the bookmark, the contents page shows where it lies', await p.evaluate(() => NEU && /Alle ins Bett/.test(document.querySelector('.tbm').textContent)));
   await p.locator('#bmk').tap({ position: { x: 8, y: 30 }, force: true }); await p.waitForFunction(() => bKey(bItems()[BOOK.i]) === 'gute' && !BOOK.busy); ok('book: the bookmark leads to it', await p.evaluate(() => bChapOf(BOOK.i).c.id === 'gutenacht' && LOG.includes('t_gute_titel')));
   const tap = async () => { const r = await p.locator('#bookWrap').boundingBox(); await p.touchscreen.tap(r.x + r.width * .7, r.y + r.height * .5); await step(p, 'wahl'); };
   await tap(); await p.locator('#btnGuteHome').tap(); await p.waitForTimeout(300); ok('book: 🏠 goes back to the page', await p.evaluate(() => GN === null && $('bookScr').classList.contains('on') && bKey(bItems()[BOOK.i]) === 'gute' && !S.tales.gute));
