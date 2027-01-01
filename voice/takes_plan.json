@@ -5465,6 +5465,21 @@
     }
    ],
    "seed": 53263
+  },
+  {
+   "id": "w_x096_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Wecker. Ballon.",
+   "items": [
+    {
+     "key": "wort_wecker",
+     "say": "Wecker"
+    },
+    {
+     "key": "wort_ballon",
+     "say": "Ballon"
+    }
+   ]
   }
  ]
 }
