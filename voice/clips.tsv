@@ -3107,3 +3107,17 @@ pp_nein	Alles klar! Und wenn du mal musst, sag laut: Ich muss mal!
 pp_gesagt	Du hast Bescheid gesagt, das war toll! Such dir einen Sticker aus!
 pp_probiert	Du hast es probiert, das war toll! Such dir einen Sticker aus!
 pp_da	Da bist du ja wieder! Weiter geht es!
+gn_start	Es ist Abend, und alle sind müde. Bringst du sie ins Bett? Tipp jemanden an!
+gn_wer	Und wer ist jetzt müde?
+gn_kuss	Jetzt noch ein Gute-Nacht-Kuss!
+gn_boris	Boris dreht sich im Kreis und plumpst in sein Körbchen. Zieh ihm die Decke hoch!
+gn_boris_gn	Gute Nacht, Boris! Träum von einem großen Knochen.
+gn_socke	Socke rollt sich auf seinem Kissen zusammen. Zieh ihm die Decke hoch!
+gn_socke_gn	Schnurr, schnurr. Gute Nacht, Socke! Schlaf schön.
+gn_einhorn	Dein Einhorn kuschelt sich in die weichen Wolken. Zieh ihm die Decke hoch!
+gn_einhorn_gn	Gute Nacht, liebes Einhorn! Träum vom Regenbogen.
+gn_ehfje	Und jetzt ist Ehfje dran. Zieh ihr die Decke hoch, bis unters Kinn!
+gn_ehfje_gn	Gute Nacht, kleine Ehfje! Wir haben dich lieb.
+gn_licht	Alle liegen im Bett. Machst du die Lampe aus?
+gn_sterne	Oh, schau mal! Da kommen die Sterne. Gute Nacht, Sterne! Gute Nacht, Mond!
+gn_buch	Jetzt macht auch das Zauberbuch die Augen zu. Gute Nacht!
