@@ -3586,6 +3586,7 @@ body.ppauf #fx{z-index:58}
 .gnf .gnzwei{inset:0;clip-path:inset(-40% -10% 12% -10%)} .gnzwei .chr{position:absolute;top:22%;width:42%;translate:-50% 0} .gnzwei .chr svg{display:block} .gnf.winkt .gnzwei{animation:gnnick 1.5s ease-in-out infinite} @keyframes gnnick{50%{translate:0 -2%}}
 .gnf .gnbaby{left:31%;top:10%;width:38%} .gnf .famjn[data-mood=yawn] .ey-z,.gnf .famjn[data-mood=yawn] .m-o{display:inline}
 .gnstern{z-index:22;color:#fff3b0;line-height:1;pointer-events:none;opacity:0;animation:gnstern 1.1s ease-out forwards,twinkle 3.4s ease-in-out 1.2s infinite} @keyframes gnstern{from{opacity:0;transform:scale(0) rotate(-60deg)}to{opacity:1;transform:none}}
+.gnbild{position:absolute;inset:0} .gnbild>*{position:absolute} .gnbild svg{display:block;width:100%;overflow:visible}
 #gute .bar{position:absolute;top:2vh;left:2vw;z-index:5;transition:opacity .8s}
 #gnHand{position:fixed;z-index:6;left:0;top:0;font-size:calc(var(--u)*10);line-height:1;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 .6vh 1vh rgba(0,0,0,.5))} #gnHand.on{opacity:1}
 #gnHand b{display:block;animation:gntipp 1.1s ease-in-out infinite} #gnHand.zieh b{animation:gnzieh 1.9s ease-in-out infinite} @keyframes gntipp{50%{transform:translateY(-18%) scale(.9)}} @keyframes gnzieh{0%{transform:translateY(70%);opacity:0}20%{opacity:1}80%{transform:translateY(-70%);opacity:1}100%{transform:translateY(-70%);opacity:0}}
@@ -4028,6 +4029,8 @@ const PROMPTS = {
   gn_licht:'Alle liegen im Bett. Machst du die Lampe aus?',
   gn_sterne:'Oh, schau mal! Da kommen die Sterne. Gute Nacht, Sterne! Gute Nacht, Mond!',
   gn_buch:'Jetzt macht auch das Zauberbuch die Augen zu. Gute Nacht!',
+  t_gute_titel:'Alle ins Bett.',
+  b_kap_gutenacht:'Das achte Kapitel: Gute Nacht.',
   pp_ruf:'Mama! Papa! Ich muss mal!',
   pp_super:'Super, dass du Bescheid sagst! Geht schnell los, ich warte hier.',
   pp_frage:'Ich muss mal! Spür mal in deinen Bauch: Musst du auch?',
@@ -34510,8 +34513,10 @@ function owlSVG(){ return `<svg viewBox="0 0 120 152">
   </g></svg>`; }
 const BOOK={i:0,open:false,busy:false,leaf:null,drag:null,run:0,hints:0,idle:null};
 const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
+/* not a tale: the goodnight ritual (GUTENACHT) as a page in the book; bGo starts it. It has no scenes, its text stands in exc */
+const GUTE2={id:'gute', title:'Alle ins Bett', icon:'🛏️', cover:'linear-gradient(180deg,#15123f 0%,#3a2f78 62%,#6a4a7a 100%)', exc:'Boris, Socke, dein Einhorn und alle anderen sind müde. Bringst du sie ins Bett?'};
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2,GUTE2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -34526,7 +34531,8 @@ const KAPITEL=[
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly','garten','verstecken']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
- {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend','silvester']}];
+ {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend','silvester']},
+ {id:'gutenacht', n:'Gute Nacht',             emo:'🌙', c:'#26307a', rep:'gute',      ids:['gute']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
 const ROEM=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'], KORD=['Erstes','Zweites','Drittes','Viertes','Fünftes','Sechstes','Siebtes','Achtes','Neuntes','Zehntes','Elftes','Zwölftes'];
 const bKey=it=>!it?'':it.k==='tale'?it.t.id:it.k==='kap'?'kap:'+it.c.id:it.k;
@@ -34638,6 +34644,7 @@ function bArt(it){ const tw=[[10,14],[84,10],[90,70],[14,80],[50,8],[70,88]].map
     L.map((l,k)=>`<span class="lt" style="left:${8+k*11}%;top:${k%2?12:22}%;animation-delay:${-k*.3}s">${l}</span>`).join(''); }
   if(it.k==='advent') return `<div class="art amini">${advHouseHTML(true)}</div>`+tw;
   const t=it.t, id=t.id;
+  if(id==='gute') return gnBild()+tw;
   if(id==='nikolaus') return `<div class="art" style="width:44%;margin-top:6%"><div class="chr nko" data-mood="happy" style="position:relative;width:100%"><div class="bb">${nikoSVG()}</div></div></div>`+
     `<div class="art" style="position:absolute;left:8%;bottom:6%;width:30%;animation-delay:-1.2s"><div class="chr esl decke" data-mood="happy" style="position:relative;width:100%"><div class="bb">${eselSVG()}</div></div></div>`+
     `<div class="art" style="position:absolute;right:10%;top:9%;width:17%;animation-delay:-.6s"><div class="chr stn" data-mood="happy" style="position:relative;width:100%;--sg:.7"><div class="bb">${sternSVG()}</div></div></div>`+tw;
@@ -35016,7 +35023,7 @@ const BSEAL=`<svg viewBox="0 0 100 100"><defs><radialGradient id="sealg" cx="38%
   <path d="M50 3 C60 4 63 9 71 9 C80 10 84 17 88 24 C93 31 97 38 96 48 C96 58 99 64 94 72 C89 80 83 84 76 90 C68 95 60 97 50 97 C40 98 32 95 25 90 C17 85 11 80 7 71 C3 63 4 56 4 48 C3 39 6 32 11 25 C16 17 22 12 30 8 C37 5 42 2 50 3Z" fill="url(#sealg)"/>
   <circle cx="50" cy="50" r="33" fill="none" stroke="#5a080e" stroke-width="3.4" opacity=".75"/><circle cx="49" cy="49" r="33" fill="none" stroke="#f59080" stroke-width="1.2" opacity=".45"/>
   <path d="M42 33 L68 50 L42 67Z" fill="#f6d06a" stroke="#7a4a0a" stroke-width="2.6" stroke-linejoin="round"/><path d="M45 38 L60 48" stroke="#fff3c0" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`;
-function bExcerpt(t){ let s=((t.sc&&t.sc[0]&&t.sc[0].s)||'').replace(/Ehfje/g,'Eefje'); const m=s.match(/^[^.!?]*[.!?](\s[^.!?]*[.!?])?/); let e=m?m[0]:s;
+function bExcerpt(t){ if(t.exc) return t.exc; let s=((t.sc&&t.sc[0]&&t.sc[0].s)||'').replace(/Ehfje/g,'Eefje'); const m=s.match(/^[^.!?]*[.!?](\s[^.!?]*[.!?])?/); let e=m?m[0]:s;
   if(e.length>118){ e=e.slice(0,e.lastIndexOf(' ',112))+' …'; } return e; }
 function bPageR(i){ const it=bItems()[i], done=it.k==='tale'&&S.tales[it.t.id]; if(it.k==='inhalt') return bTocR(); if(it.k==='kap') return bKapR(it,i);
   const ttl=it.k==='lesen'?'Lesen lernen mit Funkel':it.k==='advent'?'Funkels Adventskalender':it.t.title;
@@ -35134,6 +35141,7 @@ function bGo(){ if(!BOOK.open||BOOK.busy) return; const it=bItems()[BOOK.i], w=$
   setTimeout(()=>{ w.classList.remove('go'); BOOK.busy=false;
     if(it.k==='lesen'){ if(!S.seen.intro){ S.seen.intro=true; save(); story(INTRO,()=>{ goHome(); say('g_wohin'); }); } else { goHome(); say('p_start','g_wohin'); } }
     else if(it.k==='advent'){ if(S.herd===0){ trip={uni:0}; openAdv(); } else { tripPick(()=>openAdv()); trip.book=true; } }
+    else if(it.t===GUTE2) gnAuf(true);
     else { const t=it.t; if(S.herd===0){ trip={uni:0}; startTale(t); } else { tripPick(()=>startTale(t)); trip.book=true; } } },600); }
 /* one finger: drag a page to turn it (it follows the finger), tap the corner to turn, tap anywhere else to open the page */
 (function(){ const w=$('bookWrap'); w.addEventListener('pointerdown',bHintOff,true);
@@ -35454,7 +35462,7 @@ async function offSet(ids){ const was=OFF.ids.length; OFF.ids=[...new Set(ids)];
   if(!was) await offScan(); if(OFF.ids.length) try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
   offDraw(); offSync(); }
 /* in the book: without internet the stories that were not downloaded look pale */
-const offPale=id=>!navigator.onLine&&OFF.ids.length>0&&!OFF.ids.includes(id);
+const offPale=id=>id!=='gute'&&!navigator.onLine&&OFF.ids.length>0&&!OFF.ids.includes(id);
 
 /* ---- parent area ---- */
 const offMB=n=>n<1e5?'0 MB':(n/1e6).toLocaleString('de-DE',{maximumFractionDigits:n<1e7?1:0})+' MB';
@@ -35578,7 +35586,7 @@ function zTick(){ const t=now(), dt=Math.min(2,(t-ZL.last)/1000); ZL.last=t; if(
   if(ZL.sag&&still&&!document.body.classList.contains('zwarn')&&(Z.p==='warn'||(Z.p==='aus'&&!zReif(scr)))){ ZL.sag--; zWarn(true); }
   if(Z.p==='aus'&&zReif(scr)) return zSchlaf();
   if(t-ZL.saved>4000){ ZL.saved=t; zSave(); } }
-function zSchlaf(gn){ Z.gn=!!gn; const scr=(document.querySelector('.screen.on')||{}).id; ZL.buch=scr==='tale'||scr==='bookScr'||scr==='advScr';
+function zSchlaf(gn){ Z.gn=!!gn; const scr=(document.querySelector('.screen.on')||{}).id; ZL.buch=scr==='tale'||scr==='bookScr'||scr==='advScr'||!!(GN&&GN.buch);
   Z.p='schlaf'; zSave(); if(scr!=='start'){ hideWord(); try{ micStop(); }catch(e){} Q=null; trip=null; goHome(); }
   zBild(); chime([784,659,523,392],1); wait(900).then(()=>{ if(zAn&&Z.p==='schlaf'&&!gn) zSay('z_schlaf'); }); }
 /* the quiet night picture */
@@ -35736,10 +35744,13 @@ const GN_WER=[
     html:()=>`<div class="gnatem" style="inset:0">${betBedHTML({x:50,y:50,w:100,u:'%'})}</div>`,
     decke(F,c){ betCover(.3+.7*c,F.el.querySelector('.betbed')); }},
 ];
+/* the picture in the book: some of them, fast asleep */
+const gnBild=()=>`<div class="gnbild"><div class="luna betmn" data-mood="asleep" style="left:68%;top:6%;width:22%">${betMoonSVG()}</div>`+[['eltern',12,25,76,7.5],['janneke',5,57,42,8],['teddy',56,58.5,36,7.7],['boris',4,79,46,5],['socke',53,79,42,5.6]].map(([id,x,y,w])=>{ const F=GN_WER.find(f=>f.id===id);
+  return `<div class="gnf ${id} liegt schlaeft" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:${F.w}/${F.h}">${F.html().replace(/data-mood="smile"/g,'data-mood="sleepy"').replace('famdog"','famdog lie"')}</div>`; }).join('')+'</div>';
 const gnWeg=(F)=>GN.schlaf.has(F.id);
 function gnDann(ms,f){ const my=GN; my.tm.push(setTimeout(()=>{ if(GN===my) f(); },ms)); }
 async function gnSag(...k){ const my=GN; const ok=await say(...k); return ok&&GN===my; }
-function gnAuf(){ stopAll(); stopScene(); gnZu(); GN={tm:[],schlaf:new Set(),step:'los',cur:null,c:0,d:null,still:0,rat:0,F:GN_WER.map(f=>({...f}))};
+function gnAuf(buch){ stopAll(); stopScene(); gnZu(); GN={buch:buch===true,tm:[],schlaf:new Set(),step:'los',cur:null,c:0,d:null,still:0,rat:0,F:GN_WER.map(f=>({...f}))};
   $('gute').className='screen'; $('gnBuch').innerHTML=''; $('gnWach').className='round orb'; $('gnRahmen').className='';
   const W=$('gnWelt'), at=(x,y,w,h)=>`left:calc(var(--g)*${x});bottom:calc(var(--g)*${y});width:calc(var(--g)*${w});height:calc(var(--g)*${h})`;
   W.innerHTML=`<div class="gnwand"></div><div class="gnboden"></div><div class="gnfe" style="${at(50,71,30,27)}">${betFensterSVG()}<div class="luna betmn" data-mood="smile">${betMoonSVG()}</div></div><div class="gnteppich"></div><div class="gnlicht"></div>
@@ -35793,7 +35804,7 @@ const gnBuchSVG=()=>`<svg viewBox="0 0 300 200"><g fill="#ffd86a">${GN_STERN([[3
 function gnBuch(){ gnStep('los'); GN.zz=false; $('gnBuch').innerHTML=`<div id="gnDeckel"><div class="gnv">${gnBuchSVG()}</div><div class="gnh">🌙</div></div>`; void $('gnBuch').offsetWidth;
   const S=$('gute').classList; S.add('buch'); gnDann(2300,()=>{ S.add('klapp'); gnTon([[220,120,700,.05,900]]); }); const ok=new Promise(r=>gnDann(2600,()=>gnSag('gn_buch').then(r))), my=GN;
   gnDann(4600,()=>S.add('zu')); const z=()=>{ const r=$('gnBuch').getBoundingClientRect(), u=vu(); particle('z',r.right-6*u,r.top+4*u,u*6,'#dfe4ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:0},{transform:`translate(${a+5*u}px,${b-8*u}px) scale(1)`,opacity:.9,offset:.5},{transform:`translate(${a+3*u}px,${b-18*u}px) scale(1.2)`,opacity:0}],3000); gnDann(2400,z); }; gnDann(6400,z);
-  Promise.all([ok,new Promise(r=>gnDann(10500,r))]).then(()=>{ if(GN!==my) return; gnStep('ende'); if(Z.min&&gnAbend()) return zSchlaf(true); $('gnWach').classList.add('on'); }); }
+  Promise.all([ok,new Promise(r=>gnDann(10500,r))]).then(()=>{ if(GN!==my) return; gnStep('ende'); S.tales.gute=true; save(); if(Z.min&&gnAbend()) return zSchlaf(true); $('gnWach').classList.add('on'); }); }
 /* she takes her time: after a while a finger shows what to do, the sentence comes again, and in the end it happens by itself */
 function gnTick(){ const S=GN.step; if(GN.schlaf.size&&!document.hidden&&S!=='ende'&&(GN.zn=(GN.zn||0)+1)%5===0&&!$('gute').classList.contains('buch')){ const L=GN.F.filter(F=>gnWeg(F)&&F.el.classList.contains('schlaeft')&&(!GN.cur||GN.cur===F)); if(L.length) gnZzz(rnd(L)); }
   if(!['wahl','decke','kuss','licht'].includes(S)||GN.d||document.hidden) return; if(curRes) return; GN.still+=.5; const F=GN.cur, t=GN.still;
@@ -35812,7 +35823,9 @@ $('gnRahmen').onpointerdown=e=>{ if(!GN) return; e.preventDefault(); GN.still=0;
 $('gnRahmen').onpointermove=e=>{ const d=GN&&GN.d; if(!d||d.id!==e.pointerId||GN.step!=='decke') return; const h=GN.cur.el.getBoundingClientRect().height*.5; d.weit=Math.max(d.weit,Math.abs(e.clientY-d.y)); gnDeck(GN.cur,Math.max(0,Math.min(1,d.c+(d.y-e.clientY)/h))); if(GN.c>=.97){ GN.d=null; gnHoch(); } };
 $('gnRahmen').onpointerup=$('gnRahmen').onpointercancel=e=>{ const d=GN&&GN.d; if(!d||d.id!==e.pointerId) return; GN.d=null; GN.still=0; if(GN.step==='decke'&&(d.weit<14&&e.type==='pointerup'||GN.c>=.55)) gnHoch(); };      // a plain tap does it too; less than half stays where it is
 addEventListener('resize',()=>{ if(GN) gnZoom(GN.cur,true); });
-$('btnGute').onclick=gnAuf; $('btnGuteHome').onclick=goHome; $('gnWach').onclick=()=>{ chime([523,659,784,1047]); goHome(); };
+/* from the book back into the book, from the home screen back home */
+function gnRaus(){ const b=GN&&GN.buch; gnZu(); b?openBook(null,'back'):goHome(); }
+$('btnGute').onclick=()=>gnAuf(); $('btnGuteHome').onclick=gnRaus; $('gnWach').onclick=()=>{ chime([523,659,784,1047]); gnRaus(); };
 /*<GUTENACHT*/
 
 /* ================= PARENT AREA ================= */
