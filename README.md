@@ -134,6 +134,14 @@ Dann schlafen die Einhörner, und es bleibt ein ruhiges Nachtbild. Wecken könne
 Gezählt wird nur sichtbare Spielzeit (nicht Startbildschirm und Elternbereich). Der Stand liegt getrennt vom Spielstand in `funkelsLesereise.v1.zeit`; neu öffnen ändert nichts, um 4 Uhr morgens beginnt ein neuer Tag.
 Eine Nacht, die niemand beantwortet hat, bleibt auch am nächsten Tag stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/spielzeit.js`.
 
+## Alle ins Bett bringen (Gute-Nacht-Ritual)
+Knopf 🛏️ oben auf dem Startbild (Block `GUTENACHT` in `index.html`, ab 17 Uhr wippt er). Sie sucht sich aus, wer als Nächstes schlafen geht: antippen, Decke hochziehen (Tippen reicht), Kuss geben,
+gähnen, schlafen. Nach Boris, Socke, dem Einhorn, Janneke, Mama und Papa (zusammen) und dem Teddy kommt Eefje. Dann macht sie die Lampe aus, die Sterne kommen heraus, die Spieluhr spielt „Guten Abend, gut’ Nacht“, und das Zauberbuch klappt zu und schläft.
+Falsch machen kann man nichts: Nach 5 s zeigt ein 👆, was zu tun ist, nach 24 s geht es von selbst weiter. Dauer etwa drei bis vier Minuten.
+Ab 17 Uhr folgt das Nachtbild der Spielzeit, wecken können dann nur Eltern; übrige Spielzeit bleibt erhalten (`Z.gn`). Tagsüber oder ohne Spielzeit weckt sie das Buch mit der Sonne ☀️.
+Läuft die Spielzeit währenddessen ab, darf sie das Ritual zu Ende bringen (höchstens 5 Minuten).
+**Noch jemand soll ins Bett:** Eintrag in `GN_WER` (Platz, Zeichnung, Decke) und zwei Aufnahmen `gn_<id>` und `gn_<id>_gn`. Eigener Test: `node tests/gute-nacht.js`.
+
 ## „Ich muss mal!“
 Zum Üben fürs Bescheidsagen (Block `PIPI` in `index.html`). Der Knopf 🚽 steht auf jeder Spielseite: Das Spiel bleibt genau dort stehen, das Einhorn ruft „Mama! Papa! Ich muss mal!“,
 und mit dem Pfeil geht es an derselben Stelle weiter. Nur zum Spaß tippen schadet nichts.

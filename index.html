@@ -422,6 +422,8 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 
 /* fairy tales */
 #btnTale{width:calc(var(--u)*11);height:calc(var(--u)*11);font-size:calc(var(--u)*6);margin-left:1.2vw}
+#home .stars{gap:calc(var(--u)*.8)}      /* four round buttons and a long star count still leave the 🚽 free */
+#btnGute{width:calc(var(--u)*11);height:calc(var(--u)*11);font-size:calc(var(--u)*6);margin-left:1.2vw}
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vh 3vw;width:90vw;margin-top:10vh}
 .book{display:flex;flex-direction:column;align-items:center;gap:.8vh;animation:float 3.6s ease-in-out infinite}
 .book .cover{position:relative;width:min(22vw,26vh);height:min(24vw,29vh);border-radius:1.2vh 3vh 3vh 1.2vh;display:flex;align-items:center;justify-content:center;font-size:min(12vw,15vh);
@@ -3549,6 +3551,60 @@ body.ppauf #fx{z-index:58}
 #ppEltern button{min-height:46px;border-radius:10px;background:#ece9f4;font-weight:700;font-size:18px} #ppEltern button.pri{background:#3f7fd9;color:#fff}
 @media (orientation:portrait){ #pipi{--q:min(1.15vw,1vh)} #pipi .ppblase{max-width:80%;font-size:calc(var(--q)*5)} #pipi .ppre{top:22%;bottom:auto;right:0;left:0;margin:auto;width:calc(var(--q)*62)} #ppAlbum i{font-size:calc(var(--q)*9.5)} #pipi .ppuni{left:4%;bottom:20%} }
 /*<PIPI*/
+/*GUTENACHT>*/
+/* Goodnight, everyone (all classes start with "gn"). --g is the unit of the room: 150 x 104 of them always fit on the screen, wall and floor go on beyond */
+#gute{--g:min(100vw/150,100vh/104);padding:0;overflow:hidden;touch-action:none}
+#gnRahmen{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:#4e4484;transition:transform 2s cubic-bezier(.5,0,.3,1),border-radius 2s,box-shadow 2s}
+#gnWelt{position:absolute;left:calc(50vw - var(--g)*75);top:calc(100vh - var(--g)*104);width:calc(var(--g)*150);height:calc(var(--g)*104);transform-origin:0 0;transition:transform 1.3s cubic-bezier(.45,0,.25,1)}
+#gnWelt>*{position:absolute} #gnWelt svg{display:block;width:100%;overflow:visible}
+.gnwand{left:-300%;right:-300%;top:-300%;bottom:calc(var(--g)*40);background:radial-gradient(circle,rgba(255,246,192,.3) 0 calc(var(--g)*.35),transparent calc(var(--g)*.4)) 0 0/calc(var(--g)*9) calc(var(--g)*9),linear-gradient(180deg,#4e4484 75%,#7468b0);border-bottom:calc(var(--g)*1.1) solid #cdb6ea}
+.gnboden{left:-300%;right:-300%;bottom:-300%;height:calc(300% + var(--g)*40);background:repeating-linear-gradient(90deg,rgba(60,30,20,.28) 0 calc(var(--g)*.25),transparent calc(var(--g)*.25) calc(var(--g)*13)),linear-gradient(180deg,#a8714c,#8a5638 calc(var(--g)*40))}
+.gnteppich{left:calc(var(--g)*6);bottom:calc(var(--g)*1);width:calc(var(--g)*138);height:calc(var(--g)*25);border-radius:50%;background:#7f9ad8;box-shadow:inset 0 0 0 calc(var(--g)*1.1) #6a86c8,inset 0 0 0 calc(var(--g)*1.5) #dfe8ff}
+.gnlicht{left:calc(var(--g)*45);top:calc(var(--g)*-2);width:calc(var(--g)*100);height:calc(var(--g)*100);border-radius:50%;background:radial-gradient(circle,rgba(255,226,140,.6),rgba(255,210,120,.2) 45%,transparent 70%);transition:opacity 1.2s;pointer-events:none}
+#gnDunkel{left:-300%;right:-300%;top:-300%;bottom:-300%;background:#0a0a3c;opacity:0;transition:opacity 1.6s;pointer-events:none;z-index:20}
+.gn-aus #gnDunkel{opacity:.58} .gn-aus .gnlicht{opacity:0}
+.gnfe .luna{position:absolute;left:66%;top:30%;width:34%;pointer-events:none;translate:-50% -50%} .gnfe .luna svg{width:100%}
+.gn-aus .gnfe{z-index:21}
+#gnWelt .tp2.betlp{position:static;translate:none} .gnlampe{z-index:6;touch-action:none}
+.gnlampe::before{content:'';position:absolute;inset:-12%}
+.gnf{touch-action:none} .gnf>div,.gnf>svg{position:absolute} .gnf>*{pointer-events:none}
+.gnf .gnatem{transform-origin:50% 100%} .gnf.schlaeft .gnatem{animation:gnatem 4.6s ease-in-out infinite} @keyframes gnatem{50%{transform:scale(1.015,1.045)}}
+.gnf.gaehnt .gnatem{animation:gnstreck 1.9s ease-in-out} @keyframes gnstreck{45%,65%{transform:scale(.97,1.08) rotate(-2deg)}}
+.gnf.winkt .gnatem{animation:gnwink 1.5s ease-in-out infinite} @keyframes gnwink{0%,60%,100%{transform:none}15%,45%{transform:translateY(-4%) rotate(-2deg)}30%{transform:rotate(2deg)}}
+.gnf.schnauft .gnatem{animation:gnstreck .9s ease-in-out}
+.gnf .chr>.bb{animation:none!important} .gnf .chr{filter:none}
+.gndreh{animation:gndreh 1.5s linear} @keyframes gndreh{0%,100%{transform:scaleX(1)}16%{transform:scaleX(-1)}33%{transform:scaleX(1)}50%{transform:scaleX(-1)}66%{transform:scaleX(1)}83%{transform:scaleX(-1)}}
+.gnf.boris .famdog.lie>.bb{transform:translateY(16%)}
+.gnf.socke .gnliegt,.gnf.socke.liegt .gnsitzt{display:none} .gnf.socke.liegt .gnliegt{display:block}
+.gnf .gnzu{display:none} .gnf.schlaeft .gnzu,.gnf.gaehnt .gnzu{display:inline} .gnf.schlaeft .gnauf,.gnf.gaehnt .gnauf{display:none}
+.gnf .gnmaul{display:none} .gnf.gaehnt .gnmaul{display:inline}
+.gnf.einhorn .lid{opacity:0;transition:opacity .4s} .gnf.einhorn.schlaeft .lid,.gnf.einhorn.gaehnt .lid{opacity:1} .gnf.einhorn .tropfen,.gnf.einhorn .schaum{display:none}
+.gnf.einhorn .bett{opacity:0;transform:translateY(60px);transition:opacity .8s,transform 1.2s cubic-bezier(.3,.7,.3,1)} .gnf.einhorn.liegt .bett{opacity:1;transform:none}
+.gnf .gndecke{opacity:0;transition:opacity .5s} .gnf.liegt .gndecke{opacity:1}
+.gnf.einhorn.schlaeft .wing{animation-duration:6s}
+.gnf.ehfje .tp2.betbed{filter:none} .gnf.ehfje:not(.winkt) .gnatem{animation:none!important}
+.gnf .gnzwei{inset:0;clip-path:inset(-40% -10% 12% -10%)} .gnzwei .chr{position:absolute;top:22%;width:42%;translate:-50% 0} .gnzwei .chr svg{display:block} .gnf.winkt .gnzwei{animation:gnnick 1.5s ease-in-out infinite} @keyframes gnnick{50%{translate:0 -2%}}
+.gnf .gnbaby{left:31%;top:10%;width:38%} .gnf .famjn[data-mood=yawn] .ey-z,.gnf .famjn[data-mood=yawn] .m-o{display:inline}
+.gnstern{z-index:22;color:#fff3b0;line-height:1;pointer-events:none;opacity:0;animation:gnstern 1.1s ease-out forwards,twinkle 3.4s ease-in-out 1.2s infinite} @keyframes gnstern{from{opacity:0;transform:scale(0) rotate(-60deg)}to{opacity:1;transform:none}}
+#gute .bar{position:absolute;top:2vh;left:2vw;z-index:5;transition:opacity .8s}
+#gnHand{position:fixed;z-index:6;left:0;top:0;font-size:calc(var(--u)*10);line-height:1;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 .6vh 1vh rgba(0,0,0,.5))} #gnHand.on{opacity:1}
+#gnHand b{display:block;animation:gntipp 1.1s ease-in-out infinite} #gnHand.zieh b{animation:gnzieh 1.9s ease-in-out infinite} @keyframes gntipp{50%{transform:translateY(-18%) scale(.9)}} @keyframes gnzieh{0%{transform:translateY(70%);opacity:0}20%{opacity:1}80%{transform:translateY(-70%);opacity:1}100%{transform:translateY(-70%);opacity:0}}
+body:has(#gute.on) #sky .moon{opacity:0}
+/* the picture becomes a page, and the cover closes over it */
+#gute.buch #gnRahmen{transform:translateX(23vw) scale(.46);border-radius:3vh;box-shadow:0 0 0 2.6vh #f6e7c6,0 0 0 4vh #5a2f8a}
+#gute.zu #gnRahmen{visibility:hidden;transition:none}
+#gute.buch .bar{opacity:0;pointer-events:none}
+#gnBuch{position:absolute;left:50vw;top:50vh;width:calc(46vw + 3.6vh);height:calc(46vh + 3.6vh);margin:calc(-23vh - 1.8vh) 0 0 -1.8vh;perspective:200vh;opacity:0;pointer-events:none;z-index:4;transition:opacity 1.2s .9s,transform 1.4s cubic-bezier(.45,0,.25,1)}
+#gute.buch #gnBuch{opacity:1} #gute.zu #gnBuch{transform:translate(-50%,-6vh)}
+#gnDeckel{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transform:rotateY(-180deg);transition:transform 2.2s cubic-bezier(.5,0,.3,1)} #gute.klapp #gnDeckel{transform:none}
+#gnDeckel>div{position:absolute;inset:0;border-radius:1.6vh 3.4vh 3.4vh 1.6vh;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#gnDeckel .gnv{background:radial-gradient(circle at 40% 30%,#9a6ae0,#5a2f8a 75%);box-shadow:inset 0 0 0 .9vh #4a2274,inset 0 0 0 1.5vh #ffd86a,inset 4vh 0 3vh -2vh rgba(20,5,50,.5),0 2vh 5vh rgba(0,0,0,.5)}
+#gnDeckel .gnh{transform:rotateY(180deg);background:linear-gradient(90deg,#f6e7c6 85%,#dcc598);box-shadow:inset 0 0 0 1.2vh #5a2f8a;display:flex;align-items:center;justify-content:center;font-size:min(16vw,20vh)}
+#gnDeckel .gnv svg{position:absolute;inset:8%;width:84%;height:84%;overflow:visible}
+#gute.zu #gnDeckel{animation:gnatem 4.6s ease-in-out 1.4s infinite;transform-origin:50% 100%}
+#gnWach{position:absolute;left:50%;bottom:4vh;translate:-50% 0;z-index:5;width:calc(var(--u)*14);height:calc(var(--u)*14);font-size:calc(var(--u)*7.5);opacity:0;pointer-events:none;transition:opacity 1s} #gnWach.on{opacity:1;pointer-events:auto}
+#btnGute.abend{animation:pulse 1.8s infinite}
+/*<GUTENACHT*/
 </style>
 </head>
 <body>
@@ -3578,7 +3634,8 @@ body.ppauf #fx{z-index:58}
     <div class="stars"><b>★</b><span id="starCount">0</span>
       <button class="round orb" id="btnMeadow" aria-label="Einhornwiese" style="margin-left:2vw">🦄<b id="herdCount">1</b></button>
       <button class="round orb" id="btnTrip" aria-label="Reise">🗺️</button>
-      <button class="round orb" id="btnTale" aria-label="Märchenbuch">📖</button></div>
+      <button class="round orb" id="btnTale" aria-label="Märchenbuch">📖</button>
+      <button class="round orb" id="btnGute" aria-label="Alle ins Bett bringen">🛏️</button></div>
     <button class="round gear" id="btnGear" aria-label="Elternbereich (lange drücken)">⚙</button>
   </div>
   <div id="drift"></div>
@@ -3623,6 +3680,14 @@ body.ppauf #fx{z-index:58}
   <div id="pflShelf"></div>
   <div id="pflSchatz" hidden></div>
   <div id="pflFinger">👆</div>
+</section>
+
+<section id="gute" class="screen">
+  <div id="gnRahmen"><div id="gnWelt"></div></div>
+  <div id="gnBuch"></div>
+  <div class="bar"><button class="round hb" id="btnGuteHome" aria-label="Nach Hause">🏠</button></div>
+  <button class="round orb" id="gnWach" aria-label="Aufwachen">☀️</button>
+  <div id="gnHand"><b>👆</b></div>
 </section>
 
 <section id="bookScr" class="screen">
@@ -3943,6 +4008,26 @@ const PROMPTS = {
   z_schlaf:'Die Einhörner sind müde und kuscheln sich ein. Schön war es mit dir!',
   z_psst:'Leise! Die Einhörner schlafen.',
   z_wach:'Guck mal, die Einhörner sind wieder wach!',
+  gn_start:'Es ist Abend, und alle sind müde. Bringst du sie ins Bett? Tipp jemanden an!',
+  gn_wer:'Und wer ist jetzt müde?',
+  gn_kuss:'Jetzt noch ein Gute-Nacht-Kuss!',
+  gn_boris:'Boris dreht sich im Kreis und plumpst in sein Körbchen. Zieh ihm die Decke hoch!',
+  gn_boris_gn:'Gute Nacht, Boris! Träum von einem großen Knochen.',
+  gn_socke:'Socke rollt sich auf seinem Kissen zusammen. Zieh ihm die Decke hoch!',
+  gn_socke_gn:'Schnurr, schnurr. Gute Nacht, Socke! Schlaf schön.',
+  gn_einhorn:'Dein Einhorn kuschelt sich in die weichen Wolken. Zieh ihm die Decke hoch!',
+  gn_einhorn_gn:'Gute Nacht, liebes Einhorn! Träum vom Regenbogen.',
+  gn_janneke:'Janneke reibt sich die Augen. Zieh ihr die Decke hoch, ganz sanft!',
+  gn_janneke_gn:'Gute Nacht, kleine Janneke! Träum süß.',
+  gn_eltern:'Mama und Papa sind auch müde. Zieh ihnen die Decke hoch!',
+  gn_eltern_gn:'Gute Nacht, Mama! Gute Nacht, Papa! Wir haben euch lieb.',
+  gn_teddy:'Der Teddy kuschelt sich in sein kleines Körbchen. Zieh ihm die Decke hoch!',
+  gn_teddy_gn:'Gute Nacht, Teddy! Und dein Kuscheltier schläft auch gleich ein.',
+  gn_ehfje:'Und jetzt ist Ehfje dran. Zieh ihr die Decke hoch, bis unters Kinn!',
+  gn_ehfje_gn:'Gute Nacht, kleine Ehfje! Wir haben dich lieb.',
+  gn_licht:'Alle liegen im Bett. Machst du die Lampe aus?',
+  gn_sterne:'Oh, schau mal! Da kommen die Sterne. Gute Nacht, Sterne! Gute Nacht, Mond!',
+  gn_buch:'Jetzt macht auch das Zauberbuch die Augen zu. Gute Nacht!',
   pp_ruf:'Mama! Papa! Ich muss mal!',
   pp_super:'Super, dass du Bescheid sagst! Geht schnell los, ich warte hier.',
   pp_frage:'Ich muss mal! Spür mal in deinen Bauch: Musst du auch?',
@@ -4658,10 +4743,10 @@ function drawDrift(){ const D=$('drift'); D.innerHTML='';
   ids.forEach((i,k)=>{ const d=el('div','d'+(k%2?' back':'')); d.style.top=(8+k*13+Math.random()*5)+'vh';
     d.style.animationDuration=(22+Math.random()*12)+'s'; d.style.animationDelay=(-Math.random()*20)+'s';
     d.innerHTML=uniSVG(HERD[i],{cls:'uni flying'+(k%2?' flip':'')}); D.appendChild(d); }); }
-function goHome(){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); tale=null; TA=null; TB=null; }catch(e){} pflClose(); G=null; storyQ=null; $('starCount').textContent=S.stars; drawSky(); drawDrift();
+function goHome(){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); tale=null; TA=null; TB=null; }catch(e){} pflClose(); gnZu(); G=null; storyQ=null; $('starCount').textContent=S.stars; drawSky(); drawDrift();
   $('herdCount').textContent=S.herd+1; document.querySelectorAll('#start>.funkel,#home>.funkel,#done>.funkel').forEach(v=>v.outerHTML=funkel());
   document.querySelectorAll('.station').forEach((b,i)=>b.classList.toggle('fresh',!S.seen[STATIONS[i].id]));
-  show('home'); }
+  $('btnGute').classList.toggle('abend',gnAbend()); show('home'); }
 STATIONS.forEach(st=>{
   const b=el('button','station'); b.append(el('div','round',st.icon), el('div','lbl',st.lbl));
   b.onclick=()=>{ startRound(st.id); };
@@ -35441,14 +35526,14 @@ let parentFrom='home';
    Z.used/Z.bis are seconds of play, only counted while the game is visible. Kept outside S, so closing the game or the reset
    button changes nothing. Tests: localStorage['funkelsLesereise.v1.zeit']='{"min":0}' switches it off. */
 const ZK=LS+'.zeit', ZMIN=[10,15,20,30], ZWARN=120, ZNACH=300;
-const Z={min:20,used:0,bis:1200,nach:0,p:'',day:''};
+const Z={min:20,used:0,bis:1200,nach:0,p:'',day:'',gn:false};      // gn: asleep after the goodnight ritual, there may be time left
 const zDay=()=>{ const d=new Date(Date.now()-4*36e5); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); };      // a day starts at 4 in the morning
 const zSave=()=>{ try{ localStorage.setItem(ZK,JSON.stringify(Z)); }catch(e){} };
-function zNeu(){ Object.assign(Z,{used:0,bis:Z.min*60,nach:0,p:'',day:zDay()}); ZL.sag=0; zSave(); }
+function zNeu(){ Object.assign(Z,{used:0,bis:Z.min*60,nach:0,p:'',day:zDay(),gn:false}); ZL.sag=0; zSave(); }
 const ZL={last:now(),still:0,sag:0,tok:-1,g:null,i:0,finger:new Set(),saved:0,psst:0};      // of this visit only
 try{ const o=JSON.parse(localStorage.getItem(ZK)||'null'); if(o&&typeof o==='object'){ if(o.min===0||ZMIN.includes(o.min)) Z.min=o.min;
     Z.bis=Z.min*60; ['used','bis','nach'].forEach(k=>{ if(Number.isFinite(o[k])&&o[k]>=0) Z[k]=o[k]; });
-    if(['','warn','aus','schlaf','fertig'].includes(o.p)) Z.p=o.p; if(typeof o.day==='string') Z.day=o.day; } }catch(e){}
+    if(['','warn','aus','schlaf','fertig'].includes(o.p)) Z.p=o.p; if(typeof o.day==='string') Z.day=o.day; Z.gn=o.gn===true; } }catch(e){}
 if(!Z.min) Z.p=''; if(!Z.day) zNeu();
 const zRest=()=>{ const m=Math.ceil((Z.bis-Z.used)/60); return m<=0?'Die Zeit ist um.':m===1?'Noch 1 Minute.':`Noch ${m} Minuten.`; };
 /* Ulla's lines run on the one audio element but outside the game's own queue: they start only while nothing else speaks, and
@@ -35474,7 +35559,7 @@ function zPause(){ if(Z.p!=='aus') return false; if(ZL.g!==G){ ZL.g=G; ZL.i=G.i;
   if(G.i<=ZL.i||G.i===S.roundLen-1) return false; zSchlaf(); return true; }
 function zReif(scr){ const still=ZL.still>=1&&!ZL.finger.size;
   if(Z.nach>=ZNACH||(Z.nach>=ZNACH-30&&still)) return true;
-  if(['home','meadow','bookScr','trip','advScr'].includes(scr)) return true;
+  if(['home','gute','meadow','bookScr','trip','advScr'].includes(scr)) return true;
   if(scr==='pflege') return still||Z.nach>=20;
   if(scr==='land') return !Q&&still;
   return false; }                                   // tale, game (see zPause), ride, story, done: she may finish it
@@ -35487,14 +35572,15 @@ function zTick(){ const t=now(), dt=Math.min(2,(t-ZL.last)/1000); ZL.last=t; if(
   ZL.still=curRes||tts||ZL.tok>=0?0:ZL.still+dt;
   if(Z.p==='aus') Z.nach+=dt; else Z.used+=dt;
   const left=Z.bis-Z.used, still=ZL.still>=1.2;
+  if(scr==='gute'&&gnLaeuft()&&left>-ZNACH&&Z.nach<ZNACH) return;      // everybody is being put to bed: Ulla does not interrupt
   if(!Z.p&&left<=ZWARN&&(still||left<=60)){ Z.p='warn'; ZL.sag=2; zSave(); if(!still) zWarn(false); }
   if(Z.p==='warn'&&left<=0){ Z.p='aus'; Z.nach=0; ZL.g=G; ZL.i=G?G.i:0; zSave(); }
   if(ZL.sag&&still&&!document.body.classList.contains('zwarn')&&(Z.p==='warn'||(Z.p==='aus'&&!zReif(scr)))){ ZL.sag--; zWarn(true); }
   if(Z.p==='aus'&&zReif(scr)) return zSchlaf();
   if(t-ZL.saved>4000){ ZL.saved=t; zSave(); } }
-function zSchlaf(){ const scr=(document.querySelector('.screen.on')||{}).id; ZL.buch=scr==='tale'||scr==='bookScr'||scr==='advScr';
+function zSchlaf(gn){ Z.gn=!!gn; const scr=(document.querySelector('.screen.on')||{}).id; ZL.buch=scr==='tale'||scr==='bookScr'||scr==='advScr';
   Z.p='schlaf'; zSave(); if(scr!=='start'){ hideWord(); try{ micStop(); }catch(e){} Q=null; trip=null; goHome(); }
-  zBild(); chime([784,659,523,392],1); wait(900).then(()=>{ if(zAn&&Z.p==='schlaf') zSay('z_schlaf'); }); }
+  zBild(); chime([784,659,523,392],1); wait(900).then(()=>{ if(zAn&&Z.p==='schlaf'&&!gn) zSay('z_schlaf'); }); }
 /* the quiet night picture */
 function zBild(){ zAn=true; const N=$('schlaf'), zu=v=>v.replace('<ellipse cx="208" cy="88"',
     m=>'<g class="zlid"><circle cx="200" cy="67" r="13.5" fill="#fff"/><path d="M190 67 q10 9 19 0 M193 71 l-3 4 M200 73 v5 M206 71 l3 4" fill="none" stroke="#3b2a5a" stroke-width="3" stroke-linecap="round"/></g>'+m);
@@ -35519,10 +35605,10 @@ function zFrage(){ const F=$('zFrage'); if(!F) return; let a,b,v=''; const weg=(
   neu(); mal('Für Eltern: Bitte ausrechnen.'); F.hidden=false; uhr();
   F.onclick=e=>{ const n=e.target.dataset.n; if(n==null) return; uhr(); if(n==='×') return weg(); if(n==='←') v=''; else v+=n;
     if(v.length<2) return mal('Für Eltern: Bitte ausrechnen.'); if(+v===a+b) return wahl(); neu(); mal('Das stimmt nicht. Neue Aufgabe:'); };
-  const wahl=()=>{ const tag=Z.day!==zDay(), opt=[...(tag&&Z.min!==15?[Z.min]:[]),...(tag?[15,5]:[5,15])];
-    F.innerHTML=`<div class="zbox"><p>${tag?'Ein neuer Tag. Wie lange darf gespielt werden?':'Die Spielzeit ist um. Wie geht es weiter?'}</p><div class="zwahl">${opt.map(m=>`<button class="pri" data-m="${m}">${tag?'':'Noch '}${m} Minuten</button>`).join('')}<button data-m="0">Fertig für heute</button></div></div>`;
+  const wahl=()=>{ const tag=Z.day!==zDay(), rest=Math.ceil((Z.bis-Z.used)/60), gn=!tag&&Z.gn&&rest>5, opt=gn?[rest]:[...(tag&&Z.min!==15?[Z.min]:[]),...(tag?[15,5]:[5,15])];
+    F.innerHTML=`<div class="zbox"><p>${tag?'Ein neuer Tag. Wie lange darf gespielt werden?':gn?'Alle sind im Bett. Es ist noch Spielzeit übrig.':'Die Spielzeit ist um. Wie geht es weiter?'}</p><div class="zwahl">${opt.map(m=>`<button class="pri" data-m="${m}">${tag?'':'Noch '}${m} Minuten</button>`).join('')}<button data-m="0">Fertig für heute</button></div></div>`;
     F.onclick=e=>{ const m=e.target.dataset.m; if(m==null) return; weg(); if(+m) return zWeck(+m); Z.p='fertig'; Z.day=zDay(); zSave(); zText(); }; }; }
-async function zWeck(min){ Object.assign(Z,{used:0,bis:min*60,nach:0,p:'',day:zDay()}); ZL.sag=0; zSave(); const N=$('schlaf'); N.classList.add('wach'); chime([523,659,784,1047],1);
+async function zWeck(min){ Object.assign(Z,{used:0,bis:min*60,nach:0,p:'',day:zDay(),gn:false}); ZL.sag=0; zSave(); const N=$('schlaf'); N.classList.add('wach'); chime([523,659,784,1047],1);
   await wait(500); await Promise.race([zSay('z_wach'),wait(6000)]); await wait(300); N.style.opacity=0; await wait(900); zZu();
   if($('home').classList.contains('on')&&ZL.buch) openBook(null,'back'); }
 ['pointerdown','pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{ t==='pointerdown'?ZL.finger.add(e.pointerId):ZL.finger.delete(e.pointerId); },{capture:true,passive:true}));
@@ -35600,6 +35686,135 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden&&PV.on) tr
 setInterval(ppTick,300); ppTick();
 /*<PIPI*/
 
+/*GUTENACHT>*/
+/* ================= GOODNIGHT, EVERYONE =================
+   She puts everybody to bed: tap a friend, pull the blanket up, give a kiss, then the next one; Ehfje comes last. Then she turns off the
+   lamp, the stars come out, and the book closes its eyes. In the evening (from 17:00) the night picture of SPIELZEIT follows, only a
+   grown-up wakes the game from there; during the day, or with the play time switched off, the sun button wakes it.
+   One more to tuck in: an entry in GN_WER (place in units of --g from the left and from the bottom) and its two clips gn_<id>, gn_<id>_gn.
+   decke(c) draws the blanket, 0 = at the feet, 1 = up. The entry with last:true comes after all the others, without being chosen. */
+var GN=null;
+const gnAbend=()=>{ const h=new Date().getHours(); return h>=17||h<4; }, gnLaeuft=()=>!!GN&&GN.step!=='ende';
+/* a blanket as a group that grows upwards from y0 */
+const gnDecke=(box,y0,d,saum,c1,c2)=>`<svg class="gndecke" viewBox="${box}" style="inset:0;height:100%"><g class="gnd" data-y="${y0}"><path d="${d}" fill="${c1}" stroke="${c2}" stroke-width="3.4" stroke-linejoin="round"/>${saum}</g></svg>`;
+const gnZieh=(F,c)=>F.el.querySelectorAll('.gnd').forEach(g=>{ const y=+g.dataset.y; g.setAttribute('transform',`translate(0 ${y}) scale(1 ${(.2+.8*c).toFixed(3)}) translate(0 ${-y})`); });
+const gnMood=(F,m)=>F.el.querySelectorAll('.chr').forEach(e=>{ e.dataset.mood=m; });
+const GN_STERN=(L,c)=>L.map(([x,y,r])=>betStar5(x,y,r,c)).join('');
+/* Mama's and Papa's bed is Ehfje's in rose and wood */
+const gnBettFarbe=s=>['#7a9ad8','#b9794a','#3e5a98','#6e4020','#a8c4f4','#dba06a','#c4d8fa','#f0c492','#b898ee','#f094a8','#a284de','#dc7c94','#6a4ab0','#a8405e','#8a6ac8','#c05a78'].reduce((t,c,i,a)=>i%2?t:t.split(c).join(a[i+1]),s);
+const GN_WER=[
+  {id:'einhorn',x:1,y:30,w:36,h:30.9,kopf:[.83,.34],
+    html:()=>{ const t=document.createElement('div'); t.innerHTML=pflOv(HERD[0],[],{o:'wiese',aua:[],plast:[],nass:[],schaum:[]}); const o=t.firstElementChild; o.removeAttribute('id'); o.setAttribute('style','inset:0;height:100%');
+      const d=o.querySelector('.zudecke'); d.classList.add('gnd','gndecke'); d.dataset.y=190;
+      return `<div class="gnatem" style="inset:0"><div style="position:absolute;inset:0">${uniSVG(HERD[0],{cls:'uni'})}</div>${o.outerHTML.replace('style="','style="position:absolute;')}</div>`; }},
+  {id:'boris',x:3,y:3,w:38,h:19,kopf:[.76,.02],
+    html:()=>`<div style="inset:0">${gasKorbSVG()}</div><div class="gnatem" style="left:14%;bottom:20%;width:72%"><div class="gnkreis"><div class="chr famdog" data-mood="smile" style="position:relative"><div class="bb">${borisSVG()}</div></div></div></div>`
+      +gnDecke('0 0 220 110',88,'M36 92 C30 50 40 22 74 16 C104 8 124 16 130 34 C136 56 134 78 134 92Z',`<path d="M118 15 C134 30 140 62 136 92 L124 92 C128 62 122 34 108 14Z" fill="#fff4dc" stroke="#a84a3a" stroke-width="2.4"/>${GN_STERN([[62,48,7],[92,36,6],[84,70,7],[108,58,6]],'#ffe9a0')}`,'#f0785a','#a84a3a')
+      +`<div style="inset:0">${gasKorbSVG(true)}</div>`,
+    los(F){ const k=F.el.querySelector('.gnkreis'); k.classList.add('gndreh'); gnDann(1500,()=>{ k.classList.remove('gndreh'); F.el.querySelector('.famdog').classList.add('lie'); }); return 1700; }},
+  {id:'socke',x:42,y:1,w:32,h:18,kopf:[.8,.42],
+    html:()=>`<div style="left:-3%;bottom:-4%;width:106%;height:56%"><svg viewBox="0 0 340 100" style="height:100%"><path d="M22 18 Q170 -8 318 18 Q334 52 318 86 Q170 104 22 86 Q6 52 22 18Z" fill="#ff9ac0" stroke="#b04a80" stroke-width="5" stroke-linejoin="round"/><path d="M40 32 Q170 12 300 32 Q310 54 300 74 Q170 88 40 74 Q30 54 40 32Z" fill="none" stroke="#ffe0ec" stroke-width="4" stroke-dasharray="10 9"/></svg></div>`
+      +`<div class="gnatem gnsitzt" style="left:28%;bottom:16%;width:46%"><div class="chr sck" data-mood="smile" style="position:relative"><div class="bb">${sockeSVG()}</div></div></div>`
+      +`<div class="gnatem gnliegt" style="left:3%;bottom:16%;width:94%">${sockeLiegtSVG().replace('<g fill="none" stroke="#9ae04a" stroke-width="4"','<g class="gnauf">'+[317,355].map(x=>`<ellipse cx="${x}" cy="104" rx="10" ry="11.500" fill="#9ae04a"/><ellipse cx="${x}" cy="104" rx="3.400" ry="9" fill="#111"/><circle cx="${x+3}" cy="100" r="2.800" fill="#fff"/>`).join('')+'</g><g class="gnzu" fill="none" stroke="#9ae04a" stroke-width="4"')
+        .replace('</svg>','<ellipse class="gnmaul" cx="336" cy="138" rx="8" ry="10" fill="#8a2a3a"/><g class="gnd" data-y="176"><path d="M40 176 C30 110 60 50 130 46 C200 30 260 40 282 60 C296 96 296 140 290 176Z" fill="#5fc0b0" stroke="#2a7a70" stroke-width="5" stroke-linejoin="round"/><path d="M256 46 Q292 54 296 92 Q300 140 292 176 L268 176 Q276 140 272 96 Q268 62 238 42Z" fill="#fff4dc" stroke="#2a7a70" stroke-width="4"/>'+GN_STERN([[90,90,13],[150,74,11],[210,88,13],[120,136,12],[190,134,12]],'#fff3b0')+'</g></svg>')}</div>`},
+  {id:'eltern',x:39,y:28,w:48,h:36,kopf:[.5,.46],
+    html:()=>`<div style="inset:0">${gnBettFarbe(betBedBackSVG())}<svg viewBox="0 0 400 300" style="position:absolute;inset:0"><g fill="#fffaf2" stroke="#d8c0c8" stroke-width="3.4"><path d="M62 152 Q52 114 78 112 H178 Q200 114 192 152 Q198 184 172 184 H84 Q56 184 62 152Z"/><path d="M210 152 Q200 114 226 112 H322 Q348 114 340 152 Q346 184 318 184 H230 Q204 184 210 152Z"/></g></svg></div><div class="gnzwei">${[['famma','29%',mamaSVG()],['fampa','71%',papaSVG()]].map(([k,x,s])=>`<div class="chr famp ${k}" data-mood="smile" data-arm="dn" style="left:${x}"><div class="bb">${s}</div></div>`).join('')}</div><div class="betdkw" style="inset:0">${gnBettFarbe(betBlanketSVG(0))}</div><div class="betfb" style="inset:0">${gnBettFarbe(betBedFrontSVG())}</div>`,
+    decke(F,c){ const k=.3+.7*c, l=Math.max(0,(k-.62)/.38); betCover(k,F.el); F.el.querySelector('.gnzwei').style.transform=`translateY(${(l*l*(3-2*l)*7).toFixed(1)}%)`; }},
+  {id:'janneke',x:76,y:2,w:30,h:24,kopf:[.5,.36],
+    html:()=>{ const st=(a,y0,y1)=>a.map(x=>`<path d="M${x} ${y0} V${y1}"/>`).join(''), B='stroke="#a87848" stroke-linecap="round"', I='stroke="#f4d8a8" stroke-linecap="round"';
+      const stab=(a,y0,y1)=>`<g ${B} stroke-width="9">${st(a,y0,y1)}</g><g ${I} stroke-width="5">${st(a,y0,y1)}</g>`, holz=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(w,h)/2}" fill="#f4d8a8" stroke="#a87848" stroke-width="3"/>`;
+      return `<div style="inset:0"><svg viewBox="0 0 250 200"><ellipse cx="125" cy="195" rx="118" ry="6" fill="rgba(0,0,0,.2)"/>${stab([40,68,96,125,154,182,210],46,130)}${holz(14,36,222,14)}<rect x="22" y="118" width="206" height="44" rx="10" fill="#fffaf2" stroke="#d0c0dc" stroke-width="3"/><path d="M76 116 Q70 78 94 76 H156 Q180 78 174 116 Q176 134 154 134 H96 Q74 134 76 116Z" fill="#fff" stroke="#d0c0dc" stroke-width="3"/></svg></div>
+        <div class="gnatem gnbaby"><div class="chr famjn" data-mood="smile"><div class="bb">${jannekeSVG()}</div></div></div>`
+      +gnDecke('0 0 250 200',164,'M34 164 Q28 124 50 116 Q125 100 200 116 Q222 124 216 164Z',`<path d="M40 126 Q46 112 62 112 Q125 98 188 112 Q204 112 210 126 Q125 110 40 126Z" fill="#fffaf4" stroke="#b06a90" stroke-width="2.6" stroke-linejoin="round"/>${GN_STERN([[72,142,7],[108,136,6],[144,142,7],[180,138,6]],'#fff3b0')}`,'#ffb0cc','#b06a90')
+      +`<div style="inset:0"><svg viewBox="0 0 250 200">${stab([40,68,96,125,154,182,210],150,180)}${holz(14,144,222,11)}${holz(14,174,222,13)}${holz(8,26,15,170)}${holz(227,26,15,170)}<circle cx="15.500" cy="24" r="9" fill="#ffd86a" stroke="#c8962a" stroke-width="3"/><circle cx="234.500" cy="24" r="9" fill="#ffd86a" stroke="#c8962a" stroke-width="3"/></svg></div>`; }},
+  {id:'teddy',x:113,y:2,w:26,h:20,kopf:[.5,.34],
+    html:()=>`<div style="inset:0"><svg viewBox="0 0 260 200"><ellipse cx="130" cy="192" rx="116" ry="7" fill="rgba(0,0,0,.2)"/><ellipse cx="130" cy="128" rx="112" ry="34" fill="#8a5a8a" stroke="#5a3460" stroke-width="5"/><ellipse cx="130" cy="122" rx="92" ry="24" fill="#fff4dc"/></svg></div>
+      <div class="gnatem" style="left:28%;top:3%;width:44%">${rfmTeddySVG().replace(/<circle cx="28" cy="25" r="2.6"[^>]*>\s*<circle cx="42" cy="25" r="2.6"[^>]*>/,m=>`<g class="gnauf">${m}</g><g class="gnzu" fill="none" stroke="#2a1a2e" stroke-width="2.2" stroke-linecap="round"><path d="M24 25 q4 3.400 8 0"/><path d="M38 25 q4 3.400 8 0"/></g>`).replace('</svg>','<ellipse class="gnmaul" cx="35" cy="38" rx="3.600" ry="4.400" fill="#8a2a3a"/></svg>')}</div>`
+      +gnDecke('0 0 260 200',160,'M52 160 Q44 118 74 104 Q130 90 186 104 Q216 118 208 160Z',`<path d="M62 116 Q70 102 82 102 Q130 88 178 102 Q190 102 198 116 Q130 98 62 116Z" fill="#fffaf4" stroke="#2f5f9a" stroke-width="2.6" stroke-linejoin="round"/>${GN_STERN([[92,128,8],[130,120,7],[168,128,8]],'#fff3b0')}`,'#6ab0f0','#2f5f9a')
+      +`<div style="inset:0"><svg viewBox="0 0 260 200"><path d="M18 128 Q20 188 70 192 H190 Q240 188 242 128 Q200 162 130 162 Q60 162 18 128Z" fill="#c88ac0" stroke="#5a3460" stroke-width="5" stroke-linejoin="round"/><path d="M34 158 Q80 178 130 178 Q180 178 226 158" fill="none" stroke="#f0c8ea" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 11"/></svg></div>`},
+  {id:'ehfje',last:true,x:104,y:27,w:44,h:33,kopf:[.5,.47],
+    html:()=>`<div class="gnatem" style="inset:0">${betBedHTML({x:50,y:50,w:100,u:'%'})}</div>`,
+    decke(F,c){ betCover(.3+.7*c,F.el.querySelector('.betbed')); }},
+];
+const gnWeg=(F)=>GN.schlaf.has(F.id);
+function gnDann(ms,f){ const my=GN; my.tm.push(setTimeout(()=>{ if(GN===my) f(); },ms)); }
+async function gnSag(...k){ const my=GN; const ok=await say(...k); return ok&&GN===my; }
+function gnAuf(){ stopAll(); stopScene(); gnZu(); GN={tm:[],schlaf:new Set(),step:'los',cur:null,c:0,d:null,still:0,rat:0,F:GN_WER.map(f=>({...f}))};
+  $('gute').className='screen'; $('gnBuch').innerHTML=''; $('gnWach').className='round orb'; $('gnRahmen').className='';
+  const W=$('gnWelt'), at=(x,y,w,h)=>`left:calc(var(--g)*${x});bottom:calc(var(--g)*${y});width:calc(var(--g)*${w});height:calc(var(--g)*${h})`;
+  W.innerHTML=`<div class="gnwand"></div><div class="gnboden"></div><div class="gnfe" style="${at(50,71,30,27)}">${betFensterSVG()}<div class="luna betmn" data-mood="smile">${betMoonSVG()}</div></div><div class="gnteppich"></div><div class="gnlicht"></div>
+    <div class="gnlampe" id="gnLampe" style="${at(88,31,15,27.7)}"><div style="position:absolute;left:0;bottom:0;width:100%">${betTischSVG()}</div><div class="tp2 betlp lit" style="position:absolute;left:14%;bottom:38%;width:72%">${betLampeSVG()}</div></div>
+    <div id="gnDunkel"></div>`;
+  const L=$('gnLampe'), D=$('gnDunkel');
+  [...GN.F].sort((a,b)=>b.y-a.y).forEach(F=>{ const e=el('div','gnf '+F.id,F.html()); e.style.cssText=at(F.x,F.y,F.w,F.h); e.dataset.f=F.id; F.el=e; F.y>=17?W.insertBefore(e,L):W.insertBefore(e,D); gnDeck(F,0); });
+  gnZoom(null,true); show('gute'); chime([784,659,523],1); gnSag('gn_start'); gnDann(700,gnWahl);
+  const my=GN; my.iv=setInterval(()=>{ if(GN===my) gnTick(); },500); }
+function gnZu(){ if(!GN) return; GN.tm.forEach(clearTimeout); clearInterval(GN.iv); GN=null; $('gnHand').className=''; $('gnWelt').innerHTML=''; $('gnBuch').innerHTML=''; }
+const gnDeck=(F,c)=>{ GN.c=c; F.decke?F.decke(F,c):gnZieh(F,c); };
+/* the camera: close to one friend, or the whole room */
+function gnZoom(F,jetzt){ const W=$('gnWelt'), g=Math.min(innerWidth/150,innerHeight/104); if(jetzt) W.style.transition='none';
+  if(!F) W.style.transform='none';
+  else { const s=Math.min(2.9,innerWidth*.86/(F.w*g),innerHeight*.66/(F.h*g)), cx=(F.x+F.w/2)*g, cy=(104-F.y-F.h*.56)*g; W.style.transform=`translate(${innerWidth/2-W.offsetLeft-cx*s}px,${innerHeight/2-W.offsetTop-cy*s}px) scale(${s})`; }
+  if(jetzt){ void W.offsetWidth; W.style.transition=''; } }
+function gnStep(s){ GN.step=s; GN.still=0; GN.rat=0; $('gnHand').className=''; }
+/* who is next? */
+function gnWahl(){ const frei=GN.F.filter(F=>!gnWeg(F)&&!F.last); if(frei.length){ frei.forEach(F=>F.el.classList.add('winkt')); return gnStep('wahl'); }
+  const L=GN.F.find(F=>!gnWeg(F)); if(L) return gnNimm(L); gnLicht(); }
+function gnNimm(F){ gnStep('los'); GN.cur=F; GN.F.forEach(x=>x.el.classList.remove('winkt')); chime([659,880]); gnZoom(F); gnDeck(F,0);
+  const ms=F.los?F.los(F):500; gnDann(ms,()=>{ F.el.classList.add('liegt'); gnStep('decke'); }); gnSag('gn_'+F.id); }
+/* the blanket runs on by itself from where she let go */
+function gnHoch(){ const F=GN.cur; gnStep('los'); const c0=GN.c, t0=now(), my=GN, lauf=()=>{ if(GN!==my) return; const k=Math.min(1,(now()-t0)/(700*(1-c0)+120)); gnDeck(F,c0+(1-c0)*(1-(1-k)**2)); if(k<1) return requestAnimationFrame(lauf);
+    gnTon([[300,180,260,.05]]); gnMood(F,F.id==='boris'?'smile':'happy'); gnDann(250,()=>{ gnStep('kuss'); gnSag('gn_kuss'); }); }; lauf(); }
+const gnTon=L=>L.forEach(([a,b,ms,v,at])=>pflTon(a,b,ms,v,'sine',at));
+const gnOrt=(F,p)=>{ const r=F.el.getBoundingClientRect(); return [r.left+r.width*p[0],r.top+r.height*p[1]]; };
+function gnZzz(F){ const [x,y]=gnOrt(F,F.kopf), u=vu(); particle('z',x,y-2*u,u*5,'#dfe4ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:0},{transform:`translate(${a+4*u}px,${b-7*u}px) scale(1)`,opacity:.9,offset:.5},{transform:`translate(${a+2*u}px,${b-15*u}px) scale(1.2)`,opacity:0}],3000); }
+async function gnKuss(){ const F=GN.cur, [x,y]=gnOrt(F,F.kopf), u=vu(); gnStep('los'); GN.schlaf.add(F.id);
+  particle('💋',x-15*u,y-12*u,u*11,'#ff5f8f',(a,b)=>[{transform:`translate(${a}px,${b+8*u}px) scale(.2)`,opacity:0},{transform:`translate(${a}px,${b}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${a}px,${b}px) scale(1)`,opacity:1,offset:.7},{transform:`translate(${a}px,${b-4*u}px) scale(.9)`,opacity:0}],2800);
+  gnTon([[700,1500,90,.09],[1500,900,70,.06,100]]); hearts(x,y,8);
+  const ok=gnSag('gn_'+F.id+'_gn');
+  gnDann(1100,()=>{ F.el.classList.add('gaehnt'); gnMood(F,'yawn'); gnTon([[330,420,500,.035],[420,200,900,.04,500]]); });
+  gnDann(3000,()=>{ F.el.classList.remove('gaehnt'); F.el.classList.add('schlaeft'); gnMood(F,F.id==='ehfje'?'asleep':'sleepy'); gnZzz(F); });
+  const my=GN; await Promise.all([ok,new Promise(r=>gnDann(4600,r))]); if(GN!==my) return;
+  gnZoom(null); GN.cur=null; gnDann(1300,()=>{ const noch=GN.F.filter(f=>!gnWeg(f)&&!f.last).length; gnWahl(); if(noch) gnSag('gn_wer'); }); }
+function gnLicht(){ $('gnLampe').classList.add('dran'); gnStep('licht'); gnSag('gn_licht'); }
+/* lamp off: one star after the other, a lullaby from the music box */
+const GN_LIED=[[3,.5],[3,.5],[5,1.5],[3,.5],[3,1],[5,2],[3,.5],[5,.5],[8,1],[7,1.5],[6,.5],[6,1],[5,1],[2,.5],[3,.5],[4,1],[2,1],[2,.5],[3,.5],[4,2],[2,.5],[4,.5],[7,.5],[6,.5],[5,1],[7,1],[8,2]];
+const GN_HZ=[0,523,587,659,698,784,880,988,1047];      // "Guten Abend, gut' Nacht" (Brahms), 1 = c
+async function gnAus(){ gnStep('los'); const my=GN; $('gnLampe').querySelector('.betlp').classList.remove('lit'); $('gnRahmen').classList.add('gn-aus'); gnTon([[1800,1200,50,.06]]);
+  const M=$('gnWelt').querySelector('.luna'); gnDann(900,()=>{ M.dataset.mood='betgaehn'; }); gnDann(2700,()=>{ M.dataset.mood='asleep'; M.classList.add('capdn'); });
+  const P=[[14,90],[22,79],[31,94],[7,74],[40,84],[88,95],[95,83],[104,97],[114,86],[126,95],[137,81],[143,92],[85,76],[100,72],[120,75],[5,97],[44,99],[133,70],[92,65],[143,70]];
+  shuffle(P).forEach(([x,y],i)=>gnDann(1300+i*330,()=>{ const s=el('div','gnstern',i%3?'✦':'★'); s.style.cssText=`left:calc(var(--g)*${x});bottom:calc(var(--g)*${y});font-size:calc(var(--g)*${(2.6+Math.random()*2.6).toFixed(1)});animation-delay:0s,${1.2+(i%5)*.4}s`; $('gnWelt').appendChild(s); }));
+  let t=1500; GN_LIED.forEach(([n,d])=>{ gnDann(t,()=>{ pflTon(GN_HZ[n],GN_HZ[n]*.999,1300,.045,'sine'); pflTon(GN_HZ[n]*2,GN_HZ[n]*2,500,.012,'sine'); }); t+=d*560; });
+  GN.zz=true; const ok=new Promise(r=>gnDann(1500,()=>gnSag('gn_sterne').then(r)));
+  await Promise.all([ok,new Promise(r=>gnDann(12500,r))]); if(GN===my) gnBuch(); }
+const gnBuchSVG=()=>`<svg viewBox="0 0 300 200"><g fill="#ffd86a">${GN_STERN([[30,34,11],[268,60,9],[38,160,8],[262,166,12],[60,92,6]],'#ffd86a')}</g>
+  <path d="M96 72 Q112 18 172 22 Q226 26 250 74 Q240 66 228 70 Q216 48 196 52 Q206 62 204 74 Q150 54 96 72Z" fill="#6f8bff" stroke="#3a4ab0" stroke-width="4" stroke-linejoin="round"/><path d="M90 76 Q150 52 210 76 L207 88 Q150 66 93 88Z" fill="#fff" stroke="#c8c8ea" stroke-width="3" stroke-linejoin="round"/><circle cx="250" cy="80" r="11" fill="#fff" stroke="#c8c8ea" stroke-width="3"/>
+  <g fill="none" stroke="#ffe9a8" stroke-width="6" stroke-linecap="round"><path d="M100 118 q14 13 28 0 M172 118 q14 13 28 0"/><path d="M134 144 q16 13 32 0"/></g><g fill="#ff9ac0" opacity=".75"><ellipse cx="92" cy="140" rx="12" ry="7"/><ellipse cx="208" cy="140" rx="12" ry="7"/></g></svg>`;
+function gnBuch(){ gnStep('los'); GN.zz=false; $('gnBuch').innerHTML=`<div id="gnDeckel"><div class="gnv">${gnBuchSVG()}</div><div class="gnh">🌙</div></div>`; void $('gnBuch').offsetWidth;
+  const S=$('gute').classList; S.add('buch'); gnDann(2300,()=>{ S.add('klapp'); gnTon([[220,120,700,.05,900]]); }); const ok=new Promise(r=>gnDann(2600,()=>gnSag('gn_buch').then(r))), my=GN;
+  gnDann(4600,()=>S.add('zu')); const z=()=>{ const r=$('gnBuch').getBoundingClientRect(), u=vu(); particle('z',r.right-6*u,r.top+4*u,u*6,'#dfe4ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:0},{transform:`translate(${a+5*u}px,${b-8*u}px) scale(1)`,opacity:.9,offset:.5},{transform:`translate(${a+3*u}px,${b-18*u}px) scale(1.2)`,opacity:0}],3000); gnDann(2400,z); }; gnDann(6400,z);
+  Promise.all([ok,new Promise(r=>gnDann(10500,r))]).then(()=>{ if(GN!==my) return; gnStep('ende'); if(Z.min&&gnAbend()) return zSchlaf(true); $('gnWach').classList.add('on'); }); }
+/* she takes her time: after a while a finger shows what to do, the sentence comes again, and in the end it happens by itself */
+function gnTick(){ const S=GN.step; if(GN.schlaf.size&&!document.hidden&&S!=='ende'&&(GN.zn=(GN.zn||0)+1)%5===0&&!$('gute').classList.contains('buch')){ const L=GN.F.filter(F=>gnWeg(F)&&F.el.classList.contains('schlaeft')&&(!GN.cur||GN.cur===F)); if(L.length) gnZzz(rnd(L)); }
+  if(!['wahl','decke','kuss','licht'].includes(S)||GN.d||document.hidden) return; if(curRes) return; GN.still+=.5; const F=GN.cur, t=GN.still;
+  const wer=()=>F||GN.F.find(f=>!gnWeg(f)&&!f.last);
+  if(t===5||t===13||t===20) gnHand(S==='licht'?centerOf($('gnLampe').querySelector('.betlp')):S==='decke'?gnOrt(F,[.42,.6]):gnOrt(wer(),S==='kuss'?F.kopf:[.5,.5]),S==='decke');
+  if(t===8||t===16) gnSag(S==='licht'?'gn_licht':S==='kuss'?'gn_kuss':S==='decke'?'gn_'+F.id:'gn_wer');
+  if(t>=24) S==='licht'?gnAus():S==='kuss'?gnKuss():S==='decke'?gnHoch():gnNimm(wer()); }
+function gnHand([x,y],zieh){ const H=$('gnHand'); H.style.transform=`translate(${x}px,${y}px) translate(-35%,-5%)`; H.className=zieh?'on zieh':'on'; }
+/* fingers: in the room she picks a friend (a sleeping one only snuffles); close up every touch is meant for the one in front of her */
+$('gnRahmen').onpointerdown=e=>{ if(!GN) return; e.preventDefault(); GN.still=0; $('gnHand').className=''; const S=GN.step, id=(e.target.closest('.gnf')||{dataset:{}}).dataset.f, F=GN.F.find(f=>f.id===id);
+  if(S==='decke'&&!GN.d){ GN.d={id:e.pointerId,y:e.clientY,c:GN.c,weit:0}; try{ $('gnRahmen').setPointerCapture(e.pointerId); }catch(x){} return; }
+  if(S==='kuss') return gnKuss();
+  if(S==='licht'&&e.target.closest('#gnLampe')) return gnAus();
+  if(F&&gnWeg(F)&&(S==='wahl'||S==='licht')){ F.el.classList.add('schnauft'); gnTon([[140,95,420,.07],[95,150,380,.04,450]]); gnZzz(F); gnDann(900,()=>F.el.classList.remove('schnauft')); return; }
+  if(S==='wahl'&&F&&!F.last) gnNimm(F); };
+$('gnRahmen').onpointermove=e=>{ const d=GN&&GN.d; if(!d||d.id!==e.pointerId||GN.step!=='decke') return; const h=GN.cur.el.getBoundingClientRect().height*.5; d.weit=Math.max(d.weit,Math.abs(e.clientY-d.y)); gnDeck(GN.cur,Math.max(0,Math.min(1,d.c+(d.y-e.clientY)/h))); if(GN.c>=.97){ GN.d=null; gnHoch(); } };
+$('gnRahmen').onpointerup=$('gnRahmen').onpointercancel=e=>{ const d=GN&&GN.d; if(!d||d.id!==e.pointerId) return; GN.d=null; GN.still=0; if(GN.step==='decke'&&(d.weit<14&&e.type==='pointerup'||GN.c>=.55)) gnHoch(); };      // a plain tap does it too; less than half stays where it is
+addEventListener('resize',()=>{ if(GN) gnZoom(GN.cur,true); });
+$('btnGute').onclick=gnAuf; $('btnGuteHome').onclick=goHome; $('gnWach').onclick=()=>{ chime([523,659,784,1047]); goHome(); };
+/*<GUTENACHT*/
+
 /* ================= PARENT AREA ================= */
 function clipList(onlyMissing){
   return Object.entries(CLIPS).filter(([k])=>!onlyMissing||!clipUrl[k]).map(([k,c])=>k+'.mp3\t'+c.text).join('\n');
@@ -35631,7 +35846,8 @@ function openParent(){ if(zAn) return;
   <h2>Spielzeit</h2>
   <div class="box"><div class="seg" id="pZeit">${ZMIN.map(n=>`<button data-v="${n}" class="${Z.min===n?'sel':''}">${n} Minuten</button>`).join('')}<button data-v="0" class="${Z.min?'':'sel'}">Aus</button></div>
     <p>${Z.min?`<b>${zRest()}</b> `:''}Zwei Minuten vor Schluss gähnt Ulla. Danach darf die Geschichte oder der Buchstabe noch fertig werden (höchstens ${ZNACH/60} Minuten), dann schlafen die Einhörner ein. Wecken können nur Eltern: den Mond gedrückt halten und eine kleine Aufgabe rechnen.</p>
-    <p>Gezählt wird nur, wenn das Spiel zu sehen ist. Schließen und neu öffnen ändert nichts, jeder Tag beginnt mit voller Zeit. Eine Minutenzahl antippen startet die Zeit neu.</p></div>
+    <p>Gezählt wird nur, wenn das Spiel zu sehen ist. Schließen und neu öffnen ändert nichts, jeder Tag beginnt mit voller Zeit. Eine Minutenzahl antippen startet die Zeit neu.</p>
+    <p><b>Alle ins Bett bringen 🛏️:</b> Nach dem Gute-Nacht-Ritual schläft das Spiel ab 17 Uhr, bis ihr es weckt; übrige Spielzeit bleibt erhalten. Tagsüber, oder wenn die Spielzeit aus ist, weckt sie es selbst mit der Sonne.</p></div>
 
   <h2>„Ich muss mal!“</h2>
   <div class="box"><div class="seg" id="pPipi"><button data-k="1" class="${PP.knopf?'sel':''}">Knopf 🚽 zeigen</button><button data-k="0" class="${PP.knopf?'':'sel'}">Ohne Knopf</button></div>
