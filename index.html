@@ -3428,7 +3428,8 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .tbm .tbr{width:2.2vh;height:7vh;flex:none;background:linear-gradient(90deg,#1a1050,#4a38b8 50%,#1a1050);box-shadow:inset .3vh 0 0 #e0b04a,inset -.3vh 0 0 #e0b04a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .mgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.7vh 1.9vh;max-width:98%;--ms:8.4vh}
 .mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh} .mgrid.teil{--ms:min(10.4vh,9vw);gap:min(2.2vh,2vw) min(2.6vh,2vw)}
-@media (max-aspect-ratio:1/1){ .mgrid.teil{--ms:6vw;gap:1.6vw} .kpt:has(.teil){gap:1vh} .kpt:has(.teil) .kord,.kpt:has(.teil) .orn2{display:none} .kpt:has(.teil) .ttl{font-size:3.6vw} .kpt:has(.teil) .ini{font-size:5.4vw} }
+/* held upright the book is laid out at its full size (everything in it is measured in vh) and made smaller as a whole, so nothing is cut off; --bs: see BUCHNAV */
+@media (orientation:portrait){ #bookWrap{width:112vh;left:47%;scale:var(--bs,1)} .mgrid.teil{--ms:10.4vh;gap:2.2vh 2.6vh} }
 .toc2 .mgrid.few{--ms:9.2vh;gap:1.4vh 1.6vh;flex-wrap:nowrap}
 .bmi{position:relative;width:var(--ms);display:flex;flex-direction:column;align-items:center;gap:.7vh;transition:scale .2s}
 .bmi .mm{width:var(--ms);height:var(--ms);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--ms)*.46);
@@ -3586,7 +3587,7 @@ body.ppauf #fx{z-index:58}
 .gnf .gnzwei{inset:0;clip-path:inset(-40% -10% 12% -10%)} .gnzwei .chr{position:absolute;top:22%;width:42%;translate:-50% 0} .gnzwei .chr svg{display:block} .gnf.winkt .gnzwei{animation:gnnick 1.5s ease-in-out infinite} @keyframes gnnick{50%{translate:0 -2%}}
 .gnf .gnbaby{left:31%;top:10%;width:38%} .gnf .famjn[data-mood=yawn] .ey-z,.gnf .famjn[data-mood=yawn] .m-o{display:inline}
 .gnstern{z-index:22;color:#fff3b0;line-height:1;pointer-events:none;opacity:0;animation:gnstern 1.1s ease-out forwards,twinkle 3.4s ease-in-out 1.2s infinite} @keyframes gnstern{from{opacity:0;transform:scale(0) rotate(-60deg)}to{opacity:1;transform:none}}
-.gnbild{position:absolute;inset:0} .gnbild>*{position:absolute} .gnbild svg{display:block;width:100%;overflow:visible}
+.gnbild{position:absolute;inset:0} .gnbild>*{position:absolute;isolation:isolate} .gnbild svg{display:block;width:100%;overflow:visible}
 #gute .bar{position:absolute;top:2vh;left:2vw;z-index:5;transition:opacity .8s}
 #gnHand{position:fixed;z-index:6;left:0;top:0;font-size:calc(var(--u)*10);line-height:1;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 .6vh 1vh rgba(0,0,0,.5))} #gnHand.on{opacity:1}
 #gnHand b{display:block;animation:gntipp 1.1s ease-in-out infinite} #gnHand.zieh b{animation:gnzieh 1.9s ease-in-out infinite} @keyframes gntipp{50%{transform:translateY(-18%) scale(.9)}} @keyframes gnzieh{0%{transform:translateY(70%);opacity:0}20%{opacity:1}80%{transform:translateY(-70%);opacity:1}100%{transform:translateY(-70%);opacity:0}}
@@ -34575,6 +34576,8 @@ function bTabs(){ const t=$('bkTabs'), N=bNav(); if(!t) return;
   if(t.dataset.sig!==N.sig){ t.dataset.sig=N.sig; const n=N.chaps.length, g=1.1, h=Math.min(12.5,(95-(n-1)*g)/n);
     t.innerHTML=N.chaps.map((ch,k)=>`<div class="btab" data-go="${ch.i}" style="--c:${ch.c.c};top:${(2.5+k*(h+g)).toFixed(2)}%;height:${h.toFixed(2)}%"><span>${ch.c.emo}</span></div>`).join(''); }
   const cur=bChapOf(BOOK.i); [...t.children].forEach((x,k)=>x.classList.toggle('on',N.chaps[k]===cur)); }
+const bMass=()=>document.documentElement.style.setProperty('--bs',(innerWidth*.84/(innerHeight*1.12)).toFixed(4)); bMass(); addEventListener('resize',bMass);
+const bMassNow=()=>{ const w=$('bookWrap'); return w.getBoundingClientRect().width/(w.offsetWidth||1)||1; };
 /* the bookmark */
 const bNewest=()=>{ const m=bMainTales(); return m.length?m[m.length-1].id:'lesen'; };
 /* a hand-laid bookmark (S.bmk) only holds until the next new story: S.bmkNew is the newest story at the time it was laid */
@@ -34612,7 +34615,7 @@ function bmkPlace(){ const b=$('bmk'); S.bmk=bKey(bItems()[BOOK.i]); S.bmkNew=bN
   b.addEventListener('pointerdown',e=>{ e.stopPropagation(); e.preventDefault(); if(!BOOK.open||BOOK.busy||BOOK.leaf||BOOK.drag||d) return; try{ b.setPointerCapture(e.pointerId); }catch(_){}
     d={id:e.pointerId,x:e.clientX,y:e.clientY,m:0}; clearTimeout(BOOK.idle); });
   b.addEventListener('pointermove',e=>{ if(!d||d.id!==e.pointerId) return; const dx=e.clientX-d.x, dy=e.clientY-d.y; d.m=Math.max(d.m,Math.hypot(dx,dy));
-    if(d.m>14){ if(!b.classList.contains('drag')){ b.classList.add('drag'); pageSnd(.3); } b.style.translate=`${dx}px ${dy}px`; } });
+    if(d.m>14){ if(!b.classList.contains('drag')){ b.classList.add('drag'); pageSnd(.3); } const m=bMassNow(); b.style.translate=`${dx/m}px ${dy/m}px`; } });
   const up=e=>{ if(!d||d.id!==e.pointerId) return; d=null; const dragged=b.classList.contains('drag'); b.classList.remove('drag'); b.style.translate='';
     if(!dragged){ if(e.type==='pointerup') bmkTap(); return; }
     const r=$('bookWrap').getBoundingClientRect(), inBook=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top+r.height*.08&&e.clientY<r.bottom;
@@ -35745,7 +35748,7 @@ const GN_WER=[
     decke(F,c){ betCover(.3+.7*c,F.el.querySelector('.betbed')); }},
 ];
 /* the picture in the book: some of them, fast asleep */
-const gnBild=()=>`<div class="gnbild"><div class="luna betmn" data-mood="asleep" style="left:68%;top:6%;width:22%">${betMoonSVG()}</div>`+[['eltern',12,25,76,7.5],['janneke',5,57,42,8],['teddy',56,58.5,36,7.7],['boris',4,79,46,5],['socke',53,79,42,5.6]].map(([id,x,y,w])=>{ const F=GN_WER.find(f=>f.id===id);
+const gnBild=()=>`<div class="gnbild"><div class="luna betmn" data-mood="asleep" style="left:68%;top:6%;width:22%">${betMoonSVG()}</div>`+[['eltern',12,21,76,7.5],['janneke',5,57,42,8],['teddy',56,58.5,36,7.7],['boris',4,79,46,5],['socke',53,79,42,5.6]].map(([id,x,y,w])=>{ const F=GN_WER.find(f=>f.id===id);
   return `<div class="gnf ${id} liegt schlaeft" style="left:${x}%;top:${y}%;width:${w}%;aspect-ratio:${F.w}/${F.h}">${F.html().replace(/data-mood="smile"/g,'data-mood="sleepy"').replace('famdog"','famdog lie"')}</div>`; }).join('')+'</div>';
 const gnWeg=(F)=>GN.schlaf.has(F.id);
 function gnDann(ms,f){ const my=GN; my.tm.push(setTimeout(()=>{ if(GN===my) f(); },ms)); }

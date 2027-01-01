@@ -44,6 +44,12 @@ async function size(b, w, h) {
   ok('long chapter: all stories, big enough' + at, m.n === m.want && m.min > .09, m);
   await p.context().close();
 }
+/* the book held upright: every chapter and every story lies on its page */
+async function hoch(b) { const p = await open(b, 820, 1180);
+  const aus = await p.evaluate(async () => { const r = []; for (let i = 0; i < bItems().length; i++) { openBook(i, 'back'); await wait(20);
+    for (const [pg, sel] of [['.pgL', '.pgL .tr,.pgL .bmi,.pgL .ttl'], ['.pgR', '.pgR .bmi,.pgR .ttl,.pgR .exc,.pgR .seal,.pgR .tbm']]) { const P = $('bk').querySelector(pg).getBoundingClientRect();
+      document.querySelectorAll('#bk>' + sel.split(',').join(',#bk>')).forEach(e => { const q = e.getBoundingClientRect(); if (q.left < P.left - 1 || q.right > P.right + 1 || q.top < P.top - 1 || q.bottom > P.bottom + 1) r.push([bKey(bItems()[i]), e.className]); }); } } return r; });
+  ok('book upright: nothing cut off', !aus.length, aus.slice(0, 8)); const n = await p.evaluate(() => document.querySelectorAll('#bkTabs .btab').length === bNav().chaps.length && [...document.querySelectorAll('.btab')].every(e => e.getBoundingClientRect().right <= innerWidth)); ok('book upright: all tabs on the screen', n); await p.context().close(); }
 /* press every thing once: that one must come along, and the reading line must not lie on it */
 async function pick(b, id, n) {
   const p = await open(b, 1180, 820);
@@ -60,6 +66,6 @@ async function pick(b, id, n) {
   await p.context().close();
 }
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  await Promise.all([[1180, 820], [1024, 690], [1366, 1024]].map(s => size(b, ...s)));
+  await Promise.all([[1180, 820], [1024, 690], [1366, 1024]].map(s => size(b, ...s))); await hoch(b);
   await Promise.all([['weihronte', 4], ['weihbaum', 5], ['tuer19', 1], ['aufraeumen', 2], ['klonki', 5]].map(s => pick(b, ...s)));
   await b.close(); console.log(bad ? bad + ' FAIL' : 'all ok'); process.exit(bad ? 1 : 0); })();
