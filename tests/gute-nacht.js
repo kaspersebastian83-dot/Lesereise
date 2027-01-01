@@ -36,7 +36,7 @@ async function ganz(b, hour, zeit, order, drag) {
 /* nobody touches anything: it goes on by itself */
 async function allein(b) { const p = await open(b, 12, '{"min":0}', 820, 1180);
   await p.evaluate(() => setInterval(() => { if (GN && GN.still > .4 && GN.still < 23) GN.still = 23.5; }, 100));
-  await p.waitForFunction(() => GN && GN.step === 'ende', null, { timeout: 90000 }); ok('by itself to the end', await p.evaluate(() => GN.schlaf.size === GN_WER.length)); await p.context().close(); }
+  await p.waitForFunction(() => GN && GN.step === 'ende', null, { timeout: 150000 }); ok('by itself to the end', await p.evaluate(() => GN.schlaf.size === GN_WER.length)); await p.context().close(); }
 /* leaving at any moment, coming back, the 🚽 in between, twenty wild taps a second */
 async function wild(b) { const p = await open(b, 12, '{"min":0}');
   await one(p, 'socke', false); await p.evaluate(() => goHome()); await p.waitForTimeout(2500);
@@ -44,12 +44,12 @@ async function wild(b) { const p = await open(b, 12, '{"min":0}');
   await p.evaluate(() => $('btnGute').click()); await step(p, 'wahl'); ok('she starts afresh', await p.evaluate(() => GN.schlaf.size === 0));
   await p.touchscreen.tap(...await mid(p, '.gnf.einhorn')); await p.evaluate(() => $('ppBtn').click()); await p.waitForTimeout(1800);
   ok('🚽 holds everything', await p.evaluate(() => HALT.on && GN.step === 'los')); await p.evaluate(() => ppZu()); await step(p, 'decke'); ok('and it goes on from there', await p.evaluate(() => GN.cur.id === 'einhorn'));
-  const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 40000 && !await p.evaluate(() => $('gute').classList.contains('buch'))) { await p.evaluate(() => { const x = Math.random() * innerWidth, y = innerHeight * (.15 + .85 * Math.random()), t = document.elementFromPoint(x, y); if (t && t.closest('#gnRahmen')) ['pointerdown', 'pointerup'].forEach(k => t.dispatchEvent(new PointerEvent(k, { bubbles: true, pointerId: 5, clientX: x, clientY: y }))); }); n++; await p.waitForTimeout(50); }
+  const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 90000 && !await p.evaluate(() => $('gute').classList.contains('buch'))) { await p.evaluate(() => { const x = Math.random() * innerWidth, y = innerHeight * (.15 + .85 * Math.random()), t = document.elementFromPoint(x, y); if (t && t.closest('#gnRahmen')) ['pointerdown', 'pointerup'].forEach(k => t.dispatchEvent(new PointerEvent(k, { bubbles: true, pointerId: 5, clientX: x, clientY: y }))); }); n++; await p.waitForTimeout(50); }
   ok('wild taps: everybody sleeps, each once', await p.evaluate(() => GN && GN.schlaf.size === GN_WER.length && LOG.slice(LOG.lastIndexOf('gn_start')).filter(k => k.endsWith('_gn')).length === GN_WER.length), n); await p.context().close(); }
 /* the play time runs out in the middle */
 async function zeitUm(b) { const p = await open(b, 12, JSON.stringify({ min: 10, used: 595, bis: 600, nach: 0, p: '', day: '' }));
   await p.evaluate(() => { Z.used = 599; Z.bis = 600; Z.p = 'warn'; ZL.sag = 0; }); await one(p, 'boris', false); await p.waitForTimeout(1500);
   ok('time is up: she may finish', await p.evaluate(() => !zAn && !!GN && Z.used > 600)); await p.evaluate(() => { Z.used = Z.bis + 301; }); await p.waitForFunction(() => zAn && GN === null); ok('but not for ever', true); await p.context().close(); }
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  await Promise.all([ganz(b, 19, '{"min":20}', ['boris', 'socke', 'einhorn'], true), ganz(b, 12, '{"min":0}', ['einhorn', 'boris', 'socke'], false), allein(b), wild(b), zeitUm(b)]);
+  await Promise.all([ganz(b, 19, '{"min":20}', ['boris', 'janneke', 'socke', 'eltern', 'einhorn', 'teddy'], true), ganz(b, 12, '{"min":0}', ['teddy', 'einhorn', 'eltern', 'boris', 'janneke', 'socke'], false), allein(b), wild(b), zeitUm(b)]);
   await b.close(); console.log(bad ? bad + ' FAIL' : 'all ok'); process.exit(bad ? 1 : 0); })();
