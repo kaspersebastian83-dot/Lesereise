@@ -135,7 +135,7 @@ Gezählt wird nur sichtbare Spielzeit (nicht Startbildschirm und Elternbereich).
 Eine Nacht, die niemand beantwortet hat, bleibt auch am nächsten Tag stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/spielzeit.js`.
 
 ## Alle ins Bett bringen (Gute-Nacht-Ritual)
-Knopf 🛏️ oben auf dem Startbild (Block `GUTENACHT` in `index.html`, ab 17 Uhr wippt er). Sie sucht sich aus, wer als Nächstes schlafen geht: antippen, Decke hochziehen (Tippen reicht), Kuss geben,
+Knopf 🛏️ oben auf dem Startbild (Block `GUTENACHT` in `index.html`, ab 17 Uhr wippt er) oder im Zauberbuch das Kapitel „Gute Nacht“ (Seite `GUTE2`, das Lesezeichen liegt dort bis zur nächsten neuen Geschichte). Sie sucht sich aus, wer als Nächstes schlafen geht: antippen, Decke hochziehen (Tippen reicht), Kuss geben,
 gähnen, schlafen. Nach Boris, Socke, dem Einhorn, Janneke, Mama und Papa (zusammen) und dem Teddy kommt Eefje. Dann macht sie die Lampe aus, die Sterne kommen heraus, die Spieluhr spielt „Guten Abend, gut’ Nacht“, und das Zauberbuch klappt zu und schläft.
 Falsch machen kann man nichts: Nach 5 s zeigt ein 👆, was zu tun ist, nach 24 s geht es von selbst weiter. Dauer etwa drei bis vier Minuten.
 Ab 17 Uhr folgt das Nachtbild der Spielzeit, wecken können dann nur Eltern; übrige Spielzeit bleibt erhalten (`Z.gn`). Tagsüber oder ohne Spielzeit weckt sie das Buch mit der Sonne ☀️.

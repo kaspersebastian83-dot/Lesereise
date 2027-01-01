@@ -46,10 +46,19 @@ async function wild(b) { const p = await open(b, 12, '{"min":0}');
   ok('🚽 holds everything', await p.evaluate(() => HALT.on && GN.step === 'los')); await p.evaluate(() => ppZu()); await step(p, 'decke'); ok('and it goes on from there', await p.evaluate(() => GN.cur.id === 'einhorn'));
   const t0 = Date.now(); let n = 0; while (Date.now() - t0 < 90000 && !await p.evaluate(() => $('gute').classList.contains('buch'))) { await p.evaluate(() => { const x = Math.random() * innerWidth, y = innerHeight * (.15 + .85 * Math.random()), t = document.elementFromPoint(x, y); if (t && t.closest('#gnRahmen')) ['pointerdown', 'pointerup'].forEach(k => t.dispatchEvent(new PointerEvent(k, { bubbles: true, pointerId: 5, clientX: x, clientY: y }))); }); n++; await p.waitForTimeout(50); }
   ok('wild taps: everybody sleeps, each once', await p.evaluate(() => GN && GN.schlaf.size === GN_WER.length && LOG.slice(LOG.lastIndexOf('gn_start')).filter(k => k.endsWith('_gn')).length === GN_WER.length), n); await p.context().close(); }
+/* the page in the book: its own chapter, the bookmark leads there (also when she had laid it elsewhere before), and she comes back into the book */
+async function buch(b) { const p = await open(b, 12, '{"min":0}');
+  await p.evaluate(() => { S.seen.book = S.seen.bnav = true; S.herd = 3; S.bmk = 'eefje'; S.bmkNew = 'silvester'; window.NEU = bmkKey() === bNewest(); S.bmk = 'gute'; S.bmkNew = bNewest(); openBook(0, 'back'); }); await p.waitForTimeout(500);
+  ok('book: a new page takes the bookmark, the contents page shows where it lies', await p.evaluate(() => NEU && /Alle ins Bett/.test(document.querySelector('.tbm').textContent)));
+  await p.locator('#bmk').tap({ position: { x: 8, y: 30 }, force: true }); await p.waitForFunction(() => bKey(bItems()[BOOK.i]) === 'gute' && !BOOK.busy); ok('book: the bookmark leads to it', await p.evaluate(() => bChapOf(BOOK.i).c.id === 'gutenacht' && LOG.includes('t_gute_titel')));
+  const tap = async () => { const r = await p.locator('#bookWrap').boundingBox(); await p.touchscreen.tap(r.x + r.width * .7, r.y + r.height * .5); await step(p, 'wahl'); };
+  await tap(); await p.locator('#btnGuteHome').tap(); await p.waitForTimeout(300); ok('book: 🏠 goes back to the page', await p.evaluate(() => GN === null && $('bookScr').classList.contains('on') && bKey(bItems()[BOOK.i]) === 'gute' && !S.tales.gute));
+  await p.waitForTimeout(500); await tap(); await p.evaluate(() => { GN.F.forEach(f => GN.schlaf.add(f.id)); gnBuch(); }); await step(p, 'ende'); await p.locator('#gnWach').click(); await p.waitForTimeout(300);
+  ok('book: after the end the star is on the page', await p.evaluate(() => $('bookScr').classList.contains('on') && !!document.querySelector('.pgR .done'))); await p.context().close(); }
 /* the play time runs out in the middle */
 async function zeitUm(b) { const p = await open(b, 12, JSON.stringify({ min: 10, used: 595, bis: 600, nach: 0, p: '', day: '' }));
   await p.evaluate(() => { Z.used = 599; Z.bis = 600; Z.p = 'warn'; ZL.sag = 0; }); await one(p, 'boris', false); await p.waitForTimeout(1500);
   ok('time is up: she may finish', await p.evaluate(() => !zAn && !!GN && Z.used > 600)); await p.evaluate(() => { Z.used = Z.bis + 301; }); await p.waitForFunction(() => zAn && GN === null); ok('but not for ever', true); await p.context().close(); }
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-  await Promise.all([ganz(b, 19, '{"min":20}', ['boris', 'janneke', 'socke', 'eltern', 'einhorn', 'teddy'], true), ganz(b, 12, '{"min":0}', ['teddy', 'einhorn', 'eltern', 'boris', 'janneke', 'socke'], false), allein(b), wild(b), zeitUm(b)]);
+  await Promise.all([ganz(b, 19, '{"min":20}', ['boris', 'janneke', 'socke', 'eltern', 'einhorn', 'teddy'], true), ganz(b, 12, '{"min":0}', ['teddy', 'einhorn', 'eltern', 'boris', 'janneke', 'socke'], false), allein(b), wild(b), zeitUm(b), buch(b)]);
   await b.close(); console.log(bad ? bad + ' FAIL' : 'all ok'); process.exit(bad ? 1 : 0); })();
