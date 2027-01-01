@@ -35744,7 +35744,7 @@ const gnTon=L=>L.forEach(([a,b,ms,v,at])=>pflTon(a,b,ms,v,'sine',at));
 const gnOrt=(F,p)=>{ const r=F.el.getBoundingClientRect(); return [r.left+r.width*p[0],r.top+r.height*p[1]]; };
 function gnZzz(F){ const [x,y]=gnOrt(F,F.kopf), u=vu(); particle('z',x,y-2*u,u*5,'#dfe4ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:0},{transform:`translate(${a+4*u}px,${b-7*u}px) scale(1)`,opacity:.9,offset:.5},{transform:`translate(${a+2*u}px,${b-15*u}px) scale(1.2)`,opacity:0}],3000); }
 async function gnKuss(){ const F=GN.cur, [x,y]=gnOrt(F,F.kopf), u=vu(); gnStep('los'); GN.schlaf.add(F.id);
-  particle('💋',x-15*u,y-12*u,u*11,'#ff5f8f',(a,b)=>[{transform:`translate(${a}px,${b+8*u}px) scale(.2)`,opacity:0},{transform:`translate(${a}px,${b}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${a}px,${b}px) scale(1)`,opacity:1,offset:.7},{transform:`translate(${a}px,${b-4*u}px) scale(.9)`,opacity:0}],1500);
+  particle('💋',x-15*u,y-12*u,u*11,'#ff5f8f',(a,b)=>[{transform:`translate(${a}px,${b+8*u}px) scale(.2)`,opacity:0},{transform:`translate(${a}px,${b}px) scale(1.15)`,opacity:1,offset:.25},{transform:`translate(${a}px,${b}px) scale(1)`,opacity:1,offset:.7},{transform:`translate(${a}px,${b-4*u}px) scale(.9)`,opacity:0}],2800);
   gnTon([[700,1500,90,.09],[1500,900,70,.06,100]]); hearts(x,y,8);
   const ok=gnSag('gn_'+F.id+'_gn');
   gnDann(1100,()=>{ F.el.classList.add('gaehnt'); gnMood(F,'yawn'); gnTon([[330,420,500,.035],[420,200,900,.04,500]]); });
