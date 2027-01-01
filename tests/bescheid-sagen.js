@@ -51,7 +51,7 @@ const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', 
   }, async () => {      // reminder
     const p = await open({ min: 60, last: Date.now() - 61 * 6e4 }); let z;
     await p.evaluate(() => goHome()); await p.waitForTimeout(2200); ok('no question right after the start', !(await p.st()).on);
-    await p.evaluate(() => { PV.spiel = 200; }); await p.waitForTimeout(2600); z = await p.st(); ok('the unicorn asks', z.on && z.log.includes('pp_frage'), z); await pic(p, 'wecker');
+    await p.evaluate(() => { PV.spiel = 310; });      /* no tap since the start: it asks two minutes later than after a tap */ await p.waitForTimeout(2600); z = await p.st(); ok('the unicorn asks', z.on && z.log.includes('pp_frage'), z); await pic(p, 'wecker');
     await p.locator('#ppWeiter').click(); await p.zu(); z = await p.st(); ok('no is fine', z.log.includes('pp_nein') && !z.open && z.scr === 'home', z); await p.waitForTimeout(2500); ok('and it does not ask again', !(await p.st()).on);
     await p.evaluate(() => { PP.last = 1; }); await p.waitForTimeout(2600); await p.locator('#ppJa').click({ force: true }); await p.waitForTimeout(300); ok('yes: it calls', (await p.st()).log.includes('pp_ruf')); await p.evaluate(() => ppZu()); await p.zu();
     await p.evaluate(() => { PP.last = 1; PP.min = 0; PV.still = 0; }); await p.waitForTimeout(2300); ok('off is off', !(await p.st()).on);
