@@ -11,6 +11,7 @@ Blättern den Titel vor und zeigt nach einer Weile, wie man blättert. Nach eine
 **Inhaltsverzeichnis, Kapitel und Lesezeichen** (Code zwischen `/*BUCHNAV>*/` … `/*<BUCHNAV*/`): Die erste Doppelseite ist das
 Inhaltsverzeichnis (Kapitel mit Seitenzahl, rechts „Neu im Zauberbuch“ und das Lesezeichen). Jedes Kapitel beginnt mit einer
 Kapitelseite: links ein Bild, rechts runde Miniaturen aller Geschichten des Kapitels (Stern = schon gehört, Leuchten = noch neu).
+Ab 16 Geschichten entfällt das Bild, und die Miniaturen verteilen sich auf beide Seiten, damit sie für kleine Finger groß bleiben (`bKapSplit`).
 Bunte Leder-Fähnchen am Buchrand springen zu den Kapiteln. Das samtblaue Lesezeichen mit Gold-Rosette guckt oben aus dem
 Buch: antippen = dorthin blättern, auf das offene Buch ziehen = dort hineinlegen (Standard: die neueste Geschichte).
 Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** in `bMainTales` anhängen und die id in
@@ -103,7 +104,8 @@ Stimme genau zusammenpassen. Aufnahmen: `t2_<märchen>_<szene>` (Erzählung), `�
 
 **Mitlesen.** Unten im Bild steht als eine Zeile, was gerade erzählt wird; das gesprochene Wort leuchtet auf. Der Knopf „ABC“ (bzw. „Aa“) oben in der
 Geschichte oder der Elternbereich schaltet den Text an und aus. Groß- oder Gemischtschreibung richtet sich nach „Schrift“ im Elternbereich. Gezeigt wird
-„Eefje“, auch wenn der Sprechtext „Ehfje“ schreibt. Die Zeile verschwindet kurz nach dem letzten Wort und hält keinen Finger auf. Code: `READ`, `readStep`.
+„Eefje“, auch wenn der Sprechtext „Ehfje“ schreibt. Die Zeile verschwindet kurz nach dem letzten Wort und hält keinen Finger auf.
+Liegt unten etwas zum Anfassen, steht die Zeile in dieser Szene oben unter dem Lesewort (`readPlace`). Code: `READ`, `readStep`.
 Die Wortzeiten kommen aus `audio/align/<name>.json` („Stimmen erzeugen“ schreibt sie für alle `t2_`-Aufnahmen mit). Fehlen sie, rechnet
 `tools/align_offline.py` sie ohne ElevenLabs aus dem Ton nach (`--test` misst die Genauigkeit).
 
@@ -140,6 +142,9 @@ Pipi-Wecker: Das Einhorn muss selbst mal und fragt, ob sie auch muss (alle 30, 6
 Einstellungen im Elternbereich. Stand in `funkelsLesereise.v1.pipi`, „Zurücksetzen“ lässt die Sticker stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/bescheid-sagen.js`.
 
 Das Anhalten macht `HALT` (ganz oben im Skript): Alle `setTimeout`, `setInterval`, `requestAnimationFrame` und `now()` laufen darüber. Was während der Pause laufen soll, nimmt `HALT.timer`.
+
+Der Knopf darf nichts verdecken, was sie braucht (Buttons, Lesewort, Orte): In Geschichten steht er oben rechts, am Glitzerstrand neben dem Haus.
+Nach jeder neuen Seite oder neuen Knöpfen prüfen: `node tests/ipad-platz.js` (auch: der Finger nimmt das Ding, auf dem er liegt).
 
 ## Für unterwegs (ohne Internet)
 Im Elternbereich ganz oben auswählen, welche Geschichten auf das Gerät geladen werden (einzeln, kapitelweise oder alles). Spiele und Buch

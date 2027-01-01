@@ -436,6 +436,8 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 #btnTaleRead{font-size:calc(var(--u)*3.4);font-weight:800;letter-spacing:.02em;color:var(--ink);background:rgba(255,248,231,.55)} #btnTaleRead.on{background:var(--gold);box-shadow:0 0 3vh rgba(255,201,77,.6)}
 #taleRead{position:absolute;left:50%;bottom:calc(1.6vh + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;pointer-events:none;max-width:97vw;white-space:nowrap;
   font-size:max(calc(var(--u)*4.3),20px);font-weight:700;line-height:1.3;color:var(--ink);background:rgba(255,248,231,.95);border-radius:.6em;padding:.18em .45em;box-shadow:0 .4vh 2.5vh rgba(20,10,50,.35);opacity:0;transition:opacity .35s}
+/* something to touch lies at the bottom: under the reading word (--ry, readPlace), and lower for as long as the word stands large */
+#taleRead.oben{bottom:auto;top:calc(var(--ry,22.5)*1vh);transition:opacity .35s,top .45s} body:has(#bigWord.hold) #taleRead.oben{top:37vh}
 #taleRead.on{opacity:1} #taleRead span{display:inline-block;padding:0 .14em;border-radius:.3em} #taleRead span.now{background:var(--gold);box-shadow:0 0 0 .06em var(--gold)}
 #taleDots{margin-left:auto;display:flex;gap:1.2vw;padding-right:1vw} #taleDots i{width:2.2vh;height:2.2vh;border-radius:50%;background:rgba(255,255,255,.3);box-shadow:0 0 1vh rgba(0,0,0,.3)}
 #taleDots i.done{background:var(--gold)} #taleDots i.next{animation:pulse 1s ease-in-out infinite;background:rgba(255,255,255,.75)} #taleDots i.now{background:#fff;box-shadow:0 0 2vh 1vh rgba(255,255,255,.7)}
@@ -1314,7 +1316,7 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .cv8{position:absolute;inset:0;z-index:6;transform-origin:0 50%;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 8vh rgba(0,0,0,.35),inset 1.4vh 0 0 rgba(255,255,255,.18)}
 .cv8 span{font-size:28vh;line-height:1;filter:drop-shadow(0 1vh 2vh rgba(0,0,0,.3))}
 /* the microphone badge and the parents' level meter */
-#micB{position:absolute;right:3vh;top:12vh;width:6.5vh;height:6.5vh;z-index:8;pointer-events:none;opacity:0;transition:opacity .4s;--lv:0}
+#micB{position:absolute;right:3vh;top:19vh;width:6.5vh;height:6.5vh;z-index:8;pointer-events:none;opacity:0;transition:opacity .4s;--lv:0}
 #micB.on{opacity:.85} #micB svg{width:100%;height:100%;display:block;overflow:visible}
 #micB .mr{fill:rgba(255,120,170,.55);transform-box:fill-box;transform-origin:center;transform:scale(calc(.85 + var(--lv)*.55));filter:drop-shadow(0 0 calc(var(--lv)*2.5vh) #fff6c0);transition:transform .08s}
 .mict{height:2.2vh;border-radius:1.1vh;background:rgba(0,0,0,.12);overflow:hidden;margin-top:1vh;opacity:.4} .mict.on{opacity:1}
@@ -3423,7 +3425,8 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .tbm span{text-align:left} .tbm b{font-weight:600;color:#8a6a3a;margin-left:.6vh}
 .tbm .tbr{width:2.2vh;height:7vh;flex:none;background:linear-gradient(90deg,#1a1050,#4a38b8 50%,#1a1050);box-shadow:inset .3vh 0 0 #e0b04a,inset -.3vh 0 0 #e0b04a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .mgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.7vh 1.9vh;max-width:98%;--ms:8.4vh}
-.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh} .mgrid.lots{--ms:6.5vh;gap:1.3vh 1.4vh} .mgrid.lots.voll{--ms:6.1vh;gap:1vh}
+.mgrid.few{--ms:10.4vh;gap:2.2vh 2.6vh} .mgrid.many{--ms:7.6vh;gap:1.4vh 1.6vh} .mgrid.teil{--ms:min(10.4vh,9vw);gap:min(2.2vh,2vw) min(2.6vh,2vw)}
+@media (max-aspect-ratio:1/1){ .mgrid.teil{--ms:6vw;gap:1.6vw} .kpt:has(.teil){gap:1vh} .kpt:has(.teil) .kord,.kpt:has(.teil) .orn2{display:none} .kpt:has(.teil) .ttl{font-size:3.6vw} .kpt:has(.teil) .ini{font-size:5.4vw} }
 .toc2 .mgrid.few{--ms:9.2vh;gap:1.4vh 1.6vh;flex-wrap:nowrap}
 .bmi{position:relative;width:var(--ms);display:flex;flex-direction:column;align-items:center;gap:.7vh;transition:scale .2s}
 .bmi .mm{width:var(--ms);height:var(--ms);border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:calc(var(--ms)*.46);
@@ -3516,7 +3519,13 @@ body.zwarn #owl{visibility:hidden}
 #ppBtn{position:fixed;z-index:8;right:2vw;top:2vh;width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5.4);background:rgba(224,244,255,.94);border:.4vh solid #8fd0ff;box-shadow:0 0 2.5vh rgba(143,208,255,.45)}
 #ppBtn[hidden]{display:none}
 #ppBtn[data-s=home],#ppBtn[data-s=bookScr]{right:calc(3vw + var(--u)*8.5)} #ppBtn[data-s=trip]{right:calc(2vw + var(--u)*12)} #ppBtn[data-s=ride],#ppBtn[data-s=pflege]{top:calc(2vh + var(--u)*12)}
-#ppBtn[data-s=tale]{right:auto;left:calc(8vw + var(--u)*30)}
+/* in a story it sits in the free corner on the right, the small reading word in the middle stays whole; the page dots make room */
+body:has(#ppBtn:not([hidden])) #taleDots{margin-right:calc(var(--u)*11)}
+/* her beach: her own buttons are on the right, so it stands beside the house and the stars move over */
+body:has(.screen.on .strand) #ppBtn{right:auto;left:calc(2vw + var(--u)*13.5)}
+body:has(#ppBtn:not([hidden])):has(.screen.on .strand) #game .prog{margin-left:calc(var(--u)*12);font-size:calc(var(--u)*5);gap:.8vw}
+/* travel map: the places start below the round buttons */
+@media (min-height:600px){ .mapgrid{margin-top:21vh} }
 body.ppauf #fx{z-index:58}
 #pipi{--q:min(1vw,1.35vh);position:fixed;inset:0;z-index:55;overflow:hidden;touch-action:none;color:#3b3350;background:linear-gradient(180deg,#bfe6ff 0%,#e6f6ff 68%,#fff 68%,#dcebf5 100%);animation:fadein .5s;transition:opacity .4s}
 #pipi[hidden]{display:none}
@@ -5442,6 +5451,10 @@ function ghost(frames,dur,iter){ const g=ghostEl(); g.getAnimations().forEach(a=
 const ctr=e=>{ const r=e.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; };
 function nearEl(e,x,y,pad){ if(!e) return false; const r=e.getBoundingClientRect(), p=pad||0;
   return x>r.left-p&&x<r.right+p&&y>r.top-p&&y<r.bottom+p; }
+/* of several things within reach take the one under her finger (or the nearest), not the first in the list; pad: px or a function of its box */
+function pickNear(ids,x,y,pad){ let best,bd=1e9,bc=1e9; ids.forEach(id=>{ const e=TB.els[id]; if(!e) return; const r=e.getBoundingClientRect(), p=typeof pad==='function'?pad(r):pad||0;
+  const dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom); if(dx>=p&&dx||dy>=p&&dy) return;
+  const d=Math.hypot(dx,dy), c=Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2); if(d<bd-.5||(d<bd+.5&&c<bc)){ bd=d; bc=c; best=id; } }); return best; }
 function wpos(x,y){ const r=TB.W.getBoundingClientRect(); return [(x-r.left)/r.width*100,(y-r.top)/r.height*100]; }
 function wpx(px,py){ const r=TB.W.getBoundingClientRect(); return [r.left+r.width*px/100, r.top+r.height*py/100]; }
 function lanC(){ const L=TB&&TB.els.lan; if(!L) return [innerWidth/2,innerHeight/2]; const r=L.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height*.58]; }
@@ -5598,7 +5611,7 @@ const G2={
    zone(){ const a=TB.a; if(a.to==='ring'||a.to==='lan'){ const [x,y]=lanC(); return {x,y,r:vu()*(a.to==='ring'?(a.r||32):16)}; }
      const T=TB.els[a.to], [x,y]=ctr(T); return {x,y,r:Math.max(T.getBoundingClientRect().width*.8,vu()*14)}; },
    slot(id){ const a=TB.a, z=this.zone(); if(a.to!=='ring') return [z.x,z.y]; const k=a.ids.indexOf(id), ang=[.55,1.15,.1][k%3]*Math.PI/2+.25; return [z.x+Math.cos(ang)*z.r*.62, z.y+Math.sin(ang)*z.r*.55]; },
-   down(x,y){ const id=TB.left.find(id=>{ const b=TB.els[id], r=b.getBoundingClientRect(); return nearEl(b,x,y,Math.max(r.width*.35,vu()*5)); }); if(!id) return;
+   down(x,y){ const id=pickNear(TB.left,x,y,r=>Math.max(r.width*.35,vu()*5)); if(!id) return;
      const b=TB.els[id], [cx,cy]=ctr(b); b.getAnimations().forEach(a=>a.cancel()); b.style.transition='none'; b.classList.add('lift'); b.dataset.cls=b.className;
      ['lost','buzz','shiver'].forEach(c=>b.classList.remove(c)); TB.dg={id,b,ox:x-cx,oy:y-cy,sx:x,sy:y,moved:0}; chime([988]); },
    move(x,y){ const d=TB.dg; if(!d) return; const [px,py]=wpos(x-d.ox,y-d.oy); d.b.style.left=px+'%'; d.b.style.top=py+'%'; d.moved=Math.max(d.moved,Math.hypot(x-d.sx,y-d.sy));
@@ -5680,7 +5693,7 @@ const G2={
 
  /* tap every one of them */
  tapall:{ setup(){ TB.left=TB.a.ids.slice(); },
-   down(x,y){ let id=TB.left.find(id=>nearEl(TB.els[id],x,y,vu()*5)); if(id&&TB.a.seq) id=TB.left[0]; if(id) this.tap(id); else if(TB.a.seq) miss2(); },
+   down(x,y){ let id=pickNear(TB.left,x,y,vu()*5); if(id&&TB.a.seq) id=TB.left[0]; if(id) this.tap(id); else if(TB.a.seq) miss2(); },
    tap(id){ if(!TB.left.includes(id)) return; TB.left=TB.left.filter(x=>x!==id); const b=TB.els[id], [x,y]=ctr(b), n=TB.a.ids.length-TB.left.length;
      const fx=TB.a.m==='poof'?'poof2':TB.a.m==='ring'?'ring2a':'twk'; b.classList.remove('g2hint',fx); void b.offsetWidth; b.classList.add(fx); fxBurst(x,y,24); glitterBurst(x,y,14,14); chime([[784,880,988,1175,1318,1568][Math.min(5,n-1)]]); poke2();
      if(TB.sc.item) TB.sc.item(id,b); if(!TB.left.length) bLater(()=>done2(),700); },
@@ -6035,7 +6048,7 @@ Object.assign(G2,{
    places(){ return [...new Set(Object.values(TB.a.to))]; },
    zone(pid){ const T=TB.els[pid], r=T.getBoundingClientRect(); return {x:r.left+r.width/2,y:r.top+r.height/2,r:Math.max(r.width*.7,vu()*11)}; },
    nearest(x,y){ let best=null,bd=1e9; this.places().forEach(pid=>{ const z=this.zone(pid), d=Math.hypot(x-z.x,y-z.y); if(d<z.r*1.2&&d<bd){ bd=d; best=pid; } }); return best; },
-   down(x,y){ if(TB.sAuto) return; const id=TB.left.find(id=>{ const b=TB.els[id], r=b.getBoundingClientRect(); return nearEl(b,x,y,Math.max(r.width*.45,vu()*6)); }); if(!id) return;
+   down(x,y){ if(TB.sAuto) return; const id=pickNear(TB.left,x,y,r=>Math.max(r.width*.45,vu()*6)); if(!id) return;
      const b=TB.els[id], [cx,cy]=ctr(b); b.getAnimations().forEach(q=>q.cancel()); b.style.transition='none'; b.classList.remove('shiver','g2hint'); b.classList.add('lift');
      TB.dg={id,b,ox:x-cx,oy:y-cy,sx:x,sy:y,moved:0}; chime([988]); poke2(); },
    move(x,y){ const d=TB.dg; if(!d) return; const [px,py]=wpos(x-d.ox,y-d.oy); d.b.style.left=px+'%'; d.b.style.top=py+'%'; d.moved=Math.max(d.moved,Math.hypot(x-d.sx,y-d.sy));
@@ -9081,7 +9094,7 @@ Object.assign(G2,{
      TB.hks=a.hooks.map(p=>{ const s=el('div','hspot'); s.style.left=p[0]*100+'%'; s.style.top=p[1]*100+'%'; T.appendChild(s); return {el:s,f:p,used:false}; }); },
    hpt(h){ return relEl(TB.els[TB.a.tree],h.f); },
    nearest(x,y,R){ let best=null,bd=R||1e9; TB.hks.forEach(h=>{ if(h.used) return; const [hx,hy]=this.hpt(h), d=Math.hypot(x-hx,y-hy); if(d<bd){ bd=d; best=h; } }); return best; },
-   down(x,y){ if(TB.hAuto||TB.done) return; const id=TB.left.find(id=>{ const b=TB.els[id], r=b.getBoundingClientRect(); return nearEl(b,x,y,Math.max(r.width*.5,vu()*6)); }); if(!id){ fxBurst(x,y,5,['rgba(255,255,255,.8)']); return; }
+   down(x,y){ if(TB.hAuto||TB.done) return; const id=pickNear(TB.left,x,y,r=>Math.max(r.width*.5,vu()*6)); if(!id){ fxBurst(x,y,5,['rgba(255,255,255,.8)']); return; }
      const b=TB.els[id], [cx,cy]=ctr(b); b.getAnimations().forEach(q=>q.cancel()); b.style.transition='none'; b.classList.remove('g2hint'); b.classList.add('lift'); TB.dg={id,b,ox:x-cx,oy:y-cy,sx:x,sy:y,moved:0}; chime([988]); poke2(); },
    move(x,y){ const d=TB.dg; if(!d) return; const [px,py]=wpos(x-d.ox,y-d.oy); d.b.style.left=px+'%'; d.b.style.top=py+'%'; d.moved=Math.max(d.moved,Math.hypot(x-d.sx,y-d.sy));
      const [cx,cy]=ctr(d.b), h=this.nearest(cx,cy-d.b.getBoundingClientRect().height*.3,vu()*14); TB.hks.forEach(q=>q.el.classList.toggle('near',q===h)); },
@@ -9104,7 +9117,7 @@ Object.assign(G2,{
  /* shove: wipe each cloud aside – a quick stroke over (or starting on) a cloud pushes it off in that direction; the next one waits.
     a:{ids}; hook item(id,el) */
  shove:{ setup(){ TB.left=TB.a.ids.slice(); TB.shS=null; TB.shAuto=false; TB.shTap=0; },
-   hit(x,y){ return TB.left.find(id=>nearEl(TB.els[id],x,y,vu()*3)); },
+   hit(x,y){ return pickNear(TB.left,x,y,vu()*3); },
    down(x,y){ if(TB.shAuto||TB.done) return; TB.shS={x,y,t:now(),id:this.hit(x,y)}; },
    move(x,y){ const s=TB.shS; if(!s||TB.shAuto||TB.done) return; if(Math.random()<.5) fxAdd({k:'spark',x,y,vx:0,vy:0,life:.4,s:1.1,c:'rgba(220,235,255,.9)'});
      const id=s.id||this.hit(x,y), dx=x-s.x, d=Math.hypot(dx,y-s.y); if(id&&d>vu()*9){ this.push(id,dx||1); TB.shS={x,y,t:now(),id:null}; } },
@@ -9710,6 +9723,16 @@ function alignLoad(keys){ keys.forEach(k=>{ if(ALIGN[k]!==undefined) return; ALI
 const READ={k:null,ws:[],ln:-1,w:-1,off:0,key:''};
 function readWords(text){ const ws=[]; for(const m of text.matchAll(/\S+/g)){ if(/[\p{L}\p{N}]/u.test(m[0])||!ws.length) ws.push({i:m.index,t:m[0]}); else ws[ws.length-1].t+=' '+m[0]; }
   ws.forEach((w,n)=>{ if(/^Eh/.test(w.t)&&(/^Ehfje/.test(w.t)||(ws[n+1]&&/^fje/.test(ws[n+1].t)))) w.t='Ee'+w.t.slice(2); w.t=w.t.replace(/Ehfje/g,'Eefje'); if(!S.mixed) w.t=w.t.toUpperCase(); }); return ws; }
+/* the line never hides what she should touch: if it would lie on it, it moves up under the reading word and stays there for this scene.
+   What her action caused (d…) is told at the bottom again, then there is nothing left to touch and the word stands large above. */
+function readPlace(k){ const R=$('taleRead'), T=TB; if(!T||!T.a||!T.n||!new RegExp('^'+T.n()+'h?$').test(k)) return R.classList.remove('oben');
+  if(T.rOben) return R.classList.add('oben');
+  const ids=new Set(), walk=v=>{ if(typeof v==='string'){ if(T.els[v]) ids.add(v); } else if(v&&typeof v==='object') Object.values(v).forEach(walk); }; Object.entries(T.a).forEach(([n,v])=>{ if(n!=='w'&&n!=='t') walk(v); });
+  const fs=parseFloat(getComputedStyle(R).fontSize), w=Math.min(innerWidth*.95,fs*22)/2, h=fs*1.7, cx=innerWidth/2, y0=innerHeight*.984-h;
+  const deckt=y=>{ let m=0; ids.forEach(id=>{ const e=T.els[id], r=e.getBoundingClientRect(); if(!r.width||!r.height||+getComputedStyle(e).opacity<.05) return;
+    const a=Math.max(0,Math.min(r.right,cx+w)-Math.max(r.left,cx-w))*Math.max(0,Math.min(r.bottom,y+h)-Math.max(r.top,y)); m=Math.max(m,a/(r.width*r.height)); }); return m; };
+  const u=deckt(y0); let b=u>.25?u:-1; [22.5,37,50].forEach(v=>{ if(b<=.05) return; const d=deckt(innerHeight*v/100); if(d<b-.05){ b=d; T.rOben=v; } });
+  if(T.rOben) R.style.setProperty('--ry',T.rOben); R.classList.toggle('oben',!!T.rOben); }
 /* the best cut into lines: full lines, ending with a sentence, at least with a comma */
 function readLines(ws){ const R=$('taleRead'), cs=getComputedStyle(R), fs=parseFloat(cs.fontSize), g=(READ.cx=READ.cx||document.createElement('canvas').getContext('2d')); g.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;
   const max=Math.min(innerWidth*.95,fs*22)-fs, W=ws.map(w=>g.measureText(w.t+' ').width+fs*.28), end=ws.map(w=>/[.!?…:]$/.test(w.t)?0:/[,–]$/.test(w.t)?.3:.9), n=ws.length, best=[0], from=[0];
@@ -9726,7 +9749,7 @@ function readStep(){ const R=$('taleRead'), k=curRes&&S.read&&PLAYK.key&&PLAYK.k
   if(READ.key!==key||READ.k!==k){ alignLoad([k]); READ.key=key; READ.k=k; READ.ln=READ.w=-1; READ.off=0; READ.ws=readWords(CLIPS[k].text); readLines(READ.ws); }
   const t=clipT(k), ws=READ.ws; if(t<0) return; let w=-1; while(w+1<ws.length&&chT(k,ws[w+1].i)<=t+.05) w++;
   const nx=ws[w+1], a=nx&&nx.a===w+1&&chT(k,nx.i)<=t+.2?nx.a:ws[Math.max(0,w)].a;      // the next line is there a blink before its first word
-  if(a!==READ.ln){ READ.ln=a; READ.w=-1; R.textContent=''; ws.forEach((q,i)=>{ if(q.a!==a) return; if(R.firstChild) R.append(' '); const s=document.createElement('span'); s.textContent=q.t; s.dataset.i=i; R.append(s); }); R.classList.add('on'); }
+  if(a!==READ.ln){ READ.ln=a; READ.w=-1; readPlace(k); R.textContent=''; ws.forEach((q,i)=>{ if(q.a!==a) return; if(R.firstChild) R.append(' '); const s=document.createElement('span'); s.textContent=q.t; s.dataset.i=i; R.append(s); }); R.classList.add('on'); }
   if(w!==READ.w&&w>=a){ READ.w=w; [...R.children].forEach(s=>s.classList.toggle('now',+s.dataset.i===w)); } }
 /* run fn when the narration reaches a phrase (in this scene's clip, or its sfx clip: 'd2', 'h' …) */
 function onPh(ph,fn,sfx){ if(!TB) return; (TB.cues=TB.cues||[]).push({k:TB.n(sfx||''),ph,fn}); }
@@ -34446,10 +34469,16 @@ function bTocR(){ const N=bNav(), neu=bMainTales().slice(-4).reverse().map(t=>N.
   return `<div class="pt toc2"><div class="tsh">Neu im Zauberbuch</div><div class="mgrid few">${neu.map(k=>bMini(k,1)).join('')}</div>${BORN}
     <div class="tsh">Dein Lesezeichen</div><div class="tbm" data-go="${bm}"><i class="tbr"></i><i class="mm" style="background:${bMiniBg(bi)}"><span>${bi.k==='lesen'?'🦄':bi.k==='advent'?'🎄':bi.k==='tale'?bi.t.icon:bi.k==='kap'?bi.c.emo:'📖'}</span></i><span>${bi.k==='kap'?bi.c.n:bi.k==='inhalt'?'Inhalt':bName(bi)}</span><b>${bm+1}</b></div><div class="pn">1</div></div>`; }
 function bKapRep(ch){ const its=bItems(); return its.find(x=>x.ch===ch&&bKey(x)===ch.c.rep)||its[ch.mem[0]]; }
-function bKapL(it){ const ch=it.ch, rep=bKapRep(ch);
+/* more than 15 stories: no picture, the miniatures share both pages and stay big enough for small fingers */
+const bKapSplit=ch=>{ const m=ch.mem.length; return m>15?(m>21?Math.floor(m*.43):Math.max(6,m-12)):0; };
+const bKapHead=ch=>`<div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}`;
+const bKapGrid=(mem,cls)=>`<div class="mgrid ${cls}">${mem.map(k=>bMini(k)).join('')}</div>`;
+function bKapL(it){ const ch=it.ch, rep=bKapRep(ch), n=bKapSplit(ch);
+  if(n) return `<div class="pt kpt">${bKapHead(ch)}${bKapGrid(ch.mem.slice(0,n),ch.mem.length>21?'many':'few teil')}</div>`;
   return `<div class="ill kill" style="background:${bMiniBg(rep)}">${bArt(rep)}<div class="kbn" style="--c:${ch.c.c}"><span>${ch.c.emo}</span>${ch.c.n}</div></div>`+bFrame(); }
-function bKapR(it,i){ const ch=it.ch, m=ch.mem.length;
-  return `<div class="pt kpt"><div class="kord">${KORD[ch.n]||''} Kapitel</div><div class="ttl"><span class="ini">${ch.c.n[0]}</span>${ch.c.n.slice(1)}</div>${BORN}<div class="mgrid${m<=6?' few':m>19?' lots voll':m>15?' lots':m>9?' many':''}">${ch.mem.map(k=>bMini(k)).join('')}</div><div class="pn">${i+1}</div></div>`; }
+function bKapR(it,i){ const ch=it.ch, m=ch.mem.length, n=bKapSplit(ch), pn=`<div class="pn">${i+1}</div>`;
+  if(n) return `<div class="pt kpt">${bKapGrid(ch.mem.slice(n),m>21?'many':'few teil')}${pn}</div>`;
+  return `<div class="pt kpt">${bKapHead(ch)}${bKapGrid(ch.mem,m<=6?'few':m>9?'many':'')}${pn}</div>`; }
 /* fore-edge tabs: one coloured leather tab per chapter, the current one sticks out and glows */
 function bTabs(){ const t=$('bkTabs'), N=bNav(); if(!t) return;
   if(t.dataset.sig!==N.sig){ t.dataset.sig=N.sig; const n=N.chaps.length, g=1.1, h=Math.min(12.5,(95-(n-1)*g)/n);
