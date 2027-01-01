@@ -3319,6 +3319,23 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .slvweg{opacity:0!important;pointer-events:none;transition:opacity .4s}
 .slvdunkel{filter:brightness(.37)}
 /*<SLVCSS*/
+/*PWKCSS>*/
+.pwkblatt{transform-box:fill-box;transform-origin:0 50%;transition:transform .45s cubic-bezier(.4,.1,.3,1)} .pwkauf .pwkblatt{transform:scaleX(.14)}
+.pwkland{position:absolute;left:0;right:0;top:0;height:67%;overflow:hidden;opacity:0;transition:opacity .9s;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)} .pwkland.on{opacity:1}
+.pwkland svg{position:absolute;left:0;top:0;height:100%;width:250%;animation:pwkroll 11s linear infinite} @keyframes pwkroll{from{transform:none}to{transform:translateX(-50%)}}
+.pwkw>*{animation:pwkwo .36s ease-in-out infinite alternate!important} .pwkw:nth-child(2n)>*{animation-delay:-.18s!important} @keyframes pwkwo{from{transform:translateY(0)}to{transform:translateY(-2.2%) rotate(.5deg)}}
+.pwkw .pwkrad{animation:pwkdr 1.1s linear infinite} @keyframes pwkdr{to{transform:rotate(360deg)}}
+.pwktz>.bb{animation:pwkta .3s ease-in-out infinite alternate!important;transform-origin:50% 96%} @keyframes pwkta{from{transform:translateX(-3%) rotate(-3.5deg)}to{transform:translateX(3%) rotate(3.5deg)}}
+.eef.pwktz.sitb>.bb{transform-origin:55% 76%}
+.pwkkl svg{animation:pwkkli .09s linear infinite alternate!important} @keyframes pwkkli{from{transform:rotate(-5deg) translateY(-2%)}to{transform:rotate(5deg)}}
+.pwkz{display:none} .pwkschl .pwkz{display:inline} .pwkschl .pwkl{display:none}
+.pwkzg{transform-origin:100px 124px}
+.pwkkap{left:80%;top:9%;width:30%;rotate:8deg;pointer-events:none}
+.pwkpf{left:59%;top:88.5%;width:17vh;opacity:0;transition:opacity 1s;pointer-events:none}
+.pwkweg{opacity:0!important;pointer-events:none;transition:opacity .35s}
+.pwkwort svg{transform-box:fill-box;transform-origin:50% 90%;animation:pwkwt 1.3s ease-in-out infinite alternate} @keyframes pwkwt{from{transform:rotate(-2deg)}to{transform:rotate(2deg) scale(1.03)}}
+.pwkha .dust.snowy{width:19%;height:19%;opacity:.95}
+/*<PWKCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -34318,7 +34335,7 @@ Object.assign(TSYL,{NASE:TSYL.NASE||'NA-SE',ZUCKER:TSYL.ZUCKER||'ZU-CKER',UHR:TS
 Object.assign(SETS2,{ slvwohn:{clean:1, sky:'#e8f4e4', slvraum:'wohn'}, slvkueche:{clean:1, sky:'#f8e8d0', slvraum:'kueche'} });
 
 /* ---------- sounds (only while this tale is on): everything soft, never a bang near the ear ---------- */
-const slvLate=()=>!tale||!tale.t||tale.t.id!=='silvester'||!taleOn();
+const slvLate=()=>!tale||!tale.t||!['silvester','pipiwecker'].includes(tale.t.id)||!taleOn();
 function slvTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||slvLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
   o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
   o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
@@ -34489,6 +34506,256 @@ function slvKonfetti(){ const C=['#ff5a7a','#ffd23a','#5ab4ff','#6ad87a','#b48af
 function slvTragen(){ const E=TB&&TB.els.hexe, P=TB&&TB.els.papa; if(!E||!P) return; P.getAnimations().forEach(q=>q.cancel()); P.style.left='46%'; P.style.top='60%'; TB.act.appendChild(P); TB.act.appendChild(E); famArm('papa','hug'); mood('papa','happy'); FX.em=FX.em.filter(e=>e.slv!=='hexe'); E.classList.remove('sitb'); E.classList.add('slvarm'); efArm('dn'); mood('hexe','sleepy');
   E.style.transition='width .5s'; E.style.width='21vh'; kiPath(E,[[46.5,57]],600,()=>{ if(!TB) return; [P,E].forEach((k,i)=>kiPath(k,[[114+i,parseFloat(k.style.top)]],5200)); }); }
 /*<SILVESTER*/
+/*PIPIWECKER>*/
+/* ================= Ehfje und der Pipi-Wecker: for learning to tell. Ehfje plays train with three chairs and does not want to stop when the
+   little blue alarm clock rings; once it is too late, nobody scolds. Papa shows with a balloon what a full bladder feels like, the train
+   learns to wait at the station, sitting there without result is fine too, and in the end she calls "Ich muss mal!" (the same words as the
+   toilet button, block PIPI) before the clock rings. Running gags: the "Pipi-Tanz" (at the very end it is Papa who dances) and Boris, who
+   runs to his tree as soon as it rings. Ehfje is never shown on the toilet: the door is shut. All classes and helpers start with "pwk"
+   (checked: unused before). Cast = LWL2.cast in the living room; sounds = slvTone/slvNoise (slvLate knows this tale). TST.hs = her
+   trousers: 1 green, 2 wet, 3 dry with stars.
+   ================= */
+
+/* ---------- drawn things ---------- */
+/* the living room by day with the door of the little toilet room; .pwkauf on the room = door open */
+function pwkRoomSVG(){ const s=lwlWohnSVG('sonne'), i=s.lastIndexOf('</svg>'); let t=''; for(let x=672;x<860;x+=38) t+=`<path d="M${x} 176 V640"/>`; for(let y=200;y<640;y+=38) t+=`<path d="M660 ${y} H862"/>`;
+  return s.slice(0,i)+`<g class="pwkrahm"><rect x="640" y="150" width="242" height="492" rx="8" fill="#fff" stroke="#b89a78" stroke-width="6"/><rect x="662" y="174" width="198" height="466" fill="#c8ecf4"/><g stroke="#fff" stroke-width="3" opacity=".8">${t}</g>
+    <g stroke="#8ab0c8" stroke-width="5" stroke-linejoin="round"><rect x="716" y="386" width="92" height="92" rx="10" fill="#fff"/><path d="M712 500 H812 Q812 566 778 574 V632 H746 V574 Q712 566 712 500Z" fill="#fff"/><rect x="702" y="484" width="120" height="22" rx="11" fill="#7ac4f0"/></g><circle cx="762" cy="408" r="9" fill="#c8d8e4"/></g>
+   <g class="pwkblatt"><rect x="662" y="174" width="198" height="466" fill="#8ad0e8" stroke="#3a86a8" stroke-width="6"/><rect x="686" y="420" width="150" height="190" rx="8" fill="#a8e0f2" stroke="#5aa8c8" stroke-width="4"/>
+    <circle cx="761" cy="292" r="62" fill="#fff" stroke="#3a86a8" stroke-width="5"/><g stroke="#3a86a8" stroke-width="5" stroke-linejoin="round"><rect x="733" y="250" width="22" height="46" rx="5" fill="#d8f0fa"/><path d="M737 300 H798 Q796 326 774 330 L778 342 H744 L746 326 Q738 318 737 300Z" fill="#d8f0fa"/><path d="M734 298 H802" stroke-linecap="round" stroke-width="9"/></g><circle cx="838" cy="402" r="11" fill="#ffd84a" stroke="#a87a1a" stroke-width="4"/></g></svg>`; }
+/* the bathroom by day, without the bathtub (there is the wash basin as a prop) */
+function pwkBadSVG(){ const s=zhsBadSVG(), i=s.indexOf('<g transform="translate(1180 560)">'); if(i<0) return s; const k=s.indexOf('M370 206 L380 236',i), j=s.indexOf('</g>',k)+4; return s.slice(0,i)+s.slice(j); }
+Object.assign(LWLROOM,{pwkwohn:pwkRoomSVG,pwkbad:pwkBadSVG});
+Object.assign(SETS2,{ pwkwohn:{clean:1, sky:'#e8f4e4', lroom:'pwkwohn'}, pwkbad:{clean:1, sky:'#d4f0f0', lroom:'pwkbad'} });
+/* the alarm clock with a face (viewBox 200×220); .pwkzg = the hands, .pwkgl = bells and hammer, .pwkl = the friendly eyes, .pwkz = asleep */
+function pwkWeckerSVG(){ let t=''; for(let i=0;i<12;i++) t+=`<path d="M100 ${i%3?61:58} V${i%3?66:70}" transform="rotate(${i*30} 100 124)" stroke="#3a6ab8" stroke-width="${i%3?4:7}" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 200 220" style="overflow:visible"><ellipse cx="100" cy="214" rx="66" ry="7" fill="rgba(0,0,0,.18)"/><path d="M52 184 L36 210 M148 184 L164 210" stroke="#1e4a94" stroke-width="15" stroke-linecap="round"/>
+   <g class="pwkgl"><path d="M100 46 V14" stroke="#8a6a1a" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="14" r="10" fill="#ffd84a" stroke="#a87a1a" stroke-width="4"/><path d="M20 66 Q16 24 56 18 Q80 18 86 38Z" fill="#ffd84a" stroke="#a87a1a" stroke-width="5" stroke-linejoin="round"/><path d="M180 66 Q184 24 144 18 Q120 18 114 38Z" fill="#ffd84a" stroke="#a87a1a" stroke-width="5" stroke-linejoin="round"/><path d="M34 46 Q38 32 54 30 M130 30 Q140 27 150 31" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/></g>
+   <circle cx="100" cy="124" r="82" fill="#4a8ee8" stroke="#1e4a94" stroke-width="6"/><circle cx="100" cy="124" r="66" fill="#fffdf4" stroke="#1e4a94" stroke-width="4"/>${t}
+   <g class="pwkl" fill="#2a1a2e"><ellipse cx="78" cy="112" rx="6.500" ry="8.500"/><ellipse cx="122" cy="112" rx="6.500" ry="8.500"/><circle cx="80.500" cy="109" r="2.600" fill="#fff"/><circle cx="124.500" cy="109" r="2.600" fill="#fff"/></g><g class="pwkz" fill="none" stroke="#2a1a2e" stroke-width="5" stroke-linecap="round"><path d="M70 112 q8 8 16 0 M114 112 q8 8 16 0"/></g>
+   <ellipse cx="66" cy="132" rx="9" ry="6" fill="#ff9ab0" opacity=".7"/><ellipse cx="134" cy="132" rx="9" ry="6" fill="#ff9ab0" opacity=".7"/><path d="M84 146 Q100 162 116 146" fill="none" stroke="#2a1a2e" stroke-width="5" stroke-linecap="round"/>
+   <g class="pwkzg"><path d="M100 124 V82" stroke="#e0405a" stroke-width="7" stroke-linecap="round"/></g><circle cx="100" cy="124" r="7" fill="#e0405a"/></svg>`; }
+/* a small round table (viewBox 160×120) */
+function pwkTischSVG(){ return `<svg viewBox="0 0 160 120" style="overflow:visible"><ellipse cx="80" cy="115" rx="52" ry="6" fill="rgba(0,0,0,.16)"/><path d="M80 24 V98 M80 96 L44 112 M80 96 L116 112" stroke="#8a5a2e" stroke-width="13" stroke-linecap="round"/><path d="M80 24 V98 M80 96 L44 112 M80 96 L116 112" stroke="#c88a52" stroke-width="7" stroke-linecap="round"/><ellipse cx="80" cy="22" rx="76" ry="17" fill="#8a5a2e"/><ellipse cx="80" cy="17" rx="76" ry="16" fill="#e0a468" stroke="#8a5a2e" stroke-width="3"/><ellipse cx="80" cy="16" rx="48" ry="9" fill="#fff" opacity=".75"/></svg>`; }
+/* a chair of the train from the side, with two cardboard wheels; c = colour of the cushion (viewBox 200×200) */
+const pwkRadG=(x,y,r,c)=>`<g class="pwkrad" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#7a4a1a" stroke-width="5"/><path d="M${x-r+7} ${y} H${x+r-7} M${x} ${y-r+7} V${y+r-7}" stroke="#7a4a1a" stroke-width="5"/><circle cx="${x}" cy="${y}" r="6" fill="#7a4a1a"/></g>`;
+function pwkStuhlSVG(c){ return `<svg viewBox="0 0 200 200" style="overflow:visible"><ellipse cx="102" cy="194" rx="92" ry="6" fill="rgba(0,0,0,.16)"/><path d="M34 112 V184 M160 112 V184" stroke="#b8763a" stroke-width="17" stroke-linecap="round"/><path d="M34 112 V184 M160 112 V184" stroke="#f0b060" stroke-width="9" stroke-linecap="round"/><path d="M34 118 L22 18" stroke="#b8763a" stroke-width="21" stroke-linecap="round"/><path d="M34 118 L22 18" stroke="#f0b060" stroke-width="12" stroke-linecap="round"/>
+   <rect x="20" y="106" width="156" height="21" rx="9" fill="#f0b060" stroke="#b8763a" stroke-width="5"/><path d="M34 106 Q36 92 52 92 H154 Q170 92 170 106Z" fill="${c}" stroke="rgba(0,0,0,.3)" stroke-width="4" stroke-linejoin="round"/>${pwkRadG(52,168,27,'#e8b878')}${pwkRadG(146,168,27,'#e8b878')}<path d="M176 118 H206" stroke="#7a4a1a" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 13"/></svg>`; }
+/* the front of the engine, made of a cardboard box, a tin and two paper plates (viewBox 180×200) */
+function pwkLokSVG(){ return `<svg viewBox="0 0 180 200" style="overflow:visible"><ellipse cx="90" cy="194" rx="86" ry="6" fill="rgba(0,0,0,.16)"/><path d="M110 88 V30 H146 V88Z" fill="#8a9ab0" stroke="#4a5a70" stroke-width="5"/><path d="M100 32 L96 10 H160 L156 32Z" fill="#a8b8cc" stroke="#4a5a70" stroke-width="5" stroke-linejoin="round"/><path d="M26 86 Q26 62 50 62 Q74 62 74 86Z" fill="#ffd84a" stroke="#a87a1a" stroke-width="5"/>
+   <rect x="8" y="84" width="160" height="84" rx="8" fill="#e0574a" stroke="#8a2a24" stroke-width="5"/><path d="M8 104 H168" stroke="#ffd84a" stroke-width="7"/><path d="M58 86 L66 102 84 104 71 117 74 135 58 126 42 135 45 117 32 104 50 102Z" transform="translate(0 20) scale(1 .9)" fill="#ffd84a" stroke="#a87a1a" stroke-width="3" stroke-linejoin="round"/><circle cx="142" cy="130" r="17" fill="#fff6c0" stroke="#a87a1a" stroke-width="5"/>
+   <path d="M164 156 L180 188 H150Z" fill="#a8b8cc" stroke="#4a5a70" stroke-width="5" stroke-linejoin="round"/>${pwkRadG(44,168,26,'#fff')}${pwkRadG(116,168,26,'#fff')}</svg>`; }
+/* dry trousers with stars (viewBox 100×100) */
+function pwkHoseSVG(){ return `<svg viewBox="0 0 100 100" style="overflow:visible"><path d="M20 8 H80 L90 92 H58 L50 42 L42 92 H10Z" fill="#3a6ad8" stroke="#1e3a8a" stroke-width="5" stroke-linejoin="round"/><path d="M20 8 H80 L81 19 H19Z" fill="#ffd84a" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/>${[[30,36,8],[68,32,7],[26,68,7],[74,62,8],[72,84,5]].map(([x,y,r])=>betStar5(x,y,r,'#ffe25a','#c8961a')).join('')}</svg>`; }
+/* a balloon (viewBox 100×130); the face smiles when it is full */
+function pwkBallonSVG(){ return `<svg viewBox="0 0 100 130" style="overflow:visible"><path d="M50 104 Q40 114 52 122 Q58 128 50 138" fill="none" stroke="#7a5a8a" stroke-width="2.600" stroke-linecap="round"/><path d="M50 4 Q92 6 92 50 Q90 88 50 100 Q10 88 8 50 Q8 6 50 4Z" fill="#5ab8f4" stroke="#1e6aa8" stroke-width="4"/><path d="M42 108 L50 98 L58 108Z" fill="#5ab8f4" stroke="#1e6aa8" stroke-width="3.400" stroke-linejoin="round"/><path d="M22 42 Q24 20 40 15" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/></svg>`; }
+/* the conductor's cap (viewBox 110×70) */
+function pwkMuetzeSVG(){ return `<svg viewBox="0 0 110 70" style="overflow:visible"><path d="M12 34 Q4 12 30 7 Q56 0 84 8 Q106 14 96 36Z" fill="#2a4a9a" stroke="#14265a" stroke-width="4" stroke-linejoin="round"/><path d="M14 32 Q54 24 95 34 L93 48 Q54 40 17 47Z" fill="#e0405a" stroke="#14265a" stroke-width="4" stroke-linejoin="round"/><path d="M50 43 Q88 42 106 58 Q80 64 52 54Z" fill="#1a1a2e" stroke="#0a0a18" stroke-width="3" stroke-linejoin="round"/>${betStar5(54,20,10,'#ffd84a','#a87a1a')}</svg>`; }
+/* the sign of the station (viewBox 200×260) */
+function pwkSchildSVG(){ return `<svg viewBox="0 0 200 260" style="overflow:visible"><ellipse cx="100" cy="252" rx="48" ry="6" fill="rgba(0,0,0,.16)"/><path d="M100 90 V250" stroke="#8a5a2e" stroke-width="16" stroke-linecap="round"/><path d="M100 90 V250" stroke="#c88a52" stroke-width="8" stroke-linecap="round"/><rect x="4" y="24" width="192" height="76" rx="10" fill="#2a4a9a" stroke="#14265a" stroke-width="6"/><rect x="13" y="33" width="174" height="58" rx="6" fill="none" stroke="#fff" stroke-width="3"/><text x="100" y="73" text-anchor="middle" font-size="31" font-weight="900" font-family="inherit" fill="#fff">BAHNHOF</text></svg>`; }
+/* one word of her call in a speech bubble (viewBox 170×120) */
+function pwkWortSVG(w,c){ return `<svg viewBox="0 0 170 120" style="overflow:visible"><path d="M28 6 H142 Q164 6 164 28 V68 Q164 90 142 90 H84 L60 114 L62 90 H28 Q6 90 6 68 V28 Q6 6 28 6Z" fill="#fffef6" stroke="${c}" stroke-width="7" stroke-linejoin="round"/><text x="85" y="64" text-anchor="middle" font-size="${w.length>3?46:50}" font-weight="900" font-family="inherit" fill="${c}">${w}</text></svg>`; }
+/* the wash basin (viewBox 240×200) */
+function pwkBeckenSVG(){ return `<svg viewBox="0 0 240 200" style="overflow:visible"><ellipse cx="120" cy="196" rx="58" ry="6" fill="rgba(0,0,0,.14)"/><path d="M92 92 H148 L140 194 H100Z" fill="#eef6fb" stroke="#9ab4c8" stroke-width="5" stroke-linejoin="round"/><path d="M14 34 H226 Q222 102 150 108 H90 Q18 102 14 34Z" fill="#fff" stroke="#9ab4c8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="120" cy="34" rx="110" ry="16" fill="#fff" stroke="#9ab4c8" stroke-width="5"/><ellipse cx="120" cy="36" rx="90" ry="9" fill="#a8dcf4"/><path d="M196 26 Q196 12 208 12 H218 Q226 12 226 26Z" fill="#ff8ab0" stroke="#c45a78" stroke-width="4"/></svg>`; }
+/* close-up of her two hands under the tap (viewBox 200×200) */
+function pwkHandSVG(){ const id='pwh'+(++LANC), K='#ffe2cc', S='#d79a7a', h=`<path d="M0 30 Q-4 62 30 72 Q58 76 66 58 L96 50 Q106 46 102 38 Q98 32 88 34 L108 24 Q116 18 110 11 Q104 6 94 10 L108 -4 Q112 -12 105 -17 Q98 -20 90 -12 L62 8 Q60 -8 50 -14 Q40 -16 40 -4 Q40 10 30 14 L0 16Z" fill="${K}" stroke="${S}" stroke-width="4.500" stroke-linejoin="round"/><path d="M66 58 Q60 50 62 42 M88 34 L72 38 M94 10 L76 22" stroke="${S}" stroke-width="3.500" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 200 200" style="overflow:visible"><defs><clipPath id="${id}"><circle cx="100" cy="100" r="92"/></clipPath></defs><circle cx="100" cy="100" r="95" fill="#d8f2fb" stroke="#fff" stroke-width="10"/><circle cx="100" cy="100" r="95" fill="none" stroke="#7ac4e4" stroke-width="3"/><g clip-path="url(#${id})"><path d="M92 48 H108 V200 H92Z" fill="#8ad4f8" opacity=".8"/><path d="M97 50 V196" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M60 -6 V18 Q60 30 74 30 H88 V50 H112 V20 Q112 6 96 6 H84 V-6Z" fill="#c8d4e0" stroke="#7a8ea4" stroke-width="4"/>
+   <path d="M-10 118 L26 104 L28 168 L-10 176Z" fill="#7b4fd6" stroke="#3e2290" stroke-width="5"/><path d="M210 118 L174 104 L172 168 L210 176Z" fill="#7b4fd6" stroke="#3e2290" stroke-width="5"/><g transform="translate(20 104) scale(.86)">${h}</g><g transform="translate(180 104) scale(-.86 .86)">${h}</g></g></svg>`; }
+/* the land of the train: what Ehfje sees while she drives. Two equal halves, so the strip can roll on and on. kind: wiese | tunnel | bruecke */
+function pwkLandSVG(kind){ const r=seeded(kind==='tunnel'?11:kind==='bruecke'?23:5); let g='';
+  const wolke=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 30 Q-4 8 20 10 Q30 -12 54 0 Q80 -8 84 14 Q104 14 100 30Z" fill="#fff" opacity=".95"/>`, baum=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 V-50" stroke="#8a5a2e" stroke-width="13" stroke-linecap="round"/><circle cy="-82" r="40" fill="#5ab85a" stroke="#2f7a3c" stroke-width="5"/><circle cx="-13" cy="-94" r="13" fill="#8ad87a"/></g>`,
+   haus=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-42" y="-62" width="84" height="62" fill="#fff6e0" stroke="#a87a4a" stroke-width="5"/><path d="M-56 -58 L0 -108 L56 -58Z" fill="${c}" stroke="#8a3a2a" stroke-width="5" stroke-linejoin="round"/><rect x="-11" y="-34" width="22" height="34" fill="#a8683a"/><rect x="-33" y="-46" width="15" height="15" fill="#8ad0f4"/><rect x="18" y="-46" width="15" height="15" fill="#8ad0f4"/></g>`;
+  if(kind==='tunnel'){ g='<rect width="1600" height="600" fill="#5a4a6a"/>'; for(let j=0;j<10;j++) for(let i=0;i<14;i++){ const o=j%2?57:0; g+=`<rect x="${i*114.3+(j%2?0:57)-57+4}" y="${j*60+4}" width="106" height="52" rx="8" fill="${['#6a5a7c','#64547a','#70608a'][(i%14+j)%3]}"/>`; }
+    [200,733,1266].forEach(x=>g+=`<circle cx="${x}" cy="210" r="120" fill="#ffe08a" opacity=".2"/><circle cx="${x}" cy="210" r="66" fill="#ffe08a" opacity=".32"/><path d="M${x-26} 176 H${x+26} L${x+18} 158 H${x-18}Z" fill="#3a2e4a"/><circle cx="${x}" cy="206" r="28" fill="#fff6c8" stroke="#c8962a" stroke-width="5"/>`); }
+  else { g=`<rect width="1600" height="600" fill="#a8dcf8"/>${wolke(90,70,1.5)}${wolke(560,130,1.1)}${wolke(980,60,1.7)}${wolke(1340,140,1)}`;
+   if(kind==='bruecke'){ g+='<path d="M0 420 Q200 330 400 420 T800 420 T1200 420 T1600 420 V600 H0Z" fill="#8ac88a"/><path d="M0 470 Q200 440 400 470 T800 470 T1200 470 T1600 470 V600 H0Z" fill="#5ab4ec"/>'; for(let i=0;i<14;i++) g+=`<path d="M${(r()*1500)|0} ${500+(r()*76|0)} q18 -10 36 0 t36 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`;
+     g+='<path d="M0 356 H1600" stroke="#8a2a24" stroke-width="20"/><path d="M0 352 H1600" stroke="#e0574a" stroke-width="9"/>'; for(let i=0;i<8;i++) g+=`<path d="M${i*200} 356 Q${i*200+100} 250 ${i*200+200} 356" fill="none" stroke="#e0574a" stroke-width="11"/><path d="M${i*200} 356 V600" stroke="#c84a3e" stroke-width="18"/>${[50,100,150].map(d=>`<path d="M${i*200+d} ${d===100?304:318} V356" stroke="#e0574a" stroke-width="6"/>`).join('')}`; }
+   else g+=`<path d="M0 360 Q200 240 400 360 T800 360 T1200 360 T1600 360 V600 H0Z" fill="#a4dc8a"/><path d="M0 440 Q100 400 200 440 T400 440 T600 440 T800 440 T1000 440 T1200 440 T1400 440 T1600 440 V600 H0Z" fill="#7ec86a"/>${baum(150,430,1)}${haus(390,446,'#e0574a')}${baum(560,440,1.2)}${baum(820,440,.95)}${haus(1030,446,'#5a8ae0')}${baum(1220,450,1.25)}${baum(1450,436,1)}`; }
+  return `<svg viewBox="0 0 3200 600" preserveAspectRatio="none">${g?`<g>${g}</g><g transform="translate(1600 0)">${g}</g>`:''}</svg>`; }
+Object.assign(SVGP,{PWKWECKER:[pwkWeckerSVG,200/220],PWKTISCH:[pwkTischSVG,160/120],PWKS1:[()=>pwkStuhlSVG('#ff8ab0'),1],PWKS2:[()=>pwkStuhlSVG('#6ad08a'),1],PWKS3:[()=>pwkStuhlSVG('#7ab8f4'),1],PWKLOK:[pwkLokSVG,.9],PWKHOSE:[pwkHoseSVG,1],PWKBALLON:[pwkBallonSVG,100/130],PWKMUETZE:[pwkMuetzeSVG,110/70],PWKSCHILD:[pwkSchildSVG,200/260],
+  PWKW1:[()=>pwkWortSVG('ICH','#2f6ad0'),170/120],PWKW2:[()=>pwkWortSVG('MUSS','#d0407a'),170/120],PWKW3:[()=>pwkWortSVG('MAL!','#2a8a4a'),170/120],PWKBECKEN:[pwkBeckenSVG,1.2],PWKHAND:[pwkHandSVG,1]});
+Object.assign(TSYL,{WECKER:TSYL.WECKER||'WE-CKER',ZUG:TSYL.ZUG||'ZUG',HOSE:TSYL.HOSE||'HO-SE',BALLON:TSYL.BALLON||'BAL-LON','MÜTZE':TSYL['MÜTZE']||'MÜ-TZE',PAPA:TSYL.PAPA||'PA-PA',HAND:TSYL.HAND||'HAND'});
+
+/* ---------- sounds ---------- */
+const pwkX=id=>TB&&TB.els[id]?ctr(TB.els[id])[0]:innerWidth/2;
+function pwkTick(x,k){ slvTone(x,k%2?1050:1400,k%2?1040:1390,60,.05,'triangle'); }
+function pwkTicks(n){ const x=pwkX('wecker'); for(let i=0;i<n;i++) slvTone(x,i%2?1050:1400,i%2?1040:1390,60,.04,'triangle',i*.42); }
+function pwkTuff(n){ const x=pwkX('lok'); for(let i=0;i<(n||3);i++) slvNoise(x,.06,420,180,190,'bandpass',i*.34); }
+function pwkPfiff(){ const x=pwkX('lok'); slvTone(x,880,870,360,.04,'triangle'); slvTone(x,1108,1098,360,.03,'triangle'); }
+
+/* ---------- helpers ---------- */
+/* the clock rings: it shakes, and Boris runs to his tree at once (off to the left) */
+function pwkKling(boris){ const W=TB&&TB.els.wecker; if(!W) return; const [x,y]=relEl(W,[.5,.1]); W.classList.add('pwkkl'); bLater(()=>W.classList.remove('pwkkl'),1900); for(let i=0;i<16;i++) slvTone(x,i%2?1568:1976,i%2?1560:1968,120,.035,'triangle',i*.1); bubble('dingeling!',Math.min(innerWidth-vu()*16,x),y,4.2,'#fff2a0');
+  if(boris) bLater(()=>{ const B=TB&&TB.els.boris; if(!B) return; mood('boris','happy'); const [bx,by]=relEl(B,[.5,-.1]); bubble('🌳',bx,by,6,'#fff'); famTrot(-16,1500); },700); }
+/* her trousers, in both poses (standing and sitting), under the dress: TST.hs 1 green, 2 wet, 3 dry with stars */
+function pwkHose(k){ const H=TB&&TB.els.hexe; if(!H) return; if(k) TST.hs=k; const s=H.querySelector('svg'); s.querySelectorAll('.pwkho').forEach(e=>e.remove()); const st3=TST.hs===3, c=st3?'#3a6ad8':'#4aae72', d=st3?'#1e3a8a':'#1e6a40', wet=TST.hs===2, NS='http://www.w3.org/2000/svg';
+  const mk=(pa,vor,html)=>{ const P=s.querySelector(pa), V=[...P.children].find(e=>(e.getAttribute('d')||'').startsWith(vor)), g=document.createElementNS(NS,'g'); g.setAttribute('class','pwkho'); g.innerHTML=html; P.insertBefore(g,V||null); };
+  mk('.st','M64 141',`<path d="M62 112 H98 L97 143 H83 L80 124 L77 143 H63Z" fill="${c}" stroke="${d}" stroke-width="2.4" stroke-linejoin="round"/>`+(wet?'<path d="M72 112 H89 L90 137 Q86 141 84 136 L80 122 L76 137 Q72 142 70 136Z" fill="#1e6a40" opacity=".75"/>':st3?betStar5(70,134,3.4,'#ffe25a','#c8961a')+betStar5(90,130,3.4,'#ffe25a','#c8961a'):''));
+  const b=(p,w,f)=>`<path d="${p}" stroke="${f}" stroke-width="${w}" fill="none" stroke-linecap="butt"/>`, p1='M80 114 L95 134.500', p2='M90 114 L107 131';
+  mk('.sit','M90 132',b(p1,14,d)+b(p1,10,c)+b(p2,14,d)+b(p2,10,c)+(wet?b('M82 117 L90 128',8,'#1e6a40')+b('M92 116 L102 126',8,'#1e6a40'):st3?betStar5(90,127,2.800,'#ffe25a','#c8961a')+betStar5(103,127,2.800,'#ffe25a','#c8961a'):'')); }
+/* the Pipi-Tanz: the legs cannot keep still */
+function pwkTanz(id,on){ const E=TB&&TB.els[id]; if(E) E.classList.toggle('pwktz',!!on); }
+/* the train drives (chairs rumble, steam, the land rolls by where the wall was) or stops */
+const PWKZUG=['wecker','s1','s2','s3','lok','uni','socke','hexe'];
+function pwkFahr(on,kind){ if(!TB) return; TB.pwkF=on?1:0; FX.em=FX.em.filter(e=>!e.pwk); let L=TB.els.land;
+  if(on){ if(!L||L.dataset.k!==kind){ if(L) L.remove(); L=el('div','pwkland',pwkLandSVG(kind)); L.dataset.k=kind; TB.els.room.after(L); TB.els.land=L; void L.offsetWidth; } L.classList.add('on'); pwkTuff(3); FX.em.push({pwk:1,rate:5,fn:()=>{ const K=TB&&TB.els.lok; if(!K) return; const [x,y]=relEl(K,[.71,.05]), u=vu(); fxAdd({k:'dust',x,y,vx:-(10+Math.random()*12)*u,vy:-(9+Math.random()*8)*u,s:1.4+Math.random()*1.400,life:1.700,c:'rgba(255,255,255,.55)'}); }}); }
+  else if(L) L.classList.remove('on');
+  PWKZUG.forEach(id=>{ const E=TB.els[id]; if(E&&!(id==='hexe'&&!E.classList.contains('sitb'))) E.classList.toggle('pwkw',!!on); }); }
+/* she climbs down from her chair and stands in front of the train (at once = without the hop) */
+function pwkAb(x,y,z,sofort){ const H=TB.els.hexe; if(!H||!H.classList.contains('sitb')) return; H.classList.remove('sitb','pwkw'); TB.act.appendChild(H); efArm('dn'); H.style.width=z+'vh'; if(sofort){ H.getAnimations().forEach(q=>q.cancel()); H.style.left=x+'%'; H.style.top=y+'%'; } else famHop(H,x,y,650,8); }
+/* back on the seat of the engine driver */
+const PWKSITZ=[59.5,71];
+function pwkAuf(cb){ const H=TB.els.hexe; if(!H) return; famHop(H,...PWKSITZ,750,12,()=>{ if(!TB||TB.els.hexe!==H) return; H.classList.add('sitb'); efArm('fwd'); if(TB.els.lok) TB.act.insertBefore(H,TB.els.lok); if(cb) cb(); }); }
+/* the door of the toilet: she goes in, the door shuts (an=1) / she comes out again */
+function pwkTuerPos(){ const r=TB.els.room.querySelector('.pwkrahm').getBoundingClientRect(), H=TB.els.hexe.getBoundingClientRect(); return wpos(r.left+r.width*.52,r.bottom-H.height*.42); }
+function pwkTuer(on){ const R=TB&&TB.els.room; if(!R) return; R.classList.toggle('pwkauf',!!on); slvTone(innerWidth*.48,on?240:320,on?340:200,170,.03,'triangle'); }
+function pwkRein(){ const H=TB.els.hexe; if(!H||TB.pwkDrin) return; TB.pwkDrin=1; pwkFahr(0); H.classList.remove('sitb','pwkw','pwktz'); efArm('dn'); pwkTuer(1); const S=TB.els.s1; if(S) TB.act.insertBefore(H,S); const [x,y]=pwkTuerPos(); famHop(H,x,y,850,10,()=>{ if(!TB||TB.els.hexe!==H) return; H.style.transition='opacity .25s'; H.style.opacity=0; bLater(()=>pwkTuer(0),200); }); }
+function pwkRaus(cb){ const H=TB.els.hexe; if(!H) return; TB.pwkDrin=0; pwkTuer(1); H.style.opacity=1; bLater(()=>{ pwkAuf(cb); bLater(()=>pwkTuer(0),500); },300); }
+/* the cap on the unicorn's head */
+function pwkKappe(){ const U=TB&&TB.els.uni, ub=U&&U.querySelector('.ub'); if(!ub||TB.els.kappe) return; const K=el('div','tp2 kid pwkkap',pwkMuetzeSVG()); ub.appendChild(K); TB.els.kappe=K; TST.kap=1; }
+/* the puddle under the chair (small, and quickly gone) */
+function pwkPfuetze(on){ let P=TB.els.pfue; if(on&&!P){ P=el('div','tp2 pwkpf',`<svg viewBox="0 0 120 26"><path d="M8 14 Q10 4 36 6 Q60 0 84 6 Q114 4 112 15 Q108 24 76 22 Q50 27 30 22 Q6 24 8 14Z" fill="#ffe98a" stroke="#e0bc4a" stroke-width="2"/><path d="M28 12 Q44 8 60 11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`); TB.act.appendChild(P); TB.els.pfue=P; void P.offsetWidth; } if(P) P.style.opacity=on?1:0; }
+
+/* ---------- the tale ---------- */
+const PWK2={id:'pipiwecker', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und der Pipi-Wecker', vtitle:'Ehfje und der Pipi-Wecker', icon:'⏰', kap:'gross',
+ cover:'linear-gradient(180deg,#a8dcf8 0%,#d8f0fa 50%,#a4dc8a 52%,#5ab85a 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st); LWL2.cast.call(this,sc); pwkHose(TST.hs||1); if(TST.kap) pwkKappe(); if(sc.faehrt) pwkFahr(1,sc.faehrt);
+  const H=TB.els.hexe; if(H&&H.classList.contains('sitb')&&TB.els.lok) A.insertBefore(H,TB.els.lok); (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); }); },
+ react(id,b,x,y){
+  if(b.classList.contains('pwkweg')) return false;
+  if(id==='wecker'){ sqs(b); pwkTicks(4); return true; }
+  if(id==='lok'){ sqs(b); pwkPfiff(); return true; }
+  if(/^s[123]$/.test(id)){ sqs(b); pwkTuff(2); return true; }
+  if(id==='ballon'){ sqs(b); slvTone(x,300,520,160,.05,'sine'); return true; }
+  if(id==='becken'||id==='hand'){ sqs(b); slvNoise(x,.05,1800,1200,300); return true; }
+  if(/^w[123]$/.test(id)||['tisch','schild','hose','muetze','kappe'].includes(id)){ sqs(b); chime([784,988]); return true; }
+  return LWL2.react(id,b,x,y); },
+ sc:[
+ /* 1 – Papa brings the little blue clock: when it rings, they try. Wind it up with circles (slvdrehen). Boris has understood at once: off to his tree */
+ {set:'pwkwohn', dark:0, u:[93,84,12], ef:[30,71,27,'st'], papa:[74,60,28], boris:[12,89,16],
+  p:[['tisch','PWKTISCH',52,83,25],['wecker','PWKWECKER',52,58,33]],
+  st:{efm:'happy',efa:'dn',pam:'smile',paa:'dn',bom:'smile',hs:1,kap:0},
+  enter(){ onPh('stellte einen',()=>{ famArm('papa','up'); sqs(TB.els.wecker); mood('hexe','oh'); }); talk('papa','Das ist der','sagte er'); talk('papa','Wenn er klingelt','Mal mit'); onPh('Das ist der',()=>{ mood('papa','happy'); famArm('papa','dn'); }); onPh('probieren wir',()=>{ mood('hexe','happy'); }); onPh('Mal mit',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); famArm('papa','dn'); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'slvdrehen',id:'wecker',turns:2.5,pc:'rgba(170,210,255,.95)',w:'WECKER'},
+  h:'Mal mit dem Finger Kreise auf dem Wecker!',
+  s:'Papa stellte einen kleinen blauen Wecker auf den Tisch. Das ist der Pipi-Wecker, sagte er. Wenn er klingelt, probieren wir, ob Pipi kommt. Mal mit dem Finger Kreise auf dem Wecker, dann ziehst du ihn auf!',
+  stirring(p){ const z=TB.els.wecker.querySelector('.pwkzg'); if(z) z.style.transform=`rotate(${(p*720).toFixed(1)}deg)`; const q=(p*12)|0; if(q!==TB.pwkQ){ TB.pwkQ=q; pwkTick(pwkX('wecker'),q); } },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('papa','happy'); pwkTicks(5); },
+  d:[()=>{ onPh('Tick, tack',()=>{ efArm('dn'); pwkTicks(5); sqs(TB.els.wecker); },'d1'); talk('hexe','Und wie','fragte Ehfje','d1'); onPh('Und wie',()=>{ mood('hexe','oh'); efArm('fwd'); },'d1'); onPh('Dingeling',()=>{ pwkKling(0); mood('hexe','laugh'); efArm('up'); mood('papa','laugh'); },'d1'); },
+     'Tick, tack, tick, tack! Und wie klingelt er? fragte Ehfje. Dingeling!',
+     ()=>{ onPh('spitzte die',()=>{ mood('boris','oh'); efArm('dn'); mood('hexe','oh'); },'d2'); onPh('sauste in',()=>{ mood('boris','happy'); famTrot(-16,1500); const [x,y]=relEl(TB.els.boris,[.5,-.1]); bubble('🌳',x,y,6,'#fff'); },'d2'); talk('papa','Boris hat','lachte','d2'); onPh('Boris hat',()=>{ mood('papa','laugh'); mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],4); },'d2'); },
+     'Boris spitzte die Ohren und sauste in den Garten, zu seinem Baum. Boris hat es verstanden, lachte Papa.', 800]},
+
+ /* 2 – a train made of three chairs. Tap them (tapall seq), then it drives. The clock rings, but she does not want to stop. The Pipi-Tanz! */
+ {set:'pwkwohn', dark:0, u:[23,71,16], ef:[59.5,71,25,'sitb'], sk:[42,73.5,9], papa:[92,62,27], boris:[12,91,14],
+  p:[['s1','PWKS1',24,78,24],['s2','PWKS2',42,78,24],['s3','PWKS3',60,78,24],['lok','PWKLOK',77,79,24],['wecker','PWKWECKER',77,71.5,11]],
+  st:{efm:'happy',efa:'fwd',skm:'smile',pam:'smile',paa:'dn',bom:'smile',hs:1,kap:0},
+  enter(){ onPh('baute einen',()=>['s1','s2','s3'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*200))); onPh('Vorne saß',()=>{ mood('hexe','laugh'); efArm('up'); sqs(TB.els.hexe); }); onPh('in der Mitte',()=>{ efArm('fwd'); mood('socke','laugh'); }); onPh('dein Einhorn',()=>{ uniHop(); }); onPh('Tipp auf',()=>{ mood('papa','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['s1','s2','s3'],seq:1,w:'ZUG'},
+  h:'Tipp auf die drei Stühle!',
+  s:'Ehfje baute einen Zug aus drei Stühlen. Vorne saß Ehfje, in der Mitte saß Socke, und hinten stand dein Einhorn. Tipp auf die drei Stühle, dann fährt der Zug los!',
+  item(id){ pwkPuff(id); pwkTuff(1); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('socke','laugh'); pwkPfiff(); pwkFahr(1,'wiese'); },
+  d:[()=>{ onPh('Tuff',()=>{ efArm('fwd'); pwkTuff(3); },'d1'); onPh('Dingeling',()=>{ pwkKling(1); mood('hexe','oh'); },'d1'); talk('papa','Kommst du','fragte Papa','d1'); onPh('Kommst du',()=>{ famArm('papa','up'); mood('papa','happy'); },'d1'); talk('hexe','Jetzt nicht','rief Ehfje','d1'); talk('hexe','Mein Zug',null,'d1'); onPh('Jetzt nicht',()=>{ famArm('papa','dn'); mood('hexe','bored'); efArm('fwd'); },'d1'); onPh('Mein Zug',()=>{ mood('hexe','happy'); pwkPfiff(); mood('papa','smile'); },'d1'); },
+     'Tuff, tuff, tuff! Da klingelte der Wecker. Dingeling! Boris sauste zu seinem Baum. Kommst du mit zur Toilette? fragte Papa. Jetzt nicht! rief Ehfje. Mein Zug fährt doch gerade!',
+     ()=>{ onPh('ihre Beine',()=>{ pwkTanz('hexe',1); mood('hexe','oh'); },'d2'); talk('papa','Tanzt du','fragte','d2'); talk('papa','Das sieht','Ich tanze','d2'); onPh('Tanzt du',()=>{ mood('papa','oh'); },'d2'); onPh('Das sieht',()=>{ mood('papa','happy'); },'d2'); talk('hexe','Ich tanze','sagte Ehfje','d2'); onPh('Ich tanze',()=>{ mood('hexe','happy'); },'d2'); onPh('Tuff',()=>{ pwkTuff(3); mood('hexe','laugh'); },'d2'); },
+     'Aber ihre Beine wackelten hin und her. Tanzt du? fragte Papa. Das sieht aus wie ein Pipi-Tanz. Ich tanze gar nicht! sagte Ehfje. Tuff, tuff, tuff!', 800]},
+
+ /* 3 – in the long tunnel it gets warm and wet. She tells Papa, he thanks her and nobody scolds. Pull the dry trousers to her (drag) */
+ {set:'pwkwohn', dark:0, faehrt:'tunnel', u:[23,71,16], ef:[59.5,71,25,'sitb'], sk:[42,73.5,9], papa:[92,62,27],
+  p:[['s1','PWKS1',24,78,24],['s2','PWKS2',42,78,24],['s3','PWKS3',60,78,24],['lok','PWKLOK',77,79,24],['wecker','PWKWECKER',77,71.5,11],['hose','PWKHOSE',80,50,17]], front:['hose'],
+  st:{efm:'happy',efa:'fwd',skm:'smile',pam:'smile',paa:'dn',hs:1,kap:0},
+  enter(){ TB.els.hose.classList.add('pwkweg'); pwkTanz('hexe',1); onPh('langen Tunnel',()=>{ pwkTuff(3); }); onPh('warm und nass',()=>{ pwkTanz('hexe',0); pwkHose(2); mood('hexe','oh'); mood('socke','oh'); pwkPfuetze(1); }); onPh('Oh',()=>{ pwkFahr(0); efArm('dn'); }); talk('hexe','Papa?','sagte Ehfje'); talk('hexe','Meine Hose','Danke'); onPh('Meine Hose',()=>{ mood('hexe','worried'); mood('papa','oh'); pwkAb(50,74,27); });
+    talk('papa','Danke','sagte Papa'); talk('papa','Das macht','Zieh'); onPh('Danke',()=>{ mood('papa','happy'); }); onPh('Das macht',()=>{ mood('hexe','happy'); mood('papa','laugh'); }); onPh('Zieh die',()=>{ TB.els.hose.classList.remove('pwkweg'); famArm('papa','up'); sqs(TB.els.hose); efArm('fwd'); }); },
+  ready(){ efReady(); pwkTanz('hexe',0); pwkHose(2); pwkFahr(0); pwkPfuetze(1); pwkAb(50,74,27,1); TB.els.hose.classList.remove('pwkweg'); famArm('papa','up'); efArm('fwd'); mood('hexe','happy'); mood('papa','happy'); },
+  a:{t:'drag',ids:['hose'],to:'hexe',w:'HOSE'},
+  h:'Zieh die trockene Hose zu Ehfje!',
+  s:'Der Zug fuhr durch einen langen Tunnel. Und auf einmal wurde es warm und nass. Oh. Papa? sagte Ehfje leise. Meine Hose ist nass. Danke, dass du es mir sagst, sagte Papa. Das macht gar nichts. Zieh die trockene Hose zu Ehfje!',
+  done(){ const x=ctr(TB.els.hexe); TB.els.hose.classList.add('pwkweg'); pwkHose(3); glitterBurst(x[0],x[1]+vu()*8,20,14); mood('hexe','laugh'); efArm('up'); famArm('papa','dn'); },
+  d:[()=>{ onPh('wischte den',()=>{ kiPath(TB.els.papa,[[72,64]],900); famArm('papa','up'); pwkPfuetze(0); const [x,y]=relEl(TB.els.s3,[.5,.45]); slvNoise(x,.04,2400,1500,600); glitterBurst(x,y,14,10); },'d1'); onPh('zog die',()=>{ efArm('dn'); mood('hexe','happy'); famHop(TB.els.hexe,50,74,500,5); },'d1'); onPh('Sternen',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,.85]); glitterBurst(x,y,18,12); chime([988,1318]); famArm('papa','dn'); },'d1'); },
+     'Papa wischte den Stuhl ab, und Ehfje zog die trockene Hose an. Die mit den Sternen!',
+     ()=>{ talk('hexe','Bist du','fragte','d2'); onPh('Bist du',()=>{ mood('hexe','worried'); efArm('dn'); },'d2'); talk('papa','Nein','sagte Papa','d2'); onPh('Nein',()=>{ mood('papa','happy'); TB.act.appendChild(TB.els.papa); TB.act.appendChild(TB.els.hexe); kiPath(TB.els.papa,[[58,64]],900); },'d2'); onPh('in den Arm',()=>{ famArm('papa','hug'); efArm('hug'); mood('hexe','happy'); hearts(...relEl(TB.els.hexe,[.6,0]),5); },'d2'); talk('papa','Das passiert','Da musste','d2'); onPh('Mir ist das',()=>{ famArm('papa','up'); efArm('dn'); mood('hexe','oh'); },'d2'); onPh('Mitten auf',()=>{ mood('papa','laugh'); bubble('huiii!',...relEl(TB.els.papa,[.5,-.05]),5,'#fff2a0'); },'d2'); onPh('kichern',()=>{ famArm('papa','dn'); mood('hexe','laugh'); famGiggle(ctr(TB.els.hexe)[0],6); },'d2'); },
+     'Bist du böse? fragte Ehfje. Nein, sagte Papa und nahm sie in den Arm. Das passiert beim Lernen. Mir ist das früher auch passiert. Mitten auf der Rutsche! Da musste Ehfje kichern.', 900]},
+
+ /* 4 – how do I know that I need to go? A balloon is like the bladder: it fills up and up (hold). Then it whizzes through the room, Boris after it */
+ {set:'pwkwohn', dark:0, u:[92,85,12], ef:[32,71,28,'st'], papa:[70,60,29], boris:[13,90,16],
+  p:[['ballon','PWKBALLON',54,52,15]], front:['ballon'],
+  st:{efm:'oh',efa:'dn',pam:'smile',paa:'wide',bom:'smile',hs:3,kap:0},
+  enter(){ TB.els.ballon.classList.add('pwkweg'); famArm('papa','dn'); talk('hexe','Woher weiß','fragte Ehfje'); onPh('Woher weiß',()=>{ efArm('up'); }); onPh('holte einen',()=>{ efArm('dn'); famArm('papa','wide'); TB.els.ballon.classList.remove('pwkweg'); sqs(TB.els.ballon); mood('hexe','happy'); }); talk('papa','In deinem','Halt den'); onPh('In deinem',()=>{ mood('papa','happy'); const [x,y]=relEl(TB.els.hexe,[.5,.68]); glitterBurst(x,y,16,8); chime([784,988]); mood('hexe','oh'); }); onPh('voller und',()=>{ famArm('papa','wide'); }); onPh('Halt den',()=>{ famArm('papa','wide'); efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); TB.els.ballon.classList.remove('pwkweg'); famArm('papa','wide'); efArm('fwd'); mood('hexe','happy'); let q=-1; g2loop(()=>{ const k=((TB.hp||0)*8)|0; if(k!==q){ q=k; if(k>0) slvNoise(pwkX('ballon'),.05,500+k*90,800+k*110,240); mood('hexe',k>5?'oh':'happy'); } }); },
+  a:{t:'hold',id:'ballon',ms:3000,grow:1.3,pc:'rgba(150,210,255,.9)',w:'BALLON'},
+  h:'Halt den Finger lange auf den Ballon!',
+  s:'Woher weiß ich denn, dass ich muss? fragte Ehfje. Papa holte einen Luftballon. In deinem Bauch ist eine Blase. Da sammelt sich das Pipi. Sie wird voller und voller, wie dieser Ballon. Halt den Finger lange auf den Ballon!',
+  done(){ TB.els.ballon.style.scale=2.3; mood('hexe','laugh'); efArm('up'); mood('papa','laugh'); },
+  d:[()=>{ talk('papa','Wenn sie','sagte Papa','d1'); onPh('Wenn sie',()=>{ efArm('dn'); mood('papa','happy'); sqs(TB.els.ballon); },'d1'); talk('hexe','Und dann','rief Ehfje','d1'); onPh('Und dann',()=>{ mood('hexe','laugh'); pwkTanz('hexe',1); },'d1'); talk('papa','Genau','sagte Papa','d1'); talk('papa','Das ist der',null,'d1'); onPh('Das ist der',()=>{ pwkTanz('papa',1); mood('papa','laugh'); bLater(()=>{ pwkTanz('papa',0); pwkTanz('hexe',0); },1900); },'d1'); },
+     'Wenn sie voll ist, drückt es im Bauch, sagte Papa. Und dann tanzen die Beine! rief Ehfje. Genau, sagte Papa. Das ist der Pipi-Tanz.',
+     ()=>{ talk('papa','Und was','fragte Papa','d2'); onPh('Und was',()=>{ pwkTanz('papa',0); pwkTanz('hexe',0); famArm('papa','wide'); mood('papa','happy'); },'d2'); onPh('holte tief',()=>{ mood('hexe','oh'); efArm('dn'); sqs(TB.els.hexe); },'d2'); talk('hexe','Ich muss','Pffft','d2'); onPh('Ich muss',()=>{ mood('hexe','laugh'); efArm('up'); bubble('Ich muss mal!',...relEl(TB.els.hexe,[.5,-.12]),5,'#fff2a0'); },'d2'); onPh('Pffft',()=>pwkPffft(),'d2'); onPh('Boris sauste',()=>{ mood('boris','happy'); famTrot(88,1500,()=>famTrot(-16,1900)); famWoof(ctr(TB.els.boris)[0]); famGiggle(ctr(TB.els.hexe)[0],6); },'d2'); },
+     'Und was rufst du dann? fragte Papa. Ehfje holte tief Luft. Ich muss mal! Pffft! Da sauste der Ballon durchs ganze Zimmer, und Boris sauste hinterher.', 1200]},
+
+ /* 5 – it rings again. "Und mein Zug?" – "Der wartet am Bahnhof." The unicorn guards it with the conductor's cap (drag). Nothing comes: fine! */
+ {set:'pwkwohn', dark:0, faehrt:'wiese', u:[23,71,16], ef:[59.5,71,25,'sitb'], sk:[42,73.5,9], papa:[92,62,27], boris:[10,92,14],
+  p:[['schild','PWKSCHILD',10.5,57,32],['s1','PWKS1',24,78,24],['s2','PWKS2',42,78,24],['s3','PWKS3',60,78,24],['lok','PWKLOK',77,79,24],['wecker','PWKWECKER',77,71.5,11],['muetze','PWKMUETZE',80,40,13]], front:['muetze'],
+  st:{efm:'laugh',efa:'fwd',skm:'smile',pam:'smile',paa:'dn',bom:'smile',hs:3,kap:0},
+  enter(){ ['schild','muetze'].forEach(k=>TB.els[k].classList.add('pwkweg')); onPh('Tuff',()=>pwkTuff(3)); onPh('Dingeling',()=>{ pwkKling(1); mood('hexe','oh'); efArm('dn'); }); talk('hexe','Oh nein','sagte Ehfje'); talk('hexe','Und mein','Der wartet'); onPh('Oh nein',()=>{ mood('hexe','worried'); }); talk('papa','Der wartet','sagte Papa'); talk('papa','Das Einhorn','Setz dem'); onPh('Der wartet',()=>{ pwkFahr(0); TB.els.schild.classList.remove('pwkweg'); sqs(TB.els.schild); mood('papa','happy'); famArm('papa','up'); chime([784,988,1175]); mood('hexe','oh'); }); onPh('Das Einhorn',()=>{ uniHop(); mood('hexe','happy'); }); onPh('Setz dem',()=>{ TB.els.muetze.classList.remove('pwkweg'); sqs(TB.els.muetze); efArm('fwd'); }); },
+  ready(){ efReady(); pwkFahr(0); ['schild','muetze'].forEach(k=>TB.els[k].classList.remove('pwkweg')); famArm('papa','up'); mood('hexe','happy'); efArm('fwd'); },
+  a:{t:'drag',ids:['muetze'],to:'uni',w:'MÜTZE'},
+  h:'Setz dem Einhorn die Mütze auf!',
+  s:'Tuff, tuff, tuff! Der Zug fuhr wieder. Dingeling! Oh nein, sagte Ehfje. Und mein Zug? Der wartet am Bahnhof, sagte Papa. Das Einhorn passt auf ihn auf. Setz dem Einhorn die Mütze auf!',
+  done(){ TB.els.muetze.classList.add('pwkweg'); pwkKappe(); uniHop(); pwkPfiff(); mood('hexe','laugh'); famArm('papa','dn'); },
+  d:[()=>{ onPh('setzte sich',()=>pwkRein(),'d1'); onPh('Sie wartete',()=>{ pwkTicks(4); kiPath(TB.els.papa,[[72,62]],900); mood('papa','smile'); },'d1'); onPh('Und wartete',()=>{ pwkTicks(4); mood('socke','oh'); },'d1'); onPh('Kein einziger',()=>{ mood('papa','happy'); },'d1'); talk('papa','Macht nichts','sagte Papa','d1'); talk('papa','Du hast',null,'d1'); onPh('Macht nichts',()=>{ mood('papa','laugh'); famArm('papa','up'); },'d1'); },
+     'Ehfje setzte sich auf die Toilette. Sie wartete. Und wartete. Aber es kam nichts. Kein einziger Tropfen. Macht nichts, sagte Papa. Du hast es probiert.',
+     ()=>{ onPh('lief schnell',()=>{ pwkRein(); famArm('papa','dn'); kiPath(TB.els.papa,[[92,62]],800); mood('hexe','happy'); pwkRaus(); },'d2'); onPh('genau da',()=>{ mood('hexe','laugh'); ['s1','s2','s3','lok'].forEach((k,i)=>bLater(()=>sqs(TB.els[k]),i*120)); },'d2'); onPh('Das Einhorn hatte',()=>{ uniHop(); mood('socke','laugh'); },'d2'); onPh('Alle einsteigen',()=>{ efArm('up'); pwkPfiff(); pwkFahr(1,'wiese'); },'d2'); },
+     'Ehfje lief schnell zurück. Und der Zug? Der stand noch genau da! Das Einhorn hatte gut aufgepasst. Alle einsteigen, bitte!', 900]},
+
+ /* 6 – on the high bridge her tummy presses, her legs dance, and the clock only ticks. What does she call? Tap the three words (tapall seq) */
+ {set:'pwkwohn', dark:0, faehrt:'bruecke', u:[23,71,16], ef:[59.5,71,25,'sitb'], sk:[42,73.5,9], papa:[92,62,27], boris:[11,92,14],
+  p:[['s1','PWKS1',24,78,24],['s2','PWKS2',42,78,24],['s3','PWKS3',60,78,24],['lok','PWKLOK',77,79,24],['wecker','PWKWECKER',77,71.5,11],['w1','PWKW1',29,40,17,'pwkwort'],['w2','PWKW2',50,38,17,'pwkwort'],['w3','PWKW3',71,40,17,'pwkwort']], front:['w1','w2','w3'],
+  st:{efm:'happy',efa:'fwd',skm:'smile',pam:'smile',paa:'dn',bom:'smile',hs:3,kap:1},
+  enter(){ ['w1','w2','w3'].forEach(k=>TB.els[k].classList.add('pwkweg')); onPh('hohe Brücke',()=>pwkTuff(3)); onPh('Da drückte',()=>{ mood('hexe','oh'); efArm('dn'); const [x,y]=relEl(TB.els.hexe,[.5,.66]); glitterBurst(x,y,14,8); }); onPh('ihre Beine',()=>pwkTanz('hexe',1)); onPh('tickte nur',()=>pwkTicks(5)); onPh('Was ruft',()=>{ ['w1','w2','w3'].forEach((k,i)=>bLater(()=>{ TB.els[k].classList.remove('pwkweg'); sqs(TB.els[k]); },i*220)); mood('hexe','happy'); }); },
+  ready(){ efReady(); pwkTanz('hexe',1); ['w1','w2','w3'].forEach(k=>TB.els[k].classList.remove('pwkweg')); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['w1','w2','w3'],seq:1,w:'PAPA'},
+  h:'Tipp auf die drei Wörter!',
+  x:[['i1','Ich!'],['i2','Muss!'],['i3','Mal!']],
+  s:'Der Zug fuhr gerade über eine hohe Brücke. Da drückte es in Ehfjes Bauch. Und ihre Beine fingen an zu tanzen. Der Wecker tickte nur ganz leise. Was ruft Ehfje jetzt? Tipp auf die drei Wörter und ruf ganz laut mit!',
+  item(id){ say(TB.n('i'+id[1])); mood('hexe',id==='w2'?'oh':'laugh'); },
+  done(){ mood('hexe','laugh'); efArm('up'); ['w1','w2','w3'].forEach(k=>sqs(TB.els[k])); },
+  d:[()=>{ talk('hexe','Papa!','Papa ließ','d1'); onPh('Ich muss',()=>{ ['w1','w2','w3'].forEach(k=>sqs(TB.els[k])); mood('hexe','laugh'); efArm('up'); mood('papa','oh'); },'d1'); onPh('ließ sofort',()=>{ ['w1','w2','w3'].forEach(k=>TB.els[k].classList.add('pwkweg')); famHop(TB.els.papa,92,62,450,8); famArm('papa','wide'); },'d1'); talk('papa','Der Zug','rief er','d1'); talk('papa','Nächster',null,'d1'); onPh('Der Zug',()=>{ pwkFahr(0); pwkPfiff(); mood('papa','happy'); famArm('papa','up'); },'d1'); onPh('Nächster',()=>{ mood('papa','laugh'); pwkRein(); },'d1'); },
+     'Papa! Ich muss mal! Papa ließ sofort alles stehen und liegen. Der Zug hält an! rief er. Nächster Halt: Toilette!',
+     ()=>{ onPh('saß kaum',()=>{ pwkFahr(0); pwkRein(); famArm('papa','dn'); mood('papa','oh'); },'d2'); onPh('Plitsch',()=>{ const r=TB.els.room.querySelector('.pwkrahm').getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height*.28; bubble('plitsch, platsch!',x,y,4.6,'#d0f0ff'); for(let i=0;i<9;i++) slvTone(x,900+Math.random()*700,500+Math.random()*300,90,.03,'sine',i*.13); mood('papa','happy'); },'d2'); onPh('Da ist Pipi',()=>{ mood('papa','laugh'); glitterBurst(innerWidth*.48,innerHeight*.45,26,20); },'d2'); talk('hexe','Ich habe es','Und du','d2'); onPh('Ich habe es',()=>{ mood('hexe','laugh'); pwkHer(); mood('socke','laugh'); },'d2'); talk('papa','Und du hast','rief Papa','d2'); onPh('Und du hast',()=>{ famArm('papa','wide'); mood('papa','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,-.05]); hearts(x,y,5); fxBurst(x,y,26); uniHop(); famWag(1); },'d2'); },
+     'Ehfje saß kaum, da machte es: Plitsch, platsch! Da ist Pipi! rief Ehfje. Ich habe es ganz alleine gemerkt! Und du hast Bescheid gesagt! rief Papa.', 1100]},
+
+ /* 7 – wash hands (rub, with foam). Only now the clock rings: too late! And who is dancing there? Papa! */
+ {set:'pwkbad', dark:0, u:[8,84,13], ef:[26,70,28,'st'], papa:[83,60,29], boris:[94,90,15],
+  p:[['becken','PWKBECKEN',50,82,27],['hand','PWKHAND',50,48,38,'pwkha'],['tisch','PWKTISCH',68,88,15],['wecker','PWKWECKER',68,74,16]], front:['hand'],
+  st:{efm:'happy',efa:'fwd',pam:'smile',paa:'dn',bom:'smile',hs:3,kap:1},
+  enter(){ onPh('Spülen',()=>{ slvNoise(innerWidth*.2,.05,900,300,1100); }); onPh('Hose hoch',()=>{ sqs(TB.els.hexe); mood('hexe','laugh'); }); onPh('Hände waschen',()=>{ sqs(TB.els.hand); mood('papa','happy'); }); onPh('Reib',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'rub',id:'hand',snow:1,w:'HAND'},
+  h:'Reib mit dem Finger über Ehfjes Hände!',
+  s:'Spülen, Hose hoch, und jetzt noch Hände waschen! Reib mit dem Finger über Ehfjes Hände, bis sie ganz sauber sind!',
+  rubbing(x,y){ if(Math.random()<.5) fxAdd({k:'foam',x,y,vx:(Math.random()-.5)*14*vu(),vy:-(4+Math.random()*9)*vu(),g:20*vu(),life:1.1,s:.5+Math.random()*.7}); if(Math.random()<.25) slvNoise(x,.03,1900,1300,160); },
+  rubStep(cl){ mood('hexe',cl>.4?'laugh':'happy'); },
+  done(){ mood('hexe','laugh'); efArm('up'); mood('papa','laugh'); bLater(()=>TB.els.hand.classList.add('pwkweg'),900); },
+  d:[()=>{ onPh('Dingeling',()=>{ TB.els.hand.classList.add('pwkweg'); pwkKling(0); mood('hexe','oh'); efArm('dn'); mood('boris','happy'); famTrot(116,1100); },'d1'); talk('hexe','Zu spät','lachte','d1'); talk('hexe','Ich war',null,'d1'); onPh('Zu spät',()=>{ mood('hexe','laugh'); efArm('fwd'); famGiggle(ctr(TB.els.hexe)[0],4); },'d1'); onPh('Ich war',()=>{ efArm('up'); famHop(TB.els.hexe,26,70,500,7); },'d1'); },
+     'Dingeling! Erst jetzt klingelte der Wecker. Zu spät! lachte Ehfje. Ich war schneller als du!',
+     ()=>{ onPh('Nur Papa',()=>{ efArm('dn'); mood('papa','oh'); },'d2'); onPh('Seine Beine',()=>{ pwkTanz('papa',1); mood('hexe','oh'); },'d2'); talk('hexe','Papa, tanzt','fragte','d2'); onPh('Papa, tanzt',()=>{ efArm('fwd'); },'d2'); talk('papa','Ich tanze','sagte Papa','d2'); onPh('Ich tanze',()=>{ mood('papa','bored'); },'d2'); talk('hexe','Doch','rief Ehfje','d2'); talk('hexe','Das ist ein','Ich muss','d2'); onPh('Doch',()=>{ mood('hexe','laugh'); efArm('up'); famGiggle(ctr(TB.els.hexe)[0],5); },'d2'); talk('papa','Ich muss','rief Papa','d2'); onPh('Ich muss',()=>{ mood('papa','laugh'); famArm('papa','up'); bubble('Ich muss mal!',...relEl(TB.els.papa,[.45,-.06]),5,'#fff2a0'); },'d2'); onPh('rief Papa und',()=>pwkWeg(),'d2'); },
+     'Nur Papa sagte nichts. Seine Beine wackelten hin und her. Papa, tanzt du? fragte Ehfje. Ich tanze gar nicht, sagte Papa. Doch! rief Ehfje. Das ist ein Pipi-Tanz! Ich muss mal! rief Papa und sauste los.',
+     ()=>{ pwkWeg(); onPh('nicht eingeschlafen',()=>{ efArm('dn'); mood('hexe','happy'); TB.els.wecker.classList.add('pwkschl'); bLater(()=>{ TB.els.wecker.classList.remove('pwkschl'); sqs(TB.els.wecker); },1300); },'d3'); onPh('tickt er',()=>pwkTicks(6),'d3'); onPh('Aber Ehfje',()=>{ mood('hexe','laugh'); efArm('up'); const [x,y]=relEl(TB.els.hexe,[.5,0]); fxBurst(x,y,30); glitterBurst(x,y,26,20); uniHop(); },'d3'); },
+     'Und wenn der Wecker nicht eingeschlafen ist, dann tickt er noch heute. Aber Ehfje ist oft schneller.', 2200]}
+ ]};
+/* a little puff of steam from a chair that joins the train */
+function pwkPuff(id){ const E=TB&&TB.els[id]; if(!E) return; const [x,y]=relEl(E,[.5,.9]), u=vu(); for(let i=0;i<8;i++) fxAdd({k:'dust',x:x+(Math.random()-.5)*12*u,y,vx:(Math.random()-.5)*16*u,vy:-(4+Math.random()*8)*u,s:1.6+Math.random()*2,life:1.1,c:'rgba(255,255,255,.9)'}); }
+/* the balloon whizzes through the whole room and gets small */
+function pwkPffft(){ const B=TB&&TB.els.ballon; if(!B) return; const [x0,y0]=ctr(B); B.getAnimations().forEach(q=>q.cancel()); slvNoise(x0,.08,900,380,2300); mood('hexe','oh'); mood('papa','oh'); famArm('papa','wide');
+  const P=[[70,26],[86,48],[60,30],[30,22],[14,44],[40,52],[64,22],[90,34],[104,20]], kf=[{transform:'translate(0,0) rotate(0deg) scale(1)'}]; P.forEach(([a,b],i)=>{ const [x,y]=wpx(a,b); kf.push({transform:`translate(${x-x0}px,${y-y0}px) rotate(${(i+1)*170}deg) scale(${(1-(i+1)*.085).toFixed(2)})`}); });
+  B.animate(kf,{duration:3000,easing:'linear',fill:'forwards'}).onfinish=()=>{ if(B.isConnected) B.classList.add('pwkweg'); }; bLater(()=>{ mood('hexe','laugh'); mood('papa','laugh'); famArm('papa','dn'); },1300); }
+/* she comes out of the door and stands proudly in front of the train */
+function pwkHer(){ const H=TB&&TB.els.hexe; if(!H) return; TB.pwkDrin=0; pwkTanz('hexe',0); pwkTuer(1); H.style.width='27vh'; H.style.opacity=1; TB.act.appendChild(H); famHop(H,50,73,800,8); bLater(()=>pwkTuer(0),900); }
+/* Papa dashes off to the toilet (once) */
+function pwkWeg(){ const P=TB&&TB.els.papa; if(!P||TB.pwkFort) return; TB.pwkFort=1; pwkTanz('papa',0); famHop(P,120,60,1000,7); }
+/*<PIPIWECKER*/
 
 
 
@@ -34518,7 +34785,7 @@ const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* not a tale: the goodnight ritual (GUTENACHT) as a page in the book; bGo starts it. It has no scenes, its text stands in exc */
 const GUTE2={id:'gute', title:'Alle ins Bett', icon:'🛏️', cover:'linear-gradient(180deg,#15123f 0%,#3a2f78 62%,#6a4a7a 100%)', exc:'Boris, Socke, dein Einhorn und alle anderen sind müde. Bringst du sie ins Bett?'};
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2,GUTE2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2,GUTE2,PWK2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -34532,7 +34799,7 @@ const KAPITEL=[
  {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly','garten','verstecken']},
- {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten']},
+ {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten','pipiwecker']},
  {id:'weihnacht', n:'Weihnachtszeit',         emo:'🎄', c:'#a3202c', rep:'weihronte', ids:['tuin','weihronte','kekse','erstschnee','weihbaum','geschenk','wintervoegel','laengstenacht','wunschzettel','krippenspiel','weihpost','eissee','lebkuchen','wichtel','rentier','eisblumen','lichter','nikolaus','heiligabend','silvester']},
  {id:'gutenacht', n:'Gute Nacht',             emo:'🌙', c:'#26307a', rep:'gute',      ids:['gute']}];
 const KAPNEU={id:'neu', n:'Neue Geschichten', emo:'🌟', c:'#b8862e', ids:[]};
@@ -34990,6 +35257,10 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2 chr famp fampa" data-mood="sleepy" data-arm="dn" style="left:24%;top:70%;width:34%;rotate:5deg"><div class="bb">${papaSVG()}</div></div>`+
     `<div class="tp2 chr eef" data-mood="laugh" data-arm="up" style="left:53%;top:74%;width:42%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2 chr famdog" data-mood="happy" style="left:83%;top:84%;width:30%"><div class="bb">${borisSVG()}</div></div>`+tw;/*<SLVART*/
+  if(id==='pipiwecker') return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#a8dcf8 0%,#d8f0fa 52%,#a4dc8a 52%,#7ec86a 100%)"></div>`+
+    `<div class="tp2" style="left:25%;top:72%;width:36%">${pwkStuhlSVG('#7ab8f4')}</div><div class="tp2 chr eef sitb" data-mood="laugh" data-arm="fwd" style="left:31%;top:62%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
+    `<div class="tp2" style="left:61%;top:73%;width:33%">${pwkLokSVG()}</div><div class="tp2" style="left:72%;top:27%;width:36%">${pwkWeckerSVG()}</div>`+
+    `<div class="tp2 chr famdog" data-mood="happy" style="left:84%;top:88%;width:26%"><div class="bb">${borisSVG()}</div></div>`+tw;/*<PWKART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -35329,6 +35600,8 @@ regTale2(GRT2);
 regTale2(VST2);
 /* Ehfje und die Silvesternacht: after Verstecken, so the older lines keep their order in voice/clips.tsv */
 regTale2(SLV2);
+/* Ehfje und der Pipi-Wecker: after Silvester, so the older lines keep their order in voice/clips.tsv */
+regTale2(PWK2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
