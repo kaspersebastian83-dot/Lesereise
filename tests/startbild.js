@@ -14,7 +14,7 @@ async function size(b, w, h, abend) {
   await p.addInitScript(() => { localStorage.setItem('funkelsLesereise.v1.zeit', '{"min":0}'); localStorage.setItem('funkelsLesereise.v1.pipi', '{"min":0}'); });
   await p.goto(PAGE);
   const home = () => p.evaluate(() => { playOne = async () => { await wait(300); }; STATIONS.forEach(s => S.seen[s.id] = true); S.seen.book = S.seen.bnav = true; S.herd = 6; S.stars = 1888; S.level = SETS.length - 1; goHome(); });
-  ok('the start screen has the country behind it' + at, await p.evaluate(ab => !$('tagBild').hidden && !!$('tagBild').querySelector('svg.bg') && $('tagBild').classList.contains('abend') === ab, !!abend));
+  ok('the start screen has the country behind it' + at, await p.evaluate(ab => !$('tagBild').hidden && !!$('tagBild').querySelector('.bg img') && $('tagBild').classList.contains('abend') === ab, !!abend));
   await home(); await p.waitForTimeout(700);
   const gr = await p.evaluate(() => { const o = []; for (const s of document.querySelectorAll('.screen')) { show(s.id); if ($('tagBild').hidden !== !GRUND[s.id]) o.push(s.id); } goHome(); return o; }); ok('only the quiet screens show it' + at, !gr.length, gr);
   ok('time of day' + at, await p.evaluate(() => $('home').classList.contains('abend')) === !!abend);
@@ -34,7 +34,7 @@ async function size(b, w, h, abend) {
   ok('every letter game has a place' + at, await p.evaluate(() => STATIONS.every(s => document.querySelectorAll(`.station[data-id=${s.id}]`).length === 1)));
   for (const [id, scr] of Object.entries(ZIEL)) { await home(); await p.waitForTimeout(350); const g = await p.evaluate(id => { const P = $(id).closest('.platz'); return P && P.dataset.g; }, id); if (g) { await p.locator('#' + Object.keys(GRUPPE).find(k => GRUPPE[k] === g)).tap({ force: true }); await p.waitForTimeout(300); } await p.locator('#' + id).tap({ force: true }); await p.waitForTimeout(500);
     const s = await p.evaluate(() => document.querySelector('.screen.on').id); ok(id + ' opens ' + scr + at, s === scr, s);
-    if (scr === 'game') { await p.waitForTimeout(500); const r = await p.evaluate(() => { if (!$('ortBild').querySelector('svg.bg')) return ['no picture']; const q = [...document.querySelectorAll('#stage button,#btnHome,#ppBtn')]; if (q.length < 3) return ['empty'];
+    if (scr === 'game') { await p.waitForTimeout(500); const r = await p.evaluate(() => { if (!$('ortBild').querySelector('.bg img')) return ['no picture']; const q = [...document.querySelectorAll('#stage button,#btnHome,#ppBtn')]; if (q.length < 3) return ['empty'];
       return q.filter(e => { const b = e.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !t || t.closest('button') !== e || b.left < -2 || b.right > innerWidth + 2 || b.bottom > innerHeight + 2; }).map(e => e.id || e.className); });
       ok(id + ': its own picture, everything free to touch' + at, !r.length, r); } }
   await p.context().close();

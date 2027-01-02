@@ -195,6 +195,9 @@ Nicht geladene Geschichten sind ohne Internet im Buch blass; dort spricht die Ge
 - `sw.js` hält nur die Seite selbst und zwei Listen bereit. Mit Internet kommt immer die neueste Version vom Server; die gespeicherte
   wird nur gezeigt, wenn keine Verbindung da ist oder nach 5 Sekunden noch keine Antwort kam.
 - Die Aufnahmen lädt und spielt die Seite selbst (Block `OFFLINE` in `index.html`).
+- Gemalte Bilder: Startbild, Orte und Buchstabenspiele stehen in `index.html` (Block `GEMAELDE`), die Hintergründe der Geschichten in `gemaelde/<set>.webp`
+  (Liste `GEMALT`). `python tools/gemaelde.py ORDNER` baut beides aus den großen PNGs, danach `python tools/offline_list.py`. Fehlt ein Bild,
+  bleibt die alte Zeichnung stehen. Test: `node tests/gemaelde.js`.
 - `audio/offline.json` listet alle Aufnahmen mit Prüfsumme und Größe. „Stimmen erzeugen“ schreibt sie mit; wer `audio/` anders ändert, ruft
   `python tools/offline_list.py` auf. Ersetzte und neue Aufnahmen gewählter Geschichten holt das Spiel beim nächsten Start mit Internet nach.
 
