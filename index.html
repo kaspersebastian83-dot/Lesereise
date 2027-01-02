@@ -37520,14 +37520,14 @@ function openParent(){ if(zAn) return;
   $('pReset').onclick=()=>{ S.stars=0;S.level=0;S.streak=0;S.herd=0;S.loot={};S.tn={};S.tales={};S.lt={};S.tr={};S.kiste=0;S.fest=false;S.nm={};Object.keys(namStand).forEach(k=>delete namStand[k]);S.deko={};S.farbe={};S.beet=[0,0,0,0];S.rz=0;strandNeu.length=famNeu.length=0;save();openParent(); $('pResetMsg').textContent='Zurückgesetzt.'; };
 }
 
-/* ================= FIGUREN: Ehfje and her family as paintings (Ehfje, Mama, Papa, Oma, Opa, Boris, Janneke, Socke) =================
+/* ================= FIGUREN: Ehfje, her family and her friends as paintings (Ehfje, Mama, Papa, Oma, Opa, Boris, Janneke, Socke; Peppio, Niklas, Elli, Paul, Tilly; Ulla) =================
    The pictures come from figuren/figuren.json ({b:{name:[x,y,w,h,base64 webp]}}, in the units of the old viewBox; tools/figuren.py takes them out and puts them back in).
    As soon as all of them are loaded, the figure functions give the painted figure instead of the drawn one: same viewBox, same size,
    same data-mood / data-arm / classes, so no story has to know about it. Without the file (file://, very old copy) the drawing stays.
    A painted figure is: one picture per arm pose (.gb .ga-<pose>; .gs standing, .gt sitting, .gp/.gq the same in pyjamas), over it the
    faces (.gf-<mood>, only the part that changes; the smile is part of the body) and, while talking, a patch of skin with a moving mouth. */
 const FIG={an:false,n:0,url:{},bild:[]};
-const FIGZ={eefjeSVG,mamaSVG,papaSVG,omaSVG,opaSVG,borisSVG,jannekeSVG,sockeSVG,sockeLiegtSVG,sockeRieseSVG,wkkSockeSVG,hsoPapaSVG};   // the drawn ones
+const FIGZ={eefjeSVG,mamaSVG,papaSVG,omaSVG,opaSVG,borisSVG,jannekeSVG,sockeSVG,sockeLiegtSVG,sockeRieseSVG,wkkSockeSVG,hsoPapaSVG,peppioSVG,niklasSVG,elliSVG,paulSVG,tillySVG,owlSVG,lbhBackenSVG};   // the drawn ones
 function figI(n,c,more){ const b=FIG.url[n]; return b?`<image${c?` class="${c}"`:''} href="${b[4]}" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" preserveAspectRatio="none"${more||''}/>`:''; }
 /* which figure shows which picture for which word: [css of the figure, {picture: arms}, {face: moods}] */
 const FIGA={
@@ -37538,17 +37538,24 @@ const FIGA={
   h:['.famp',{dn:'dn',up:'up',hold:'hold fwd carry legs push',hug:'hug',wide:'wide hsow hsoz',mund:'mund',stirn:'stirn'},0],
   b:['.famdog',{},{happy:'happy laugh',oh:'oh',asleep:'asleep sleepy sniff',yawn:'yawn',proud:'proud'}],
   j:['.famjn',{},{happy:'happy',laugh:'laugh',oh:'oh yawn',cry:'cry',asleep:'sleepy asleep'}],
-  s:['.sck',{},{happy:'happy',laugh:'laugh',oh:'oh',asleep:'sleepy asleep',yawn:'yawn'}]};
+  s:['.sck',{},{happy:'happy',laugh:'laugh',oh:'oh',asleep:'sleepy asleep',yawn:'yawn'}],
+  pe:['.pepc',{dn:'dn',up:'up',drum:'drum'},1],
+  ni:['.pepc',{dn:'dn',up:'up',point:'point',map:'map'},1],
+  el:['.pepc',{dn:'dn',up:'up'},1],
+  pa:['.pepc',{dn:'dn',up:'up'},1],
+  ti:['.famjn',{},{happy:'happy',laugh:'laugh',oh:'oh yawn',cry:'cry',asleep:'sleepy asleep'}]};
+const FIGKIND={happy:'happy',laugh:'proud laugh grin',oh:'oh',worry:'worry cry',asleep:'sleepy asleep'};
 const FIGFAM={happy:'happy proud',laugh:'laugh grin',oh:'oh worry',asleep:'sleepy asleep',yawn:'yawn'};
 /* the style sheet that goes with it, written from the table above */
+const figMoods=k=>{ const M=FIGA[k][2]; return M===1?FIGKIND:M||FIGFAM; };
 function figCSS(){ let c='.gmx .gf,.gmx .mop,.gmx .gb,.gmx .gt,.gmx .gp,.gmx .gq,.gmx .gbad,.gmx .gkopf{display:none} .gmx .gf-smile{display:inline}';
-  for(const k in FIGA){ const [f,A,M0]=FIGA[k], M=M0||FIGFAM, g=' .gm'+k+' ', alle=Object.values(A).join(' ').split(' ');
+  for(const k in FIGA){ const [f,A]=FIGA[k], M=figMoods(k), g=' .gm'+k+' ', alle=Object.values(A).join(' ').split(' ');
     if(Object.keys(A).length){ for(const a in A) c+=A[a].split(' ').map(w=>`${f}[data-arm=${w}]${g}.ga-${a}`).join()+'{display:inline}';
       c+=`.gm${k} .ga-dn{display:inline}`+f+`:is(${alle.filter(w=>w!=='dn').map(w=>`[data-arm=${w}]`).join()})${g}.ga-dn{display:none}`; }
     for(const m in M){ const w=M[m].split(' '); c+=w.map(x=>`${f}[data-mood=${x}]${g}.gf-${m}`).join()+'{display:inline}'; if(k==='b') c+=w.map(x=>`${f}[data-mood=${x}]${g}.gf-smile`).join()+'{display:none}'; } }
   return c+`
   /* talking: no wide open mouth under the moving one */
-  .talking>.bb>.gmx .gf-oh,.talking>.bb>.gmx .gf-laugh,.talking>.bb>.gmx .gf-yawn{display:none} .talking[data-mood=laugh]>.bb>.gmx .gf-happy,.talking[data-mood=grin]>.bb>.gmx .gf-happy{display:inline}
+  .talking>.bb>.gmx .gf-oh,.talking>.bb>.gmx .gf-laugh,.talking>.bb>.gmx .gf-yawn{display:none} .talking[data-mood=laugh]>.bb>.gmx .gf-happy,.talking[data-mood=grin]>.bb>.gmx .gf-happy,.pepc.talking[data-mood=proud]>.bb>.gmx .gf-happy{display:inline}
   .talking>.bb>.gmx .mop,.eef.mutaah .gme .mop{display:inline} .famdog.talking>.bb>.gmx .gf-smile{display:inline}
   .gmx .mo{display:none} .talking>.bb>.gmx .mo{display:inline;transform-box:fill-box;transform-origin:50% 30%;transform:scaleY(calc(.2 + var(--mo,0)*1.05))}
   /* now and then they blink */
@@ -37568,13 +37575,24 @@ function figCSS(){ let c='.gmx .gf,.gmx .mop,.gmx .gb,.gmx .gt,.gmx .gp,.gmx .gq
   .famdog:is(.famrun,.gaszieh,.eszdreh) .gmb .famlg image:nth-child(2){animation-direction:alternate-reverse} .famdog.gaswalk .gmb .famlg image{animation-duration:.45s!important} .famdog.gasdig .gmb .famlf image{animation-duration:.12s} .famdog:is(.gaszieh,.eszdreh) .gmb .famlg image{animation-duration:.17s}
   /* the sleeping Socke of the goodnight room: her face a bit further out from under the blanket */
   .gnliegt .gml image{transform:translate(16px,0)} .gnliegt .gml .gnmaul{transform:translate(-7px,9px)}
+  /* the friends: clapping = both arms up for a moment, red cheeks, a mouth full of sweets; the drumsticks (.pepd1/.pepd2) follow .hit as in the drawing */
+  .mtmkind.mtmkl .gmx .gb{display:none} .mtmkind.mtmkl .gmx .ga-up{display:inline}
+  .gmx .figrot{opacity:0;transition:opacity .5s} .pepred .gmx .figrot{opacity:.75}
+  .lbhvoll>.bb>.gmx .gf:not(.gf-blk){display:none} .lbhvoll[data-mood=happy]>.bb>.gmx .gf-happy,.lbhvoll[data-mood=proud]>.bb>.gmx .gf-happy,.lbhvoll[data-mood=laugh]>.bb>.gmx .gf-happy,.lbhvoll[data-mood=worry]>.bb>.gmx .gf-worry{display:inline} .lbhvoll>.bb>.gmx :is(.mo,.mop){display:none}
+  .pepn .gf-blk{animation-delay:-1.7s} .mtmmila .gf-blk{animation-delay:-3.1s} .tly .gf-blk{animation-delay:-2.6s}
+  /* Tilly sits; standing and toddling she has legs */
+  .famjn.tly:is(.steht,.tlygeh) .gmti .gs{display:none} .famjn.tly:is(.steht,.tlygeh) .gmti .gt{display:inline}
+  /* Ulla: books, body, wings, beak; the names of the parts (.obd .wl .wr .oj .bkL) are those of the drawing, so she waves, flaps, talks and sleeps as before */
+  .gmu .bkL{transform-origin:60px 53px!important} .gmu .ujoy,.gmu .uzzz{display:inline} .gmu .uzzz,.gmu .ugae{opacity:0} #schlaf .gmu .ujoy{opacity:0} #schlaf .gmu .uzzz{opacity:1} #schlaf .gmu .gf-blk{display:none}
+  .ort .gmu .oj{display:none} .ulla[data-mood=joy] .gmu .gf-blk,#owl.joy .gmu .gf-blk{display:none}
+  #zWarn.gaehn .gmu .ugae{animation:figgae 2.2s ease-in-out} #zWarn.gaehn .gmu .bkL,#zWarn.gaehn .gmu .oj{display:none} @keyframes figgae{0%,12%,88%,100%{opacity:0}26%,74%{opacity:1}}
   .gmweiss{filter:grayscale(.8) brightness(1.3) contrast(.3) brightness(1.75)}`; }
 /* the moving mouth: [x, y, skin, half width of the patch, half height, half width of the mouth] */
-const FIGM={e:[80.4,64.6,'#fcd3ab',9,4.6,3.6],m:[80.6,63.4,'#fcc39c',9,4.4,3.5],p:[80.2,59,'#cf8a46',8.4,3.6,3.5],o:[81,71.4,'#fcc192',8.6,4.2,3.5],h:[80.4,64.2,'#fcbd8b',7.4,3.2,3.2],j:[40.2,33.6,'#fcd9b9',5.4,2.8,2.1],s:[40.1,39.2,'#faf0e4',5,2.6,2],b:[178.4,58,'',0,0,3]};
+const FIGM={e:[80.4,64.6,'#fcd3ab',9,4.6,3.6],m:[80.6,63.4,'#fcc39c',9,4.4,3.5],p:[80.2,59,'#cf8a46',8.4,3.6,3.5],o:[81,71.4,'#fcc192',8.6,4.2,3.5],h:[80.4,64.2,'#fcbd8b',7.4,3.2,3.2],j:[40.2,33.6,'#fcd9b9',5.4,2.8,2.1],s:[40.1,39.2,'#faf0e4',5,2.6,2],b:[178.4,58,'',0,0,3],pe:[80.8,54,'#fdd1a4',11,4,3.3],ni:[80.3,56.2,'#fdd8ad',9.8,3.7,3],el:[80.4,57.2,'#fdd2a2',10.6,4,3.3],pa:[81,58.6,'#fcca9e',10.8,4,3.3],ti:[40.5,36.7,'#fbc7a3',7.4,2.7,2.1]};
 function figMund(k){ const [x,y,c,a,b,r]=FIGM[k], id='fgm'+(++FIG.n);
-  return (c?`<defs><radialGradient id="${id}"><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><ellipse class="mop" cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#${id})"/>`:'')
+  return (c?`<defs><radialGradient id="${id}"><stop offset="${k[1]?.84:.62}" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs><ellipse class="mop" cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#${id})"/>`:'')
     +`<ellipse class="mo" cx="${x}" cy="${y}" rx="${r}" ry="${(r*.88).toFixed(2)}" fill="#8a2f38" stroke="#6a1f2a" stroke-width="${(r*.16).toFixed(2)}"/>`; }
-function figGes(k,p){ return Object.keys(FIGA[k][2]||FIGFAM).map(m=>figI(p+'-'+m,'gf gf-'+m)).join('')+figI(p+'-asleep','gf gf-blk'); }
+function figGes(k,p){ return Object.keys(figMoods(k)).map(m=>figI(p+'-'+m,'gf gf-'+m)).join('')+figI(p+'-asleep','gf gf-blk'); }
 /* a group of the drawn figure (something that stays drawn: glasses, the broom, a plaster …) */
 function figG(s,c){ const i=s.indexOf(`<g class="${c}"`); if(i<0) return ''; let d=0, re=/<g[\s>]|<\/g>/g, m; re.lastIndex=i; while((m=re.exec(s))){ d+=m[0]==='</g>'?-1:1; if(!d) return s.slice(i,re.lastIndex); } return ''; }
 const figKopf=(k,box)=>`<svg class="gmx gm${k}" viewBox="0 0 ${box}" style="overflow:visible">`;
@@ -37596,20 +37614,36 @@ function figBoris(){ const b=n=>figI('boris-'+n);
     +`<g class="famhd">${figI('boris-smile','gf gf-smile')}${figGes('b','boris').replace(/<image class="gf gf-blk[^>]*>/,'')}<circle class="famnose" cx="193" cy="44" r="1" fill="none"/><circle cx="162" cy="83" r="2" fill="#ffd84a" opacity="0"/>${figMund('b')}</g></svg>`; }
 function figJanneke(){ return figKopf('j','80 80')+figI('janneke-dn')+`<g class="famjh"></g><g class="famjk">${figGes('j','janneke')}${figMund('j')}</g></svg>`; }
 function figSocke(x){ return figKopf('s','80 84').replace('gmx','gmx'+(x||''))+`<g class="tl">${figI('socke-schwanz')}</g>${figI('socke-dn')}${figGes('s','socke')}${figMund('s')}</svg>`; }
+/* the friends. Peppio drums with two pictures: sticks up and sticks on the drum */
+function figKind(k,p,davor){ const rot=FIGM[k];
+  return figKopf(k,'160 160')+Object.keys(FIGA[k][1]).map(a=>`<g class="gb ga-${a}">${a==='drum'?figI(p+'-drum2','pepd1')+figI(p+'-drum1','pepd2'):figI(p+'-'+a,'gs')}</g>`).join('')
+    +`<g class="hd">${figGes(k,p)}<g class="figrot" fill="#ff5a72" opacity="0"><ellipse cx="68.5" cy="${rot[1]-3}" rx="5" ry="3.6" opacity=".6"/><ellipse cx="92" cy="${rot[1]-3.5}" rx="5" ry="3.6" opacity=".6"/></g>${figMund(k)}${davor||''}</g></svg>`; }
+/* Paul's glasses are a part of their own: Tilly takes them (tlyBrille() looks for the colour of the frame) */
+const figPaul=()=>figKind('pa','paul','<g fill="rgba(220,240,255,.1)" stroke="#2a3a5a" stroke-width="1.5" stroke-linecap="round"><circle cx="71.6" cy="49.6" r="8.3"/><circle cx="90.4" cy="48.4" r="8.3"/><path d="M79.7 48 Q81 46.5 82.3 47.8 M63.5 48.4 L57 47 M98.6 47.2 L104.5 45.6" fill="none"/></g>');
+function figTilly(){ return figKopf('ti','80 80')+figI('tilly-sitzt','gs')+figI('tilly-dn','gt')+`<g class="famjh"></g><g class="famjk">${figGes('ti','tilly')}${figMund('ti')}<g class="tlybr" fill="rgba(220,240,255,.12)" stroke="#2a3a5a" stroke-width="1.1" stroke-linecap="round"><circle cx="33" cy="29.6" r="6"/><circle cx="48.7" cy="29.6" r="6"/><path d="M39 29 Q40.8 27.6 42.7 29 M27 29 L22.5 27.8 M54.7 29 L59 27.8" fill="none"/></g></g></svg>`; }
+function figUlla(){ const u=(n,c)=>figI('ulla-'+n,c), w=c=>`<g class="wing ${c}">${c==='wr'?`<g transform="translate(120 0) scale(-1 1)">${u('fluegel')}</g>`:u('fluegel')}</g>`;
+  return figKopf('u','120 152')+u('buch')+`<g class="obd">${u('dn')}${u('asleep','gf gf-blk')}<g class="oj">${u('joy','ujoy')}${u('asleep','uzzz')}</g><path class="bkL" d="M56.600 54 H63.400 L62 58.500 Q60 61.500 58 58.500Z" fill="#c8641a"/>${u('schnabel')}${u('yawn','ugae')}${w('wl')}${w('wr')}${u('schal')}</g></svg>`; }
+/* Peppio's cheeks full of gingerbread, painted */
+function figBacken(){ const id='fgb'+(++FIG.n), b=(x,f)=>`<circle cx="${x}" cy="53.4" r="6.8" fill="url(#${id})"/><path d="M${x-f*4.6} 58.4 A6.8 6.8 0 0 ${f>0?1:0} ${x-f*6.6} 51.8" fill="none" stroke="#c9774e" stroke-width=".7" stroke-linecap="round" opacity=".8"/>`;
+  return `<svg viewBox="0 0 160 160" style="overflow:visible"><defs><radialGradient id="${id}"><stop offset="0" stop-color="#ff9f88"/><stop offset=".5" stop-color="#feb394"/><stop offset=".85" stop-color="#fdcba0"/><stop offset="1" stop-color="#fdcba0"/></radialGradient></defs><ellipse cx="80.8" cy="54" rx="9" ry="3.8" fill="#fdd1a4"/>${b(67.6,1)}${b(93.6,-1)}<path d="M77 55 Q80.6 56.8 84.2 55" fill="none" stroke="#8a3a2a" stroke-width="1.2" stroke-linecap="round"/></svg>`; }
 { const mit=(f,g)=>function(){ return FIG.an?g():FIGZ[f](); };
   eefjeSVG=mit('eefjeSVG',figEefje); papaSVG=mit('papaSVG',figPapa); omaSVG=mit('omaSVG',figOma); opaSVG=mit('opaSVG',figOpa); borisSVG=mit('borisSVG',figBoris); jannekeSVG=mit('jannekeSVG',figJanneke); sockeSVG=mit('sockeSVG',()=>figSocke());
   mamaSVG=mit('mamaSVG',()=>figGross('m','mama')+'</svg>'); hsoPapaSVG=mit('hsoPapaSVG',figPapa); wkkSockeSVG=mit('wkkSockeSVG',()=>figSocke(' gmweiss'));
   sockeLiegtSVG=mit('sockeLiegtSVG',()=>figKopf('l','400 180')+figI('sockeliegt-dn')+'</svg>');
   sockeRieseSVG=mit('sockeRieseSVG',()=>figSocke().replace('</svg>',`<g class="lids"><rect class="lid" x="23" y="21.500" width="14" height="12" rx="5" fill="#2b2430"/><rect class="lid" x="43" y="21.500" width="14" height="12" rx="5" fill="#2b2430"/></g></svg>`));
-  /* people and animals that are a recoloured drawing of someone in the family stay drawn */
+  peppioSVG=mit('peppioSVG',()=>figKind('pe','peppio')); niklasSVG=mit('niklasSVG',()=>figKind('ni','niklas')); paulSVG=mit('paulSVG',figPaul); tillySVG=mit('tillySVG',figTilly); owlSVG=mit('owlSVG',figUlla); lbhBackenSVG=mit('lbhBackenSVG',figBacken);
+  elliSVG=mit('elliSVG',()=>figKind('el','elli'));
+  /* people and animals that are a recoloured drawing of someone here stay drawn */
   const ohne=f=>function(){ const a=FIG.an; FIG.an=false; try{ return f.apply(this,arguments); } finally{ FIG.an=a; } };
-  lotteSVG=ohne(lotteSVG); neleSVG=ohne(neleSVG); greteSVG=ohne(greteSVG); miuSVG=ohne(miuSVG); tillySVG=ohne(tillySVG); hrzBabyEfSVG=ohne(hrzBabyEfSVG); }
+  lotteSVG=ohne(lotteSVG); neleSVG=ohne(neleSVG); greteSVG=ohne(greteSVG); miuSVG=ohne(miuSVG); milaSVG=ohne(milaSVG); meretSVG=ohne(meretSVG); hrzBabyEfSVG=ohne(hrzBabyEfSVG); }
 /* load the pictures in the background; a figure that is already on the stage stays as it is until the next scene */
 async function figLaden(){ if(FIG.an||!/^http/.test(location.protocol)) return;
   try{ const r=await fetch('figuren/figuren.json'); if(!r.ok) return; const b=(await r.json()).b, L=[];
-    for(const n in b){ const [x,y,w,h,d]=b[n], u=URL.createObjectURL(new Blob([Uint8Array.from(atob(d),c=>c.charCodeAt(0))],{type:'image/webp'})), i=new Image();
+    for(const n in b){ const [x,y,w,h,d]=b[n], u=URL.createObjectURL(await (await fetch('data:image/webp;base64,'+d)).blob()), i=new Image();      // one after the other: the game stays smooth meanwhile
+     
       FIG.url[n]=[x,y,w,h,u]; FIG.bild.push(i); L.push(new Promise((ok,no)=>{ i.onload=ok; i.onerror=no; i.src=u; })); }
     await Promise.all(L); document.head.appendChild(el('style','',figCSS())); FIG.an=true;
+    $('owl').innerHTML=owlSVG(); const o=document.querySelector('#btnTale svg'); if(o) o.outerHTML=owlSVG();      // Ulla is already sitting there
   }catch(e){} }
 FIG.da=figLaden();
 </script>
