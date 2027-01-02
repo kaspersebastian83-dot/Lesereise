@@ -19,7 +19,7 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 
 ## Startbild
 Gemacht für eine Dreijährige: fünf große Orte, hinter dreien davon eine Gruppe mit höchstens vier weiteren (Block `STARTBILD` in `index.html`, Listen `ORTE` und `GEBIETE`, Bildschirm `#gebiet`). Kein Spiel fehlt:
-- **Lauschwald:** Flüsterwald, Echotal (Berge), Zaubertrommel.
+- **Lauschwald:** Flüsterwald, Echotal (Berge), Zaubertrommel, Zauberkarten (Picknickdecke).
 - **Buchstabenschloss:** Mondwiese (Apfelbaum mit Mond), Sternenturm, Zauberbrücke, Glitzerstrand. Hier hängen auch ihre Buchstaben als Wimpel (antippen = Laut).
 - **Einhörner:** Funkel = Pflegen, Regenbogen = Spielen, Stall = Einhornwiese mit allen, Ballon = Zauberreise.
 - **Zauberbuch** (Ulla) und **Eefjes Haus** (Alle ins Bett bringen) öffnen sich direkt.

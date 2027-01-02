@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const PAGE = 'file://' + require('path').resolve(__dirname, '../index.html');
 let bad = 0; const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(info)); };
-const ZIEL = { ortBerg: 'game', ortWald: 'game', ortTurm: 'game', ortBaum: 'game', ortBruecke: 'game', ortTrommel: 'game', ortStrand: 'game', btnTrip: 'trip', btnMeadow: 'meadow', btnGute: 'gute', btnTale: 'bookScr', ortFunkel: 'pflege', ortSpiel: 'pflege' };
+const ZIEL = { ortBerg: 'game', ortWald: 'game', ortTurm: 'game', ortBaum: 'game', ortBruecke: 'game', ortTrommel: 'game', ortStrand: 'game', ortKarten: 'game', btnTrip: 'trip', btnMeadow: 'meadow', btnGute: 'gute', btnTale: 'bookScr', ortFunkel: 'pflege', ortSpiel: 'pflege' };
 const GRUPPE = { ortLausch: 'wald', ortSchloss: 'schloss', ortHerde: 'einhorn' };
 
 async function size(b, w, h, abend) {
