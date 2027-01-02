@@ -35,6 +35,8 @@ Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 Stehen mehrere Bilder zur Wahl, wird nur gezeichnet, wenn alle eine Zeichnung haben (`bilder()`): sonst verrät der Stil die Antwort. Alle Wörter von Zaubertrommel, Mondwiese, Echotal und Sternenturm und alle Freunde am Glitzerstrand sind gezeichnet. Ein neues Wort in `WORDS` braucht also auch eine Zeichnung.
 Neue Zeichnung = ein Eintrag in `BILD`, dann `node tests/bilder.js`.
 
+**Gemalte Bilder der Familie** (`MAL`, Block `MALBILD`): Eefje winkt auf dem Startbild und klatscht oder hüpft nach jeder Runde (`eefBild()`, eine eigene Ebene, unabhängig von der Landschaft dahinter). Regenbogenwiese, Sternenmeer und Wolkengarten sind Hintergründe der Zauberreise (`ort` und `flug` in `TRIPS`). Die Bilder stecken als WebP in der Seite, weil offline nur die Seite selbst gespeichert ist. Test: `node tests/mal-bilder.js`.
+
 ## Stationen
 1. **Flüsterwald (Laute hören)** – Laut hören, Buchstaben finden
 2. **Mondwiese (Anlaut)** – Womit fängt das Wort an?
