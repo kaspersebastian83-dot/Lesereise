@@ -19,6 +19,14 @@ on:
         description: "ElevenLabs Modell für Ansagen und Wörter"
         required: false
         default: "eleven_multilingual_v2"
+      figuren:
+        description: "Nur Ehfje, Papa und Mama aufnehmen: Geschichten (z. B. verstecken,baumhaus) oder alle – leer = nein"
+        required: false
+        default: ""
+      figuren_neu:
+        description: "Figuren: vorhandene Rohaufnahmen ersetzen"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -40,7 +48,15 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           ffmpeg -hide_banner -filters | grep -q rubberband || (echo "ffmpeg ohne rubberband" && exit 1)
           pip install -q numpy scipy
+      - name: Ehfje, Papa und Mama (nur Rohaufnahmen, siehe tools/figurenstimmen.py)
+        if: inputs.figuren != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          REDO: ${{ inputs.figuren_neu }}
+          GESCHICHTEN: ${{ inputs.figuren }}
+        run: python tools/figurenstimmen.py aufnehmen "$GESCHICHTEN"
       - name: Silben und Laute (als Liste vorgelesen, dann geschnitten)
+        if: inputs.figuren == ''
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           VOICE_ID: ${{ inputs.voice_id }}
@@ -52,6 +68,7 @@ jobs:
           python tools/cut_takes.py
           python tools/syllable_pipeline.py install
       - name: Ansagen und Wörter
+        if: inputs.figuren == ''
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           VOICE_ID: ${{ inputs.voice_id }}
@@ -62,10 +79,12 @@ jobs:
       - name: Offline-Liste
         run: python tools/offline_list.py
       - name: Ins Repo übernehmen
+        if: ${{ success() || (failure() && inputs.figuren != '') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add audio voice/raw voice/takes_plan.json voice/auswahl.json
+          [ -d voice/figuren ] && git add voice/figuren
           git diff --cached --quiet && echo "Keine Änderungen." && exit 0
           git commit -m "Stimmen aktualisiert"
           git pull --rebase -q && git push

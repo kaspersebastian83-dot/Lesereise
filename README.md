@@ -219,6 +219,20 @@ z. B. `laut_m.mp3`, `silbe_ma.mp3`, `wort_mama.mp3`; dort lassen sich die Dateie
 Reihenfolge beim Abspielen: auf dem Gerät importierte Aufnahme → Aufnahme aus `audio/` → Gerätestimme.
 Wenn Wörter im Spiel geändert werden, muss `voice/clips.tsv` mitgeändert werden.
 
+## Eigene Stimmen für Ehfje, Papa und Mama
+In den Geschichten (`t2_…`) sprechen Ehfje, Papa und Mama mit eigener Stimme, Carlotta erzählt. Jede Aufnahme bleibt eine einzige mp3 mit ihren
+Wortzeiten in `audio/align/`; das Spiel merkt davon nichts. `voice/sprecher.tsv` sagt, wer was spricht: Aufnahme, Sprecher (`E`, `P`, `M` oder
+`N` = Erzählstück, das ohne Pause an einer Figur hängt und deshalb neu gesprochen wird), Anfang und Ende im Text, der Text selbst.
+Neue Geschichte:
+1. Aufnahmen wie gewohnt mit „Stimmen erzeugen“ machen (alles Carlotta) und committen.
+2. Zeilen in `voice/sprecher.tsv` ergänzen, `python tools/figurenstimmen.py pruefen`.
+3. „Stimmen erzeugen“ auf einem eigenen Branch starten, im Feld `figuren` die Geschichte (z. B. `garten`). Die Rohaufnahmen landen in
+   `voice/figuren/` (Zeilen, die ineinander liefen, werden gleich noch einmal einzeln aufgenommen); dieser Branch kommt nicht nach `main`.
+4. `RAW=<Ordner der Rohaufnahmen> NARRATOR_REV=<Commit aus 1> python tools/figurenstimmen.py einbauen garten` (kostet nichts), dann
+   `python tools/offline_list.py`. Die Liste am Ende zeigt Schnitte ohne Pause: dort anhören oder ein `N`-Stück daraus machen.
+5. Test: `node tests/figurenstimmen.js`.
+Wird eine Aufnahme später neu erzeugt, spricht dort wieder nur Carlotta, bis Schritt 3 und 4 wiederholt sind.
+
 ## Silben und Laute
 Silben werden nicht einzeln vorgelesen (das klang oft englisch oder seltsam), sondern als Liste
 wie bei einer Lehrerin („Lies mit: Mah. Meh. Mie. Moh. Muh.“, ElevenLabs v3 mit Zeitmarken) und dann geschnitten.
