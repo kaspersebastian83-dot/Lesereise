@@ -47,11 +47,17 @@ antippen = zu ihr gehen. Nach jeder richtigen Antwort fliegt ein Einhorn mit Gli
 Erdbeere füttern, mit der Bürste die Flecken wegbürsten, Schleife, Blume, Krone und Schmetterling anstecken (sie bleiben, wo sie hingelegt werden, und das Einhorn trägt sie überall,
 auch in den Märchen; wieder wegziehen nimmt sie ab, höchstens 10), mit der Decke schlafen legen (Schlafmelodie, antippen weckt sie). Nur antippen geht auch: dann fliegt das Ding von selbst hin.
 Nach 7 s zeigt ein 👆 etwas, das noch nicht ausprobiert wurde. Gespeichert in `S.deko`.
-Sechs Orte (Bilder oben rechts), jeder mit eigenem Regal: **Wiese** (oben beschrieben); **Bad** (mit dem Schwamm einschäumen, abduschen, mit dem Handtuch abtrocknen, Quietscheenten in die Wanne setzen,
+Sechs Orte zum Pflegen (Bilder oben rechts), jeder mit eigenem Regal: **Wiese** (oben beschrieben); **Bad** (mit dem Schwamm einschäumen, abduschen, mit dem Handtuch abtrocknen, Quietscheenten in die Wanne setzen,
 drei Zauber-Shampoos färben Mähne und Schweif, dieselbe Flasche noch einmal = alte Farbe zurück, gespeichert in `S.farbe`); **Tierarzt** (Kratzer mit Pflastern zukleben, Fieber messen, mit Honig heilen, Herz abhören, Bein verbinden);
 **Fohlen** (jedes Einhorn hat eins in seinen Farben, `foalSVG`: Milchflasche, Schnuller, Rassel, Ball, Schmuck, schlafen legen; die Mama steht daneben);
 **Teeparty** (das Einhorn und bis zu zwei Gäste am Tisch, zuerst geschmückte: Tee einschenken, Torte, Kekse und Erdbeeren verteilen, Zucker, Partyhüte, Musik zum Tanzen; haben alle gegessen und getrunken, gibt es ein kleines Feuerwerk);
 **Garten** (Karotten, Erdbeeren und Blumen säen, mit Wasser oder Sonne in drei Schritten wachsen lassen, ernten und dem Einhorn geben; vier Beete für alle Einhörner gemeinsam, gespeichert in `S.beet`).
+
+**Mit den Einhörnern spielen** (Code zwischen `/*SPIELORTE>*/` … `/*<SPIELORTE*/`, Stil bei `/*SPIELORTE-CSS>*/`): Der Regenbogen oben rechts dreht die Bilderreihe um, der Baum führt zurück zur Wiese. Vier Orte, auch hier kein Verlieren, keine Zeit, keine Punkte:
+**Zimmer** (`stall`: Bett, Teddy, Lichterkette, Bild, Lampe, Teppich, Pflanze, Mobile und Wandfarbe aus dem Regal ins Zimmer ziehen, verschieben, zurück ins Regal ziehen; Antippen macht etwas: Lampe an und aus, anderes Bild, im Bett schläft das Einhorn.
+Jedes Einhorn hat sein eigenes Zimmer, gespeichert in `S.stall`, höchstens 14 Dinge); **Regenbogenflug** (`flug`: das Einhorn fliegt zum Finger, malt einen Regenbogen und sammelt Sterne; nach je zehn fliegt jemand mit, nach dem dritten Gast gibt es ein Himmelsfest);
+**Verstecken** (`such`: Horn oder Schweif guckt hinter Busch, Heuhaufen oder Wolke hervor; woanders tippen ist nie falsch, dort gucken Boris, Socke, ein Schmetterling oder ein Hase heraus; jedes dritte Mal versteckt sich das Fohlen);
+**Einhorntanz** (`tanz`: fünf Tanzschritte im Takt; nach vier Schritten tanzen alle drei, auch Boris und Socke, genau ihren Tanz). Eigener Test: `node tests/einhorn-spielorte.js` (ein Teil allein: `… stall`).
 **Wünsche**: Eine Gedankenblase zeigt, was das Einhorn als Nächstes möchte (`pflWahl`). Alles andere ist auch willkommen, die Blase bleibt dann einfach stehen. Jedes Einhorn hat ein Lieblingsessen (Nummer modulo 3).
 Beim Tierarzt wechseln die Wehwehchen (Kratzer, Fieber, Schluckauf, Bauchweh, Splitter im Huf). Was ein Einhorn hat, samt Pflaster und Verband, bleibt beim Ortswechsel erhalten (`PFL_K`, bis das Spiel neu geladen wird);
 wieder krank wird es erst, wenn es gesund war und neu aus der Herde ausgesucht wird. Ein ruhender Finger blockiert keinen zweiten (`pflFrei`).
