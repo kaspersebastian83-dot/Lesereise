@@ -1,6 +1,6 @@
 /* The painted pictures: the start works without any other file, a story shows its paintings, keeps the drawing when a picture is missing,
    and a story downloaded for the road shows them without internet.
-   Run: node tests/gemaelde.js   (needs playwright with chromium; about half a minute) */
+   Run: node tests/gemaelde.js   (needs playwright with chromium; about a minute) */
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), TYPE = { html: 'text/html', js: 'text/javascript', json: 'application/json', webp: 'image/webp', mp3: 'audio/mpeg', webmanifest: 'application/manifest+json', png: 'image/png' };
 let bad = 0; const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(info)); };
@@ -8,15 +8,17 @@ const srv = http.createServer((q, r) => { let f = decodeURIComponent(q.url.split
   if (!p.startsWith(ROOT + path.sep) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPE[p.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(p).pipe(r); });
 const open = async (c, url) => { const p = await c.newPage(); p.on('pageerror', e => ok('no error on the page', false, String(e))); await p.goto(url); await p.evaluate(() => { playOne = async () => { await wait(200); }; }); return p; };
 const AUS = () => { localStorage.setItem('funkelsLesereise.v1.zeit', '{"min":0}'); localStorage.setItem('funkelsLesereise.v1.pipi', '{"min":0}'); };
-const scene = async (p, set) => { await p.evaluate(s => { const t = bMainTales().concat(TALES).find(t => t.sc.some(x => x.set === s)); startTale2(t); tale.run = ++taleRun; tale.i = t.sc.findIndex(x => x.set === s) - 1; nextScene2(); }, set); await p.waitForTimeout(900);
+const scene = async (p, set) => { await p.evaluate(s => { const t = bMainTales().concat(TALES).find(t => t.sc && t.sc.some(x => x.set === s)); startTale2(t); tale.run = ++taleRun; tale.i = t.sc.findIndex(x => x.set === s) - 1; nextScene2(); }, set); await p.waitForTimeout(500); await p.waitForFunction(() => TB.st.classList.contains('gem'), null, { timeout: 4000 }).catch(() => {});
   return p.evaluate(() => { const g = TB.st.classList.contains('gem'), i = TB.st.querySelector('.l-gem img'), v = q => { const e = TB.st.querySelector(q); return !!e && getComputedStyle(e).visibility === 'visible'; }; return { g, w: i ? i.naturalWidth : 0, drawn: v('.l-far') || v('.eikroom') }; }); };
 (async () => {
   await new Promise(r => srv.listen(0, '127.0.0.1', r)); const URL_ = `http://127.0.0.1:${srv.address().port}/`, b = await chromium.launch(), ctx = async () => { const c = await b.newContext({ viewport: { width: 1180, height: 820 }, hasTouch: true }); await c.addInitScript(AUS); return c; };
-  const c1 = await ctx(), p = await open(c1, URL_), sets = await p.evaluate(() => GEMALT);
+  const c1 = await ctx(), p = await open(c1, URL_), files = await p.evaluate(() => Object.keys(GEMALT));
   ok('the start pictures are in the page', await p.evaluate(async () => { const I = [...document.querySelectorAll('#tagBild img,#welt img')]; await Promise.all(I.map(i => i.decode())); return I.length > 5 && I.every(i => i.naturalWidth > 300 && i.src.startsWith('blob:')); }));
-  const dir = fs.readdirSync(path.join(ROOT, 'gemaelde')).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)).sort(); ok('GEMALT and the folder gemaelde/ agree', String(dir) === String([...sets].sort()), dir);
-  ok('every painting belongs to a story', await p.evaluate(() => GEMALT.every(g => [...bMainTales(), ...TALES, NIKO2, ...Object.values(ADVD)].some(t => gmdSets(t).includes(g)))));
-  for (const s of sets) { const r = await scene(p, s); ok(s + ': painted, old drawing hidden', r.g && r.w > 500 && !r.drawn, r); }
+  const dir = fs.readdirSync(path.join(ROOT, 'gemaelde')).filter(f => f.endsWith('.webp')).map(f => f.slice(0, -5)).sort(); ok('GEMALT and the folder gemaelde/ agree', String(dir) === String([...files].sort()), dir);
+  ok('every painting belongs to a story', await p.evaluate(() => Object.keys(GEMALT).every(g => [...bMainTales(), ...TALES, NIKO2, ...Object.values(ADVD)].some(t => t && t.sc && gmdSets(t).includes(g)))));
+  /* one scene for each painting (the sets that share it work the same way), four pages side by side */
+  const je = await p.evaluate(() => { const S = bMainTales().concat(TALES).flatMap(t => (t.sc || []).map(x => x.set)); return Object.values(GEMALT).map(v => v.split(' ').find(s => S.includes(s))).filter(Boolean); });
+  const P = [p, ...await Promise.all([1, 2, 3].map(() => open(c1, URL_)))]; await Promise.all(P.map(async p => { while (je.length) { const s = je.shift(), r = await scene(p, s); ok(s + ': painted, old drawing hidden', r.g && r.w > 500 && !r.drawn, r); } }));
   const c2 = await ctx(); await c2.route('**/gemaelde/**', r => r.abort()); const q = await open(c2, URL_); for (const s of ['bhfhof', 'bhfstall']) { const r = await scene(q, s); ok(s + ': picture missing, the drawing stays', !r.g && r.drawn, r); }
   /* for the road: take one story along, then no internet */
   const c3 = await ctx(), o = await open(c3, URL_); await o.evaluate(() => navigator.serviceWorker.ready); await o.evaluate(async () => { await offList(); OFF.parts = null; const f = offList; offList = async () => { await f(); Object.values(OFF.parts).forEach(x => x.files = x.files.filter(y => y[0].startsWith('gemaelde/'))); }; offSet(['bauernhof']); });
