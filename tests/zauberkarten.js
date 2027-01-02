@@ -57,4 +57,14 @@ async function picks(b) { const p = await page(b, 1180, 820, 15);
     for (let i = 0; i < 400; i++) { const u = [], n = 2 + i % 3, d = [memDinge(n, u), memDinge(n, u)]; d.forEach(s => { const q = s.map(x => R(x.name)).filter(x => x >= 0); if (s.length !== n || new Set(s.map(x => x.k)).size !== n || new Set(q).size !== q.length) out.add('things ' + n); }); if (d[0].some(x => d[1].some(y => y.k === x.k))) out.add('repeats'); const e = memUni(n); if (!e || e.length !== n) out.add('unicorns ' + n); }
     S.herd = 0; if (memUni(2)) out.add('one unicorn is no table'); S.herd = 1; S.farbe = { 0: Object.keys(SHAMPOO)[0], 1: Object.keys(SHAMPOO)[0] }; if (memUni(2)) out.add('same colours'); S.farbe = {}; return [...out]; });
   ok('no lookalikes, no repeats, unicorns only when they differ', !r.length, r); await p.context().close(); }
-(async () => { const b = await chromium.launch(); await Promise.all([good(b), badly(b), leave(b)]); await Promise.all([picks(b), sizes(b, 1180, 820, 95), sizes(b, 820, 1180, 95), sizes(b, 844, 390, 40)]); await b.close(); console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0); })();
+
+/* every word has its painting, it can be shown, and only the cards use it */
+async function paintings(b) { const p = await page(b, 1180, 820);
+  const r = await p.evaluate(async () => { const out = [], W = TRM_W.map(w => w.word); W.filter(w => !MEMBILD[w]).forEach(w => out.push('no painting: ' + w)); Object.keys(MEMBILD).filter(w => !W.includes(w)).forEach(w => out.push('no such word: ' + w));
+    if (new Set(Object.values(MEMBILD)).size !== Object.keys(MEMBILD).length) out.push('two words share a picture');
+    await Promise.all(TRM_W.map(async w => { const d = el('div', '', memPic(w)), i = d.querySelector('img'); try { await i.decode(); if (Math.max(i.naturalWidth, i.naturalHeight) < 300) out.push('small: ' + w.word); } catch (e) { out.push('broken: ' + w.word); } })); return out; });
+  ok('every word has a painting that can be shown', !r.length, r);
+  await p.evaluate(() => startRound('memo')); await table(p); ok('the cards show the paintings', await p.evaluate(() => K().every(c => { const i = c.querySelector('.vor img'); return i && i.naturalWidth > 0 && !c.querySelector('.vor svg'); })));
+  await p.evaluate(() => startRound('trommel')); await p.waitForTimeout(600); ok('the word games keep the drawings', await p.evaluate(() => !!$('stage').querySelector('svg') && !$('stage').querySelector('img')));
+  await p.context().close(); }
+(async () => { const b = await chromium.launch(); await Promise.all([good(b), badly(b), leave(b)]); await Promise.all([picks(b), paintings(b), sizes(b, 1180, 820, 95), sizes(b, 820, 1180, 95), sizes(b, 844, 390, 40)]); await b.close(); console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0); })();
