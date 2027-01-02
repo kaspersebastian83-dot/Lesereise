@@ -1,4 +1,4 @@
-/* Our own pictures (BILD): every word of the drum, the first-sound and the rhyme game and every beach friend has one, each really paints inside its box, and a row of choices never mixes drawings and emoji.
+/* Our own pictures (BILD): every word of the drum, the tower, the first-sound and the rhyme game and every beach friend has one, each really paints inside its box, and a row of choices never mixes drawings and emoji.
    Run: node tests/bilder.js   (needs playwright with chromium; a few seconds) */
 const { chromium } = require('playwright');
 const PAGE = 'file://' + require('path').resolve(__dirname, '../index.html');
@@ -12,6 +12,7 @@ let bad = 0; const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok 
   const miss = await p.evaluate(() => TRM_W.filter(w => !BILD[w.emoji]).map(w => w.word)); ok('every drum word is drawn', !miss.length, miss);
   const anl = await p.evaluate(() => Object.values(ANLAUT).flat().filter(([, e]) => !BILD[e]).map(([w]) => w)); ok('every picture of the first-sound game is drawn', !anl.length, anl);
   const rest = await p.evaluate(() => [...RHYMES.flat().map(x => [x.w, x.e]), ...Object.values(FREUND)].filter(([, e]) => !BILD[e]).map(([w, e]) => w || e)); ok('every rhyme and every friend on the beach is drawn', !rest.length, rest);
+  const wd = await p.evaluate(() => WORDS.filter(w => !BILD[w.emoji]).map(w => w.word)); ok('every word of the tower is drawn', !wd.length, wd);
   const odd = await p.evaluate(() => { const box = el('div'); box.style.cssText = 'position:fixed;left:0;top:0;font-size:100px'; document.body.append(box);
     const out = Object.keys(BILD).filter(k => { box.innerHTML = bild(k); const g = box.querySelector('g').getBBox();
       return /NaN|undefined/.test(BILD[k]) || g.width < 45 || g.height < 45 || g.x < -8 || g.y < -8 || g.x + g.width > 108 || g.y + g.height > 108; }); box.remove(); return out; });
