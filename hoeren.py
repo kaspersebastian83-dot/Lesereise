@@ -10,8 +10,10 @@ keys = [k for k in keys if not only or k.split("_")[1] in only][teil::von]
 m = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
 W = lambda t: [(x.group().lower(), x.start()) for x in re.finditer(r"[\wäöüß]+", t)]
 res = {}
+import subprocess, numpy as np
+lade = lambda p: np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout, np.float32).copy()
 for k in keys:
-    seg, _ = m.transcribe(f"audio/{k}.mp3", language="de", word_timestamps=True, condition_on_previous_text=False, beam_size=5)
+    seg, _ = m.transcribe(lade(f"audio/{k}.mp3"), language="de", word_timestamps=True, condition_on_previous_text=False, beam_size=5)
     words = [(w.word, w.start, w.end) for s in seg for w in s.words]
     heard = "".join(w[0] for w in words).strip()
     cs = json.load(open(f"audio/align/{k}.json"))["cs"]
