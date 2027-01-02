@@ -32,7 +32,11 @@ async function reihe(b, w, h) { const p = await open(b, w, h), at = ` (${w}x${h}
 
 async function stall(b) { const p = await open(b); await p.evaluate(() => openPflege(0, 'stall'));
   for (const id of ['bett', 'teddy', 'kette', 'bild', 'lampe', 'teppich', 'pflanze', 'mobile', 'farbe']) { await p.evaluate(id => { PFL.selbst = true; pflZeig({ id }); }, id); await p.locator(`#pflShelf [data-t=${id}]`).tap(); await p.waitForTimeout(700); }
-  await p.waitForFunction(() => LOG.includes('g_pfl_zimmer')); ok('room: everything stands, the wall is painted', await p.evaluate(() => S.stall[0].m.length === 8 && S.stall[0].w === 1 && !document.querySelector('.pflfly')));
+  /* every thing flies for about half a second, longer on a busy computer: wait until all have landed, then count */
+  const da = () => p.evaluate(() => [S.stall[0].m.length, S.stall[0].w, document.querySelectorAll('.pflfly').length]);
+  await p.waitForFunction(() => LOG.includes('g_pfl_zimmer') && !PFL.flies.size && !document.querySelector('.pflfly')); let n = await da(); ok('room: everything stands, the wall is painted', n.join() === '8,1,0', n);
+  await p.evaluate(() => { S.stall[0] = { w: 0, m: [] }; stuMal(); ['bett', 'teddy', 'kette', 'bild', 'lampe', 'teppich', 'pflanze', 'mobile', 'farbe'].forEach(id => { const t = PFL_T.find(t => t.id === id && t.o === 'stall'); pflZeig({ id }); const b = $('pflShelf').querySelector(`[data-t="${id}"]`); pflSelf(t, pflFly(t, ...centerOf(b)), b); }); });
+  await p.waitForFunction(() => !PFL.flies.size && !document.querySelector('.pflfly')); n = await da(); ok('room: all nine at once, nothing gets lost', n.join() === '8,1,0', n);
   const X = id => p.evaluate(id => S.stall[0].m.find(d => d[0] === id).slice(), id), bett = await mid(p, '.spom[data-id=bett]');
   await drag(p, await mid(p, '.spom[data-id=teddy]'), [bett[0], bett[1] - 40]); let t = await X('teddy'), d = await X('bett'); ok('room: the teddy sits in the bed', t[2] === d[2] + 7, [t, d]);
   await drag(p, [bett[0] - 150, bett[1] + 105], [bett[0] - 50, bett[1] + 105]); const t2 = await X('teddy'), d2 = await X('bett'); ok('room: the bed moves, the teddy comes along', d2[1] > d[1] + 5 && Math.abs(t2[1] - t[1] - d2[1] + d[1]) < .01, [t, t2, d, d2]);
