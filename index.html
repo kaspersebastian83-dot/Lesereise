@@ -37593,7 +37593,7 @@ function figOma(){ const T={dn:'sdn',up:'sup',hold:'shold',hug:'shug',wide:'shol
 function figOpa(){ const z=FIGZ.opaSVG(); return figGross('h','opa').replace(/<\/g>$/,'')+['omabra','omabrs','omateig'].map(c=>figG(z,c)).join('')+'</g>'+`<g class="gb ga-stirn">${figI('opa-hstirn')}</g><g class="gb ga-mund">${figI('opa-hmund')}</g>`+figG(z,'omaerd')+'</svg>'; }
 function figBoris(){ const b=n=>figI('boris-'+n);
   return figKopf('b','200 150')+'<ellipse class="famsh" cx="98" cy="139" rx="62" ry="6" fill="rgba(0,0,0,.16)"/>'+`<g class="famtl">${b('schwanz')}</g><g class="famlg famlb">${b('b2')}${b('b4')}</g>${b('rumpf')}<g class="famlg famlf">${b('b1')}${b('b3')}</g><g class="glie" transform="rotate(-84 131 88) translate(4 2)">${b('b3')}</g>`
-    +`<g class="famhd">${figI('boris-smile','gf gf-smile')}${figGes('b','boris').replace(/<image class="gf gf-blk[^>]*>/,'')}<circle class="famnose" cx="193" cy="44" r="1" fill="none"/>${figMund('b')}</g></svg>`; }
+    +`<g class="famhd">${figI('boris-smile','gf gf-smile')}${figGes('b','boris').replace(/<image class="gf gf-blk[^>]*>/,'')}<circle class="famnose" cx="193" cy="44" r="1" fill="none"/><circle cx="162" cy="83" r="2" fill="#ffd84a" opacity="0"/>${figMund('b')}</g></svg>`; }
 function figJanneke(){ return figKopf('j','80 80')+figI('janneke-dn')+`<g class="famjh"></g><g class="famjk">${figGes('j','janneke')}${figMund('j')}</g></svg>`; }
 function figSocke(x){ return figKopf('s','80 84').replace('gmx','gmx'+(x||''))+`<g class="tl">${figI('socke-schwanz')}</g>${figI('socke-dn')}${figGes('s','socke')}${figMund('s')}</svg>`; }
 { const mit=(f,g)=>function(){ return FIG.an?g():FIGZ[f](); };
