@@ -5289,11 +5289,35 @@ $('pflUni').onpointerdown=e=>{ if(!pflFrei()) return; e.preventDefault(); if(PFL
   if(en){ pflQuak(); glitterBurst(e.clientX,e.clientY,8,8); return pflIdle(); }
   if(pl){ const P=PFL, d=P.plast.splice(+pl.dataset.i,1)[0]; pflDraw(); return pflDrag(e,PFL_T.find(t=>t.id===d[0]),null,{re:()=>{ P.plast.push(d); pflDraw(); }}); }
   if(g){ const L=S.deko[PFL.dk], d=L.splice(+g.dataset.i,1)[0]; save(); pflDraw(); return pflDrag(e,PFL_T.find(t=>t.id===d[0]),null,{re:()=>pflPin(d)}); }
-  hearts(e.clientX,e.clientY,4); chime([rnd([659,784,880])]); pflAct('hops',1100); pflIdle(); };
+  hearts(e.clientX,e.clientY,4); chime([rnd([659,784,880])]); pflAct('hops',1100); pflIdle(); pflKitzel(e); };
+/* ---------- tickling = emptying: a finger that keeps rubbing her makes her laugh, and what was placed here jumps off one by one, back to the shelf.
+   Short petting loses nothing, and whoever stops keeps the rest. Letters, stars and gifts have nothing to do with it ---------- */
+/* what can come off in this place, the last one first: [its element, the thing that flies, what has to happen] */
+function pflTeile(){ const P=PFL, T=id=>PFL_T.find(t=>t.id===id), q=(s,k)=>$('pflUni').querySelector(`${s}[data-i="${k}"]`), L=[], frisch=()=>pflDraw();
+  if(P.o==='stall'){ const R=stuRaum(); R.m.forEach(d=>L.push([stuEl(d),{...T(d[0]),e:'',svg:STU[d[0]].svg(d[3])},()=>{ const im=d[0]==='bett'?R.m.filter(stuImBett):[]; R.m.splice(R.m.indexOf(d),1); stuMit(d,null,im); if(P.insBett) stuWach(); P.fertig=false; save(); stuMal(); }])); return L.reverse(); }
+  if(P.o==='garten'){ S.beet.forEach((b,k)=>{ if(b) L.push([beetEl(k),b[1]===4?{...T(BEET[b[0]].t),nach:BEET[b[0]].s}:T(BEET[b[0]].s),()=>{ S.beet[k]=0; save(); beetMal(k); if(P.w&&!$('pflShelf').querySelector(`[data-t="${P.w}"]`)&&beetVon(P.w)<0){ pflBlaseWeg(); pflWunsch(3000); } }]); }); return L.reverse(); }
+  if(P.o==='bad'){ P.enten.forEach((x,k)=>L.push([q('.ente',k),T('ente'),()=>{ P.enten.splice(k,1); pflQuak(); frisch(); }]));
+    if(P.schaum.length||P.nass.length) L.push([$('pflUni'),{id:'schwamm',e:'🫧'},()=>{ P.schaum=[]; P.nass=[]; P.spuel=false; pflZisch(1500,300,.2); frisch(); }]); return L.reverse(); }
+  /* plasters and bandage only when she is well again; the scratches under them are healed then */
+  if(P.heil&&P.o!=='baby'){ if(P.binde) L.push([$('pflOv').querySelector('.binde'),T('verband'),()=>{ P.binde=false; frisch(); }]); P.plast.forEach((d,k)=>L.push([q('.plast',k),T(d[0]),()=>{ P.aua=[]; P.plast.splice(k,1); frisch(); }])); }
+  if(P.o!=='arzt'){ const D=S.deko[P.dk]||[]; D.forEach((d,k)=>L.push([q('.deko',k),T(d[0]),()=>{ D.splice(k,1); save(); frisch(); }])); } return L.reverse(); }
+function pflAb(){ const P=PFL, L=pflTeile(); if(!L.length) return; const [n,t,weg]=L[0], [x,y]=centerOf(n||$('pflUni')), u=vu(); weg(); pflAct('lach',1100); P.ab=(P.ab||0)+1; P.used.add('kitzel');
+  const f=pflFly(t,x,y), b=[$('pflShelf'),$('pflSchatz')].map(S=>S.querySelector(`[data-t="${t.nach||t.id}"]`)).find(b=>b&&b.offsetWidth), [a,c]=b?centerOf(b):[x+(Math.random()-.5)*80*u,innerHeight+20*u], r=(Math.random()-.5)*300;
+  f.animate([{transform:`translate(${x}px,${y}px) scale(.8)`,easing:'ease-out'},{transform:`translate(${x+(a-x)*.35}px,${Math.max(8*u,y-26*u)}px) rotate(${r}deg) scale(1.15)`,offset:.42,easing:'ease-in'},{transform:`translate(${a}px,${c}px) rotate(0) scale(.6)`}],{duration:850,fill:'forwards'});
+  setTimeout(()=>{ f.remove(); if(PFL!==P||!b||!b.isConnected) return; b.animate([{transform:'none'},{transform:'scale(1.15,.85)'},{transform:'none'}],{duration:260}); pflTon(520,300,90,.1,'sine'); },850);
+  chime([[1568,1318,1175,1047,988,880,784,659][P.ab%8]]); glitterBurst(x,y,8,9);
+  if(L.length===1){ P.ab=0; later(()=>{ if(PFL!==P||P.schlaf) return; pflAct('hops',1100); glitterBurst(...pflOut(130,90),30,26); hearts(...pflOut(150,60),8); chime(); },900); } }
+function pflKitzel(e){ const P=PFL, id=e.pointerId, u=vu(); let x=e.clientX, y=e.clientY, weg=0, naechst=75, lach=false, t0=0, tz=performance.now();
+  const mv=ev=>{ if(ev.pointerId!==id) return; if(PFL!==P) return off(); const d=Math.hypot(ev.clientX-x,ev.clientY-y); x=ev.clientX; y=ev.clientY; if(d>1.5) tz=performance.now(); if(!pflNear(...pflIn(x,y),10)) return; weg+=d/u; clearTimeout(pflIT);
+    if(!lach&&weg>32){ lach=true; pflAct('lach',1100); spoKicher(P.o==='baby'); hearts(x,y,3); }
+    if(weg<naechst||performance.now()-t0<380) return; t0=performance.now(); naechst=weg+28; if(pflTeile().length) pflAb(); else { naechst=weg+70; pflAct('lach',1100); spoKicher(P.o==='baby'); hearts(x,y,3); } };
+  const off=()=>{ ['pointermove','pointerup','pointercancel'].forEach(n=>window.removeEventListener(n,n==='pointermove'?mv:up)); if(P.d===D) P.d=null; };
+  const up=ev=>{ if(ev.pointerId!==id) return; off(); if(PFL===P) pflIdle(); };
+  const D={still:()=>performance.now()-tz>600,off}; P.d=D; window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }
 $('pflMama').onpointerdown=e=>{ if(!pflFrei()) return; e.preventDefault(); const n=$('pflMama').querySelector('.in'); n.classList.remove('hops'); void n.offsetWidth; n.classList.add('hops'); hearts(e.clientX,e.clientY,4); if(!PFL.schlaf) say('u_'+keyOf(HERD[PFL.i].name)); };
 /* after a while a finger shows something she has not tried yet; when she knows everything it stays away */
 let pflIT=0;
-function pflIdle(){ clearTimeout(pflIT); pflIT=setTimeout(()=>{ const P=PFL; if(!P||P.d||P.schlaf) return; const w=P.w&&(P.wf||0)<2, t=w?pflDing(P.w):PFL_T.find(t=>t.o.split(' ').includes(P.o)&&!P.used.has(t.k==='moebel'?t.id:t.k)); if(!t) return; if(w) P.wf=(P.wf||0)+1;
+function pflIdle(){ clearTimeout(pflIT); pflIT=setTimeout(()=>{ const P=PFL; if(!P||P.d||P.schlaf) return; if((P.o==='stall'||P.o!=='tee'&&!spoOrt(P.o))&&!P.used.has('kitzel')&&(P.kz||0)<2&&pflTeile().length>=(P.o==='garten'||P.o==='bad'?4:7)){ P.kz=(P.kz||0)+1; const [x,y]=centerOf($('pflUni')), k=vu()*11, T=q=>`translate(${x+q-vu()*2}px,${y}px)`; $('pflFinger').animate([{transform:T(-k),opacity:0},...[-k,k,-k,k,-k].map((q,n)=>({transform:T(q),opacity:1,offset:.15+n*.17})),{transform:T(k),opacity:0}],{duration:2800,easing:'ease-in-out'}); return pflIdle(); } const w=P.w&&(P.wf||0)<2, t=w?pflDing(P.w):PFL_T.find(t=>t.o.split(' ').includes(P.o)&&!P.used.has(t.k==='moebel'?t.id:t.k)); if(!t) return; if(w) P.wf=(P.wf||0)+1;
     const F=$('pflFinger'), gb=P.o==='garten'?beetVon(t.id):-1, [x,y]=t.id==='dorn'?pflOut(184,188):gb>=0?beetXY(gb):centerOf($('pflShelf').querySelector(`[data-t="${t.id}"]`)), [a,b]=t.id==='dorn'?pflOut(236,196):P.o==='stall'?stuZiel(t):P.o==='tee'?teePx(t,teeZiel(t)):P.o==='garten'&&gb<0?beetPx(t,Math.max(0,beetZiel(t))):pflOut(...(t.rub?[130,100]:pflZiel(t))), T=(p,q)=>`translate(${p-vu()*2}px,${q}px)`;
     F.animate([{transform:T(x,y),opacity:0},{transform:T(x,y),opacity:1,offset:.2},{transform:T(a,b),opacity:1,offset:.8},{transform:T(a,b),opacity:0}],{duration:2600,easing:'ease-in-out'}); pflIdle(); },7000); }
 /* ---------- wishes: a bubble shows what she would like next. Anything else is welcome too, the bubble just stays ---------- */
