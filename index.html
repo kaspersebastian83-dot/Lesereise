@@ -6314,9 +6314,9 @@ function gmdHol(f){ return GMDB[f]||(GMDB[f]=(()=>{ const o={img:new Image(),ok:
 function gmdVor(t){ const S=gmdSets(t); Object.keys(GMDB).forEach(k=>{ if(!S.includes(k)){ const o=GMDB[k]; delete GMDB[k]; if(o.url) setTimeout(()=>URL.revokeObjectURL(o.url),3000); } }); S.forEach(gmdHol); }
 const GMDZ={gasteich:1.2}; /* set -> enlarged from the top edge: the water reaches down to the ducks */
 function gmdBild(st,set){ const f=GMDS[set]; if(!f) return; const L=el('div','lyr l-gem'), z=GMDZ[set]; if(z){ L.style.scale=z; L.style.transformOrigin='50% 0'; } st.insertBefore(L,st._act); gmdNeu(f,0,st); }
-function gmdNeu(f,ms,st){ st=st||(TB&&TB.st); const L=st&&st.querySelector(':scope>.l-gem'); if(!L) return; const o=gmdHol(f);
+function gmdNeu(f,ms,st){ st=st||(TB&&TB.st); const L=st&&st.querySelector(':scope>.l-gem'); if(!L) return; const o=gmdHol(f); L._f=f;      // _f: the newest wish; an older picture that arrives late is dropped
   const an=()=>{ const i=new Image(); i.alt=''; i.src=o.img.src; if(ms&&L.firstChild) i.animate([{opacity:0},{opacity:1}],{duration:ms,easing:'ease-in-out'}); L.appendChild(i); st.classList.add('gem'); };
-  if(o.ok) an(); else o.p.then(()=>{ if(o.ok) an(); }); }
+  if(o.ok) an(); else o.p.then(()=>{ if(o.ok&&L._f===f) an(); }); }
 /* the light in a painted room: the same classes as on the drawn one */
 const gmdTon=(c,on)=>{ const L=TB&&TB.st&&TB.st.querySelector(':scope>.l-gem'); if(L) L.classList.toggle(c,!!on); };
 function buildStage(sc){
