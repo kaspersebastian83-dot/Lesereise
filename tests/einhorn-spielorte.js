@@ -19,11 +19,19 @@ async function reihe(b, w, h) { const p = await open(b, w, h), at = ` (${w}x${h}
   const frei = () => p.evaluate(() => { const L = [...document.querySelectorAll('#pflege .bar button,#pflOrte button,#ppBtn')].map(e => e.getBoundingClientRect()); let n = 0;
     L.forEach((a, i) => L.slice(i + 1).forEach(c => { const dx = (a.left + a.right - c.left - c.right) / 2, dy = (a.top + a.bottom - c.top - c.bottom) / 2; if (Math.hypot(dx, dy) < (a.width + c.width) / 2 - 1) n++; })); return [n, Math.min(...L.map(a => a.left)) >= 0 && Math.max(...L.map(a => a.right)) <= innerWidth, Math.min(...L.map(a => a.width))]; });
   let r = await frei(); ok('caring: all round buttons beside each other, big enough' + at, !r[0] && r[1] && (w < 1000 || r[2] > 104), r);
-  await p.locator('#pflOrte .mehr').tap(); await p.waitForTimeout(900); r = await frei(); ok('playing: the same' + at, !r[0] && r[1] && await p.evaluate(() => $('pflOrte').children.length === 5), r);
-  await p.locator('#pflOrte [data-o=wiese]').tap(); ok('the tree turns the row back' + at, await p.evaluate(() => $('pflOrte').children.length === 7 && PFL.o === 'wiese')); await p.context().close(); }
+  const karten = () => p.evaluate(() => { const K = [...document.querySelectorAll('#pflKarten .pflkarte')], R = K.map(e => e.getBoundingClientRect());
+    return [$('pflKarten').hidden ? 0 : K.length, R.every((q, i) => q.left >= 0 && q.right <= innerWidth && q.top >= $('ppBtn').getBoundingClientRect().bottom && q.bottom <= innerHeight && document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2).closest('button') === K[i])]; });
+  const wahl = k => p.locator(`#pflOrte [data-o=${k}]`).tap();
+  await wahl('spielen'); await p.waitForTimeout(700); let k = await karten(); ok('the rainbow shows the four places to play' + at, k[0] === 4 && k[1], k);
+  await wahl('pflegen'); await p.waitForTimeout(700); k = await karten(); ok('the tree shows the six places to care' + at, k[0] === 6 && k[1], k);
+  await wahl('pflegen'); k = await karten(); ok('the same button closes them' + at, k[0] === 0 && await p.evaluate(() => PFL.o === 'wiese'), k);
+  const regal = () => p.evaluate(() => [...document.querySelectorAll('#pflShelf .pflt')].filter(b => b.offsetParent).map(b => b.dataset.t));
+  for (const o of ['wiese', 'bad', 'arzt', 'baby', 'tee', 'garten', 'stall']) { await p.evaluate(o => openPflege(0, o), o); const a = await regal(), W = await p.locator('#pflWend').count(); if (W) await p.locator('#pflWend').tap(); const z = W ? await regal() : [], alle = await p.evaluate(o => PFL_T.filter(t => t.o.split(' ').includes(o)).map(t => t.id), o);
+    ok(`shelf ${o}: at most five things at once, both halves together are everything` + at, a.length <= 5 && z.length <= 5 && [...a, ...z].sort().join() === alle.sort().join(), [a, z]); }
+  await p.context().close(); }
 
 async function stall(b) { const p = await open(b); await p.evaluate(() => openPflege(0, 'stall'));
-  for (const id of ['bett', 'teddy', 'kette', 'bild', 'lampe', 'teppich', 'pflanze', 'mobile', 'farbe']) { await p.locator(`#pflShelf [data-t=${id}]`).tap(); await p.waitForTimeout(700); }
+  for (const id of ['bett', 'teddy', 'kette', 'bild', 'lampe', 'teppich', 'pflanze', 'mobile', 'farbe']) { await p.evaluate(id => { PFL.selbst = true; pflZeig({ id }); }, id); await p.locator(`#pflShelf [data-t=${id}]`).tap(); await p.waitForTimeout(700); }
   await p.waitForFunction(() => LOG.includes('g_pfl_zimmer')); ok('room: everything stands, the wall is painted', await p.evaluate(() => S.stall[0].m.length === 8 && S.stall[0].w === 1 && !document.querySelector('.pflfly')));
   const X = id => p.evaluate(id => S.stall[0].m.find(d => d[0] === id).slice(), id), bett = await mid(p, '.spom[data-id=bett]');
   await drag(p, await mid(p, '.spom[data-id=teddy]'), [bett[0], bett[1] - 40]); let t = await X('teddy'), d = await X('bett'); ok('room: the teddy sits in the bed', t[2] === d[2] + 7, [t, d]);
@@ -31,7 +39,7 @@ async function stall(b) { const p = await open(b); await p.evaluate(() => openPf
   await drag(p, await mid(p, '.spom[data-id=bild]'), [600, 600]); let q = await X('bild'); ok('room: a picture stays on the wall', q[2] >= 37, q);
   await drag(p, await mid(p, '.spom[data-id=lampe]'), [1000, 250]); q = await X('lampe'); ok('room: a lamp stays on the floor', q[2] <= 25, q);
   const g = await p.evaluate(() => { const r = document.querySelector('.spom[data-id=lampe]').getBoundingClientRect(); for (let y = r.top + 4; y < r.bottom; y += 8) for (let x = r.left + 4; x < r.right; x += 8) { const e = document.elementFromPoint(x, y); if (e && e.closest('.spom[data-id=lampe]')) return [x, y]; } return null; });      // the plant may stand in front of its middle
-  ok('room: the lamp can still be grabbed behind the plant', g); await drag(p, g, await mid(p, '#pflShelf [data-t=lampe]')); ok('room: back on the shelf', await p.evaluate(() => !S.stall[0].m.some(d => d[0] === 'lampe')));
+  ok('room: the lamp can still be grabbed behind the plant', g); await drag(p, g, await mid(p, '#pflShelf')); ok('room: back on the shelf', await p.evaluate(() => !S.stall[0].m.some(d => d[0] === 'lampe')));
   const v = await X('bild'); await p.touchscreen.tap(...await mid(p, '.spom[data-id=bild]')); await p.waitForTimeout(100); ok('room: a tap changes the picture', (await X('bild'))[3] === (v[3] + 1) % 4);
   await drag(p, [bett[0] - 50, bett[1] + 105], [bett[0] - 46, bett[1] + 105]); await p.waitForFunction(() => PFL.schlaf); ok('room: she sleeps in her bed', await p.evaluate(() => !!document.querySelector('.studecke')));
   const u = await mid(p, '#pflUni'); await p.touchscreen.tap(u[0], u[1]); await p.waitForTimeout(1200); ok('room: a tap wakes her', await p.evaluate(() => !PFL.schlaf && !document.querySelector('.studecke') && !$('pflUni').style.getPropertyValue('--sx')));

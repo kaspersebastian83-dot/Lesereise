@@ -8,6 +8,7 @@ async function check(browser, id) {
   p.on('pageerror', e => errors.push(String(e)));
   await p.goto(PAGE);
   await p.evaluate(id => { S.seen.malen = true; S.kiste = 6; playOne = async () => {}; flyby = () => {}; namStand[id] = NAMEN[id].n.length - 1; startRound('malen'); }, id);
+  await p.locator('.namtuer').click({ force: true });
   await p.locator(`.namb[data-n=${id}]`).click({ force: true });
   const strokes = await p.evaluate(() => { const sv = document.querySelector('.trcsv'), m = sv.getScreenCTM();
     return [...sv.querySelectorAll('.tp0')].map(e => { const L = e.getTotalLength(), n = Math.max(1, Math.round(L / 6));
@@ -17,7 +18,8 @@ async function check(browser, id) {
   await p.waitForTimeout(1300);                                   // longer than the pause before the celebration
   const got = await p.evaluate(id => ({ done: S.nm[id], stars: S.stars, saved: JSON.parse(localStorage.getItem(LS)).stars }), id);
   await p.evaluate(() => startRound('malen'));                    // the figure first arrives on the beach, then the picker comes back
-  await p.locator(`.namb[data-n=${id}]`).click({ force: true, timeout: 12000 });
+  await p.locator('.namtuer').click({ force: true, timeout: 12000 });
+  await p.locator(`.namb[data-n=${id}]`).click({ force: true });
   got.reopened = await p.evaluate(() => (document.querySelector('.trcsv') || { dataset: {} }).dataset.ch);
   const ok = got.done === 1 && got.stars === 1 && got.saved === 1 && got.reopened === id[0].toUpperCase() && !errors.length;
   console.log(ok ? 'ok  ' : 'FAIL', id, JSON.stringify(got), errors.join(' '));
