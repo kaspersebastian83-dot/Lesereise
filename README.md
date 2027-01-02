@@ -18,11 +18,15 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 `KAPITEL` eintragen – sonst landet sie im Kapitel „Neue Geschichten“ am Ende.
 
 ## Startbild
-Eine Landschaft statt runder Knöpfe: jeder Ort ist ein Knopf (Block `STARTBILD` in `index.html`, Liste `ORTE`). Flüsterwald, Mondwiese (Apfelbaum mit Mond),
-Zauberbrücke, Sternenturm, Glitzerstrand, Echotal (Berge) und Zaubertrommel sind die Stationen; Stall = Einhornwiese, Ballon = Zauberreise, Ulla = Zauberbuch,
-Eefjes Haus = Alle ins Bett bringen, Funkel selbst = Einhorn-Pflege. Ihre Buchstaben hängen als Wimpel an der Girlande (antippen = Laut), das Zahnrad ist unten links.
-Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den Fenstern. Orte stehen in Prozent des Bildschirms auf ihrem Fußpunkt.
-Der Wegweiser unten links zeigt oder versteckt die Namensschilder (`S.namen`, anfangs an); der Text kommt aus `ORTE` („Name: was man dort tut“), `NAMPOS` rückt ein Schild zurecht.
+Gemacht für eine Dreijährige: fünf große Orte, hinter dreien davon eine Gruppe mit höchstens vier weiteren (Block `STARTBILD` in `index.html`, Listen `ORTE` und `GEBIETE`, Bildschirm `#gebiet`). Kein Spiel fehlt:
+- **Lauschwald:** Flüsterwald, Echotal (Berge), Zaubertrommel.
+- **Buchstabenschloss:** Mondwiese (Apfelbaum mit Mond), Sternenturm, Zauberbrücke, Glitzerstrand. Hier hängen auch ihre Buchstaben als Wimpel (antippen = Laut).
+- **Einhörner:** Funkel = Pflegen, Regenbogen = Spielen, Stall = Einhornwiese mit allen, Ballon = Zauberreise.
+- **Zauberbuch** (Ulla) und **Eefjes Haus** (Alle ins Bett bringen) öffnen sich direkt.
+
+Das Zahnrad ist unten links. Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den Fenstern. Orte stehen in Prozent des Bildschirms auf ihrem Fußpunkt.
+Namensschilder zeigt oder versteckt der Elternbereich (`S.namen`, anfangs an); der Text kommt aus den Listen („Name: was man dort tut“), `NAMPOS` rückt ein Schild zurecht.
+**Wenig auf einmal** ist die Regel für alles Neue: höchstens fünf Orte, sechs Muscheln (`SEITE`), vier Einhörner zur Auswahl; der runde Pfeil (`blaettKnopf`) bringt die nächsten. In den Buchstabenspielen gibt es zwei Antworten, ab `WAHL_3` richtigen in dieser Stufe drei (`wahlN`).
 Jedes Buchstabenspiel spielt an seinem Ort: `OBILD` malt das Bild dahinter (`ortBild()`), auch hier mit Tag und Abend. Was gefragt ist, liegt immer auf einer hellen Karte.
 Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 
@@ -65,13 +69,13 @@ antippen = zu ihr gehen. Nach jeder richtigen Antwort fliegt ein Einhorn mit Gli
 Erdbeere füttern, mit der Bürste die Flecken wegbürsten, Schleife, Blume, Krone und Schmetterling anstecken (sie bleiben, wo sie hingelegt werden, und das Einhorn trägt sie überall,
 auch in den Märchen; wieder wegziehen nimmt sie ab, höchstens 10), mit der Decke schlafen legen (Schlafmelodie, antippen weckt sie). Nur antippen geht auch: dann fliegt das Ding von selbst hin.
 Nach 7 s zeigt ein 👆 etwas, das noch nicht ausprobiert wurde. Gespeichert in `S.deko`.
-Sechs Orte zum Pflegen (Bilder oben rechts), jeder mit eigenem Regal: **Wiese** (oben beschrieben); **Bad** (mit dem Schwamm einschäumen, abduschen, mit dem Handtuch abtrocknen, Quietscheenten in die Wanne setzen,
+Der Baum oben rechts zeigt sechs Orte zum Pflegen als große Bilder, der Regenbogen die vier zum Spielen (`pflKarten`). Jeder Ort hat ein Regal mit höchstens fünf Dingen auf einmal; der runde Knopf daran dreht es zur anderen Hälfte (`PFL_H2`), und was sich das Einhorn wünscht, kommt von selbst nach vorn: **Wiese** (oben beschrieben); **Bad** (mit dem Schwamm einschäumen, abduschen, mit dem Handtuch abtrocknen, Quietscheenten in die Wanne setzen,
 drei Zauber-Shampoos färben Mähne und Schweif, dieselbe Flasche noch einmal = alte Farbe zurück, gespeichert in `S.farbe`); **Tierarzt** (Kratzer mit Pflastern zukleben, Fieber messen, mit Honig heilen, Herz abhören, Bein verbinden);
 **Fohlen** (jedes Einhorn hat eins in seinen Farben, `foalSVG`: Milchflasche, Schnuller, Rassel, Ball, Schmuck, schlafen legen; die Mama steht daneben);
 **Teeparty** (das Einhorn und bis zu zwei Gäste am Tisch, zuerst geschmückte: Tee einschenken, Torte, Kekse und Erdbeeren verteilen, Zucker, Partyhüte, Musik zum Tanzen; haben alle gegessen und getrunken, gibt es ein kleines Feuerwerk);
 **Garten** (Karotten, Erdbeeren und Blumen säen, mit Wasser oder Sonne in drei Schritten wachsen lassen, ernten und dem Einhorn geben; vier Beete für alle Einhörner gemeinsam, gespeichert in `S.beet`).
 
-**Mit den Einhörnern spielen** (Code zwischen `/*SPIELORTE>*/` … `/*<SPIELORTE*/`, Stil bei `/*SPIELORTE-CSS>*/`): Der Regenbogen oben rechts dreht die Bilderreihe um, der Baum führt zurück zur Wiese. Vier Orte, auch hier kein Verlieren, keine Zeit, keine Punkte:
+**Mit den Einhörnern spielen** (Code zwischen `/*SPIELORTE>*/` … `/*<SPIELORTE*/`, Stil bei `/*SPIELORTE-CSS>*/`): Der Regenbogen auf der Einhorn-Seite oder oben rechts bei der Pflege zeigt vier Orte, auch hier kein Verlieren, keine Zeit, keine Punkte:
 **Zimmer** (`stall`: Bett, Teddy, Lichterkette, Bild, Lampe, Teppich, Pflanze, Mobile und Wandfarbe aus dem Regal ins Zimmer ziehen, verschieben, zurück ins Regal ziehen; Antippen macht etwas: Lampe an und aus, anderes Bild, im Bett schläft das Einhorn.
 Jedes Einhorn hat sein eigenes Zimmer, gespeichert in `S.stall`, höchstens 14 Dinge); **Regenbogenflug** (`flug`: das Einhorn fliegt zum Finger, malt einen Regenbogen und sammelt Sterne; nach je zehn fliegt jemand mit, nach dem dritten Gast gibt es ein Himmelsfest);
 **Verstecken** (`such`: Horn oder Schweif guckt hinter Busch, Heuhaufen oder Wolke hervor; woanders tippen ist nie falsch, dort gucken Boris, Socke, ein Schmetterling oder ein Hase heraus; jedes dritte Mal versteckt sich das Fohlen);
@@ -129,8 +133,8 @@ gedrückt halten zum Luftholen), Nebel wegrubbeln, bis ein Bild darunter auftauc
 (spätestens nach 45 s). Was das Kind tut, löst das Nächste aus; die Erzählung danach ist in Stücke geteilt, damit Bild und
 Stimme genau zusammenpassen. Aufnahmen: `t2_<märchen>_<szene>` (Erzählung), `…h` (Hinweis), `…d1, d2 …` (was passiert ist).
 
-**Mitlesen.** Unten im Bild steht als eine Zeile, was gerade erzählt wird; das gesprochene Wort leuchtet auf. Der Knopf „ABC“ (bzw. „Aa“) oben in der
-Geschichte oder der Elternbereich schaltet den Text an und aus. Groß- oder Gemischtschreibung richtet sich nach „Schrift“ im Elternbereich. Gezeigt wird
+**Mitlesen.** Unten im Bild steht als eine Zeile, was gerade erzählt wird; das gesprochene Wort leuchtet auf. Der Elternbereich
+schaltet den Text an und aus. Groß- oder Gemischtschreibung richtet sich nach „Schrift“ im Elternbereich. Gezeigt wird
 „Eefje“, auch wenn der Sprechtext „Ehfje“ schreibt. Die Zeile verschwindet kurz nach dem letzten Wort und hält keinen Finger auf.
 Liegt unten etwas zum Anfassen, steht die Zeile in dieser Szene oben unter dem Lesewort (`readPlace`). Code: `READ`, `readStep`.
 Die Wortzeiten kommen aus `audio/align/<name>.json` („Stimmen erzeugen“ schreibt sie für alle `t2_`-Aufnahmen mit). Fehlen sie, rechnet
