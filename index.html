@@ -97,19 +97,22 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 .ort .wn{fill:#4a3a78}
 .ort.fresh{animation:pulse 1.8s infinite}
 #ortBallon{animation:float 5s ease-in-out infinite}
-#welt #herdCount{position:absolute;right:-4%;top:4%}
-/* the names of the places (button btnNamen, S.namen); --nx/--ny: where the sign hangs, so that no neighbour covers it */
-.ortnam,body:has(#home.on.mitschild) #ppBtn::after{position:absolute;left:50%;top:100%;translate:var(--nx,-50%) var(--ny,-35%);white-space:nowrap;padding:.16em .5em .22em;border-radius:.55em;background:#fff8e7;border:.13em solid #8a5a34;color:#5a3a1a;font-size:max(calc(var(--u)*1.95),11px);font-weight:800;line-height:1.12;text-align:center;pointer-events:none}
-.ortnam i{display:block;font-style:normal;font-weight:600;font-size:.8em} #home:not(.mitschild) .ortnam{display:none} body:has(#home.on.mitschild) #ppBtn::after{content:'Ich muss\A mal!';white-space:pre;font-size:max(calc(var(--u)*1.7),10px);--ny:-55%}
-#home .gear{opacity:1;color:rgba(47,74,34,.6);display:grid;place-items:center} .gear .ortnam{--ny:-50%} #home.mitschild .gear{bottom:calc(1vh + var(--u)*1.6)}
-#home #btnNamen{left:calc(4.4vw + var(--u)*7)} #btnNamen svg{width:62%} #home.mitschild #btnNamen{background:#ffd36a}
+#gebiet #herdCount{position:absolute;right:-4%;top:4%}
+/* the names of the places (switch in the Elternbereich, S.namen); --nx/--ny: where the sign hangs, so that no neighbour covers it */
+.ortnam,body.mitschild:has(#home.on,#gebiet.on) #ppBtn::after{position:absolute;left:50%;top:100%;translate:var(--nx,-50%) var(--ny,-35%);white-space:nowrap;padding:.16em .5em .22em;border-radius:.55em;background:#fff8e7;border:.13em solid #8a5a34;color:#5a3a1a;font-size:max(calc(var(--u)*1.95),11px);font-weight:800;line-height:1.12;text-align:center;pointer-events:none}
+.ortnam i{display:block;font-style:normal;font-weight:600;font-size:.8em} body:not(.mitschild) .ortnam{display:none} body.mitschild:has(#home.on,#gebiet.on) #ppBtn::after{content:'Ich muss\A mal!';white-space:pre;font-size:max(calc(var(--u)*1.7),10px);--ny:-55%}
+#home .gear{opacity:1;color:rgba(47,74,34,.6);display:grid;place-items:center} .gear .ortnam{--ny:-50%} body.mitschild #home .gear{bottom:calc(1vh + var(--u)*1.6)}
+/* one group of places from close by (gebiet): at most four, each as big as a hand */
+#gebiet{padding:0;overflow:hidden} #gebiet .bar{position:absolute;top:2vh;left:2vw;z-index:6} #gebiet .hb{background:#fff8e7;border-color:#8a5a34}
+#gebiet .platz{position:absolute;inset:0;--h1:#a9c8e6;--h2:#a5d97e;--h3:#8fd06a;--h4:#5fae48;--wa:#5ab4f0;--wr:#3f8fd0;--sa:#fbe3a6;--sr:#e0bd72;--wg:#f2dfae} #gebiet .platz[hidden]{display:none} #gebiet .platz>.bg{position:absolute;inset:0;width:100%;height:100%}
+#gebiet .ortnam,#home .ort .ortnam{font-size:max(calc(var(--u)*2.5),12px)} #ortBerg,#ortWald,#ortTurm{z-index:0}
 /* in the evening the starry sky behind the page shows through, the windows are lit */
-#home.abend #welt,#game.abend #ortBild{--h1:#4a4890;--h2:#4a7088;--h3:#427a74;--h4:#2a5658;--wa:#4a74cc;--wr:#34559c;--sa:#b8a096;--sr:#8a7478;--wg:#96929c}
-#home.abend .tag,#game.abend .tag{opacity:0} #home.abend .ort>svg{filter:brightness(.8) saturate(.9)} #home.abend .ort.hell>svg{filter:none}
-#home.abend .ort .licht{opacity:1;filter:drop-shadow(0 0 1.4vh #ffcf5a)}
+#home.abend #welt,#gebiet.abend .platz,#game.abend #ortBild{--h1:#4a4890;--h2:#4a7088;--h3:#427a74;--h4:#2a5658;--wa:#4a74cc;--wr:#34559c;--sa:#b8a096;--sr:#8a7478;--wg:#96929c}
+#home.abend .tag,#gebiet.abend .tag,#game.abend .tag{opacity:0} :is(#home,#gebiet).abend .ort>svg{filter:brightness(.8) saturate(.9)} :is(#home,#gebiet).abend .ort.hell>svg{filter:none}
+:is(#home,#gebiet).abend .ort .licht{opacity:1;filter:drop-shadow(0 0 1.4vh #ffcf5a)}
 #home.abend #btnGute .licht{animation:fensterl 1.8s ease-in-out infinite alternate} @keyframes fensterl{from{opacity:.65}to{opacity:1}}
 body:has(#trip.on) #sky .moon{right:calc(4vw + var(--u)*22)} body:has(#bookScr.on) #sky .moon{right:calc(5vw + var(--u)*20)}
-body:has(#home.on) #sky .moon{right:27vw;top:19vh}
+body:has(#home.on,#gebiet.on) #sky .moon{right:27vw;top:19vh}
 /* the letter games are played in their place (ortBild): a calm picture behind the cards */
 body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #game{isolation:isolate} #ortBild{z-index:-1;overflow:hidden;pointer-events:none}
@@ -125,14 +128,12 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #game .trmbeads i{background:rgba(255,248,231,.75);border-color:#8a5a34} #game .trmbeads i.on{background:radial-gradient(circle at 35% 30%,#fff6d6,#ffc94d 60%,#e9a93a);border-color:#a8701a}
 /* her letters hang on a garland */
 #letterSky{position:absolute;inset:0;z-index:3;pointer-events:none}
-.girl{position:absolute;height:calc(var(--u)*9);top:1.2vh;left:calc(2vw + var(--u)*20);right:calc(3.4vw + var(--u)*10)} .girl+.girl{top:calc(1.2vh + var(--u)*8);left:2vw}
+.girl{position:absolute;height:calc(var(--u)*9);top:1.2vh;left:calc(3.4vw + var(--u)*10);right:calc(3.4vw + var(--u)*10)} .girl+.girl{top:calc(1.2vh + var(--u)*8)}
 .girl>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .girl button{position:absolute;translate:-50% 0;max-width:calc(var(--u)*7.4);height:calc(var(--u)*7);padding-bottom:calc(var(--u)*1.5);line-height:1;font-weight:800;font-size:calc(var(--u)*3.9);color:#fff;
   pointer-events:auto;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%);transform-origin:50% 0;animation:wimpel 3.4s ease-in-out infinite alternate;text-shadow:0 .1em .1em rgba(40,20,60,.45)}
 @keyframes wimpel{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-.girl button.off{opacity:.42;pointer-events:none;animation:none}
 .girl button.new{animation:wake 1.2s ease-out backwards,wimpel 3.4s ease-in-out 1.2s infinite alternate}
-@media (min-aspect-ratio:17/10){ .girl{right:53vw} .girl+.girl{top:1.2vh;left:48vw;right:calc(3.4vw + var(--u)*10)} .girl button{font-size:calc(var(--u)*3)} }
 
 /* game */
 #game{justify-content:space-between;padding-top:2vh;padding-bottom:4vh}
@@ -158,10 +159,11 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 /* letter tracing (Glitzerstrand) */
 .trc{display:flex;align-items:center;justify-content:center;gap:4vw}
 .trcside{width:calc(var(--u)*16);display:flex;flex-direction:column;align-items:center;gap:4vh}
-.shells{display:grid;grid-template-columns:repeat(10,calc(var(--u)*8.4));gap:calc(var(--u)*1.7) calc(var(--u)*1)}
-.shell{position:relative;height:calc(var(--u)*10.4);font-size:calc(var(--u)*5.4);font-weight:800;color:#7a4a1c;white-space:nowrap;
+.shells{display:grid;grid-template-columns:repeat(3,calc(var(--u)*16));gap:calc(var(--u)*2.4) calc(var(--u)*4)}
+.shreihe{display:flex;align-items:center;gap:calc(var(--u)*5)} .blaett{width:calc(var(--u)*12);height:calc(var(--u)*12)} .blaett svg{width:58%;height:58%} #game .blaett{background:#fff8e7;border-color:#8a5a34}
+.shell{position:relative;height:calc(var(--u)*17);font-size:calc(var(--u)*9.5);font-weight:800;color:#7a4a1c;white-space:nowrap;
   background:radial-gradient(ellipse at 50% 30%,#fff8e4,#f0cf8c);border-radius:50% 50% 38% 38%/62% 62% 36% 36%;box-shadow:0 .7vh 0 #cfa968}
-.shell.mx{font-size:calc(var(--u)*4)} .shell:active{transform:scale(.94)}
+.shell.mx{font-size:calc(var(--u)*7)} .shell:active{transform:scale(.94)}
 .shell.got{background:radial-gradient(ellipse at 50% 30%,#fff6c8,#ffc94d);color:#6a34b8}
 .shell.got::after{content:'★';position:absolute;right:-.1em;top:-.35em;font-size:.6em;color:#fff3b0;text-shadow:0 0 .5em #ff9a3a,0 0 .15em #c8741a}
 .shell.tip{animation:trctip 1.5s ease-in-out infinite;box-shadow:0 .7vh 0 #cfa968,0 0 0 .6vh var(--gold),0 0 4vh 1vh rgba(255,201,77,.7)}
@@ -187,7 +189,8 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 /* whole names: the faces beside the beach button, the name above the letter, the finished name */
 .trcfuss{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2)} .trcfuss .zumstrand{padding:calc(var(--u)*.8) calc(var(--u)*1.6);gap:calc(var(--u)*1)} .trcfuss .perlen{gap:calc(var(--u)*.4)} .trcfuss .perlen b{width:calc(var(--u)*1.8);height:calc(var(--u)*1.8)}
 .namen{display:flex;gap:calc(var(--u)*1)} .namb{display:flex;flex-direction:column;align-items:center;font-size:calc(var(--u)*2.6);font-weight:800;line-height:1.15;color:#fff3d0}
-.namb i{display:block;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:50%;overflow:hidden;background:#fff3cf;box-shadow:0 .5vh 0 #cfa968,0 0 0 .4vh #e8c98a} .namb.got i{background:#ffe27a;box-shadow:0 .5vh 0 #c8841a,0 0 0 .5vh var(--gold),0 0 2.5vh rgba(255,201,77,.7)} .namb:active{transform:scale(.94)}
+.namb i{display:block;width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);border-radius:50%;overflow:hidden;background:#fff3cf;box-shadow:0 .5vh 0 #cfa968,0 0 0 .4vh #e8c98a} .namb.got i{background:#ffe27a;box-shadow:0 .5vh 0 #c8841a,0 0 0 .5vh var(--gold),0 0 2.5vh rgba(255,201,77,.7)} .namb:active{transform:scale(.94)} .namen.gross{gap:calc(var(--u)*3)} .gross .namb{font-size:calc(var(--u)*4)} .gross .namb i{width:calc(var(--u)*15);height:calc(var(--u)*15)}
+.namtuer{width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;overflow:hidden;background:#fff3cf;box-shadow:0 .5vh 0 #cfa968,0 0 0 .4vh #e8c98a} .namtuer:active{transform:scale(.94)} .namtuer span,.namtuer .bb{display:block;width:100%;height:100%;animation:none!important} .namtuer svg{display:block;width:100%;height:100%;overflow:hidden!important;pointer-events:none}
 .namb span,.namb .bb{display:block;width:100%;height:100%;animation:none!important} .namb svg{display:block;width:100%;height:100%;overflow:hidden!important;pointer-events:none}
 .namwort{display:flex;justify-content:center;gap:calc(var(--u)*1);font-weight:800;font-size:calc(var(--u)*8);line-height:1.1;color:rgba(255,255,255,.28)} .namwort b{transition:color .3s} .namwort b.an{color:var(--gold);text-shadow:0 0 2vh rgba(255,201,77,.8);animation:hop .5s} .namwort b.jetzt{color:#fff;border-bottom:.6vh solid var(--gold)}
 #stage:has(>.trc.nm){gap:2vh} .trc.nm .trcsv{height:min(56vh,60vw);width:min(56vh,60vw)} .trc.nm .trcpic{width:calc(var(--u)*15)} .trcpic .bb,.trcpic span,.namfig .bb,.namfig span{display:block} .trcpic svg,.namfig svg{display:block;max-width:100%;max-height:44vh;margin:0 auto;pointer-events:none}
@@ -295,8 +298,8 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #pflege.schlaf #pflUni .wing{animation-duration:6s}
 #pflUni .deko{cursor:grab}
 #sky.pfl .moon{opacity:0}
-#pflOrte{position:absolute;top:2vh;right:3vw;display:flex;gap:calc(var(--u)*1.4);z-index:4}
-#pflOrte .round{width:calc(var(--u)*9.6);height:calc(var(--u)*9.6);background:rgba(255,243,214,.9);border:.4vh solid rgba(120,80,50,.35)}
+#pflOrte{position:absolute;top:2vh;right:calc(3.4vw + var(--u)*12);display:flex;gap:calc(var(--u)*1.4);z-index:4}
+#pflOrte .round{width:calc(var(--u)*10);height:calc(var(--u)*10);background:rgba(255,243,214,.9);border:.4vh solid rgba(120,80,50,.35)}
 #pflOrte .round svg{width:70%;height:70%;overflow:visible;pointer-events:none}
 #pflOrte .an{border-color:var(--gold);box-shadow:0 0 0 .5vh var(--gold),0 0 4vh 1vh rgba(255,201,77,.6)}
 #pflMama{display:none;position:absolute;left:23%;bottom:calc(var(--u)*22);width:min(56vw,calc((100vh - var(--u)*34)*1.05));aspect-ratio:252/216;transform:translateX(-50%);z-index:1}
@@ -349,9 +352,14 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #pflTee .teller svg,#pflTee .tasse svg{width:100%;height:100%;overflow:visible} #pflTee .tee,#pflTee .dampf{opacity:0;transition:opacity .6s} #pflTee .voll .tee,#pflTee .voll .dampf{opacity:1} #pflTee .voll .dampf path{animation:pflschweb 1.8s ease-in-out infinite}
 #pflTee .tasse.trink{animation:pfltrink 1.5s ease-in-out} @keyframes pfltrink{25%,75%{transform:translate(var(--tx),var(--ty)) translateX(-50%) rotate(var(--tr))}}
 /*SPIELORTE-CSS>*/
-#pflOrte .round{width:calc(var(--u)*9.2);height:calc(var(--u)*9.2)} #pflOrte{gap:calc(var(--u)*1)}
-#pflOrte.zwei .round{width:calc(var(--u)*11);height:calc(var(--u)*11)} #pflOrte.zwei{gap:calc(var(--u)*1.6)}
-#pflOrte .mehr{background:radial-gradient(circle at 35% 30%,#fff6d6,#ffd98a 60%,#f0b04a)} #pflOrte.neu .round{animation:pflblase .45s cubic-bezier(.3,1.5,.5,1) backwards}
+#pflOrte .an{border-color:var(--gold)}
+/* the places as big pictures (pflKarten): six to care for her, four to play */
+#pflKarten{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:repeat(3,calc(var(--u)*25));align-content:center;justify-content:center;gap:calc(var(--u)*2.4) calc(var(--u)*3);padding-top:calc(var(--u)*13);background:rgba(40,24,90,.72)} #pflKarten[hidden]{display:none} #pflKarten.zwei{grid-template-columns:repeat(2,calc(var(--u)*30))}
+#pflege:has(#pflKarten:not([hidden])) .bar{z-index:6} #pflege:has(#pflKarten:not([hidden])) #pflOrte{z-index:6}
+.pflkarte{position:relative;height:calc(var(--u)*20);border-radius:calc(var(--u)*4);background:#fff8e7;border:calc(var(--u)*.5) solid #8a5a34;display:flex;align-items:center;justify-content:center;touch-action:manipulation;animation:pflblase .4s cubic-bezier(.3,1.5,.5,1) backwards} .pflkarte>svg{width:60%;height:74%;overflow:visible;pointer-events:none} .pflkarte:active{transform:scale(.95)} body.mitschild .pflkarte>svg{margin-bottom:calc(var(--u)*2)}
+.pflkarte.an{border-color:var(--gold);box-shadow:0 0 0 .6vh var(--gold)} .pflkarte .ortnam{font-size:max(calc(var(--u)*2.3),12px);--ny:-62%} #pflKarten.zwei .pflkarte{height:calc(var(--u)*22)}
+/* a shelf with many things has two halves, the round button turns it over */
+.pflt.zu,#pflSchatz.zu{display:none!important} #pflShelf.halb{gap:calc(var(--u)*1.2)} #pflShelf.halb .pflt{width:calc(var(--u)*11.4);height:calc(var(--u)*11.4)} #pflWend{width:calc(var(--u)*11.4);height:calc(var(--u)*11.4);margin-left:calc(var(--u)*1);position:relative;background:radial-gradient(circle at 35% 30%,#fff6d6,#ffd98a 60%,#f0b04a)} #pflWend svg{width:56%;height:56%;overflow:visible;pointer-events:none} #pflWend .pfeil{position:absolute;right:-6%;bottom:-6%;width:42%;height:42%;padding:7%;border-radius:50%;background:#8a5a34}
 #pflShelf:empty{display:none}
 #pflSpiel{display:none;position:absolute;inset:0;z-index:1;touch-action:none} #pflege.stall #pflSpiel,#pflege.flug #pflSpiel,#pflege.such #pflSpiel,#pflege.tanz #pflSpiel{display:block}
 #pflege.flug #pflUni,#pflege.such #pflUni,#pflege.tanz #pflUni{display:none}
@@ -452,7 +460,7 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #trip,#ride,#land{padding:0;justify-content:flex-start}
 #trip{padding-top:2vh}
 #trip .bar,#land .bar,#ride .bar{position:absolute;top:2vh;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 2vw;z-index:6}
-.pickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 2vw;width:94vw;margin-top:15vh}
+.pickgrid{display:grid;grid-template-columns:repeat(2,38vw) auto;align-items:center;justify-content:center;gap:3vh 2vw;width:96vw;margin-top:13vh} .pickgrid .pen{height:36vh} .pickgrid .blaett{grid-column:3;grid-row:1/3;background:#fff8e7;border-color:#8a5a34}
 .mapgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4vh 4vw;width:88vw;margin-top:13vh}
 .place{display:flex;flex-direction:column;align-items:center;gap:1.2vh;transition:transform .3s}
 .place .pic{width:min(24vw,30vh);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(13vw,16vh);
@@ -521,10 +529,8 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 #tale .bar button{pointer-events:auto}
 /* quiet bar: smaller, see-through buttons and small dots; the reading word stands in the free space between them (tests/ipad-platz.js) */
 #tale .bar{gap:1.4vw} #tale .bar .hb{width:calc(var(--u)*8.6);height:calc(var(--u)*8.6);font-size:calc(var(--u)*4.5);background:rgba(255,248,231,.5);border-color:rgba(138,90,52,.35)}
-#tale #btnTaleRead{font-size:calc(var(--u)*2.9)} #tale #btnTaleRead.on{background:rgba(255,211,106,.82);box-shadow:none}
 body:has(#tale.on) #bigWord{left:54%;top:17vh} body:has(#tale.on) #bigWord.mini{transform:translate(-50%,-13vh) scale(.5)}
 /* read along: the narration as a line of text, the spoken word lights up (never in the way of a finger) */
-#btnTaleRead{font-size:calc(var(--u)*3.4);font-weight:800;letter-spacing:.02em;color:var(--ink);background:rgba(255,248,231,.55)} #btnTaleRead.on{background:var(--gold);box-shadow:0 0 3vh rgba(255,201,77,.6)}
 #taleRead{position:absolute;left:50%;bottom:calc(1.6vh + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;pointer-events:none;max-width:97vw;white-space:nowrap;
   font-size:max(calc(var(--u)*4.3),20px);font-weight:700;line-height:1.3;color:var(--ink);background:rgba(255,248,231,.95);border-radius:.6em;padding:.18em .45em;box-shadow:0 .4vh 2.5vh rgba(20,10,50,.35);opacity:0;transition:opacity .35s}
 /* something to touch lies at the bottom: under the reading word (--ry, readPlace), and lower for as long as the word stands large */
@@ -3650,7 +3656,7 @@ body.zwarn #owl{visibility:hidden}
 /*PIPI>*/
 #ppBtn{position:fixed;z-index:8;right:2vw;top:2vh;width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5.4);background:rgba(224,244,255,.94);border:.4vh solid #8fd0ff;box-shadow:0 0 2.5vh rgba(143,208,255,.45)}
 #ppBtn[hidden]{display:none}
-#ppBtn[data-s=bookScr]{right:calc(3vw + var(--u)*8.5)} #ppBtn[data-s=trip]{right:calc(2vw + var(--u)*12)} #ppBtn[data-s=ride],#ppBtn[data-s=pflege]{top:calc(2vh + var(--u)*12)}
+#ppBtn[data-s=bookScr]{right:calc(3vw + var(--u)*8.5)} #ppBtn[data-s=trip]{right:calc(2vw + var(--u)*12)} #ppBtn[data-s=ride]{top:calc(2vh + var(--u)*12)}
 /* in a story it sits in the free corner on the right, the small reading word in the middle stays whole; the page dots make room */
 body:has(#ppBtn:not([hidden])) #taleDots{margin-right:calc(var(--u)*11)}
 /* her beach: her own buttons are on the right, so it stands beside the house and the stars move over */
@@ -3763,12 +3769,14 @@ body:has(#gute.on) #sky .moon{opacity:0}
 <section id="home" class="screen">
   <div id="welt"></div>
   <div id="drift"></div>
-  <div id="letterSky"></div>
   <div class="top">
     <div class="stars"><b>★</b><span id="starCount">0</span></div>
     <button class="round gear" id="btnGear" aria-label="Elternbereich (lange drücken)">⚙<span class="ortnam">Eltern</span></button>
-    <button class="round gear" id="btnNamen" aria-label="Namen der Orte zeigen"><svg viewBox="0 0 24 24" fill="none" stroke="#5a3a1a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v2M12 13v8M4 5h13l3 4-3 4H4z" fill="#fff8e7"/><path d="M7.5 9h6.5"/></svg><span class="ortnam">Namen</span></button>
   </div>
+</section>
+
+<section id="gebiet" class="screen">
+  <div class="bar"><button class="round hb" id="btnGebiet" aria-label="Zurück">🏠</button></div>
 </section>
 
 <section id="game" class="screen">
@@ -3798,7 +3806,7 @@ body:has(#gute.on) #sky .moon{opacity:0}
 
 <section id="pflege" class="screen">
   <div id="pflBgBox"></div><div id="pflDark"></div><div id="pflSpiel"></div>
-  <div class="bar"><button class="round hb" id="btnPflHome" aria-label="Nach Hause">🏠</button><button class="round orb hb" id="btnPflHerd" aria-label="Alle Einhörner">🦄</button></div>
+  <div class="bar"><button class="round hb" id="btnPflHome" aria-label="Nach Hause">🏠</button></div>
   <div id="pflOrte"></div>
   <div id="pflMama"></div>
   <div id="pflUni"></div>
@@ -3808,6 +3816,7 @@ body:has(#gute.on) #sky .moon{opacity:0}
   <div id="pflShelf"></div>
   <div id="pflSchatz" hidden></div>
   <div id="pflFinger">👆</div>
+  <div id="pflKarten" hidden></div>
 </section>
 
 <section id="gute" class="screen">
@@ -3839,7 +3848,7 @@ body:has(#gute.on) #sky .moon{opacity:0}
 </section>
 <section id="tale" class="screen">
   <div id="taleWorld"></div>
-  <div class="bar"><button class="round hb" id="btnTaleHome" aria-label="Zurück">🏠</button><button class="round hb" id="btnTaleShelf" aria-label="Märchenbuch">📖</button><button class="round hb" id="btnTaleRead" aria-label="Text zum Mitlesen">Aa</button><div id="taleDots"></div></div>
+  <div class="bar"><button class="round hb" id="btnTaleHome" aria-label="Zurück">🏠</button><div id="taleDots"></div></div>
   <div id="taleRead" aria-hidden="true"></div>
 </section>
 <section id="advScr" class="screen">
@@ -4582,6 +4591,10 @@ const bild=e=>BILD[e]?`<svg class="wbild" viewBox="-4 -4 108 108" aria-hidden="t
 const bilder=list=>list.every(e=>BILD[e])?bild:e=>e;
 const tonSVG=`<svg class="wbild" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#5a3a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 38 H28 L52 16 V84 L28 62 H10Z" fill="#fff6e2"/><path d="M66 38 Q74 50 66 62 M78 26 Q94 50 78 74" fill="none" stroke-width="7"/></g></svg>`;
 /*<BILDER*/
+/* show only a few at once: the round arrow brings the next ones, after the last come the first again */
+const blaettKnopf=fn=>{ const b=el('button','round blaett','<svg viewBox="0 0 24 24" fill="none" stroke="#8a5a34" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>'); b.setAttribute('aria-label','Mehr'); b.onclick=()=>{ chime([880,1175]); fn(); }; return b; };
+/* two answers to choose from; a third one joins once the letters of this level are going well (starts again with every new level) */
+const WAHL_3=6, wahlN=()=>S.streak>=WAHL_3?2:1;      // number of wrong answers
 function optionRow(items,render,isRight,onRight,replay,onMiss){
   const row=el('div','opts');
   items.forEach(it=>{ const t=el('button','tile'+(render.pic?' pic':''),render(it));
@@ -4595,7 +4608,7 @@ const TASKS={
     const pool=letters(); let t; do{ t=pickLetter(pool) }while(t===G.last&&pool.length>1); G.last=t;
     const k='laut_'+keyOf(t), ask=el('div','ask'); ask.appendChild(speaker([k]));
     const f=x=>dLetter(x);
-    $('stage').append(ask, optionRow(shuffle([t,...others(t,pool,2)]), f, x=>x===t, (tile)=>{ noteLetter(t,true); correct(tile,[k]); }, ['p_nochmal',k], x=>noteLetter(t,false,x)));
+    $('stage').append(ask, optionRow(shuffle([t,...others(t,pool,wahlN())]), f, x=>x===t, (tile)=>{ noteLetter(t,true); correct(tile,[k]); }, ['p_nochmal',k], x=>noteLetter(t,false,x)));
     say(...(first?['p_laute']:[]),k);
   },
   /* 2 — picture + spoken word, find the first letter */
@@ -4604,7 +4617,7 @@ const TASKS={
     const [w,e]=rnd(ANLAUT[t]); const wk='wort_'+keyOf(w), lk='laut_'+keyOf(t);
     const ask=el('div','ask'); ask.append(el('div','bigpic',bild(e)), speaker([wk],true));
     const f=x=>dLetter(x);
-    $('stage').append(ask, optionRow(shuffle([t,...others(t,letters(),2)]), f, x=>x===t, (tile)=>{ noteLetter(t,true); correct(tile,[lk,wk]); }, ['p_nochmal',wk], x=>noteLetter(t,false,x)));
+    $('stage').append(ask, optionRow(shuffle([t,...others(t,letters(),wahlN())]), f, x=>x===t, (tile)=>{ noteLetter(t,true); correct(tile,[lk,wk]); }, ['p_nochmal',wk], x=>noteLetter(t,false,x)));
     say(...(first?['p_anlaut']:[]),wk);
   },
   /* 3 — slide consonant into vowel, then find the syllable */
@@ -4637,7 +4650,7 @@ const TASKS={
       $('stage').innerHTML='';
       const ask=el('div','ask'); ask.appendChild(speaker([sk]));
       const av=shuffle(vows.filter(x=>x!==v).map(x=>c+x)), ac=shuffle(cons.filter(x=>x!==c).map(x=>x+v));
-      const alts=(Math.random()<.5? av.concat(ac) : ac.concat(av)).slice(0,2);
+      const alts=(Math.random()<.5? av.concat(ac) : ac.concat(av)).slice(0,wahlN());
       const f=s=>'<span class="cA">'+dSyl(s[0])+'</span><span class="cB">'+dSyl(s[1])+'</span>';
       $('stage').append(ask, optionRow(shuffle([c+v,...alts]), f, s=>s===c+v, (tile)=>{
         /* only the half that had to be told apart was tested */
@@ -4657,7 +4670,7 @@ const TASKS={
     const word=el('div','word'); word.style.setProperty('--ws',Math.min(1,6.5/t.word.length));
     t.syl.forEach((s,i)=>{ const b=el('button','tile '+(i%2?'cB':'cA'),dSyl(s,i===0));
       b.onclick=()=>{ if(!G||G.busy)return; say('silbe_'+keyOf(s)); }; word.appendChild(b); });
-    const pics=shuffle([t,...shuffle(WORDS.filter(w=>w.emoji!==t.emoji)).slice(0,2)]);
+    const pics=shuffle([t,...shuffle(WORDS.filter(w=>w.emoji!==t.emoji)).slice(0,wahlN())]);
     const B=bilder(pics.map(w=>w.emoji)), f=w=>B(w.emoji); f.pic=true;
     $('stage').append(word, optionRow(pics, f, w=>w===t, (tile)=>correct(tile,[wk]), ['p_nochmal']));
     if(first) say('p_wort'); else stopAll();
@@ -4694,6 +4707,7 @@ const GLYPH={
 };
 /* letters that only live here: they are not in SETS, so the other stations and the letter level never see them */
 const RARE={C:1,Q:1,V:1,X:1,Y:1,ß:1};
+const SEITE=6;      // so many shells lie there at once
 const SHELLS='ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß'.split('');
 const soundOf=L=>(RARE[L]?'abc_':'laut_')+keyOf(L);
 const freundKey=L=>FREUND[L][0]?'wort_'+keyOf(FREUND[L][0]):soundOf(L);
@@ -4712,16 +4726,22 @@ TASKS.malen=function(first){
   const g=G; g.firstTry=false;                        // tracing always succeeds, so it must not push the reading level up
   const box=el('div','shells'), tip=pickLetter(letters().filter(l=>l!==g.last)); let taken=false;
   const rem=reminder(()=>G===g&&box.isConnected,n=>say(kisteVoll()?'g_kiste_da':n===2?'g_namen':'p_muschel'));
-  SHELLS.forEach(L=>{ const b=el('button','shell'+(S.tr[L]?' got':'')+(S.mixed&&L!=='ß'?' mx':'')+(L===tip?' tip':''),L==='ß'?L:dLetter(L)); b.dataset.l=L;
-    b.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); g.last=L; glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceLetter(L); }; box.appendChild(b); });
-  $('stage').appendChild(box);
+  let ab=Math.floor(SHELLS.indexOf(tip)/SEITE)*SEITE;
+  const mal=()=>{ box.innerHTML=''; SHELLS.slice(ab,ab+SEITE).forEach(L=>{ const b=el('button','shell'+(S.tr[L]?' got':'')+(S.mixed&&L!=='ß'?' mx':'')+(L===tip?' tip':''),L==='ß'?L:dLetter(L)); b.dataset.l=L;
+    b.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); g.last=L; glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceLetter(L); }; box.appendChild(b); }); }; mal();
+  const reihe=el('div','shreihe'); reihe.append(box,blaettKnopf(()=>{ if(G!==g||g.busy||taken) return; ab=(ab+SEITE)%SHELLS.length; mal(); rem.arm(); })); $('stage').appendChild(reihe);
   const zum=el('button','zumstrand'+(kisteVoll()?' voll':''),`<span>🏝️</span>${kistePerlen()}<i>${kisteSVG()}</i>`); zum.setAttribute('aria-label','Zu deinem Strand');
   zum.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); strand(()=>{ $('stage').innerHTML=''; TASKS.malen(false); },true); };
-  const fuss=el('div','trcfuss'), nam=el('div','namen'); fuss.append(zum,nam); $('stage').appendChild(fuss);
-  Object.keys(NAMEN).forEach(id=>{ const b=el('button','namb'+(S.nm[id]?' got':''),`<i>${namFig(id,true)}</i>${NAMEN[id].n}`); b.dataset.n=id;
-    b.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceName(id); }; nam.appendChild(b); });
+  const fuss=el('div','trcfuss'), nt=el('button','namtuer',namFig('eefje',true)); nt.setAttribute('aria-label','Namen schreiben'); fuss.append(zum,nt); $('stage').appendChild(fuss);
+  nt.onclick=()=>{ if(G!==g||g.busy||taken) return; taken=true; rem.stop(); glitterBurst(...centerOf(nt),10,10); namenWahl(); };
   rem.arm(); if(first) say('p_muschel');
 };
+/* whose name does she want to write? The round face under the shells opens this */
+function namenWahl(){ const g=G, nam=el('div','namen gross'), back=el('button','round spk sm blaett','🐚'); back.setAttribute('aria-label','Zu den Buchstaben'); $('stage').innerHTML='';
+  back.onclick=()=>{ if(G!==g||g.busy) return; stopAll(); $('stage').innerHTML=''; TASKS.malen(false); };
+  Object.keys(NAMEN).forEach(id=>{ const b=el('button','namb'+(S.nm[id]?' got':''),`<i>${namFig(id,true)}</i>${NAMEN[id].n}`); b.dataset.n=id;
+    b.onclick=()=>{ if(G!==g||g.busy) return; glitterBurst(...centerOf(b),10,10); $('stage').innerHTML=''; traceName(id); }; nam.appendChild(b); });
+  $('stage').append(nam,back); }
 function traceName(id){ const k=namStand[id]||0; traceLetter(NAMEN[id].n[k].toUpperCase(),{id,k}); }
 /* the last letter is done: name, figure and star count at once, so going home during the celebration loses nothing and leaves no half name behind */
 function nameZaehlt(id){ delete namStand[id]; if(!S.nm[id]) famNeu.push(id); S.nm[id]=1; S.stars++; G.star=true; save(); }
@@ -4925,12 +4945,13 @@ TASKS.trommel=function(first){
 /* every letter is a star in the sky; found ones glow and can be tapped to hear them */
 let skyShown=-1;
 const WIMPEL=['#ff6fa8','#ffb52e','#4fb6e8','#9a6ae0','#55b85a','#ff7f50'];
-function drawSky(){ const box=$('letterSky'), have=letters(), all=SETS.join('').split(''), half=Math.round(all.length*.42); box.innerHTML='';
-  [all.slice(0,half),all.slice(half)].forEach((row,k)=>{ const R=el('div','girl','<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 2 Q50 34 100 2" fill="none" stroke="#8a5a34" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>');
-    row.forEach((l,i)=>{ const on=have.includes(l), b=el('button',on?'':'off',on?l:''), x=(i+.5)/row.length;
-      if(on && skyShown>=0 && SETS[S.level].includes(l) && skyShown<S.level) b.classList.add('new');
-      b.style.cssText=`left:${x*100}%;width:${(100/row.length-.5).toFixed(2)}%;top:${2+64*x*(1-x)}%;background:${on?WIMPEL[(i+k*3)%6]:'#fff'};animation-delay:${-i*.4}s`;
-      if(on){ b.setAttribute('aria-label',l); b.onclick=()=>{ chime([1318]); say('laut_'+keyOf(l)); }; }
+/* her letters hang on a garland in the letter castle */
+function drawSky(){ const box=$('letterSky'), have=letters(), half=have.length>9?Math.ceil(have.length/2):have.length; box.innerHTML='';
+  [have.slice(0,half),have.slice(half)].filter(r=>r.length).forEach((row,k)=>{ const R=el('div','girl','<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 2 Q50 34 100 2" fill="none" stroke="#8a5a34" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>');
+    row.forEach((l,i)=>{ const b=el('button','',l), x=(i+.5)/row.length;
+      if(skyShown>=0 && SETS[S.level].includes(l) && skyShown<S.level) b.classList.add('new');
+      b.style.cssText=`left:${x*100}%;width:${(100/row.length-.5).toFixed(2)}%;top:${2+64*x*(1-x)}%;background:${WIMPEL[(i+k*3)%6]};animation-delay:${-i*.4}s`;
+      b.setAttribute('aria-label',l); b.onclick=()=>{ chime([1318]); say('laut_'+keyOf(l)); };
       R.appendChild(b); });
     box.appendChild(R); });
   skyShown=S.level; }
@@ -4939,13 +4960,14 @@ function drawDrift(){ const D=$('drift'); D.innerHTML='';
   ids.forEach((i,k)=>{ const d=el('div','d'+(k%2?' back':'')); d.style.top=(8+k*13+Math.random()*5)+'vh';
     d.style.animationDuration=(22+Math.random()*12)+'s'; d.style.animationDelay=(-Math.random()*20)+'s';
     d.innerHTML=uniSVG(HERD[i],{cls:'uni flying'+(k%2?' flip':'')}); D.appendChild(d); }); }
-function goHome(){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); tale=null; TA=null; TB=null; }catch(e){} pflClose(); gnZu(); G=null; storyQ=null; $('starCount').textContent=S.stars; drawSky(); drawDrift();
-  $('herdCount').textContent=S.herd+1; document.querySelectorAll('#start>.funkel,#home .funkel,#done>.funkel').forEach(v=>v.outerHTML=funkel());
-  document.querySelectorAll('.station').forEach(b=>b.classList.toggle('fresh',!S.seen[b.dataset.id]));
-  $('home').classList.toggle('abend',gnAbend()); $('home').classList.toggle('mitschild',S.namen); show('home'); }
+function goHome(){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); tale=null; TA=null; TB=null; }catch(e){} pflClose(); gnZu(); G=null; storyQ=null; $('starCount').textContent=S.stars; drawDrift();
+  $('herdCount').textContent=S.herd+1; document.querySelectorAll('#start>.funkel,#home .funkel,#gebiet .funkel,#done>.funkel').forEach(v=>v.outerHTML=funkel());
+  document.querySelectorAll('.station').forEach(b=>b.classList.toggle('fresh',!S.seen[b.dataset.id])); ORTE.forEach(o=>{ if(o[9]) $(o[0]).classList.toggle('fresh',!!$('gebiet').querySelector(`[data-g=${o[9]}] .fresh`)); });
+  $('home').classList.toggle('abend',gnAbend()); document.body.classList.toggle('mitschild',S.namen); show('home'); }
 /*STARTBILD>*/
 /* ================= THE HOME SCREEN =================
-   ORTE: [element id or '', station id or '', 'name: what she does there' (sign and screen reader), x%, y% of the foot, width in --u, drawing, lit windows for the evening].
+   Made for a three-year-old: five big places, and behind three of them a group (GEBIETE) with at most four more. Every game is one of these places.
+   ORTE, GEBIETE: [element id or '', station id or '', 'name: what she does there' (sign and screen reader), x%, y% of the foot, width in --u, drawing, lit windows for the evening, id of a button with its own onclick, group it opens].
    Everything is placed in % of the screen, so the ground (weltBg, stretched to the screen) and the places stay together on every size. */
 const weltBg=()=>`<svg class="bg" viewBox="0 0 1000 700" preserveAspectRatio="none"><defs>
   <linearGradient id="wHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f4"/><stop offset=".55" stop-color="#e6f4ff"/></linearGradient>
@@ -4955,9 +4977,7 @@ const weltBg=()=>`<svg class="bg" viewBox="0 0 1000 700" preserveAspectRatio="no
   <path d="M0 330 Q210 262 475 296 T1000 292 V700 H0Z" style="fill:var(--h2)"/>
   <path d="M0 452 Q250 378 540 418 T1000 396 V700 H0Z" fill="url(#wGr)"/>
   <path d="M516 296 Q538 350 480 408 Q408 478 510 552 Q592 612 586 700 H742 Q716 600 618 536 Q528 480 576 412 Q606 346 534 296Z" stroke-width="2.5" style="fill:var(--wa);stroke:var(--wr)"/>
-  <path d="M150 590 Q290 512 432 524 M606 514 Q676 490 708 438 Q770 372 850 312 M214 566 Q288 632 410 654" fill="none" stroke-width="18" stroke-linecap="round" style="stroke:var(--wg)"/>
-  <path d="M742 700 Q762 606 850 570 Q930 540 1000 546 V700Z" stroke-width="2.5" style="fill:var(--sa);stroke:var(--sr)"/>
-  <path d="M868 700 Q896 662 1000 652 V700Z" style="fill:var(--wa)"/></svg>
+  <path d="M170 620 Q300 560 440 600 M170 400 Q220 520 170 600 M640 530 Q760 500 800 380" fill="none" stroke-width="18" stroke-linecap="round" style="stroke:var(--wg)"/></svg>
   <svg class="wolke tag" viewBox="0 0 120 50" style="left:22%;top:24%;--w:11"><path d="M18 46 a14 14 0 0 1 2 -28 a20 20 0 0 1 36 -8 a17 17 0 0 1 30 8 a14 14 0 0 1 12 28Z" fill="#fff"/></svg>
   <svg class="wolke tag" viewBox="0 0 120 50" style="left:66%;top:21%;--w:9;animation-delay:-20s"><path d="M18 46 a14 14 0 0 1 2 -28 a20 20 0 0 1 36 -8 a17 17 0 0 1 30 8 a14 14 0 0 1 12 28Z" fill="#fff"/></svg>`;
 const svgIn=s=>s.slice(s.indexOf('>')+1,s.lastIndexOf('</svg>'));
@@ -4971,32 +4991,39 @@ const strandOrt=()=>`<svg viewBox="0 0 200 130"><path d="M26 112 V52 L58 90 L90 
 const ballonOrt=()=>`<svg viewBox="0 0 120 170"><g stroke="#5a2f6a" stroke-width="4" stroke-linejoin="round"><path d="M44 112 L48 138 M76 112 L72 138" fill="none"/><path d="M60 6 C18 6 4 40 10 66 C16 90 36 104 42 114 H78 C84 104 104 90 110 66 C116 40 102 6 60 6Z" fill="#ff8fb8"/><path d="M60 6 C36 20 34 90 50 114 H70 C86 90 84 20 60 6Z" fill="#ffe27a"/><rect x="42" y="136" width="36" height="27" rx="6" fill="#c98a4a"/></g><path d="M44 146 H76 M44 154 H76" stroke="#8a5a34" stroke-width="2.5"/></svg>`;
 const LICHT={haus:'<svg class="licht" viewBox="0 0 220 240"><g fill="#ffe27a"><circle cx="118" cy="160" r="17"/><path d="M152 152 h18 v22 h-18Z" transform="rotate(-3 160 163)"/></g><path d="M99 160 h38 M118 141 v38" stroke="#6a3e22" stroke-width="3.4"/></svg>',
   turm:'<svg class="licht" viewBox="0 0 260 210"><g fill="#ffe27a">'+[[50,96],[200,126],[121,58],[137,58],[86,116],[172,116]].map(([x,y])=>`<rect x="${x+1}" y="${y+1}" width="10" height="15" rx="5"/>`).join('')+'</g></svg>'};
+const regenbogenOrt=()=>`<svg viewBox="0 0 220 130"><g fill="none" stroke-width="15"><path d="M24 112 A86 86 0 0 1 196 112" stroke="#ff5f6d"/><path d="M39 112 A71 71 0 0 1 181 112" stroke="#ffc42e"/><path d="M54 112 A56 56 0 0 1 166 112" stroke="#3fbf7a"/><path d="M69 112 A41 41 0 0 1 151 112" stroke="#6f7bff"/></g><path d="M16.500 112 A93.500 93.500 0 0 1 203.500 112 M76.500 112 A33.500 33.500 0 0 1 143.500 112" fill="none" stroke="#5a2f6a" stroke-width="3"/><g fill="#fff" stroke="#8a7ab8" stroke-width="3" stroke-linejoin="round"><path d="M8 124 a14 14 0 0 1 2 -26 a18 18 0 0 1 34 -3 a14 14 0 0 1 24 8 a11 11 0 0 1 0 21Z"/><path d="M152 124 a11 11 0 0 1 0 -21 a14 14 0 0 1 24 -8 a18 18 0 0 1 34 3 a14 14 0 0 1 2 26Z"/></g><path d="M110 74 l8 16 18 2 -13 12 3 18 -16 -9 -16 9 3 -18 -13 -12 18 -2Z" fill="#ffd84a" stroke="#a8701a" stroke-width="3" stroke-linejoin="round"/></svg>`;
 const ORTE=[
-  ['ortBerg','reim','Echotal: Reime',53,43,21,bergOrt],
-  ['','','Zauberreise: Ausflug',30.5,42.5,9.2,ballonOrt,'','btnTrip'],
-  ['ortWald','laute','Flüsterwald: Laute hören',13,49,23,waldOrt],
-  ['ortTurm','wort','Sternenturm: Wörter lesen',86,46,18,turmOrt,LICHT.turm],
-  ['ortBaum','anlaut','Mondwiese: Erster Laut',38,67,12,baumOrt],
-  ['','','Einhornwiese: Alle Einhörner',70,64,14.5,stallSVG,'','btnMeadow'],
-  ['ortBruecke','blend','Zauberbrücke: Silben bauen',52,80,20,brueckeOrt],
-  ['','','Eefjes Haus: Ins Bett bringen',13,86,21,hexhausSVG,LICHT.haus,'btnGute'],
-  ['','','Zauberbuch: Geschichten',31,94,12.5,()=>owlSVG(),'','btnTale'],
-  ['ortTrommel','trommel','Zaubertrommel: Silben klopfen',47,97,12,drumSVG],
-  ['ortFunkel','','Funkel: Pflegen',73,92,19,funkel],
-  ['ortStrand','malen','Glitzerstrand: Buchstaben malen',91,93,15,strandOrt]];
-const NAMPOS={btnTrip:'--nx:-38%;--ny:-20%',ortBaum:'--nx:-78%',ortWald:'--ny:-70%',ortTurm:'--ny:-70%',ortBerg:'--ny:-75%'};
-$('welt').innerHTML=weltBg();
-ORTE.forEach(([id,st,name,x,y,w,svg,licht,btn])=>{ const b=el('button','ort'+(st?' station':'')+(btn==='btnTale'||id==='ortFunkel'?' hell':''),svg()+(licht||'')+`<span class="ortnam">${name.replace(': ','<i>')}</i></span>`);
-  b.id=btn||id; if(st){ b.dataset.id=st; b.onclick=()=>startRound(st); } b.setAttribute('aria-label',name); b.style.cssText=`left:${x}%;top:${y}%;--w:${w};${NAMPOS[b.id]||(y>75?'--ny:-85%':'')}`; $('welt').appendChild(b); });
+  ['ortLausch','','Lauschwald: Hören',21,48,33,waldOrt,'','','wald'],
+  ['ortSchloss','','Buchstabenschloss: Lesen',77.5,51,28,turmOrt,LICHT.turm,'','schloss'],
+  ['','','Eefjes Haus: Ins Bett bringen',21,93,24.5,hexhausSVG,LICHT.haus,'btnGute'],
+  ['','','Zauberbuch: Geschichten',50,93,21,()=>owlSVG(),'','btnTale'],
+  ['ortHerde','','Einhörner: Pflegen, Spielen',80.5,93,30,funkel,'','','einhorn']];
+const GEBIETE={
+  wald:{bg:()=>obBoden(250,320,440),orte:[
+    ['ortWald','laute','Flüsterwald: Laute hören',26,55,34,waldOrt],
+    ['ortBerg','reim','Echotal: Reime',74,55,34,bergOrt],
+    ['ortTrommel','trommel','Zaubertrommel: Silben klopfen',50,94,25,drumSVG]]},
+  schloss:{bg:()=>obBoden(270,340,460),girl:1,orte:[
+    ['ortBaum','anlaut','Mondwiese: Erster Laut',24,57,20,baumOrt],
+    ['ortTurm','wort','Sternenturm: Wörter lesen',74,57,23,turmOrt,LICHT.turm],
+    ['ortBruecke','blend','Zauberbrücke: Silben bauen',27,94,32,brueckeOrt],
+    ['ortStrand','malen','Glitzerstrand: Buchstaben malen',74,94,27,strandOrt]]},
+  einhorn:{bg:()=>obBoden(250,320,440),orte:[
+    ['ortFunkel','','Funkel: Pflegen',25,54,29,funkel],
+    ['ortSpiel','','Regenbogen: Spielen',74,54,31,regenbogenOrt],
+    ['','','Einhornwiese: Alle Einhörner',26,94,27,stallSVG,'','btnMeadow'],
+    ['','','Zauberreise: Ausflug',74,94,17,ballonOrt,'','btnTrip']]}};
+const NAMPOS={};      // a sign that has to hang somewhere else: id -> '--nx:..;--ny:..'
+function orteHin(L,box){ L.forEach(([id,st,name,x,y,w,svg,licht,btn,g])=>{ const b=el('button','ort'+(st?' station':'')+(svg===funkel||btn==='btnTale'?' hell':''),svg()+(licht||'')+`<span class="ortnam">${name.replace(': ','<i>')}</i></span>`);
+  b.id=btn||id; if(st){ b.dataset.id=st; b.onclick=()=>startRound(st); } if(g) b.onclick=()=>gebiet(g); b.setAttribute('aria-label',name); b.style.cssText=`left:${x}%;top:${y}%;--w:${w};${NAMPOS[b.id]||'--ny:-62%'}`; box.appendChild(b); }); }
+$('welt').innerHTML=weltBg(); orteHin(ORTE,$('welt'));
 $('welt').insertBefore($('drift'),document.querySelector('.ort'));      // the unicorns fly past behind the places
-$('btnMeadow').appendChild(el('b','','1')).id='herdCount';
-$('btnNamen').onclick=()=>{ S.namen=!S.namen; save(); $('home').classList.toggle('mitschild',S.namen); chime(S.namen?[880,1175]:[660]); };
-$('ortFunkel').onclick=()=>{ stopAll(); openPflege(0); };
 /* ---- the same places from close by, behind the letter games: [ground, things: x%, y% of the foot, width in --u, drawing] ---- */
-const obBoden=(a,b,c,plus)=>`<svg class="bg" viewBox="0 0 1000 700" preserveAspectRatio="none"><defs><linearGradient id="obHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f4"/><stop offset=".6" stop-color="#e6f4ff"/></linearGradient>
-  <linearGradient id="obGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h3)"/><stop offset="1" style="stop-color:var(--h4)"/></linearGradient></defs><rect class="tag" width="1000" height="700" fill="url(#obHi)"/>
+let obN=0;      // the gradients need their own id in every picture: one in a hidden group cannot be used by the others
+const obBoden=(a,b,c,plus)=>`<svg class="bg" viewBox="0 0 1000 700" preserveAspectRatio="none"><defs><linearGradient id="obHi${++obN}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f4"/><stop offset=".6" stop-color="#e6f4ff"/></linearGradient>
+  <linearGradient id="obGr${obN}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h3)"/><stop offset="1" style="stop-color:var(--h4)"/></linearGradient></defs><rect class="tag" width="1000" height="700" fill="url(#obHi${obN})"/>
   <path d="M0 ${a+20} Q200 ${a-60} 420 ${a} T1000 ${a-10} V700 H0Z" style="fill:var(--h1)"/><path d="M0 ${b} Q260 ${b-60} 560 ${b-8} T1000 ${b-20} V700 H0Z" style="fill:var(--h2)"/>
-  <path d="M0 ${c} Q300 ${c-50} 600 ${c-8} T1000 ${c-30} V700 H0Z" fill="url(#obGr)"/>${plus||''}</svg>`;
+  <path d="M0 ${c} Q300 ${c-50} 600 ${c-8} T1000 ${c-30} V700 H0Z" fill="url(#obGr${obN})"/>${plus||''}</svg>`;
 const obBlume=c=>()=>`<svg viewBox="0 0 40 60"><path d="M20 58 V26 M20 46 q-10 -2 -12 -10 M20 50 q10 -2 12 -10" fill="none" stroke="#3a8a3a" stroke-width="4" stroke-linecap="round"/><g fill="${c}" stroke="#5a2f6a" stroke-width="1.6">${[0,72,144,216,288].map(w=>`<circle cx="20" cy="9" r="7" transform="rotate(${w} 20 19)"/>`).join('')}</g><circle cx="20" cy="19" r="5.500" fill="#ffe27a" stroke="#5a2f6a" stroke-width="1.6"/></svg>`;
 const BLU=(y,...x)=>x.map((v,i)=>[v,y+(i%2)*2.5,4.2,obBlume(['#ff8fc8','#fff','#ffb52e','#c8a0ff'][i%4])]);
 const OBILD={
@@ -5008,6 +5035,13 @@ const OBILD={
   reim:[()=>obBoden(300,392,510),[[52,56,40,bergOrt],[10,58,54,bergOrt],[92,58,56,bergOrt],[4,88,15,pineSVG],[96,90,16,pineSVG]]],
   trommel:[()=>obBoden(290,370,480),[[5,66,20,pineSVG],[96,64,19,pineSVG],...BLU(96,5,20,80,95)]]};
 function ortBild(m){ const [bg,d]=OBILD[m]; $('ortBild').innerHTML=bg()+d.map(([x,y,w,f])=>`<div class="dd" style="left:${x}%;top:${y}%;--w:${w}">${f()}</div>`).join(''); $('game').classList.toggle('abend',gnAbend()); }
+/* the groups behind the home screen: all of them stand in #gebiet, gebiet(g) shows one */
+Object.entries(GEBIETE).forEach(([g,{bg,girl,orte}])=>{ const P=el('div','platz',bg()); P.dataset.g=g; P.hidden=true; if(girl) P.appendChild(el('div','')).id='letterSky'; orteHin(orte,P); $('gebiet').appendChild(P); });
+$('btnMeadow').appendChild(el('b','','1')).id='herdCount';
+function gebiet(g){ stopAll(); $('gebiet').querySelectorAll('.platz').forEach(p=>p.hidden=p.dataset.g!==g); if(GEBIETE[g].girl) drawSky(); $('gebiet').classList.toggle('abend',gnAbend()); show('gebiet'); chime([784,1047]); say('g_pfl_spielen'); }
+$('btnGebiet').onclick=goHome;
+$('ortFunkel').onclick=()=>{ stopAll(); openPflege(0); };
+$('ortSpiel').onclick=()=>{ stopAll(); openPflege(0); pflKarten(2); };
 /*<STARTBILD*/
 $('btnStart').onclick=()=>{ chime(); openBook(null,'start'); };
 $('btnStory').onclick=storyNext;
@@ -5026,7 +5060,7 @@ $('btnMeadowHome').onclick=goHome;
 /* ================= CARING FOR THE UNICORNS: free play, nothing to win and nothing to get wrong =================
    Everything on the shelf is dragged onto the unicorn; a plain tap sends it there by itself. Food goes to the mouth, the brush cleans the
    spots off, the ornaments stay where she puts them (S.deko, drag them off again), the blanket puts her to sleep, a tap wakes her.
-   Six places to care for her (PFL.o, the pictures top right; four more to play are in SPIELORTE): wiese = meadow, bad = bath, arzt = doctor, baby = her foal, tee = tea party with guests, garten = garden. Each has its own shelf (o). */
+   Six places to care for her (PFL.o, the big pictures behind the tree, pflKarten; four more to play are in SPIELORTE): wiese = meadow, bad = bath, arzt = doctor, baby = her foal, tee = tea party with guests, garten = garden. Each has its own shelf (o). */
 const ENTE='<g stroke="#8a5a14" stroke-width="2" stroke-linejoin="round"><path d="M-17 -2 C-10 2 -6 0 -3 -4 C-8 -18 12 -22 13 -8 C14 -3 10 0 9 2 C16 8 8 16 -3 15 C-14 14 -19 8 -17 -2Z" fill="#ffd93f"/><path d="M12 -10 L21 -7 L12 -4Z" fill="#ff8a3c"/></g><circle cx="6" cy="-10" r="2" fill="#3b2a5a"/>';
 const PLAST={pherz:'<g stroke="#8a4a5a" stroke-width="1.6"><rect x="-19" y="-7.5" width="38" height="15" rx="7.5" fill="#ffb3cc"/><rect x="-7" y="-7.5" width="14" height="15" fill="#fff" fill-opacity=".75" stroke="none"/></g><path d="M0 5 C-8 -1 -5 -6 0 -2.500 C5 -6 8 -1 0 5Z" fill="#ff4f86"/>',pstern:'<g stroke="#8a4a5a" stroke-width="1.6"><rect x="-19" y="-7.5" width="38" height="15" rx="7.5" fill="#9fd6ff"/><rect x="-7" y="-7.5" width="14" height="15" fill="#fff" fill-opacity=".75" stroke="none"/></g><path d="M0 -6 L1.800 -2 L6 -1.800 L2.800 1 L4 5 L0 2.800 L-4 5 L-2.800 1 L-6 -1.800 L-1.800 -2Z" fill="#ffb52e"/>'};
 const THERMO='<g stroke="#6a74a0" stroke-width="2.2"><rect x="-20" y="-4.5" width="34" height="9" rx="4.5" fill="#fff"/><circle cx="15" r="7" fill="#ff4f5f"/></g><path class="queck" d="M12 0 H-14" stroke="#ff4f5f" stroke-width="3.600" stroke-linecap="round"/>';
@@ -5162,7 +5196,7 @@ function openPflege(i,o){ const alt=PFL&&PFL.i===i?PFL:null; o=o||'wiese'; stopA
   const Sc=$('pflSchatz'); Sc.innerHTML=''; Sc.hidden=o!=='wiese'||!S.kiste;
   if(!Sc.hidden) SCHATZ.slice(0,S.kiste).forEach(id=>{ const t=PFL_T.find(t=>t.id===id), b=el('button','pflt',t.svg); b.dataset.t=id; b.setAttribute('aria-label',id);
     b.onpointerdown=e=>{ if(!pflFrei()||PFL.flies.has(id)) return; e.preventDefault(); pflDrag(e,t,b); }; Sc.appendChild(b); });
-  pflOrte(spoOrt(o)?2:1);
+  pflHalb(0); pflOrte(); $('pflKarten').hidden=true;
   PFL.t0=now(); chime([988,1318]); PFL.intro=say(o==='wiese'||o==='arzt'&&PFL.heil?'u_'+keyOf(u.name):o==='arzt'?pflKlage(pflLeid()):'g_pfl_'+o); later(()=>{ if(PFL) glitterBurst(...centerOf($(o==='tee'?'pflTee':spoOrt(o)&&o!=='stall'?'pflSpiel':'pflUni')),24,26); },200); if(spoOrt(o)) spoAuf(o); pflIdle(); pflWunsch(o==='wiese'?1800:4200); if(PFL.hicks&&o==='arzt') later(pflHicks,1500); }
 function pflClose(){ if(!PFL) return; if(PFL.d) PFL.d.off(); PFL.heim.forEach(re=>re()); const K={}; PFL_KF.forEach(k=>K[k]=PFL[k]); if(PFL.o==='arzt'&&!pflLeid()) K.heil=true;      // left before the last treatment was over: well all the same
   PFL_K[PFL.i]=K; $('pflBlase').className=''; $('pflTee').innerHTML=''; $('pflSpiel').innerHTML=''; $('pflUni').style.cssText=''; PFL=null; clearTimeout(pflIT); document.querySelectorAll('.pflfly').forEach(x=>x.remove()); $('pflFinger').getAnimations().forEach(a=>a.cancel()); $('pflUni').innerHTML=''; $('pflMama').innerHTML=''; $('sky').classList.remove('pfl'); }
@@ -5180,11 +5214,12 @@ function pflFly(t,x,y){ const f=el('div','pflfly',t.e||t.svg); f.style.transform
 /* a finger or palm that only rests somewhere must not block the other hand: what it holds goes back and the new touch counts */
 const pflFrei=()=>{ if(!PFL) return false; if(PFL.d){ if(!PFL.d.still()) return false; PFL.d.off(); } return !!PFL; };
 /* one finger drags one thing; a second finger is ignored while the first one moves. old = an ornament taken off the unicorn */
-function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P=PFL; let x=x0,y=y0,moved=!!old,tz=performance.now(); clearTimeout(pflIT); $('pflFinger').getAnimations().forEach(a=>a.cancel());
+function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P=PFL; let x=x0,y=y0,moved=!!old,kw=0,tz=performance.now(); clearTimeout(pflIT); $('pflFinger').getAnimations().forEach(a=>a.cancel());
   if(P.schlaf) pflWach();
   const f=pflFly(t,x,y); if(b) b.classList.add('weg'); chime([660]);
   const mv=ev=>{ if(ev.pointerId!==id) return; const dx=ev.clientX-x, dy=ev.clientY-y; x=ev.clientX; y=ev.clientY; if(Math.hypot(dx,dy)>1.5) tz=performance.now(); if(Math.hypot(x-x0,y-y0)>vu()*2) moved=true;
-    f.style.transform=`translate(${x}px,${y}px)`; if(t.rub) pflRub(t,x,y,Math.hypot(dx,dy)); };
+    f.style.transform=`translate(${x}px,${y}px)`; if(t.rub) pflRub(t,x,y,Math.hypot(dx,dy));
+    if(old&&(t.k==='deko'||t.k==='plast')&&pflNear(...pflIn(x,y),10)&&(kw+=Math.hypot(dx,dy)/vu())>90){ D.off(); pflKitzel(ev,75); } };      // she is covered in ornaments and the rubbing finger caught one: that is tickling too
   const off=()=>{ ['pointermove','pointerup','pointercancel'].forEach(n=>window.removeEventListener(n,n==='pointermove'?mv:up)); if(b) b.classList.remove('weg'); if(P.d===D) P.d=null; };
   const up=ev=>{ if(ev.pointerId!==id) return; off(); if(PFL!==P){ f.remove(); return; } pflIdle();
     if(ev.type==='pointercancel'){ f.remove(); if(old) old.re(); return; }
@@ -5202,7 +5237,7 @@ function pflDrag(e,t,b,old){ const id=e.pointerId, x0=e.clientX, y0=e.clientY, P
   window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up); }
 function pflMove(f,x,y,tx,ty,ms,then){ const P=PFL, a=f.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${tx}px,${ty}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'}); let done=false;
   const fin=()=>{ if(done) return; done=true; if(PFL!==P) return f.remove(); then(); }; a.onfinish=fin; setTimeout(fin,ms+300); }
-function pflBack(f,b,x,y){ if(!b){ f.remove(); chime([523]); return; } pflMove(f,x,y,...centerOf(b),260,()=>f.remove()); }
+function pflBack(f,b,x,y){ if(b&&!b.offsetParent) b=$('pflWend'); if(!b){ f.remove(); chime([523]); return; } pflMove(f,x,y,...centerOf(b),260,()=>f.remove()); }
 /* tapped instead of dragged: it goes there by itself */
 function pflSelf(t,f,b){ const P=PFL, [x,y]=centerOf(b); P.flies.add(t.id); const fin=()=>P.flies.delete(t.id);
   if(t.rub){ const pts=pflWeg(t), go=(k,cx,cy)=>{ if(k>=pts.length) return pflMove(f,cx,cy,x,y,350,()=>{ f.remove(); fin(); });
@@ -5286,7 +5321,7 @@ $('pflUni').onpointerdown=e=>{ if(!pflFrei()) return; e.preventDefault(); if(PFL
   const g=e.target.closest&&e.target.closest('.deko');
   if(e.target.closest&&e.target.closest('.dorn')){ const P=PFL; P.dorn=false; pflDraw(); return pflDrag(e,{id:'dorn',k:'dorn',svg:`<svg viewBox="-10 -14 40 36">${PFL_DORN}</svg>`},null,{re:()=>{ P.dorn=true; pflDraw(); }}); }
   const en=e.target.closest&&e.target.closest('.ente'), pl=e.target.closest&&e.target.closest('.plast');
-  if(en){ pflQuak(); glitterBurst(e.clientX,e.clientY,8,8); return pflIdle(); }
+  if(en){ pflQuak(); glitterBurst(e.clientX,e.clientY,8,8); pflIdle(); return pflKitzel(e); }
   if(pl){ const P=PFL, d=P.plast.splice(+pl.dataset.i,1)[0]; pflDraw(); return pflDrag(e,PFL_T.find(t=>t.id===d[0]),null,{re:()=>{ P.plast.push(d); pflDraw(); }}); }
   if(g){ const L=S.deko[PFL.dk], d=L.splice(+g.dataset.i,1)[0]; save(); pflDraw(); return pflDrag(e,PFL_T.find(t=>t.id===d[0]),null,{re:()=>pflPin(d)}); }
   hearts(e.clientX,e.clientY,4); chime([rnd([659,784,880])]); pflAct('hops',1100); pflIdle(); pflKitzel(e); };
@@ -5302,12 +5337,12 @@ function pflTeile(){ const P=PFL, T=id=>PFL_T.find(t=>t.id===id), q=(s,k)=>$('pf
   if(P.heil&&P.o!=='baby'){ if(P.binde) L.push([$('pflOv').querySelector('.binde'),T('verband'),()=>{ P.binde=false; frisch(); }]); P.plast.forEach((d,k)=>L.push([q('.plast',k),T(d[0]),()=>{ P.aua=[]; P.plast.splice(k,1); frisch(); }])); }
   if(P.o!=='arzt'){ const D=S.deko[P.dk]||[]; D.forEach((d,k)=>L.push([q('.deko',k),T(d[0]),()=>{ D.splice(k,1); save(); frisch(); }])); } return L.reverse(); }
 function pflAb(){ const P=PFL, L=pflTeile(); if(!L.length) return; const [n,t,weg]=L[0], [x,y]=centerOf(n||$('pflUni')), u=vu(); weg(); pflAct('lach',1100); P.ab=(P.ab||0)+1; P.used.add('kitzel');
-  const f=pflFly(t,x,y), b=[$('pflShelf'),$('pflSchatz')].map(S=>S.querySelector(`[data-t="${t.nach||t.id}"]`)).find(b=>b&&b.offsetWidth), [a,c]=b?centerOf(b):[x+(Math.random()-.5)*80*u,innerHeight+20*u], r=(Math.random()-.5)*300;
+  const f=pflFly(t,x,y), b=[$('pflShelf'),$('pflSchatz')].map(S=>S.querySelector(`[data-t="${t.nach||t.id}"]`)).concat($('pflWend')).find(b=>b&&b.offsetWidth), [a,c]=b?centerOf(b):[x+(Math.random()-.5)*80*u,innerHeight+20*u], r=(Math.random()-.5)*300;
   f.animate([{transform:`translate(${x}px,${y}px) scale(.8)`,easing:'ease-out'},{transform:`translate(${x+(a-x)*.35}px,${Math.max(8*u,y-26*u)}px) rotate(${r}deg) scale(1.15)`,offset:.42,easing:'ease-in'},{transform:`translate(${a}px,${c}px) rotate(0) scale(.6)`}],{duration:850,fill:'forwards'});
   setTimeout(()=>{ f.remove(); if(PFL!==P||!b||!b.isConnected) return; b.animate([{transform:'none'},{transform:'scale(1.15,.85)'},{transform:'none'}],{duration:260}); pflTon(520,300,90,.1,'sine'); },850);
   chime([[1568,1318,1175,1047,988,880,784,659][P.ab%8]]); glitterBurst(x,y,8,9);
   if(L.length===1){ P.ab=0; later(()=>{ if(PFL!==P||P.schlaf) return; pflAct('hops',1100); glitterBurst(...pflOut(130,90),30,26); hearts(...pflOut(150,60),8); chime(); },900); } }
-function pflKitzel(e){ const P=PFL, id=e.pointerId, u=vu(); let x=e.clientX, y=e.clientY, weg=0, naechst=75, lach=false, t0=0, tz=performance.now();
+function pflKitzel(e,schon){ const P=PFL, id=e.pointerId, u=vu(); let x=e.clientX, y=e.clientY, weg=schon||0, naechst=75, lach=false, t0=0, tz=performance.now();
   const mv=ev=>{ if(ev.pointerId!==id) return; if(PFL!==P) return off(); const d=Math.hypot(ev.clientX-x,ev.clientY-y); x=ev.clientX; y=ev.clientY; if(d>1.5) tz=performance.now(); if(!pflNear(...pflIn(x,y),10)) return; weg+=d/u; clearTimeout(pflIT);
     if(!lach&&weg>32){ lach=true; pflAct('lach',1100); spoKicher(P.o==='baby'); hearts(x,y,3); }
     if(weg<naechst||performance.now()-t0<380) return; t0=performance.now(); naechst=weg+28; if(pflTeile().length) pflAb(); else { naechst=weg+70; pflAct('lach',1100); spoKicher(P.o==='baby'); hearts(x,y,3); } };
@@ -5317,7 +5352,7 @@ function pflKitzel(e){ const P=PFL, id=e.pointerId, u=vu(); let x=e.clientX, y=e
 $('pflMama').onpointerdown=e=>{ if(!pflFrei()) return; e.preventDefault(); const n=$('pflMama').querySelector('.in'); n.classList.remove('hops'); void n.offsetWidth; n.classList.add('hops'); hearts(e.clientX,e.clientY,4); if(!PFL.schlaf) say('u_'+keyOf(HERD[PFL.i].name)); };
 /* after a while a finger shows something she has not tried yet; when she knows everything it stays away */
 let pflIT=0;
-function pflIdle(){ clearTimeout(pflIT); pflIT=setTimeout(()=>{ const P=PFL; if(!P||P.d||P.schlaf) return; if((P.o==='stall'||P.o!=='tee'&&!spoOrt(P.o))&&!P.used.has('kitzel')&&(P.kz||0)<2&&pflTeile().length>=(P.o==='garten'||P.o==='bad'?4:7)){ P.kz=(P.kz||0)+1; const [x,y]=centerOf($('pflUni')), k=vu()*11, T=q=>`translate(${x+q-vu()*2}px,${y}px)`; $('pflFinger').animate([{transform:T(-k),opacity:0},...[-k,k,-k,k,-k].map((q,n)=>({transform:T(q),opacity:1,offset:.15+n*.17})),{transform:T(k),opacity:0}],{duration:2800,easing:'ease-in-out'}); return pflIdle(); } const w=P.w&&(P.wf||0)<2, t=w?pflDing(P.w):PFL_T.find(t=>t.o.split(' ').includes(P.o)&&!P.used.has(t.k==='moebel'?t.id:t.k)); if(!t) return; if(w) P.wf=(P.wf||0)+1;
+function pflIdle(){ clearTimeout(pflIT); pflIT=setTimeout(()=>{ const P=PFL; if(!P||P.d||P.schlaf) return; if((P.o==='stall'||P.o!=='tee'&&!spoOrt(P.o))&&!P.used.has('kitzel')&&(P.kz||0)<2&&pflTeile().length>=(P.o==='garten'||P.o==='bad'?4:7)){ P.kz=(P.kz||0)+1; const [x,y]=centerOf($('pflUni')), k=vu()*11, T=q=>`translate(${x+q-vu()*2}px,${y}px)`; $('pflFinger').animate([{transform:T(-k),opacity:0},...[-k,k,-k,k,-k].map((q,n)=>({transform:T(q),opacity:1,offset:.15+n*.17})),{transform:T(k),opacity:0}],{duration:2800,easing:'ease-in-out'}); return pflIdle(); } const w=P.w&&(P.wf||0)<2, t=w?pflDing(P.w):PFL_T.find(t=>t.o.split(' ').includes(P.o)&&(!P.halb===!pflHin(P.o).includes(t.id))&&!P.used.has(t.k==='moebel'?t.id:t.k)); if(!t) return; if(w){ P.wf=(P.wf||0)+1; pflZeig(t); }
     const F=$('pflFinger'), gb=P.o==='garten'?beetVon(t.id):-1, [x,y]=t.id==='dorn'?pflOut(184,188):gb>=0?beetXY(gb):centerOf($('pflShelf').querySelector(`[data-t="${t.id}"]`)), [a,b]=t.id==='dorn'?pflOut(236,196):P.o==='stall'?stuZiel(t):P.o==='tee'?teePx(t,teeZiel(t)):P.o==='garten'&&gb<0?beetPx(t,Math.max(0,beetZiel(t))):pflOut(...(t.rub?[130,100]:pflZiel(t))), T=(p,q)=>`translate(${p-vu()*2}px,${q}px)`;
     F.animate([{transform:T(x,y),opacity:0},{transform:T(x,y),opacity:1,offset:.2},{transform:T(a,b),opacity:1,offset:.8},{transform:T(a,b),opacity:0}],{duration:2600,easing:'ease-in-out'}); pflIdle(); },7000); }
 /* ---------- wishes: a bubble shows what she would like next. Anything else is welcome too, the bubble just stays ---------- */
@@ -5335,7 +5370,7 @@ function pflWahl(){ const P=PFL, frei=L=>{ const M=L.filter(k=>k!==P.wa); return
   return P.wz===1&&P.fl.some(f=>f[3]>0)?'buerste':frei([...PFL_FEIN,...(P.wz?['buerste',...schmuck.slice(0,2)]:[]),...(P.wz>3?['decke']:[])]); }
 function pflWunsch(ms){ const P=PFL; if(!P) return; clearTimeout(P.wT); P.wT=setTimeout(()=>{ if(PFL!==P||P.schlaf||P.w) return;
   if(P.d||P.flies.size) return pflWunsch(900);
-  P.w=pflWahl(); if(!P.w) return; P.wa=P.w; P.wr=0; P.wf=0; const t=pflDing(P.w);
+  P.w=pflWahl(); if(!P.w) return; P.wa=P.w; P.wr=0; P.wf=0; const t=pflDing(P.w); if(!P.selbst) pflZeig(t);      // while she looks through the other half herself, the shelf stays as it is
   $('pflBlase').innerHTML=`<svg class="wolke" viewBox="0 0 160 140"><g fill="#fff" stroke="#b9aee0" stroke-width="4"><circle cx="17" cy="131" r="6"/><circle cx="33" cy="114" r="9"/><path d="M40 98 C14 98 8 68 28 58 C20 34 48 18 64 28 C76 6 112 8 116 28 C142 22 156 50 142 64 C158 82 140 104 118 98 C102 114 58 114 40 98Z"/></g></svg><div class="ding">${t.e||t.svg}</div>`;
   $('pflBlase').className='da'; pflBlaseHin(); chime([1175,1568]);
   if(P.o==='arzt'){ if(P.wz){ const k=pflLeid(), c=pflKlage(k); if(c!=='g_pfl_arzt') say(c); else if(t.say) say(t.say); } }
@@ -5346,7 +5381,7 @@ function pflBlaseHin(){ const P=PFL; if(!P||!P.w) return; const B=$('pflBlase'),
 addEventListener('resize',pflBlaseHin);
 function pflBlaseWeg(){ if(PFL) PFL.w=null; $('pflBlase').className=''; }
 /* t was used: was it the wish? (gi = guest at the tea party) */
-function pflErf(t,gi){ const P=PFL; if(!P.w||(t.id!==P.w&&!(t.k==='plast'&&pflDing(P.w).k==='plast'))||(gi!=null&&P.w!=='musik'&&gi!==P.wg)) return; const B=$('pflBlase'), [x,y]=centerOf(B); P.w=null; P.wz++; B.className='weg'; glitterBurst(x,y,18,16); chime([1318,1568,2093]);
+function pflErf(t,gi){ const P=PFL; if(!P.w||(t.id!==P.w&&!(t.k==='plast'&&pflDing(P.w).k==='plast'))||(gi!=null&&P.w!=='musik'&&gi!==P.wg)) return; const B=$('pflBlase'), [x,y]=centerOf(B); P.w=null; P.selbst=false; P.wz++; B.className='weg'; glitterBurst(x,y,18,16); chime([1318,1568,2093]);
   const lang={thermo:3200,hoerer:3600,flasche:3400,ball:3100,waerme:2900,wasser:2500,honig:1900,essen:1700,kanne:1900,schmaus:2600}[t.k]||900;
   if(P.o!=='arzt'&&t.k!=='decke') later(()=>{ if(PFL!==P||P.schlaf) return; if(P.o!=='tee'){ pflAct('hops',1100); hearts(...pflOut(150,60),7); } if((P.wz===1&&t.k!=='flasche'||P.wz%4===0)&&!P.lieb&&!P.spricht) say('g_pfl_danke'); P.lieb=false; },lang);
   if(t.k!=='decke') pflWunsch(lang+(P.o==='arzt'?2600:P.o==='garten'?2400:4600)); }
@@ -5361,7 +5396,7 @@ function pflSchmeckt(t){ const P=PFL, [x,y]=pflOut(200,40);
 function pflHicks(){ const P=PFL; if(!P||P.o!=='arzt'||!P.hicks) return; if(!P.flies.has('wasser')){ pflAct('hicks',450); pflTon(420,980,130,.13,'triangle'); const [x,y]=pflOut(232,84); particle('○',x,y,vu()*4,'#dff1ff',(a,b)=>[{transform:`translate(${a}px,${b}px) scale(.4)`,opacity:1},{transform:`translate(${a+8*vu()}px,${b-14*vu()}px) scale(1.3)`,opacity:0}],1300); } later(pflHicks,2300); }
 function pflDornRaus(x,y){ const P=PFL; P.dorn=false; pflDraw(); glitterBurst(x,y,14,12); pflTon(500,1300,160,.12,'triangle'); chime([784,1047]); pflErf(PFL_WDORN); pflAct('hops',1100); hearts(...pflOut(178,176),5); pflGesund(); }
 /* a tap on the bubble: the word again, and the finger shows where the thing is */
-$('pflBlase').onpointerdown=e=>{ if(!pflFrei()||!PFL.w) return; e.preventDefault(); const t=pflDing(PFL.w); if(PFL.o==='arzt'&&pflLeid()) say(pflKlage(pflLeid())); else if(t.say) say(t.say); chime([1175]);
+$('pflBlase').onpointerdown=e=>{ if(!pflFrei()||!PFL.w) return; e.preventDefault(); const t=pflDing(PFL.w); pflZeig(t); if(PFL.o==='arzt'&&pflLeid()) say(pflKlage(pflLeid())); else if(t.say) say(t.say); chime([1175]);
   const b=$('pflShelf').querySelector(`[data-t="${t.id}"]`)||$('pflSchatz').querySelector(`[data-t="${t.id}"]`); if(b) b.animate([{transform:'none'},{transform:'translateY(-22%) scale(1.15)'},{transform:'none'}],{duration:500,iterations:3,easing:'ease-in-out'}); pflIdle(); };
 
 /* ---------- tea party: she and up to two others behind a table. Food goes on the plate, tea into the cup, then they help themselves ---------- */
@@ -5453,11 +5488,24 @@ const SPO_O=[['stall','<svg viewBox="-22 -20 44 40"><g stroke="#5a3418" stroke-w
   ['such','<svg viewBox="-22 -22 44 42"><path d="M-3 -4 L4 -21 L8 -3Z" fill="#ffd24a" stroke="#a87414" stroke-width="2" stroke-linejoin="round"/><g fill="#4fae6a" stroke="#2c6a3c" stroke-width="2.2"><circle cx="-10" cy="5" r="10"/><circle cx="11" cy="6" r="9.500"/><circle cx="0" cy="3" r="10.500"/></g><path d="M-18 9 H19 V17 H-18Z" fill="#4fae6a"/><g fill="#ff8fc0"><circle cx="-9" cy="7" r="2.600"/><circle cx="3" cy="1" r="2.600"/><circle cx="11" cy="10" r="2.600"/></g></svg>'],
   ['tanz','<svg viewBox="-22 -22 44 44"><g fill="#8f5cff" stroke="#4a2a8a" stroke-width="2"><path d="M-8 12 V-12 L14 -17 V7" fill="none" stroke-width="4.4" stroke-linejoin="round"/><path d="M-8 -12 L14 -17 V-10 L-8 -5Z"/><ellipse cx="-12.500" cy="12" rx="6.500" ry="5"/><ellipse cx="9.500" cy="7" rx="6.500" ry="5"/></g></svg>']];
 const spoOrt=o=>SPO_O.some(([k])=>k===o);
-/* the pictures top right: row 1 = caring, row 2 = playing */
-function pflOrte(r,neu){ const Or=$('pflOrte'); Or.innerHTML=''; Or.className=(r===2?'zwei':'')+(neu?' neu':''); const K=(k,svg,cls,fn)=>{ const b=el('button','round'+cls,svg); b.dataset.o=k; b.setAttribute('aria-label',k); b.style.animationDelay=Or.children.length*.06+'s';
-    b.onpointerdown=e=>{ e.preventDefault(); if(pflFrei()) fn(); }; Or.appendChild(b); }, hin=k=>()=>{ if(PFL.o!==k) openPflege(PFL.i,k); };
-  if(r===2){ K('wiese',PFL_O[0][1],'',()=>{ if(PFL.o==='wiese'){ chime([880,659]); pflOrte(1,true); } else openPflege(PFL.i,'wiese'); }); SPO_O.forEach(([k,s])=>K(k,s,k===PFL.o?' an':'',hin(k))); }
-  else { PFL_O.forEach(([k,s])=>K(k,s,k===PFL.o?' an':'',hin(k))); K('mehr',SPO_REGENB,' mehr',()=>{ chime([659,880,1175]); pflOrte(2,true); say('g_pfl_spielen'); }); } }
+/* two buttons top right, the tree for caring and the rainbow for playing; each opens its places as big pictures */
+const PFL_NAM={wiese:'Wiese',bad:'Baden',arzt:'Tierarzt',baby:'Fohlen',tee:'Teeparty',garten:'Garten',stall:'Zimmer',flug:'Fliegen',such:'Verstecken',tanz:'Tanzen'};
+const pflKnopf=(box,cls,svg,k,name,fn)=>{ const b=el('button',cls,svg+(box.id==='pflKarten'?`<span class="ortnam">${name}</span>`:'')); b.dataset.o=k; b.setAttribute('aria-label',name); box.appendChild(b); b.onclick=()=>{ if(pflFrei()) fn(); }; return b; };
+function pflOrte(){ const Or=$('pflOrte'), sp=spoOrt(PFL.o); Or.innerHTML=''; pflKnopf(Or,'round'+(sp?'':' an'),PFL_O[0][1],'pflegen','Pflegen',()=>pflKarten(1)); pflKnopf(Or,'round'+(sp?' an':''),SPO_REGENB,'spielen','Spielen',()=>pflKarten(2)); }
+/* r: 1 = caring, 2 = playing. The same button again, or a tap beside the pictures, closes them */
+function pflKarten(r){ const K=$('pflKarten'), zu=()=>{ K.hidden=true; pflOrte(); pflIdle(); if(!PFL.w) pflWunsch(1800); }; if(!K.hidden&&K.dataset.r===String(r)) return zu();
+  K.dataset.r=r; K.hidden=false; [...$('pflOrte').children].forEach((b,i)=>b.classList.toggle('an',i===r-1)); K.className=r===2?'zwei':''; K.innerHTML=''; clearTimeout(pflIT); clearTimeout(PFL.wT); stopAll(); chime([659,880,1175]);
+  (r===2?SPO_O:PFL_O).forEach(([k,s],i)=>{ pflKnopf(K,'pflkarte'+(k===PFL.o?' an':''),s,k,PFL_NAM[k],()=>{ if(PFL.o===k) zu(); else openPflege(PFL.i,k); }).style.animationDelay=i*.05+'s'; });
+  K.onclick=e=>{ if(e.target===K&&PFL) zu(); }; if(r===2) say('g_pfl_spielen'); }
+/* too many things for one shelf lie in two halves (h: 0, 1); what came out of the treasure chest belongs to the ornaments */
+const PFL_H2={wiese:'schleife blume krone falter',bad:'rosa blau bunt',arzt:'thermo hoerer verband waerme',baby:'schleife blume decke',tee:'zucker hut musik',stall:'lampe teppich pflanze mobile farbe'};
+const pflHin=o=>(PFL_H2[o]||'').split(' ').filter(Boolean);
+function pflHalb(h){ const L=pflHin(PFL.o), Sh=$('pflShelf'); Sh.classList.toggle('halb',!!L.length); $('pflSchatz').classList.toggle('zu',!!L.length&&!h); if(!L.length) return; PFL.halb=h;
+  const A=[...Sh.querySelectorAll('.pflt')]; A.forEach(b=>b.classList.toggle('zu',L.includes(b.dataset.t)!==!!h)); let W=$('pflWend'); if(W) W.remove();
+  const t=PFL_T.find(t=>t.id===(h?A.find(b=>!L.includes(b.dataset.t)).dataset.t:L[0])); W=el('button','round',(t.svg||bild(t.e))+'<svg class="pfeil" viewBox="0 0 24 24" fill="none" stroke="#fff8e7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg>'); W.id='pflWend'; W.setAttribute('aria-label','Mehr'); Sh.appendChild(W);
+  W.onclick=()=>{ if(!pflFrei()) return; chime([880,1175]); PFL.selbst=true; pflHalb(h?0:1); pflIdle(); }; }
+/* the half where t lies comes to the front */
+function pflZeig(t){ const L=pflHin(PFL.o); if(!t||!L.length) return; const h=L.includes(t.id)||SCHATZ.includes(t.id)&&PFL.o==='wiese'?1:0; if(PFL.halb!==h&&(h||$('pflShelf').querySelector(`[data-t="${t.id}"]`))) pflHalb(h); }
 const spoBg=o=>o==='stall'?`<div class="spowand" id="spoWand"></div><div class="spofe"><svg viewBox="0 0 160 180"><rect x="8" y="8" width="144" height="164" rx="72" fill="#25306e" stroke="#7a4628" stroke-width="12"/><circle cx="106" cy="56" r="21" fill="#ffe9a8"/><circle cx="97" cy="50" r="19" fill="#25306e"/><g fill="#fff"><circle cx="48" cy="60" r="3"/><circle cx="62" cy="112" r="2.400"/><circle cx="112" cy="122" r="3"/><circle cx="40" cy="138" r="2.400"/></g><path d="M80 12 V168 M14 92 H146" stroke="#7a4628" stroke-width="7"/><path d="M0 176 H160" stroke="#7a4628" stroke-width="14" stroke-linecap="round"/></svg></div><div class="spoboden"></div>`
   :o==='such'?pflWiese():o==='flug'?'<svg id="pflBg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="spoF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a9a"/><stop offset=".5" stop-color="#8f6fd0"/><stop offset="1" stop-color="#ffb3c8"/></linearGradient></defs><rect y="-900" width="1000" height="900" fill="#3a3a9a"/><rect width="1000" height="700" fill="url(#spoF)"/><circle cx="820" cy="190" r="62" fill="#fff3c8"/><circle cx="820" cy="190" r="105" fill="#fff3c8" opacity=".18"/></svg>'
   :`<svg id="pflBg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="spoT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a5e"/><stop offset="1" stop-color="#7a3a9a"/></linearGradient><radialGradient id="spoU"><stop offset="0" stop-color="#ffe9f6"/><stop offset="1" stop-color="#c77ae0"/></radialGradient></defs><rect y="-900" width="1000" height="1600" fill="url(#spoT)"/>
@@ -5632,7 +5680,6 @@ function tzSchlag(P,b){ const T=P.tz, I=tzPlatz(); T.still++; T.echo=T.echo.filt
 $('pflSpiel').addEventListener('pointerdown',e=>{ const P=PFL; if(!P||P.o!=='tanz') return; e.preventDefault(); P.tz.still=Math.min(P.tz.still,20); $('pflege').classList.remove('still'); const v=e.target.closest('.spotz'); glitterBurst(e.clientX,e.clientY,5,8); if(!v) return; hearts(e.clientX,e.clientY,4); if(v.dataset.t==='boris') [0,230].forEach(d=>pflTon(320,150,120,.2,'sawtooth',d)); else if(v.dataset.t==='socke') pflTon(620,420,420,.09,'sawtooth'); else spoKicher(); });
 /*<SPIELORTE*/
 $('btnPflHome').onclick=goHome;
-$('btnPflHerd').onclick=()=>{ stopAll(); stopScene(); pflClose(); drawMeadow(); show('meadow'); };
 /*<PFLEGE*/
 document.querySelectorAll('.funkel-slot').forEach(d=>d.outerHTML=funkel());
 $('owl').innerHTML=owlSVG();
@@ -5715,11 +5762,13 @@ function tripChrome(mode){ $('btnChest').textContent=mode==='chest'?'🗺️':'�
 function tripPick(next){ if(typeof next!=='function') next=tripMap; stopAll(); stopScene(); hideWord(); qClear(); Q=null;
   if(S.herd===0){ trip={uni:0}; return next(); }
   trip={uni:null}; tripChrome('pick'); const T=$('tripBody'); T.className='pickgrid'; T.innerHTML='';
-  HERD.slice(0,S.herd+1).forEach((u,i)=>{ const b=el('button','pen');
+  /* Funkel and up to three friends; the arrow brings the next three */
+  const freund=shuffle(HERD.map((_,i)=>i).slice(1,S.herd+1)); let ab=0; const mal=()=>{ T.innerHTML=''; [0,...[0,1,2].map(k=>freund[(ab+k)%freund.length]).filter((v,k,A)=>A.indexOf(v)===k)].forEach(i=>{ const u=HERD[i], b=el('button','pen');
     b.innerHTML='<div class="cl"></div>'+uniSVG(u,{cls:'uni'+(i%2?' flip':''),attr:`style="animation-delay:${-i*.4}s"`});
     b.onclick=()=>{ if(trip.uni!=null) return; trip.uni=i; const v=b.querySelector('.uni'); v.classList.add('happy');
       chime([988,1318]); glitterBurst(...centerOf(v),26,20); say('u_'+keyOf(u.name)); later(next,1400); };
     T.appendChild(b); });
+    if(freund.length>3) T.appendChild(blaettKnopf(()=>{ if(trip.uni!=null) return; ab=(ab+3)%freund.length; mal(); })); }; mal();
   show('trip'); say('r_wer'); }
 function tripMap(){ stopScene(); hideWord(); if(!trip) trip={uni:0}; trip.dest=null; tripChrome('map');
   const T=$('tripBody'); T.className='mapgrid'; T.innerHTML='';
@@ -6024,7 +6073,7 @@ function bLater(fn,ms){ const sc=TB&&TB.sc, run=tale&&tale.run; tLater(()=>{ if(
 /* ---------- running a tale ---------- */
 let TST={};
 function startTale2(t,opt){ tale={t,i:-1,pick:null,run:++taleRun,v2:true,adv:(opt&&opt.adv)||0}; TB=null; LST=Object.assign({awake:false,cand:false,lit:false},t.lst||{}); TST={};
-  const W=$('taleWorld'); W.innerHTML=''; W.className='v2'; W.style.background=''; show('tale'); fxStart(); readOff(); readBtn(); readLoad();
+  const W=$('taleWorld'); W.innerHTML=''; W.className='v2'; W.style.background=''; show('tale'); fxStart(); readOff(); readLoad();
   $('taleDots').innerHTML=t.sc.map(()=>'<i></i>').join('');
   if(t.door||t.nobook){ FX.darkT=0; const run=tale.run; setTimeout(()=>{ if(tale&&tale.run===run&&taleOn()) nextScene2(); },150); return; }
   /* the book opens in 3D, then we fly into its first page */
@@ -10297,7 +10346,6 @@ function readLines(ws){ const R=$('taleRead'), cs=getComputedStyle(R), fs=parseF
   for(let b=1;b<=n;b++){ best[b]=1e9; for(let a=b-1,x=0,mid=0;a>=0;a--){ x+=W[a]; if(a<b-1&&!end[a]) mid++; if(x>max&&a<b-1) break;
       const c=best[a]+Math.pow(1-Math.min(1,x/max),2)*.8+end[b-1]+mid*.3; if(c<best[b]){ best[b]=c; from[b]=a; } } }
   for(let b=n;b>0;b=from[b]) for(let i=from[b];i<b;i++) ws[i].a=from[b]; }
-function readBtn(){ $('btnTaleRead').classList.toggle('on',!!S.read); $('btnTaleRead').textContent=S.mixed?'Aa':'ABC'; }
 function readOff(){ $('taleRead').classList.remove('on'); READ.k=null; READ.ln=READ.w=-1; READ.off=0; }
 function readLoad(){ if(!S.read||!tale||!tale.t) return; const p=[tale.i+1,tale.i+2].map(n=>'t2_'+tale.t.id+'_'+n); alignLoad(Object.keys(CLIPS).filter(k=>p.some(q=>k.startsWith(q)&&!/^\d/.test(k.slice(q.length))))); }
 function readStep(){ const R=$('taleRead'), k=curRes&&S.read&&PLAYK.key&&PLAYK.key.startsWith('t2_')?PLAYK.key:null;
@@ -36425,8 +36473,6 @@ async function endTale(){ const t=tale.t, run=tale.run; tClear(); hideWord(); if
   await say('m_ende'); await wait(1200); if(!tale||tale.run!==run||!taleOn()) return; taleShelf(); }
 $('btnTale').onclick=()=>{ trip=null; openBook(null,'back'); };
 $('btnTaleHome').onclick=()=>{ const adv=tale&&tale.adv; taleShelf(); if(!adv) trip=null; };      // back in the calendar her unicorn stays with her
-$('btnTaleShelf').onclick=taleShelf;
-$('btnTaleRead').onclick=()=>{ S.read=!S.read; save(); readBtn(); readLoad(); chime(S.read?[880,1175]:[660]); };
 
 
 /* ================= OFFLINE =================
@@ -36913,11 +36959,17 @@ function openParent(){ if(zAn) return;
     <button data-v="0" class="${S.mixed?'':'sel'}">GROSSBUCHSTABEN</button>
     <button data-v="1" class="${S.mixed?'sel':''}">Groß und klein</button></div></div>
 
+  <h2>Namensschilder</h2>
+  <div class="box"><div class="seg" id="pNamen">
+    <button data-v="1" class="${S.namen?'sel':''}">Zeigen</button>
+    <button data-v="0" class="${S.namen?'':'sel'}">Ohne Schilder</button></div>
+    <p>An jedem Ort auf dem Startbild steht, wie er heißt und was man dort macht.</p></div>
+
   <h2>Mitlesen in den Geschichten</h2>
   <div class="box"><div class="seg" id="pRead">
     <button data-v="1" class="${S.read?'sel':''}">Text zeigen</button>
     <button data-v="0" class="${S.read?'':'sel'}">Ohne Text</button></div>
-    <p>Unten im Bild steht, was gerade erzählt wird, und das gesprochene Wort leuchtet auf. In der Geschichte schaltet der Knopf „${S.mixed?'Aa':'ABC'}“ den Text an und aus.</p></div>
+    <p>Unten im Bild steht, was gerade erzählt wird, und das gesprochene Wort leuchtet auf.</p></div>
 
   <h2>Silben-Brücke</h2>
   <div class="box"><div class="seg" id="pSyl">
@@ -36980,6 +37032,7 @@ function openParent(){ if(zAn) return;
   $('pPipi').onclick=e=>{ const k=e.target.dataset.k; if(k==null)return; PP.knopf=k==='1'; ppSave(); openParent(); };
   $('pPipiMin').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; PP.min=+v; ppSave(); openParent(); };
   $('pCase').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.mixed=v==='1'; save(); openParent(); };
+  $('pNamen').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.namen=v==='1'; save(); openParent(); };
   $('pRead').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.read=v==='1'; save(); openParent(); };
   $('pSyl').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.sylAll=v==='1'; save(); openParent(); };
   $('pLen').onclick=e=>{ const v=e.target.dataset.v; if(v==null)return; S.roundLen=+v; save(); openParent(); };
