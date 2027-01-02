@@ -54,7 +54,7 @@ Neue Zeichnung = ein Eintrag in `BILD`, dann `node tests/bilder.js`.
 8. **Zauberkarten (gleiche Bilder finden)** – Code zwischen `/*ZAUBERKARTEN>*/` … `/*<ZAUBERKARTEN*/`. Erst liegen alle Karten offen, dann drehen sie sich um. Jedes Bild sagt beim Aufdecken seinen Namen; es gibt kein Verlieren und keine Zeit.
    Los geht es mit zwei Paaren (4 Karten). Klappt es gut, wird es ein Paar mehr, höchstens vier (8 Karten, `S.memo`), war es schwer, eins weniger. Nach zwei Fehlversuchen mit demselben Bild oder längerem Warten leuchtet die passende Karte.
    Der letzte Tisch einer Runde zeigt ihre eigenen Einhörner, sobald genug verschiedenfarbige da sind. Ein Tisch dauert länger als ein Buchstabe, deshalb hat eine Runde weniger Tische als Aufgaben (`rLen`: 3 statt 5).
-   Sehr ähnliche Bilder liegen nie zusammen (`MEM_NAH`, neue Trommelwörter dort einsortieren). Zählt Sterne, aber nicht für die Buchstaben-Stufe. Test: `node tests/zauberkarten.js`.
+   Sehr ähnliche Bilder liegen nie zusammen (`MEM_NAH`, neue Trommelwörter dort einsortieren). Zählt Sterne, aber nicht für die Buchstaben-Stufe. Die gemalten Bilder (`MEMBILD`, nur für diese Karten; die Wörterspiele behalten die Zeichnungen aus `BILD`) stecken in `index.html` und gehen ohne Internet. `python tools/zauberkarten.py BOGEN.png WORT WORT …` schneidet sie aus einem gemalten Bogen aus; ohne Gemälde erscheint die Zeichnung. Test: `node tests/zauberkarten.js`.
 
 Buchstaben kommen in fünf Stufen dazu: `M A L O I` → `S N E` → `R T U` → `D H P F` → `B K W G Z`.
 
