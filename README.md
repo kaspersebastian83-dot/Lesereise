@@ -19,7 +19,7 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 
 ## Startbild
 Gemacht für eine Dreijährige: fünf große Orte, hinter dreien davon eine Gruppe mit höchstens vier weiteren (Block `STARTBILD` in `index.html`, Listen `ORTE` und `GEBIETE`, Bildschirm `#gebiet`). Kein Spiel fehlt:
-- **Lauschwald:** Flüsterwald, Echotal (Berge), Zaubertrommel.
+- **Lauschwald:** Flüsterwald, Echotal (Berge), Zaubertrommel, Zauberkarten (Picknickdecke).
 - **Buchstabenschloss:** Mondwiese (Apfelbaum mit Mond), Sternenturm, Zauberbrücke, Glitzerstrand. Hier hängen auch ihre Buchstaben als Wimpel (antippen = Laut).
 - **Einhörner:** Funkel = Pflegen, Regenbogen = Spielen, Stall = Einhornwiese mit allen, Ballon = Zauberreise.
 - **Zauberbuch** (Ulla) und **Eefjes Haus** (Alle ins Bett bringen) öffnen sich direkt.
@@ -49,6 +49,10 @@ Neue Zeichnung = ein Eintrag in `BILD`, dann `node tests/bilder.js`.
    Nach einem Fehltipp hört sie beide Wörter noch einmal, dann leuchtet das richtige Bild. Neue Reime: `RHYMES` (nur reine Reime mit gleicher Vokallänge, mit vorhandener `wort_`-Aufnahme).
 7. **Zaubertrommel (Silben)** – ein Wort in Silben trommeln: Ba-na-ne. Jeder Schlag spricht die nächste Silbe, die Kreise zeigen, wie viele es sind. Falsch machen kann man nichts;
    die ersten zwei Wörter einer Runde werden vorgetrommelt. Wörter: `TRM_W`. Beide Hörspiele zählen Sterne, aber nicht für die Buchstaben-Stufe.
+8. **Zauberkarten (gleiche Bilder finden)** – Code zwischen `/*ZAUBERKARTEN>*/` … `/*<ZAUBERKARTEN*/`. Erst liegen alle Karten offen, dann drehen sie sich um. Jedes Bild sagt beim Aufdecken seinen Namen; es gibt kein Verlieren und keine Zeit.
+   Los geht es mit zwei Paaren (4 Karten). Klappt es gut, wird es ein Paar mehr, höchstens vier (8 Karten, `S.memo`), war es schwer, eins weniger. Nach zwei Fehlversuchen mit demselben Bild oder längerem Warten leuchtet die passende Karte.
+   Der letzte Tisch einer Runde zeigt ihre eigenen Einhörner, sobald genug verschiedenfarbige da sind. Ein Tisch dauert länger als ein Buchstabe, deshalb hat eine Runde weniger Tische als Aufgaben (`rLen`: 3 statt 5).
+   Sehr ähnliche Bilder liegen nie zusammen (`MEM_NAH`, neue Trommelwörter dort einsortieren). Zählt Sterne, aber nicht für die Buchstaben-Stufe. Test: `node tests/zauberkarten.js`.
 
 Buchstaben kommen in fünf Stufen dazu: `M A L O I` → `S N E` → `R T U` → `D H P F` → `B K W G Z`.
 

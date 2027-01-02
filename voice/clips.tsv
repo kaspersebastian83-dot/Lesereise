@@ -3226,3 +3226,8 @@ g_pfl_bravo	Bravo! Was für ein toller Tanz!
 wort_teddy	Teddy
 wort_bild	Bild
 wort_teppich	Teppich
+g_memo	Das sind die Zauberkarten. Auf der Picknickdecke verstecken sich immer zwei gleiche Bilder. Findest du sie?
+p_memo	Dreh zwei Karten um. Findest du zwei gleiche?
+g_memo_guck	Schau gut hin! Wo liegt was?
+g_memo_paar	Ein Paar! Die zwei sind gleich.
+g_memo_fast	Oh, die sind verschieden. Merk dir, wo sie liegen!
