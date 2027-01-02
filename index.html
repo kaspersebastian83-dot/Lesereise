@@ -210,7 +210,7 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 /* rhymes (Echotal) and syllable drum (Zaubertrommel): both work by ear alone */
 .rmpic{border-radius:calc(var(--u)*4);padding:calc(var(--u)*1) calc(var(--u)*2);transition:transform .2s}
 .rmpic.lit,.tile.lit{transform:scale(1.14);filter:drop-shadow(0 0 2.5vh rgba(255,201,77,.95))}
-.bild{width:1.16em;height:1.16em;display:block;overflow:visible} .tile .bild{width:1.34em;height:1.34em} .orb .bild{width:1.5em;height:1.5em}
+.wbild{width:1.16em;height:1.16em;display:block;overflow:visible} .tile .wbild{width:1.34em;height:1.34em} .orb .wbild{width:1.5em;height:1.5em}
 .rmpic.good{animation:hop .5s 3}
 .tile.hint,.trmdrum.hint{animation:pulse .9s infinite;filter:drop-shadow(0 0 3vh rgba(255,201,77,1))}
 .trmbeads{display:flex;gap:calc(var(--u)*2.4);justify-content:center}
@@ -4567,9 +4567,9 @@ const BILD={
 '🌳':`<path d="M42 58 Q44 80 34 95 H66 Q56 80 58 58Z" fill="#9a6232"/><path d="M50 74 L62 60 M49 80 L40 68" stroke="#6b3f1e"/><path d="M24 64 C6 64 2 44 16 36 C12 18 32 10 42 16 C50 0 74 4 76 20 C94 22 98 44 84 50 C84 66 66 70 56 62 C48 70 32 72 24 64Z" fill="#56ad4c"/><path d="M26 34 Q32 24 42 26 M58 22 Q66 18 72 26 M60 46 Q70 50 76 42 M28 52 Q36 58 44 50" fill="none" stroke="#8fd47a" stroke-width="4"/>`,
 '🌈':`<g fill="none"><path d="M12 78 A38 38 0 0 1 88 78" stroke-width="35" stroke="#5a3a2a"/>${['#ee4b4b','#ff9a3c','#ffe04a','#5cc25c','#4fa8ec','#9a6ae0'].map((c,i)=>`<path d="M${-1.5+5.3*i} 78 A${51.5-5.3*i} ${51.5-5.3*i} 0 0 1 ${101.5-5.3*i} 78" stroke="${c}" stroke-width="5.6" transform="translate(0 0)"/>`).join('')}</g><path d="M2 92 a9 9 0 0 1 0 -18 a11 11 0 0 1 20 -5 a10 10 0 0 1 15 8 a8 8 0 0 1 -1 15Z M98 92 a9 9 0 0 0 0 -18 a11 11 0 0 0 -20 -5 a10 10 0 0 0 -15 8 a8 8 0 0 0 1 15Z" fill="#fff"/>`
 };
-const bild=e=>BILD[e]?`<svg class="bild" viewBox="-4 -4 108 108" aria-hidden="true"><g stroke="#5a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${BILD[e]}</g></svg>`:e;
+const bild=e=>BILD[e]?`<svg class="wbild" viewBox="-4 -4 108 108" aria-hidden="true"><g stroke="#5a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${BILD[e]}</g></svg>`:e;
 const bilder=list=>list.every(e=>BILD[e])?bild:e=>e;
-const tonSVG=`<svg class="bild" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#5a3a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 38 H28 L52 16 V84 L28 62 H10Z" fill="#fff6e2"/><path d="M66 38 Q74 50 66 62 M78 26 Q94 50 78 74" fill="none" stroke-width="7"/></g></svg>`;
+const tonSVG=`<svg class="wbild" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#5a3a2a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 38 H28 L52 16 V84 L28 62 H10Z" fill="#fff6e2"/><path d="M66 38 Q74 50 66 62 M78 26 Q94 50 78 74" fill="none" stroke-width="7"/></g></svg>`;
 /*<BILDER*/
 function optionRow(items,render,isRight,onRight,replay,onMiss){
   const row=el('div','opts');

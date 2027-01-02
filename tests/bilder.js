@@ -16,10 +16,10 @@ let bad = 0; const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok 
   ok('every drawing fills its box and stays inside', !odd.length, odd);
   const r = await p.evaluate(() => { const c = { rows: 0, own: 0, mixed: [], drum: 0 };
     for (const m of ['wort', 'reim', 'trommel']) for (let i = 0; i < 60; i++) { startRound(m); stopAll();
-      const n = [...document.querySelectorAll(m === 'wort' ? '#stage .tile.pic' : m === 'reim' ? '#stage .tile.pic,#stage .rmpic' : '#stage .rmpic')].map(x => !!x.querySelector('.bild'));
+      const n = [...document.querySelectorAll(m === 'wort' ? '#stage .tile.pic' : m === 'reim' ? '#stage .tile.pic,#stage .rmpic' : '#stage .rmpic')].map(x => !!x.querySelector('.wbild'));
       c.rows++; if (n.every(x => x)) { c.own++; if (m === 'trommel') c.drum++; } else if (n.some(x => x)) c.mixed.push(m); } goHome(); return c; });
   ok('no row mixes the two styles', !r.mixed.length, r); ok('the drum always shows a drawing', r.drum === 60, r);
-  const wortRow = await p.evaluate(() => { const keep = WORDS.splice(0, 999, ...TRM_W); startRound('wort'); const n = document.querySelectorAll('#stage .tile.pic .bild').length; WORDS.splice(0, 999, ...keep); goHome(); return n; });
+  const wortRow = await p.evaluate(() => { const keep = WORDS.splice(0, 999, ...TRM_W); startRound('wort'); const n = document.querySelectorAll('#stage .tile.pic .wbild').length; WORDS.splice(0, 999, ...keep); goHome(); return n; });
   ok('a row of drawn words is shown as drawings', wortRow === 3, wortRow);
   await b.close(); console.log(bad ? bad + ' failed' : 'all ok'); process.exit(bad ? 1 : 0);
 })();
