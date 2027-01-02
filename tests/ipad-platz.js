@@ -19,7 +19,7 @@ const under = (p, sel) => p.evaluate(sel => { const t = $('ppBtn').getBoundingCl
 
 async function size(b, w, h) {
   const p = await open(b, w, h), at = ` (${w}x${h})`;
-  await p.evaluate(() => { S.stars = 1888; goHome(); }); await p.waitForTimeout(600); const hs = await under(p, '#home .top button,#starCount,.station'); ok('home: every button is free, also with many stars' + at, !hs.length, hs);
+  await p.evaluate(() => { S.stars = 1888; goHome(); }); await p.waitForTimeout(600); const hs = await under(p, '#home .top button,#home .stars,.ort,#letterSky button'); ok('home: every button is free, also with many stars' + at, !hs.length, hs);
   await p.evaluate(() => { trip = { uni: 0 }; tripMap(); }); await p.waitForTimeout(1200);
   let u = await under(p, '#trip button'); ok('travel map: every place is free' + at, !u.length, u);
   const off = await p.evaluate(() => [...document.querySelectorAll('.place')].filter(e => e.getBoundingClientRect().bottom > innerHeight).length); ok('travel map: nothing cut off' + at, !off, off);
