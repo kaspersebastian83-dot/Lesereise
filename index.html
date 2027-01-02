@@ -87,9 +87,9 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 #home .stars{position:absolute;left:1.6vw;top:2vh;padding:.1em .4em .1em .3em;border-radius:.5em;background:#fff8e7;border:calc(var(--u)*.35) solid #8a5a34;color:#5a3a1a;line-height:1.3}
 .gear{width:calc(var(--u)*7);height:calc(var(--u)*7);opacity:.4;font-size:calc(var(--u)*3.8)}
 #home .gear{position:absolute;left:1.6vw;bottom:1.6vh;color:#2f4a22;background:rgba(255,255,255,.35);opacity:.6}
-#welt,#ortBild{position:absolute;inset:0;--h1:#a9c8e6;--h2:#a5d97e;--h3:#8fd06a;--h4:#5fae48;--wa:#5ab4f0;--wr:#3f8fd0;--sa:#fbe3a6;--sr:#e0bd72;--wg:#f2dfae}
-#welt>.bg,#ortBild>.bg{position:absolute;inset:0;width:100%;height:100%} #welt .tag{transition:opacity .6s}
-#welt .wolke{position:absolute;width:calc(var(--u)*var(--w));aspect-ratio:2.4;opacity:.9;animation:wolkezug 46s ease-in-out infinite alternate}
+#welt,#ortBild,#tagBild{position:absolute;inset:0;--h1:#a9c8e6;--h2:#a5d97e;--h3:#8fd06a;--h4:#5fae48;--wa:#5ab4f0;--wr:#3f8fd0;--sa:#fbe3a6;--sr:#e0bd72;--wg:#f2dfae}
+#welt>.bg,#ortBild>.bg,#tagBild>.bg{position:absolute;inset:0;width:100%;height:100%} #welt .tag{transition:opacity .6s}
+#welt .wolke,#tagBild .wolke{position:absolute;width:calc(var(--u)*var(--w));aspect-ratio:2.4;opacity:.9;animation:wolkezug 46s ease-in-out infinite alternate}
 @keyframes wolkezug{from{transform:translateX(-4vw)}to{transform:translateX(9vw)}}
 .ort{position:absolute;translate:-50% -100%;width:calc(var(--u)*var(--w));transition:transform .15s;transform-origin:50% 90%;touch-action:manipulation}
 .ort>svg{display:block;width:100%;height:auto;overflow:visible} .ort:active{transform:scale(.94)}
@@ -107,8 +107,8 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 #gebiet .platz{position:absolute;inset:0;--h1:#a9c8e6;--h2:#a5d97e;--h3:#8fd06a;--h4:#5fae48;--wa:#5ab4f0;--wr:#3f8fd0;--sa:#fbe3a6;--sr:#e0bd72;--wg:#f2dfae} #gebiet .platz[hidden]{display:none} #gebiet .platz>.bg{position:absolute;inset:0;width:100%;height:100%}
 #gebiet .ortnam,#home .ort .ortnam{font-size:max(calc(var(--u)*2.5),12px)} #ortBerg,#ortWald,#ortTurm{z-index:0}
 /* in the evening the starry sky behind the page shows through, the windows are lit */
-#home.abend #welt,#gebiet.abend .platz,#game.abend #ortBild{--h1:#4a4890;--h2:#4a7088;--h3:#427a74;--h4:#2a5658;--wa:#4a74cc;--wr:#34559c;--sa:#b8a096;--sr:#8a7478;--wg:#96929c}
-#home.abend .tag,#gebiet.abend .tag,#game.abend .tag{opacity:0} :is(#home,#gebiet).abend .ort>svg{filter:brightness(.8) saturate(.9)} :is(#home,#gebiet).abend .ort.hell>svg{filter:none}
+#home.abend #welt,#gebiet.abend .platz,#game.abend #ortBild,#tagBild.abend{--h1:#4a4890;--h2:#4a7088;--h3:#427a74;--h4:#2a5658;--wa:#4a74cc;--wr:#34559c;--sa:#b8a096;--sr:#8a7478;--wg:#96929c}
+#home.abend .tag,#gebiet.abend .tag,#game.abend .tag,#tagBild.abend .tag{opacity:0} :is(#home,#gebiet).abend .ort>svg{filter:brightness(.8) saturate(.9)} :is(#home,#gebiet).abend .ort.hell>svg{filter:none}
 :is(#home,#gebiet).abend .ort .licht{opacity:1;filter:drop-shadow(0 0 1.4vh #ffcf5a)}
 #home.abend #btnGute .licht{animation:fensterl 1.8s ease-in-out infinite alternate} @keyframes fensterl{from{opacity:.65}to{opacity:1}}
 body:has(#trip.on) #sky .moon{right:calc(4vw + var(--u)*22)} body:has(#bookScr.on) #sky .moon{right:calc(5vw + var(--u)*20)}
@@ -117,11 +117,21 @@ body:has(#home.on,#gebiet.on) #sky .moon{right:27vw;top:19vh}
 body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #game{isolation:isolate} #ortBild{z-index:-1;overflow:hidden;pointer-events:none}
 #game .bigpic{background:#fff8e7;border-radius:calc(var(--u)*4);padding:calc(var(--u)*1.6) calc(var(--u)*2.4);font-size:calc(var(--u)*19);filter:none;box-shadow:0 .8vh 0 rgba(90,58,26,.35)} #game .trcside .bigpic{font-size:calc(var(--u)*15)}
+/* the same country behind the start screen, the end of a round, the unicorn meadow, the journey and the book (tagBild, GRUND) */
+#tagBild{position:fixed;overflow:hidden;pointer-events:none} #tagBild[hidden]{display:none}
+:is(#done,#meadow,#trip) .hb:not(.orb),#done .go.round{background:#fff8e7;border:.3vh solid #8a5a34} #done .go.round{box-shadow:0 .8vh 0 rgba(90,58,26,.35)}
+body #done .big{-webkit-text-stroke:.025em #a8701a;text-shadow:0 .04em 0 rgba(90,58,26,.35)}
+body #meadow .count{padding:.1em .5em;border-radius:.5em;background:#fff8e7;border:calc(var(--u)*.35) solid #8a5a34;color:#5a3a1a;text-shadow:none;font-size:calc(var(--u)*3.9)}
+:is(#meadow,#trip) .pen .cl{height:3.6vh;background:radial-gradient(ellipse at 50% 50%,rgba(38,84,30,.38),rgba(38,84,30,.2) 55%,transparent 72%)} #meadow .pen.locked::after{color:#fff8e7;opacity:.9}
+#trip .place .pn{padding:.1em .6em .16em;border-radius:.55em;background:#fff8e7;border:.11em solid #8a5a34;color:#5a3a1a;text-shadow:none;font-size:calc(var(--u)*3)}
+#trip .place .pic{border-color:#fff8e7;box-shadow:0 0 0 .45vh #8a5a34} #trip .place.chosen .pic{box-shadow:0 0 0 .8vh var(--gold),0 0 9vh 3vh rgba(255,201,77,.8)} #trip .badges .no{color:#5a3a1a}
+#trip .slot{background:#fff8e7;border:.4vh solid #8a5a34;box-shadow:0 .8vh 0 rgba(90,58,26,.3)} #trip .slot.no{background:rgba(255,248,231,.35);border:.4vh dashed rgba(90,58,26,.45);box-shadow:none;color:rgba(90,58,26,.55)}
+#btnGear2{background:rgba(255,255,255,.35);color:rgba(47,74,34,.75);opacity:1} body #bkDots:not(:empty){padding:1vh 1.6vh;border-radius:2vh;background:rgba(255,248,231,.85)} body #bkDots i{background:rgba(90,58,26,.3)} body #bkDots i.on{background:#e0a020;box-shadow:none}
 #game.abend #ortBild{--sa:#dcbd90;--sr:#b08f68} #game .trcside .round.spk:not(.orb){background:#fff8e7;border-color:#8a5a34}
 #game .namwort{background:#fff8e7;border-radius:calc(var(--u)*2.5);padding:0 calc(var(--u)*2)} #game .namgross .namwort{color:#8a3ab8} #game .namgross .namwort b{text-shadow:none}
 #game .namb{color:#5a3a1a} #game .namwort{color:rgba(90,58,26,.3)} #game .namwort b.jetzt{color:#5a3a1a} #game .namwort b.an{color:#8a3ab8;text-shadow:none}
-#ortBild .dd{position:absolute;translate:-50% -100%;width:calc(var(--u)*var(--w))} #ortBild .dd svg{display:block;width:100%;height:auto;overflow:visible}
-#game.abend #ortBild .dd svg{filter:brightness(.72) saturate(.88)} #ortBild .wn{fill:#4a3a78} #game.abend #ortBild .wn{fill:#ffe27a}
+#ortBild .dd,#tagBild .dd{position:absolute;translate:-50% -100%;width:calc(var(--u)*var(--w))} #ortBild .dd svg,#tagBild .dd svg{display:block;width:100%;height:auto;overflow:visible}
+:is(#game.abend #ortBild,#tagBild.abend) .dd svg{filter:brightness(.72) saturate(.88)} :is(#ortBild,#tagBild) .wn{fill:#4a3a78} :is(#game.abend #ortBild,#tagBild.abend) .wn{fill:#ffe27a}
 #game .prog span{color:rgba(50,36,90,.24)} #game.abend .prog span{color:rgba(255,255,255,.24)} #game .prog span.got{color:var(--gold);-webkit-text-stroke:.03em #a8701a}
 #game .round.hb:not(.orb){background:#fff8e7;border-color:#8a5a34}
 #game .arrow.round{background:#fff8e7;border-color:#8a5a34;color:#5a3a1a}
@@ -279,11 +289,11 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 #meadow{justify-content:flex-start;padding-top:2vh}
 #meadow .bar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 2vw}
 #meadow .count{font-size:calc(var(--u)*5);font-weight:800;color:var(--gold);text-shadow:0 0 2vh rgba(255,201,77,.8)}
-.pasture{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vh 2vw;width:94vw;margin-top:1vh}
+.pasture{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2vh 2vw;width:94vw;margin-top:1vh}
 .pen{position:relative;height:19vh;display:flex;align-items:flex-end;justify-content:center}
 .pen .cl{position:absolute;bottom:0;left:4%;right:4%;height:5.5vh;border-radius:50%;
   background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.95),rgba(235,225,255,.55) 55%,transparent 72%)}
-.pen .uni{height:100%;width:auto;position:relative;animation:float 3s ease-in-out infinite}
+.pen .uni{height:100%;width:auto;max-width:100%;position:relative;animation:float 3s ease-in-out infinite}
 .pen .uni.flip{animation:floatflip 3s ease-in-out infinite} @keyframes floatflip{0%,100%{transform:scaleX(-1)}50%{transform:scaleX(-1) translateY(-1.6vh)}}
 .pen.locked .uni{filter:brightness(0) opacity(.22);animation:none}
 .pen.locked::after{content:'?';position:absolute;top:30%;font-size:6vh;font-weight:800;color:rgba(255,255,255,.35)}
@@ -3767,6 +3777,7 @@ body:has(#gute.on) #sky .moon{opacity:0}
     <path d="M0 300V230C120 180 240 250 400 220S700 150 840 210 960 240 1000 220V300z" fill="#120b33"/>
   </svg>
 </div>
+<div id="tagBild" hidden></div>
 
 <section id="start" class="screen on">
   <div class="funkel-slot"></div>
@@ -4376,7 +4387,7 @@ const $=id=>document.getElementById(id);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
 function el(tag,cls,html){ const e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e; }
-function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); }
+function show(id){ tagBild(id); document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); }
 const letters=()=>SETS.slice(0,S.level+1).join('').split('');
 const newest=()=>SETS[S.level].split('');
 const dLetter=L=>S.mixed? L+'<span style="font-size:.8em;margin-left:.08em">'+L.toLowerCase()+'</span>' : L;
@@ -4802,7 +4813,8 @@ const BILD={
 '🐥':`<path d="M40 86 V96 M40 96 H31 M60 86 V96 M60 96 H69" fill="none" stroke="#f08a1e" stroke-width="5"/><path d="M14 56 C4 58 2 68 8 76 C16 76 20 70 22 64Z M86 56 C96 58 98 68 92 76 C84 76 80 70 78 64Z" fill="#ffc42e"/><path d="M46 12 C40 6 42 0 44 -2 M52 12 C54 6 58 4 62 4" fill="none"/><path d="M50 10 C32 10 26 24 28 36 C18 44 14 56 16 66 C18 80 32 88 50 88 C68 88 82 80 84 66 C86 56 82 44 72 36 C74 24 68 10 50 10Z" fill="#ffdc4a"/>${bAug(39,32,4.800)}${bAug(61,32,4.800)}<path d="M41 42 L50 37 L59 42 L50 50Z" fill="#ff962e"/>${bBack([32,42],[68,42])}<path d="M38 66 q6 6 12 0 q6 6 12 0" fill="none" stroke="#e0a81e"/>`,
 '🥣':`<path d="M72 40 L92 4" stroke-width="11"/><path d="M72 40 L92 4" stroke="#c0c8d8" stroke-width="5.500"/><ellipse cx="48" cy="42" rx="42" ry="13" fill="#fff"/><g stroke-width="2.200"><circle cx="30" cy="38" r="6" fill="#ee4b5c"/><circle cx="58" cy="37" r="5" fill="#5f6ad8"/><circle cx="68" cy="43" r="5" fill="#5f6ad8"/><path d="M40 42 l9 -4 4 6 -8 4Z M20 42 l8 2 -2 5 -8 -3Z" fill="#dca05a"/><path d="M44 32 q7 -4 11 1" stroke="#dca05a" stroke-width="5"/></g><path d="M6 42 C14 60 82 60 90 42 C92 68 78 88 62 88 H34 C18 88 4 68 6 42Z" fill="#62b8a8"/><path d="M14 64 q6 -7 12 0 t12 0 t12 0 t12 0 t12 0 t10 -1" fill="none" stroke="#dff6f0" stroke-width="4"/>`,
 '🐐':`<path d="M36 26 C32 8 20 0 10 2 C18 8 22 18 26 32Z M64 26 C68 8 80 0 90 2 C82 8 78 18 74 32Z" fill="#c8a878"/><path d="M28 38 C14 32 4 40 2 50 C14 56 24 52 30 48Z M72 38 C86 32 96 40 98 50 C86 56 76 52 70 48Z" fill="#f2ece4"/><path d="M42 82 C42 92 46 98 50 100 C54 98 58 92 58 82Z" fill="#c8bcae"/><path d="M50 20 C32 20 25 32 27 48 C29 62 34 70 36 78 C38 86 44 88 50 88 C56 88 62 86 64 78 C66 70 71 62 73 48 C75 32 68 20 50 20Z" fill="#fff"/><path d="M40 22 C42 12 58 12 60 22 L55 34 L50 28 L45 34Z" fill="#c8bcae"/>${bAug(37,46,4.800)}${bAug(63,46,4.800)}${bBack([35,58],[65,58])}<path d="M44 66 H56 L50 73Z" fill="#e88a9c" stroke-width="2.200"/>${bMund(50,76,6)}`,
-'👻':`<path d="M50 4 C24 4 14 26 14 48 V92 L26 82 L38 94 L50 82 L62 94 L74 82 L86 92 V48 C86 26 76 4 50 4Z" fill="#f4f0ff"/><path d="M14 54 C4 52 0 60 4 68 C8 70 12 68 14 64 M86 54 C96 52 100 60 96 68 C92 70 88 68 86 64" fill="#f4f0ff"/><path d="M24 40 Q26 20 40 15" fill="none" stroke="#fff" stroke-width="5"/>${bAug(38,40,6)}${bAug(62,40,6)}${bBack([29,52],[71,52])}<path d="M42 53 H58 C58 66 42 66 42 53Z" fill="#8a4a6a"/>`};
+'👻':`<path d="M50 4 C24 4 14 26 14 48 V92 L26 82 L38 94 L50 82 L62 94 L74 82 L86 92 V48 C86 26 76 4 50 4Z" fill="#f4f0ff"/><path d="M14 54 C4 52 0 60 4 68 C8 70 12 68 14 64 M86 54 C96 52 100 60 96 68 C92 70 88 68 86 64" fill="#f4f0ff"/><path d="M24 40 Q26 20 40 15" fill="none" stroke="#fff" stroke-width="5"/>${bAug(38,40,6)}${bAug(62,40,6)}${bBack([29,52],[71,52])}<path d="M42 53 H58 C58 66 42 66 42 53Z" fill="#8a4a6a"/>`,
+'🌸':`<g fill="#ff9cc8">${[0,72,144,216,288].map(w=>`<path d="M50 52 C26 40 26 8 42 6 L50 14 L58 6 C74 8 74 40 50 52Z" transform="rotate(${w} 50 52)"/>`).join('')}</g><g stroke="#e0508c" stroke-width="3">${[0,72,144,216,288].map(w=>`<path d="M50 42 V26" transform="rotate(${w} 50 52)"/>`).join('')}</g><circle cx="50" cy="52" r="10" fill="#ffd34a"/>`};
 BILD['🐠']=BILD['🐟']; BILD['🌞']=BILD['☀️'];
 const bild=e=>BILD[e]?`<svg class="wbild" viewBox="-4 -4 108 108" aria-hidden="true"><g stroke="#5a3a2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${BILD[e]}</g></svg>`:e;
 const bilder=list=>list.every(e=>BILD[e])?bild:e=>e;
@@ -5309,7 +5321,17 @@ const OBILD={
   reim:[()=>obBoden(300,392,510),[[52,56,40,bergOrt],[10,58,54,bergOrt],[92,58,56,bergOrt],[4,88,15,pineSVG],[96,90,16,pineSVG]]],
   trommel:[()=>obBoden(290,370,480),[[5,66,20,pineSVG],[96,64,19,pineSVG],...BLU(96,5,20,80,95)]],
   memo:[()=>obBoden(170,215,250,obDecke()),[[4,42,15,pineSVG],[96,41,15,pineSVG],...BLU(98,2,98)]]};
-function ortBild(m){ const [bg,d]=OBILD[m]; $('ortBild').innerHTML=bg()+d.map(([x,y,w,f])=>`<div class="dd" style="left:${x}%;top:${y}%;--w:${w}">${f()}</div>`).join(''); $('game').classList.toggle('abend',gnAbend()); }
+const ortDinge=([bg,d])=>bg()+d.map(([x,y,w,f])=>`<div class="dd" style="left:${x}%;top:${y}%;--w:${w}">${f()}</div>`).join('');
+function ortBild(m){ $('ortBild').innerHTML=ortDinge(OBILD[m]); $('game').classList.toggle('abend',gnAbend()); }
+/* and behind the screens that are no game: screen id -> the same kind of picture (the evening is the starry sky of the page, as everywhere) */
+const wolkeTag=(x,y,w)=>`<svg class="wolke tag" viewBox="0 0 120 50" style="left:${x}%;top:${y}%;--w:${w}"><path d="M18 46 a14 14 0 0 1 2 -28 a20 20 0 0 1 36 -8 a17 17 0 0 1 30 8 a14 14 0 0 1 12 28Z" fill="#fff"/></svg>`;
+const GRUND={
+  start:[()=>obBoden(330,400,540)+wolkeTag(12,12,13)+wolkeTag(70,20,10),[[16,67,27,turmOrt],[82,66,16,pineSVG],[95,74,24,pineSVG],...BLU(95,5,17,29,71,83)]],
+  done:[()=>obBoden(330,410,540)+wolkeTag(14,10,12)+wolkeTag(68,16,9),[[11,92,20,baumOrt],[85,90,26,regenbogenOrt],...BLU(97,24,33,67)]],
+  meadow:[()=>obBoden(112,130,160),[[3,20,11,pineSVG],[97,19,10,pineSVG],...BLU(99,2.5,98)]],
+  trip:[()=>obBoden(190,250,400)+wolkeTag(24,4,11)+wolkeTag(64,8,8),[[50,17,8,ballonOrt],[3,40,13,pineSVG],[98,39,12,pineSVG]]],
+  bookScr:[()=>obBoden(300,380,520)+wolkeTag(6,8,12)+wolkeTag(46,2,9),[[5,64,20,pineSVG],[16,61,14,pineSVG],[98,66,20,pineSVG],...BLU(98,24,33,95)]]};
+function tagBild(id){ const T=$('tagBild'), g=GRUND[id]; T.hidden=!g; if(!g) return; if(T.dataset.g!==id){ T.dataset.g=id; T.innerHTML=ortDinge(g); } T.classList.toggle('abend',gnAbend()); }
 /* the groups behind the home screen: all of them stand in #gebiet, gebiet(g) shows one */
 Object.entries(GEBIETE).forEach(([g,{bg,girl,orte}])=>{ const P=el('div','platz',bg()); P.dataset.g=g; P.hidden=true; if(girl) P.appendChild(el('div','')).id='letterSky'; orteHin(orte,P); $('gebiet').appendChild(P); });
 $('btnMeadow').appendChild(el('b','','1')).id='herdCount';
@@ -6046,9 +6068,9 @@ function tripPick(next){ if(typeof next!=='function') next=tripMap; stopAll(); s
     if(freund.length>3) T.appendChild(blaettKnopf(()=>{ if(trip.uni!=null) return; ab=(ab+3)%freund.length; mal(); })); }; mal();
   show('trip'); say('r_wer'); }
 function tripMap(){ stopScene(); hideWord(); if(!trip) trip={uni:0}; trip.dest=null; tripChrome('map');
-  const T=$('tripBody'); T.className='mapgrid'; T.innerHTML='';
+  const T=$('tripBody'); T.className='mapgrid'; T.innerHTML=''; const B=bilder(TRIPS.map(d=>d.icon));
   TRIPS.forEach(d=>{ const b=el('button','place');
-    b.innerHTML=`<div class="pic" style="background:${d.bg}">${d.icon}</div><div class="pn">${d.name}</div>
+    b.innerHTML=`<div class="pic" style="background:${d.bg}">${B(d.icon)}</div><div class="pn">${d.name}</div>
       <div class="badges">${d.adv.map(a=>`<span class="${S.loot[a.id]?'':'no'}">${S.loot[a.id]?a.gift:'✧'}</span>`).join('')}</div>`;
     b.onclick=()=>{ if(trip.dest) return; trip.dest=d; b.classList.add('chosen'); chime([784,1047,1318]); glitterBurst(...centerOf(b),30,22);
       say('d_'+d.id+'_los'); later(()=>startRide(d),1300); };
@@ -37053,6 +37075,7 @@ setInterval(ppTick,300); ppTick();
    decke(c) draws the blanket, 0 = at the feet, 1 = up. The entry with last:true comes after all the others, without being chosen. */
 var GN=null;
 const gnAbend=()=>{ const h=new Date().getHours(); return h>=17||h<4; }, gnLaeuft=()=>!!GN&&GN.step!=='ende';
+tagBild('start');      // the first screen is on without show()
 /* a blanket as a group that grows upwards from y0 */
 const gnDecke=(box,y0,d,saum,c1,c2)=>`<svg class="gndecke" viewBox="${box}" style="inset:0;height:100%"><g class="gnd" data-y="${y0}"><path d="${d}" fill="${c1}" stroke="${c2}" stroke-width="3.4" stroke-linejoin="round"/>${saum}</g></svg>`;
 const gnZieh=(F,c)=>F.el.querySelectorAll('.gnd').forEach(g=>{ const y=+g.dataset.y; g.setAttribute('transform',`translate(0 ${y}) scale(1 ${(.2+.8*c).toFixed(3)}) translate(0 ${-y})`); });

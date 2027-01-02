@@ -27,7 +27,7 @@ Gemacht für eine Dreijährige: fünf große Orte, hinter dreien davon eine Grup
 Das Zahnrad ist unten links. Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den Fenstern. Orte stehen in Prozent des Bildschirms auf ihrem Fußpunkt.
 Namensschilder zeigt oder versteckt der Elternbereich (`S.namen`, anfangs an); der Text kommt aus den Listen („Name: was man dort tut“), `NAMPOS` rückt ein Schild zurecht.
 **Wenig auf einmal** ist die Regel für alles Neue: höchstens fünf Orte, sechs Muscheln (`SEITE`), vier Einhörner zur Auswahl; der runde Pfeil (`blaettKnopf`) bringt die nächsten. In den Buchstabenspielen gibt es zwei Antworten, ab `WAHL_3` richtigen in dieser Stufe drei (`wahlN`).
-Jedes Buchstabenspiel spielt an seinem Ort: `OBILD` malt das Bild dahinter (`ortBild()`), auch hier mit Tag und Abend. Was gefragt ist, liegt immer auf einer hellen Karte.
+Jedes Buchstabenspiel spielt an seinem Ort: `OBILD` malt das Bild dahinter (`ortBild()`), auch hier mit Tag und Abend. Dieselbe Landschaft liegt hinter Start, Rundenende, Einhornwiese, Zauberreise und Zauberbuch (`GRUND`, `tagBild()`). Was gefragt ist, liegt immer auf einer hellen Karte.
 Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 
 ## Eigene Bilder

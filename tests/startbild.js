@@ -14,7 +14,9 @@ async function size(b, w, h, abend) {
   await p.addInitScript(() => { localStorage.setItem('funkelsLesereise.v1.zeit', '{"min":0}'); localStorage.setItem('funkelsLesereise.v1.pipi', '{"min":0}'); });
   await p.goto(PAGE);
   const home = () => p.evaluate(() => { playOne = async () => { await wait(300); }; STATIONS.forEach(s => S.seen[s.id] = true); S.seen.book = S.seen.bnav = true; S.herd = 6; S.stars = 1888; S.level = SETS.length - 1; goHome(); });
+  ok('the start screen has the country behind it' + at, await p.evaluate(ab => !$('tagBild').hidden && !!$('tagBild').querySelector('svg.bg') && $('tagBild').classList.contains('abend') === ab, !!abend));
   await home(); await p.waitForTimeout(700);
+  const gr = await p.evaluate(() => { const o = []; for (const s of document.querySelectorAll('.screen')) { show(s.id); if ($('tagBild').hidden !== !GRUND[s.id]) o.push(s.id); } goHome(); return o; }); ok('only the quiet screens show it' + at, !gr.length, gr);
   ok('time of day' + at, await p.evaluate(() => $('home').classList.contains('abend')) === !!abend);
   const frei = async wo => { const nam = await p.evaluate(() => { const N = [...document.querySelectorAll('.screen.on .ortnam')].filter(e => e.offsetParent).map(e => [e.textContent, e.getBoundingClientRect()]), out = [];
     N.forEach(([n, r], i) => { if (r.width < 10 || r.left < 0 || r.right > innerWidth || r.bottom > innerHeight) out.push('off: ' + n); N.slice(i + 1).forEach(([m, q]) => { if (r.left < q.right && r.right > q.left && r.top < q.bottom && r.bottom > q.top) out.push(n + ' / ' + m); }); }); return { n: N.length, out }; });
