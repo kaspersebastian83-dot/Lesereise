@@ -3388,6 +3388,29 @@ svg.eblfrl{filter:drop-shadow(0 0 .8vh rgba(220,245,255,.9))}
 .pwkwort svg{transform-box:fill-box;transform-origin:50% 90%;animation:pwkwt 1.3s ease-in-out infinite alternate} @keyframes pwkwt{from{transform:rotate(-2deg)}to{transform:rotate(2deg) scale(1.03)}}
 .pwkha .dust.snowy{width:19%;height:19%;opacity:.95}
 /*<PWKCSS*/
+/*EHBCSS>*/
+.ehbf .bb{position:relative} .ehbf .bb>svg{display:block;width:100%;overflow:visible} .ehbf .bb>svg.ehbo{position:absolute;inset:0;height:100%}
+.ehbank{width:12%;height:12%;filter:none}
+.ehbo .ehbl,.ehbo .ehbmo,.ehbo .ehbtr,.ehbo .ehbaua{display:none}
+.ehbf[data-mood=laugh] .ehbl.la,.ehbf[data-mood=mued] .ehbl.mu,.ehbf[data-mood=schlaf] .ehbl.sl,.ehbf[data-mood=worried] .ehbtr,.ehbf.aua .ehbaua,.ehbf[data-mood=oh] .ehbmo{display:inline}
+.ehbf.talking .ehbmo{display:inline;transform-box:fill-box;transform-origin:50% 20%;transform:scaleY(calc(.2 + var(--mo,0)*1.1))}
+.ehbmud{opacity:0;transition:opacity .4s} .ehbf.matsch .ehbmud{opacity:var(--g,1)}
+.ehbf.matsch.dusty .dust{background:radial-gradient(circle,rgba(110,68,32,.6) 15%,rgba(110,68,32,.3) 45%,rgba(110,68,32,0) 70%)!important;width:24%}
+.famdog.ehbli svg{scale:-1 1}
+.ehbf.matsch>.bb>svg:first-child,.ehbf.matsch .ehbl{filter:sepia(calc(.9*var(--g,1))) saturate(calc(1 + .5*var(--g,1))) brightness(calc(1 - .34*var(--g,1)))}
+.ehbhg{opacity:var(--hg,0);filter:drop-shadow(0 0 9px #fff2a0) drop-shadow(0 0 22px #ffd24a)}
+.ehbschw>.bb{animation:ehbsw 1.5s ease-in-out infinite alternate} @keyframes ehbsw{from{transform:translateY(-4%)}to{transform:translateY(5%)}}
+.ehbschw .uni .wing{animation-duration:.32s!important}
+.ehbwk>svg{animation:ehbwk .5s ease-in-out infinite alternate;transform-origin:50% 95%} @keyframes ehbwk{from{transform:rotate(-2.2deg) scaleY(.98)}to{transform:rotate(2.2deg) scaleY(1.03)}}
+.ehbweg{opacity:0!important;pointer-events:none} .tp2.ehbbl{transition:opacity .4s}
+.ehbguck{transition:translate .5s cubic-bezier(.3,1.5,.5,1),opacity .2s;filter:none} .ehbguck.zu{translate:-50% 30%;opacity:0}
+.ehbneb{position:absolute;inset:-12%;pointer-events:none;opacity:var(--nb,1);transition:opacity .5s;background:radial-gradient(ellipse 34% 26% at 18% 30%,#fff 40%,transparent 72%),radial-gradient(ellipse 36% 28% at 52% 20%,#fff 40%,transparent 72%),radial-gradient(ellipse 34% 30% at 84% 34%,#fff 40%,transparent 72%),radial-gradient(ellipse 40% 30% at 28% 74%,#fff 40%,transparent 72%),radial-gradient(ellipse 42% 30% at 74% 78%,#fff 40%,transparent 72%),rgba(240,246,255,.82)}
+.ehbneb.vorn{z-index:4;inset:auto -10% -14%;height:46%;background:radial-gradient(ellipse 26% 44% at 14% 62%,rgba(255,255,255,.95) 40%,transparent 72%),radial-gradient(ellipse 30% 50% at 46% 78%,rgba(255,255,255,.95) 40%,transparent 72%),radial-gradient(ellipse 28% 46% at 82% 64%,rgba(255,255,255,.95) 40%,transparent 72%)}
+.ehbnacht{position:absolute;inset:-25%;background:linear-gradient(180deg,#0d0f45,#1b1a5c 60%,#0c1a3a);opacity:var(--na,0);transition:opacity 1.6s;pointer-events:none}
+.ehbst{opacity:.75;transition:opacity .5s,filter .5s} .ehbst.an{opacity:1;filter:drop-shadow(0 0 2vh #fff2a0) drop-shadow(0 0 5vh #ffd24a)}
+.ehbda{animation:ehbda 1s ease-in-out infinite alternate} @keyframes ehbda{from{transform:translateY(0)}to{transform:translateY(-5%) scale(1.05)}}
+.ehbboris svg{filter:sepia(.75) saturate(1.5) brightness(.82);transition:filter 1.2s}
+/*<EHBCSS*/
 /*OLDBOOKCSS>*/
 /* the storybook as a very old magic book: worn leather boards with gold tooling, brass corners and a clasp; yellowed parchment
    pages with foxing; the page block on each side shows how far she has read; a silk ribbon; folded page corners */
@@ -5895,7 +5918,8 @@ function hint2(speak){ if(!TB||!TB.live) return; G2[TB.a.t].hint(); if(speak) sa
 function miss2(){ TB.tries++; if(TB.tries>=2){ TB.tries=0; hint2(false); } }
 function done2(){ if(!TB||TB.done) return; TB.done=true; TB.live=false; TB.it.forEach(clearTimeout); ghostOff(); const sc=TB.sc, a=TB.a, run=tale.run;
   chime([784,988,1175,1568]); const [hx,hy]=ctr(TB.els.uni); hearts(hx,hy-vu()*8,4);
-  const dots=$('taleDots').children; if(dots[tale.i]) dots[tale.i].className='done'; if(dots[tale.i+1]) dots[tale.i+1].className='next';
+  const weiter=((sc.haupt||sc).akt||[])[TB.akt||0];      // another action in this scene
+  if(!weiter){ const dots=$('taleDots').children; if(dots[tale.i]) dots[tale.i].className='done'; if(dots[tale.i+1]) dots[tale.i+1].className='next'; }
   const v=TB.els.uni.querySelector('.uni'); v.classList.remove('happy'); void v.getBoundingClientRect(); v.classList.add('happy');
   if(sc.done) sc.done();
   (async()=>{ await wait(400); if(!okRun(run,sc)) return;
@@ -5905,7 +5929,7 @@ function done2(){ if(!TB||TB.done) return; TB.done=true; TB.live=false; TB.it.fo
     for(const it of seq){ if(!okRun(run,sc)) return;
       if(typeof it==='string'){ si++; await say(TB.n('d'+(Array.isArray(sc.d)?si:''))); }
       else if(typeof it==='function') it(); else await wait(it); }
-    if(!okRun(run,sc)) return; await wait(500); if(!okRun(run,sc)) return; hideWord(); nextScene2(); })(); }
+    if(!okRun(run,sc)) return; await wait(weiter?200:500); if(!okRun(run,sc)) return; hideWord(); if(weiter) nextAkt2(weiter); else nextScene2(); })(); }
 
 /* ---------- pointer input: one finger ---------- */
 (function(){ const W=$('taleWorld'); const live=()=>tale&&tale.v2&&TB&&taleOn();
@@ -11304,7 +11328,9 @@ function regTale2(t){ if(!t.door) reg('t_'+t.id+'_titel',(t.vtitle||t.title)+'.'
   t.sc.forEach((s,i)=>{ const k='t2_'+t.id+'_'+(i+1); reg(k,s.s,null,'Märchen'); if(s.h) reg(k+'h',s.h,null,'Märchen'); if(typeof s.d==='string') reg(k+'d',s.d,null,'Märchen');
     if(Array.isArray(s.d)) s.d.filter(x=>typeof x==='string').forEach((x,j)=>reg(k+'d'+(j+1),x,null,'Märchen'));
     (s.x||[]).forEach(([xk,xt])=>reg(k+xk,xt,null,'Märchen'));
-    const w=s.a&&s.a.w; (typeof w==='string'?[w]:w?Object.values(w):[]).forEach(W=>reg('wort_'+keyOf(W),cap(W),null,'Wörter')); }); }
+    const w=s.a&&s.a.w; (typeof w==='string'?[w]:w?Object.values(w):[]).forEach(W=>reg('wort_'+keyOf(W),cap(W),null,'Wörter'));
+    (s.akt||[]).forEach((q,n)=>{ const b=k+'bcdef'[n]; reg(b,q.s,null,'Märchen'); if(q.h) reg(b+'h',q.h,null,'Märchen'); (q.d||[]).filter(x=>typeof x==='string').forEach((x,j)=>reg(b+'d'+(j+1),x,null,'Märchen'));
+      (q.x||[]).forEach(([xk,xt])=>reg(b+xk,xt,null,'Märchen')); if(typeof q.a.w==='string') reg('wort_'+keyOf(q.a.w),cap(q.a.w),null,'Wörter'); }); }); }
 
 /* scene: bg, fx, u:[x,y,size vh,flip] (unicorn), p:[[id,emoji,x,y,size vh,class]], a:{t:tap|all|choose|times|find|none,...}, s: narration */
 const TALES=[
@@ -11497,7 +11523,7 @@ Object.assign(G2,{
      putAt(E,f.x,f.y); E.style.rotate=Math.max(-16,Math.min(16,f.vy/u*.22-(f.vx<0?4:0))).toFixed(1)+'deg';
      const sp=Math.hypot(f.vx,f.vy); if(sp>u*6&&Math.random()<.7){ const [tx,ty]=relEl(E.querySelector('.bb'),[.06,.7]); fxAdd({k:'spark',x:tx,y:ty,vx:-f.vx*.2+(Math.random()-.5)*8*u,vy:(Math.random()-.5)*8*u,life:.8,s:.7+Math.random()*.7,c:rnd(GLCOL)}); }
      if(sp>u*6&&TB.pd) poke2();
-     const U=TB.els.uni; if(U){ const [ux,uy]=ctr(U), tx=f.x-u*24, ty=f.y+u*10; putAt(U,ux+(tx-ux)*Math.min(1,dt*1.6),uy+(ty-uy)*Math.min(1,dt*1.6)); }
+     const U=TB.els[TB.a.nach||'uni']; if(U){ const [ux,uy]=ctr(U), tx=f.x-u*24, ty=f.y+u*10; putAt(U,ux+(tx-ux)*Math.min(1,dt*1.6),uy+(ty-uy)*Math.min(1,dt*1.6)); }
      if(f.done) return; const R=TB.rings[f.k]; if(R){ const [rx,ry]=ctr(R); if(Math.hypot(f.x-rx,f.y-ry)<(TB.a.r||9)*u*.95) this.pass(); } },
    pass(){ const f=TB.fl, R=TB.rings[f.k], [x,y]=ctr(R); R.classList.remove('on','g2hint'); R.classList.add('past'); fxBurst(x,y,26,GLCOL); glitterBurst(x,y,16,14);
      chime([[784,988],[988,1175],[1175,1568,2093]][Math.min(2,f.k)]); poke2(); f.k++; if(TB.sc.ringPass) TB.sc.ringPass(f.k);
@@ -11953,6 +11979,7 @@ Object.assign(G2,{
    auto(){ const s=TB.sk; if(s.auto||TB.done) return; s.auto=true; ghost(this.frames(),2800,3); const sc=TB.sc, run=tale.run;
      const iv=setInterval(()=>{ if(!okRun(run,sc)||TB.done){ clearInterval(iv); return; } const p=ghostXY(); if(p) this.fur(p[0],p[1]); this.add(vu()*.75); },60); taleT.push(iv); } }
 });
+G2.kraulen=G2.streicheln;   // the one with a box: a later story replaces G2.streicheln (stroking Boris' back)
 
 /* ---------- helpers for the tale ---------- */
 const FEEA={purr:null,piv:null,miv:null};
@@ -34590,7 +34617,7 @@ Object.assign(TSYL,{NASE:TSYL.NASE||'NA-SE',ZUCKER:TSYL.ZUCKER||'ZU-CKER',UHR:TS
 Object.assign(SETS2,{ slvwohn:{clean:1, sky:'#e8f4e4', slvraum:'wohn'}, slvkueche:{clean:1, sky:'#f8e8d0', slvraum:'kueche'} });
 
 /* ---------- sounds (only while this tale is on): everything soft, never a bang near the ear ---------- */
-const slvLate=()=>!tale||!tale.t||!['silvester','pipiwecker'].includes(tale.t.id)||!taleOn();
+const slvLate=()=>!tale||!tale.t||!['silvester','pipiwecker','einhornbaby'].includes(tale.t.id)||!taleOn();
 function slvTone(x,f0,f1,ms,v,type,dl){ const ac=feeAC(); if(!ac||slvLate()) return; try{ const t=ac.currentTime+(dl||0), out=klOut(ac,x), o=ac.createOscillator(), g=ac.createGain(); o.type=type||'sine';
   o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(f1,t+ms/1000); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(.0006,t+ms/1000);
   o.connect(g); g.connect(out); o.start(t); o.stop(t+ms/1000+.05); }catch(e){} }
@@ -35011,6 +35038,294 @@ function pwkHer(){ const H=TB&&TB.els.hexe; if(!H) return; TB.pwkDrin=0; pwkTanz
 /* Papa dashes off to the toilet (once) */
 function pwkWeg(){ const P=TB&&TB.els.papa; if(!P||TB.pwkFort) return; TB.pwkFort=1; pwkTanz('papa',0); famHop(P,120,60,1000,7); }
 /*<PIPIWECKER*/
+/*AKTE>*/
+/* ---------- several actions in one scene ----------
+   A scene may list further actions in akt:[{s,h,a,enter,ready,done,d,x,…hooks}, …]. They follow the first one on the same stage: her action,
+   what it causes (d), then the next s is spoken and the next gesture starts. Their lines carry a letter after the scene number:
+   t2_<tale>_3 (first action), t2_<tale>_3b, t2_<tale>_3bh, t2_<tale>_3bd1, t2_<tale>_3c … TB.sc becomes a fresh object per action, so
+   everything the last gesture left running (loops, bLater) ends by itself, as it does between two scenes. */
+const AKTL='bcdef';
+function nextAkt2(st){ const H=TB.sc.haupt||TB.sc, run=tale.run, i=tale.i+1, L=AKTL[TB.akt||0]; TB.akt=(TB.akt||0)+1;
+  const sc={set:H.set,dark:H.dark,...st,haupt:H}; if(TB.nz){ TB.nz.remove(); TB.nz=null; }
+  Object.assign(TB,{sc,a:st.a,done:false,live:false,autoing:false,autoHold:false,tries:0,step:0,pd:null,rOben:0,n:s=>'t2_'+tale.t.id+'_'+i+L+(s||'')});
+  if(st.enter) st.enter();
+  (async()=>{ await say(TB.n()); if(okRun(run,sc)) ready2(); })(); }
+/* wahl: pick one of several things, every choice is right. Tap it (it flies there by itself) or drag it. a:{ids, to (element)}; hook pick(id,el) */
+Object.assign(G2,{ wahl:{ setup(){ TB.wa={fin:false,g:null,home:{}}; TB.a.ids.forEach(id=>{ const b=TB.els[id]; TB.wa.home[id]=[b.style.left,b.style.top]; b.classList.add('ehbda'); }); },
+   zone(){ const T=TB.els[TB.a.to], [x,y]=ctr(T); return {x,y,r:Math.max(T.getBoundingClientRect().width*.8,vu()*16)}; },
+   down(x,y){ const w=TB.wa; if(w.fin||w.g) return; const id=pickNear(TB.a.ids,x,y,r=>Math.max(r.width*.3,vu()*4)); if(!id) return;
+     const b=TB.els[id], [cx,cy]=ctr(b); b.classList.remove('ehbda','g2hint'); b.style.transition='none'; b.classList.add('lift'); w.g={id,b,ox:x-cx,oy:y-cy,sx:x,sy:y,mv:0}; poke2(); chime([988]); },
+   move(x,y){ const g=TB.wa.g; if(!g) return; g.mv=Math.max(g.mv,Math.hypot(x-g.sx,y-g.sy)); putAt(g.b,x-g.ox,y-g.oy); },
+   up(){ const w=TB.wa, g=w.g; if(!g) return; w.g=null; g.b.classList.remove('lift'); const [x,y]=ctr(g.b), z=this.zone();
+     if(g.mv<vu()*3||Math.hypot(x-z.x,y-z.y)<z.r*1.15) return this.nimm(g.id);
+     g.b.style.transition='left .5s,top .5s'; [g.b.style.left,g.b.style.top]=w.home[g.id]; miss2(); bLater(()=>{ g.b.style.transition=''; g.b.classList.add('ehbda'); },550); },
+   nimm(id){ const w=TB.wa; if(w.fin) return; w.fin=true; const b=TB.els[id], z=this.zone(), [px,py]=wpos(z.x,z.y); poke2();
+     TB.a.ids.forEach(k=>{ const e=TB.els[k]; e.classList.remove('ehbda','g2hint'); if(k!==id) e.classList.add('ehbbl','ehbweg'); });
+     b.style.transition='left .6s ease-in-out,top .6s ease-in-out'; b.style.left=px+'%'; b.style.top=py+'%'; chime([1175,1568]);
+     bLater(()=>{ fxBurst(z.x,z.y,24); glitterBurst(z.x,z.y,18,14); if(TB.sc.pick) TB.sc.pick(id,b); bLater(()=>done2(),TB.a.wait||900); },620); },
+   hint(){ if(TB.wa.fin) return; const z=this.zone(), f=[]; TB.a.ids.forEach((id,i)=>{ const [x,y]=ctr(TB.els[id]); bLater(()=>{ if(TB.wa.fin) return; const e=TB.els[id]; e.classList.add('g2hint'); bLater(()=>e.classList.remove('g2hint'),600); },i*600); f.push([x,y+vu()*2,.95,i?1:0],[x,y,.85,1]); });
+     f.push([z.x,z.y,.85,1],[z.x,z.y,1,0]); ghost(f,TB.a.ids.length*600+900); },
+   auto(){ if(TB.wa.fin) return; const id=rnd(TB.a.ids), [x,y]=ctr(TB.els[id]); ghost([[x,y,1,1],[x,y,.8,1],[x,y,1,0]],600); if(TB.wa.g){ TB.wa.g.b.classList.remove('lift'); TB.wa.g=null; } bLater(()=>this.nimm(id),350); } } });
+/*<AKTE*/
+/*EINHORNBABY>*/
+/* ================= Ehfje und das Einhorn-Baby: dein Einhorn has a foal, and it copies everyone: "Wau!" like Boris, "Miau!" like Socke,
+   "Huhu!" like Ulla. High up in a cloud it calls for its mama with all three voices, but she only knows it by its own: "Hüüü-hühü!"
+   At the end it is Boris who neighs. Each scene has two or three actions (akt, see AKTE), three of them are real choices that stay:
+   mane colour, plaster, bow or flower. The foal is the one from "caring for the unicorns" (foalSVG) in the colours of her unicorn, with
+   what she pinned on it there. Classes and helpers start with "ehb" (checked: unused before). Cast = FAM2.cast + the foal + Ulla.
+   ================= */
+const ehbI=()=>(trip&&trip.uni)|0;
+/* draw with the mane colour of this story, whatever is stored */
+function ehbFarbe(fn){ const alt=S.farbe; if(TST.mane) S.farbe={...alt,[ehbI()]:TST.mane}; try{ return fn(); } finally{ S.farbe=alt; } }
+function ehbBabySVG(){ const p=HERD[ehbI()], L=p.line;
+  const lid=(c,d)=>`<g class="ehbl ${c}"><ellipse cx="167.5" cy="83" rx="14" ry="18.5" fill="${p.body}"/><path d="${d}" fill="none" stroke="#3b2a5a" stroke-width="4.4" stroke-linecap="round"/></g>`;
+  return ehbFarbe(()=>foalSVG(ehbI()))+`<svg class="ehbo" viewBox="-6 -8 252 216" aria-hidden="true">
+   ${lid('la','M156 88 Q167 74 178 88')}${lid('sl','M156 82 Q167 94 178 82')}<g class="ehbl mu"><path d="M151 86 V62 H183 V86 Q167 74 151 86Z" fill="${p.body}"/><path d="M153 86 Q167 75 181 86" fill="none" stroke="#3b2a5a" stroke-width="4" stroke-linecap="round"/></g>
+   <g class="ehbtr"><path d="M156 68 l16 -5" stroke="#3b2a5a" stroke-width="3.4" stroke-linecap="round"/><path d="M163 101 q-7 11 0 14 q7 -3 0 -14Z" fill="#8fd4ff" stroke="#4a9ad4" stroke-width="1.6"/></g>
+   <ellipse class="ehbmo" cx="194" cy="113" rx="7" ry="7.5" fill="#a83a62" stroke="${L}" stroke-width="2"/>
+   <g class="ehbmud" fill="#8a5a30"><path d="M68 140 q10 -20 30 -12 q20 -12 32 6 q16 8 2 20 q-14 14 -32 8 q-24 10 -32 -22Z"/><ellipse cx="140" cy="106" rx="15" ry="10"/><ellipse cx="172" cy="60" rx="10" ry="7"/><ellipse cx="196" cy="98" rx="8" ry="6"/><ellipse cx="74" cy="178" rx="9" ry="14"/><ellipse cx="117" cy="180" rx="9" ry="14"/><ellipse cx="134" cy="176" rx="8" ry="12"/><ellipse cx="42" cy="150" rx="10" ry="9"/></g>
+   <g class="ehbaua" stroke="#e8425a" stroke-width="3" stroke-linecap="round"><path d="M110 172 l10 7 M111 179 l9 6 M113 167 l9 6"/></g>
+   ${TST.pfl?`<g transform="translate(116 177) rotate(-12) scale(.82)">${PLAST[TST.pfl]}</g>`:''}
+   ${TST.dk?`<g transform="translate(${EHBDK[TST.dk]})">${dekoSVG(TST.dk)}</g>`:''}
+   <path class="ehbhg" d="M157 48 L186 4 L178 52Z" fill="#fffbd0" stroke="#ffe27a" stroke-width="4" stroke-linejoin="round"/></svg>`; }
+const EHBDK={schleife:'140 44',blume:'140 44'};
+function ehbMal(){ const B=TB.els.baby; if(!B) return; const bb=B.querySelector(':scope>.bb'); [...bb.querySelectorAll(':scope>svg')].forEach(s=>s.remove()); bb.insertAdjacentHTML('afterbegin',ehbBabySVG()); }
+function ehbMamaMal(){ const u=TB.els.uni.querySelector('.ub'), s=u.querySelector('svg.uni'); if(s) s.outerHTML=ehbFarbe(()=>uniSVG(HERD[ehbI()],{cls:'uni'})); }
+/* the patchwork blanket as a heap with someone under it (viewBox 300×210) and lying flat (viewBox 300×150) */
+function ehbKaro(id){ const C=['#ff8fb8','#ffd24a','#7fc8ff','#8fe0a0','#c8a0ff','#ffb070'], r=seeded(41); let q=''; for(let y=0;y<5;y++) for(let x=0;x<7;x++) q+=`<rect x="${x*46-6}" y="${y*46-8}" width="46" height="46" fill="${C[(x*2+y*3)%6]}" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/>`+((x+y)%2?'':`<path transform="translate(${x*46+17} ${y*46+15}) scale(${(.8+r()*.3).toFixed(2)})" d="M0 9 C-12 0 -7 -9 0 -3 C7 -9 12 0 0 9Z" fill="#fff" opacity=".8"/>`); return `<clipPath id="${id}"><path d="@"/></clipPath>`+`<g clip-path="url(#${id})">${q}</g>`; }
+function ehbDeckeSVG(){ const d='M10 196 Q2 160 34 138 Q52 62 118 52 Q150 10 190 46 Q252 62 264 136 Q298 158 290 196 Q262 210 232 198 Q200 212 168 199 Q130 212 98 199 Q56 212 10 196Z', id='e'+(++UID);
+  return `<svg viewBox="0 0 300 210" style="display:block;width:100%;overflow:visible"><ellipse cx="150" cy="200" rx="142" ry="12" fill="rgba(0,0,0,.18)"/>${ehbKaro(id).replace('@',d)}<path d="${d}" fill="none" stroke="#7a3a6a" stroke-width="5" stroke-linejoin="round"/><path d="M118 56 Q96 110 104 190 M190 50 Q210 110 200 192 M52 142 Q72 160 66 194 M252 136 Q238 160 244 192" fill="none" stroke="#7a3a6a" stroke-width="3.4" opacity=".4" stroke-linecap="round"/></svg>`; }
+function ehbFlachSVG(){ const d='M14 62 Q60 20 150 22 Q244 20 286 62 Q300 110 284 138 Q250 152 216 139 Q180 152 148 140 Q110 152 78 140 Q44 152 16 138 Q2 104 14 62Z', id='e'+(++UID);
+  return `<svg viewBox="0 0 300 156" style="display:block;width:100%;overflow:visible">${ehbKaro(id).replace('@',d)}<path d="${d}" fill="none" stroke="#7a3a6a" stroke-width="5" stroke-linejoin="round"/></svg>`; }
+const ehbPfuetzeSVG=()=>`<svg viewBox="0 0 300 90" style="display:block;width:100%;overflow:visible"><path d="M14 48 Q20 16 84 20 Q140 2 198 16 Q282 14 288 46 Q290 76 214 78 Q150 92 90 78 Q16 82 14 48Z" fill="#7a4e28" stroke="#5a3618" stroke-width="5"/><path d="M50 42 Q90 28 132 34 M170 56 Q210 62 244 48" fill="none" stroke="#b08050" stroke-width="6" stroke-linecap="round"/></svg>`;
+const ehbStrohSVG=()=>{ const r=seeded(9); let h=''; for(let i=0;i<60;i++){ const x=16+r()*268, y=30+r()*40, a=(r()-.5)*70; h+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)} l${(Math.cos(a/57)*34).toFixed(0)} ${(Math.sin(a/57)*22).toFixed(0)}" stroke="${['#ffe08a','#e8b84a','#d09a30'][i%3]}" stroke-width="5" stroke-linecap="round"/>`; } return `<svg viewBox="0 0 300 90" style="display:block;width:100%;overflow:visible"><ellipse cx="150" cy="56" rx="144" ry="30" fill="#d8a53a" stroke="#9a6a1a" stroke-width="5"/>${h}</svg>`; };
+const ehbHufSVG=()=>{ const p=HERD[ehbI()]; return `<svg viewBox="0 0 70 50" style="display:block;width:100%;overflow:visible"><path d="M4 22 H42" stroke="${p.line}" stroke-width="28" stroke-linecap="round"/><path d="M4 22 H42" stroke="${p.body}" stroke-width="18" stroke-linecap="round"/><ellipse cx="50" cy="22" rx="10" ry="15" fill="${p.hoof}" stroke="${p.line}" stroke-width="5"/></svg>`; };
+const ehbOhrSVG=()=>{ const p=HERD[ehbI()]; return `<svg viewBox="0 0 60 80" style="display:block;width:100%;overflow:visible"><path d="M8 78 Q4 26 28 4 Q56 30 50 78Z" fill="${p.body}" stroke="${p.line}" stroke-width="6" stroke-linejoin="round"/><path d="M20 76 Q18 40 29 24 Q42 42 39 76Z" fill="#ffc2dc"/></svg>`; };
+const ehbBlaseSVG=(e,c)=>`<svg viewBox="0 0 120 120" style="display:block;width:100%;overflow:visible"><path d="M60 6 Q114 8 114 52 Q112 96 64 97 L44 116 L46 95 Q6 88 6 50 Q8 8 60 6Z" fill="#fff" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><text x="60" y="74" font-size="58" text-anchor="middle">${e}</text></svg>`;
+const ehbDing=id=>()=>PFL_T.find(t=>t.id===id).svg.replace('<svg ','<svg style="display:block;width:100%;overflow:visible" ');
+Object.assign(SVGP,{EHBDECKE:[ehbDeckeSVG,300/210],EHBFLACH:[ehbFlachSVG,300/156],EHBPFUETZE:[ehbPfuetzeSVG,300/90],EHBSTROH:[ehbStrohSVG,300/90],EHBHUF:[ehbHufSVG,1.4],EHBOHR:[ehbOhrSVG,.75],
+  EHBB1:[()=>ehbBlaseSVG('🐶','#e0a060'),1],EHBB2:[()=>ehbBlaseSVG('🐱','#8a7ab8'),1],EHBB3:[()=>ehbBlaseSVG('🦉','#a87848'),1],
+  EHBFLASCHE:[ehbDing('flasche'),44/52],EHBROSA:[ehbDing('rosa'),48/52],EHBBLAU:[ehbDing('blau'),48/52],EHBBUNT:[ehbDing('bunt'),48/52],EHBSCHWAMM:[ehbDing('schwamm'),48/40],EHBPHERZ:[ehbDing('pherz'),48/40],EHBPSTERN:[ehbDing('pstern'),48/40],EHBSCHLEIFE:[ehbDing('schleife'),52/48],EHBBLUME:[ehbDing('blume'),52/48]});
+Object.assign(TSYL,{DECKE:TSYL.DECKE||'DE-CKE',MILCH:TSYL.MILCH||'MILCH',SCHAUM:TSYL.SCHAUM||'SCHAUM',PFLASTER:TSYL.PFLASTER||'PFLAS-TER','FLÜGEL':TSYL['FLÜGEL']||'FLÜ-GEL',HORN:TSYL.HORN||'HORN',STERN:TSYL.STERN||'STERN'});
+
+/* ---------- sounds and helpers ---------- */
+const ehbX=id=>{ const e=TB&&TB.els[id]; return e?ctr(e)[0]:innerWidth/2; };
+function ehbMiau(x,dl){ slvTone(x,620,980,200,.06,'triangle',dl||0); slvTone(x,980,560,380,.055,'triangle',(dl||0)+.19); }
+function ehbHuhu(x,dl){ slvTone(x,430,400,300,.1,'sine',dl||0); slvTone(x,400,350,560,.1,'sine',(dl||0)+.42); }
+function ehbHue(x,v){ for(let i=0;i<9;i++){ const f=1500-i*85; slvTone(x,f*(i%2?1.12:1),f*(i%2?.95:1.1),95,(v||.05),'triangle',i*.085); } }
+function ehbRuelps(x){ for(let i=0;i<7;i++) slvTone(x,150-i*9,105-i*6,110,.11,'sawtooth',i*.085); }
+function ehbGluck(x,k){ slvTone(x,300+k*40,560+k*40,120,.1,'sine'); }
+function ehbSag(id,t,c,g){ const e=TB.els[id]; if(!e) return; const [x,y]=relEl(e,id==='baby'?[.75,.05]:[.6,0]); bubble(t,x,y-vu()*3,g||5,c||'#fff'); sqs(e); }
+function ehbSpritz(x,y,n,c){ const u=vu(); for(let i=0;i<n;i++){ const a=Math.random()*6.28, v=(14+Math.random()*26)*u; fxAdd({k:'dust',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-12*u,s:.5+Math.random()*.9,life:.9+Math.random()*.5,c}); } }
+function ehbNebel(v){ TST.nb=v; TB.act.style.setProperty('--nb',v); }
+/* what she chose stays on the meadow: the bow or flower on the foal, the mane colour only if her unicorn has none of its own yet */
+function ehbMerken(){ const i=ehbI(), k='b'+i; if(TST.dk){ const L=(S.deko[k]||[]).filter(d=>d[0]!==TST.dk); L.push([TST.dk,...EHBDK[TST.dk].split(' ').map(Number)]); while(L.length>PFL_MAX) L.shift(); S.deko[k]=L; }
+  if(TST.mane&&!S.farbe[i]) S.farbe[i]=TST.mane; save(); }
+/* ---------- the tale ---------- */
+const EHB2={id:'einhornbaby', v2:true, eef:1, fam:1, dur:{}, title:'Eefje und das Einhorn-Baby', vtitle:'Ehfje und das Einhorn-Baby', icon:'🍼', kap:'zauber',
+ cover:'linear-gradient(180deg,#86b4f0 0%,#d8e4f8 45%,#ffe0c0 56%,#a6c864 58%,#5a9a3a 100%)',
+ cast(sc){ const A=TB.act; if(sc.st) Object.assign(TST,sc.st); FAM2.cast.call(this,sc);
+  try{ const q=TB.n(''); alignLoad(Object.keys(CLIPS).filter(k=>k.startsWith(q)&&!/^\d/.test(k.slice(q.length)))); }catch(e){}
+  if(sc.ul){ const [x,y,z]=sc.ul, U=TB.mk('eule','ulla',owlSVG(),x,y,z); U.dataset.mood='smile'; }
+  if(sc.baby){ const [x,y,w,cls]=sc.baby, B=TB.mk('baby','ehbf'+(cls?' '+cls:''),'',x,y,w); B.dataset.mood=TST.bbm||'smile'; ehbMal();
+    [['maul',80,55],['maehne',58,25],['knie',48,86],['fluegel',30,57],['horn',71,16],['bett',44,76]].forEach(([id,fx,fy])=>{ const a=el('div','tp2 kid ehbank'); a.style.left=fx+'%'; a.style.top=fy+'%'; B.querySelector('.bb').appendChild(a); TB.els[id]=a; }); }
+  ehbMamaMal();
+  if(sc.nebel){ const H=el('div','ehbneb'), V=el('div','ehbneb vorn'); const g=A.querySelector(':scope>.gnd'); A.insertBefore(H,g?g.nextSibling:A.firstChild); A.appendChild(V); ehbNebel(1); }
+  if(sc.nacht){ const N=el('div','ehbnacht'), g=A.querySelector(':scope>.gnd'); A.insertBefore(N,g?g.nextSibling:A.firstChild); TB.nachtEl=N; }
+  (sc.front||[]).forEach(id=>{ if(TB.els[id]) A.appendChild(TB.els[id]); });
+  (sc.weg||[]).forEach(id=>{ if(TB.els[id]) TB.els[id].classList.add('ehbbl','ehbweg'); }); },
+ react(id,b,x,y){ const u=vu();
+  if(b.classList.contains('ehbweg')||b.classList.contains('zu')) return false;
+  if(['baby','maul','maehne','knie','fluegel','horn','bett'].includes(id)){ sqs(TB.els.baby); bubble(rnd(['hihi!','huii!','mmmh!']),x,y-u*6,3.8,'#ffe0f4'); famGiggle(x,3); return true; }
+  if(id==='eule'){ sqs(b); bubble('huhu!',x,y-u*5,3.8,'#ffe8c0'); ehbHuhu(x); return true; }
+  if(id==='pfuetze'){ famDrops(x,y,10,.7); famSplash(x); return true; }
+  if(/^st\d$/.test(id)){ sqs(b); chime([1568]); return true; }
+  if(['decke','stroh','zaun','flasche','schwamm','rosa','blau','bunt','pherz','pstern','schleife','blume','b1','b2','b3','eiche'].includes(id)){ sqs(b); chime([784,988]); return true; }
+  return FAM2.react(id,b,x,y); },
+ sc:[
+ /* 1 – under the blanket someone giggles (pat), pull it away (shove): a foal! Boris says "Wau!", and so does the foal */
+ {set:'heimwiese', dark:0, u:[19,66,36], ef:[40,68,28,'st'], boris:[89,85,18,'ehbli'], baby:[64,76,25],
+  p:[['huf','EHBHUF',77,86,5.5,'ehbguck zu'],['ohr','EHBOHR',66,66.5,8,'ehbguck zu'],['decke','EHBDECKE',64,77,25,'ehbwk']], front:['decke','huf'],
+  st:{efm:'smile',efa:'dn',bom:'smile',bbm:'oh',mane:null,pfl:null,dk:null},
+  enter(){ const B=TB.els.baby; B.style.opacity=0; onPh('Pssst',()=>{ uniHop(); ehbSag('uni','Pssst!','#ffe0f4'); }); onPh('wackelte die',()=>{ sqs(TB.els.decke); famGiggle(ehbX('decke'),4); mood('hexe','oh'); mood('boris','oh'); }); onPh('Tipp mal',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); efArm('fwd'); mood('hexe','happy'); },
+  a:{t:'pat',id:'decke',at:[.5,.5],n:3,wait:1100},
+  s:'Es war einmal ein früher Morgen auf der Einhornwiese. Dein Einhorn stand ganz still vor einer bunten Decke. Pssst! flüsterte es. Und da wackelte die Decke! Tipp mal auf die Decke!',
+  h:'Tipp auf die bunte Decke!',
+  patStep(k){ famGiggle(ehbX('decke'),3+k); if(k===1) ehbSag('decke','hihi!','#ffe0f4'); if(k===2){ TB.els.huf.classList.remove('zu'); mood('hexe','oh'); } if(k===3){ TB.els.ohr.classList.remove('zu'); mood('hexe','laugh'); mood('boris','oh'); } },
+  akt:[
+   {a:{t:'shove',ids:['decke'],w:'DECKE'},
+    enter(){ talk('hexe','Da ist','rief Ehfje'); onPh('Da ist',()=>{ mood('hexe','oh'); efArm('up'); }); onPh('Zieh die',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+    ready(){ efReady(); efArm('fwd'); },
+    s:'Da ist jemand drunter! rief Ehfje. Zieh die Decke weg!', h:'Zieh die Decke mit dem Finger weg!',
+    item(){ const B=TB.els.baby; ['huf','ohr'].forEach(k=>TB.els[k].classList.add('ehbweg')); B.style.transition='opacity .25s'; B.style.opacity=1; bLater(()=>{ B.style.transition=''; famHop(B,64,76,520,6); },250); const [x,y]=ctr(B); glitterBurst(x,y,34,26); slvNoise(x,.05,900,2600,300); },
+    done(){ mood('hexe','laugh'); efArm('up'); uniHop(); },
+    d:[()=>{ onPh('Es schaute Ehfje',()=>{ TB.els.baby.classList.add('flip'); mood('baby','smile'); efArm('dn'); hearts(...relEl(TB.els.hexe,[.5,0]),3); },'d1'); onPh('Es schaute Boris',()=>{ TB.els.baby.classList.remove('flip'); mood('baby','oh'); },'d1');
+         onPh('Wau! bellte',()=>{ ehbSag('boris','Wau!','#fff0d8'); famWoof(ehbX('boris')); famWag(1); mood('boris','happy'); },'d1'); onPh('Und was',()=>{ mood('hexe','oh'); },'d1');
+         ehbNach(); },
+       'Da saß ein winzig kleines Einhorn-Baby! Es schaute Ehfje an. Es schaute Boris an. Wau! bellte Boris. Und was sagte das Einhorn-Baby? Wau!',
+       ()=>{ talk('hexe','Aber du','lachte','d2'); onPh('Aber du',()=>{ mood('hexe','laugh'); mood('baby','laugh'); famGiggle(ehbX('hexe'),5); },'d2'); onPh('Nur Boris',()=>{ famWag(1); mood('boris','happy'); famHop(TB.els.boris,89,85,420,5); },'d2'); },
+       'Aber du bist doch kein Hund! lachte Ehfje. Nur Boris wedelte ganz stolz.', 800]} ]},
+
+ /* 2 – its tummy rumbles: bottle (drag), then the tummy wants stroking (kraulen) until the burp comes */
+ {set:'heimwiese', dark:0, u:[14,67,30], ef:[33,69,27,'st'], boris:[90,86,17,'ehbli'], baby:[63,70,40],
+  p:[['flasche','EHBFLASCHE',46,84,14]], front:['flasche'], st:{efm:'smile',efa:'dn',bom:'smile',bbm:'oh'},
+  enter(){ onPh('grummelte',()=>{ ehbGrummel(); mood('hexe','oh'); }); onPh('War das Boris',()=>{ mood('boris','oh'); sqs(TB.els.boris); }); onPh('Nein',()=>{ ehbGrummel(); mood('baby','worried'); }); onPh('Zieh die',()=>{ mood('hexe','happy'); efArm('fwd'); sqs(TB.els.flasche); }); },
+  ready(){ efReady(); mood('baby','oh'); efArm('fwd'); },
+  a:{t:'drag',ids:['flasche'],to:'maul',w:'MILCH'},
+  s:'Da grummelte es ganz laut. War das Boris? Nein, das war der Bauch vom Einhorn-Baby! Zieh die Flasche zu seinem Mund!', h:'Zieh die Flasche zum Mund vom Einhorn-Baby!',
+  item(id,b){ mood('baby','laugh'); bLater(()=>{ b.style.transition='rotate .4s,translate .4s'; b.style.rotate='-118deg'; b.style.translate='8% -46%'; const m=b.querySelector('.milch'); if(m){ m.style.transformBox='fill-box'; m.style.transformOrigin='50% 100%'; m.style.transition='transform 3.4s linear'; m.style.transform='scaleY(.02)'; } },460);
+    for(let i=0;i<7;i++) bLater(()=>{ ehbGluck(ehbX('baby'),i%3); sqs(TB.els.baby); },700+i*470); },
+  done(){ mood('hexe','happy'); uniHop(); },
+  d:[1900,()=>{ onPh('Alles leer',()=>{ const b=TB.els.flasche; b.classList.add('ehbbl','ehbweg'); mood('baby','smile'); ehbSag('baby','mmmh!','#ffe0f4'); },'d1'); },'Gluck, gluck, gluck! Alles leer.'],
+  akt:[
+   {a:{t:'kraulen',id:'baby',box:[.26,.54,.34,.28],n:4,len:11},
+    enter(){ onPh('drückte',()=>{ mood('baby','worried'); ehbGrummel(); mood('hexe','oh'); }); onPh('Streichel',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+    ready(){ efReady(); mood('baby','worried'); },
+    s:'Aber jetzt drückte der Bauch. Streichel ihn, rundherum!', h:'Streichel mit dem Finger den Bauch!',
+    stroked(k){ ehbGluck(ehbX('baby'),-k); mood('baby',k<3?'oh':'mued'); },
+    done(){ mood('baby','oh'); },
+    d:[()=>{ onPh('Rüüülps',()=>{ ehbRuelps(ehbX('baby')); mood('baby','oh'); ehbSag('baby','Rüüülps!','#d8ffc8',8); const [x,y]=relEl(TB.els.baby,[.8,.55]); ehbSpritz(x,y,14,'rgba(220,255,200,.85)'); mood('boris','oh'); mood('hexe','oh'); },'d1'); onPh('Dein Einhorn',()=>{ uniHop(); ehbSag('uni','Oh!','#ffe0f4'); mood('baby','smile'); },'d1');
+         talk('hexe','Der war','kicherte','d1'); onPh('Der war',()=>{ mood('hexe','laugh'); efArm('up'); mood('baby','laugh'); famGiggle(ehbX('hexe'),6); },'d1'); },
+       'Rüüülps! Dein Einhorn machte ganz große Augen. Der war größer als das ganze Baby! kicherte Ehfje.', 800]} ]},
+
+ /* 3 – Boris jumps into the puddle, and so does the foal. Scrub it clean (rub), choose a shampoo (wahl): it keeps that mane, and so does mama */
+ {set:'heimwiese', dark:0, u:[13,66,31], ef:[32,68,26,'st'], boris:[88,68,16,'ehbli'], baby:[50,72,33],
+  p:[['pfuetze','EHBPFUETZE',74,84,11],['schwamm','EHBSCHWAMM',44,88,10],['rosa','EHBROSA',26,84,14],['blau','EHBBLAU',38,86,14],['bunt','EHBBUNT',50,84,14]], front:['baby','schwamm','rosa','blau','bunt'], weg:['schwamm','rosa','blau','bunt'],
+  st:{efm:'smile',efa:'dn',bom:'happy',bbm:'smile'},
+  enter(){ onPh('Boris sprang',()=>{ famHop(TB.els.boris,80,80,650,14,()=>{ ehbPlatsch(.8); TB.els.boris.classList.add('ehbboris'); mood('boris','happy'); }); }); onPh('Und was machte',()=>{ mood('hexe','oh'); });
+    onPh('sprang hinterher',()=>{ famHop(TB.els.baby,68,70,700,18,()=>{ ehbPlatsch(1.2); ehbMatsch(1); mood('baby','laugh'); }); }); onPh('Jetzt war',()=>{ ehbMatsch(1); mood('hexe','laugh'); uniHop(); }); onPh('Schrubb',()=>{ famHop(TB.els.baby,56,70,600,8); TB.els.schwamm.classList.remove('ehbweg'); efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); ehbMatsch(1); const B=TB.els.baby; if(!B.getAnimations().length){ B.style.left='56%'; B.style.top='70%'; } TB.els.schwamm.classList.remove('ehbweg'); mood('baby','laugh'); },
+  a:{t:'rub',id:'baby',w:'SCHAUM'},
+  s:'Boris sprang in die Matschpfütze. Und was machte das Einhorn-Baby? Es sprang hinterher. Platsch! Jetzt war es braun von den Ohren bis zu den Hufen. Schrubb es sauber!', h:'Reib mit dem Schwamm über das Einhorn-Baby!',
+  rubbing(x,y){ const s=TB.els.schwamm; s.classList.remove('ehbweg'); s.style.transition='none'; putAt(s,x,y); TB.act.appendChild(s); ehbSpritz(x,y,2,'rgba(255,255,255,.95)'); if(Math.random()<.2) slvNoise(x,.03,1800,1200,140); },
+  rubStep(){ mood('baby',rnd(['laugh','smile'])); },
+  done(){ ehbMatsch(0); TB.els.schwamm.classList.add('ehbweg'); mood('baby','laugh'); mood('hexe','laugh'); efArm('up'); ehbSag('baby','hihi!','#ffe0f4'); },
+  d:[600],
+  akt:[
+   {a:{t:'wahl',ids:['rosa','blau','bunt'],to:'maehne',wait:1500},
+    enter(){ efArm('dn'); mood('hexe','happy'); [['Rosa','rosa'],['blau','blau'],['bunt','bunt']].forEach(([p,k])=>onPh(p,()=>{ const b=TB.els[k]; b.classList.remove('ehbweg'); sqs(b); chime([k==='rosa'?784:k==='blau'?988:1175]); })); onPh('Such eine',()=>efArm('fwd')); },
+    ready(){ efReady(); ['rosa','blau','bunt'].forEach(k=>TB.els[k].classList.remove('ehbweg')); },
+    s:'Und jetzt die Mähne! Rosa, blau oder bunt wie ein Regenbogen? Such eine Flasche aus!', h:'Tipp auf eine Flasche, die dir gefällt!',
+    pick(id,b){ TST.mane=id; b.style.transition='rotate .4s'; b.style.rotate='130deg'; const [x,y]=ctr(TB.els.maehne); ehbSpritz(x,y,34,'rgba(255,255,255,.95)'); slvNoise(x,.05,900,2200,500); bLater(()=>{ ehbMal(); mood('baby','laugh'); glitterBurst(x,y,30,22); b.classList.add('ehbweg'); chime([784,988,1175,1568]); },650); },
+    done(){ mood('hexe','laugh'); efArm('up'); },
+    d:[()=>{ onPh('schüttelte sich',()=>{ wiggle(TB.els.baby); const [x,y]=ctr(TB.els.baby); ehbSpritz(x,y,40,'rgba(255,255,255,.95)'); slvNoise(x,.05,600,1500,600); },'d1'); onPh('mitten auf',()=>{ const [x,y]=relEl(TB.els.uni,[.7,.25]); ehbSpritz(x,y,40,'rgba(255,255,255,.95)'); famSplash(x); uniHop(); mood('hexe','oh'); },'d1'); onPh('Und jetzt',()=>{ ehbMamaMal(); uniHop(); const [x,y]=relEl(TB.els.uni,[.7,.25]); glitterBurst(x,y,30,22); mood('hexe','laugh'); hearts(...ctr(TB.els.baby),4); },'d1'); },
+       'Das Einhorn-Baby schüttelte sich. Der Schaum flog durch die Luft, mitten auf dein Einhorn! Und jetzt hatten alle beide die gleiche Mähne.', ()=>ehbMamaMal(), 900]} ]},
+
+ /* 4 – it wants to sit on the fence like Socke: "Miau!" Plumps. Choose a plaster (wahl), stroke it better (kraulen) */
+ {set:'heimwiese', dark:0, u:[12,67,28], ef:[31,69,26,'st'], sk:[77,56.5,11], baby:[57,72,33],
+  p:[['zaun','BHFZAUN',79,68,13],['pherz','EHBPHERZ',34,88,12],['pstern','EHBPSTERN',48,88,12]], front:['zaun','socke','baby','pherz','pstern'], weg:['pherz','pstern'],
+  st:{efm:'smile',efa:'dn',skm:'happy',bbm:'smile'},
+  enter(){ onPh('Miau! sagte Socke',()=>{ ehbSag('socke','Miau!','#e0e0f0'); ehbMiau(ehbX('socke')); }); onPh('Miau! sagte das',()=>{ ehbSag('baby','Miau!','#ffe0f4'); mood('baby','oh'); ehbMiau(ehbX('baby')); mood('hexe','laugh'); });
+    onPh('Es kletterte',()=>{ famHop(TB.els.baby,71,56,700,10); mood('baby','oh'); mood('hexe','oh'); }); onPh('es wackelte',()=>{ wiggle(TB.els.baby); mood('socke','oh'); }); onPh('plumps',()=>ehbPlumps()); onPh('Aua',()=>{ mood('baby','worried'); TB.els.baby.classList.add('aua'); ehbSag('baby','Aua!','#ffd0d8'); mood('hexe','worried'); });
+    onPh('mit dem Herz',()=>{ TB.els.pherz.classList.remove('ehbweg'); sqs(TB.els.pherz); chime([784]); }); onPh('mit dem Stern',()=>{ TB.els.pstern.classList.remove('ehbweg'); sqs(TB.els.pstern); chime([988]); }); onPh('Kleb es',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); const B=TB.els.baby; B.getAnimations().forEach(q=>q.cancel()); B.style.left='57%'; B.style.top='72%'; B.classList.add('aua'); mood('baby','worried'); ['pherz','pstern'].forEach(k=>TB.els[k].classList.remove('ehbweg')); efArm('fwd'); },
+  a:{t:'wahl',ids:['pherz','pstern'],to:'knie',w:'PFLASTER'},
+  s:'Kater Socke saß oben auf dem Zaun. Miau! sagte Socke. Miau! sagte das Einhorn-Baby und wollte auch hinauf. Es kletterte, es wackelte, und plumps! Aua! Da war ein Kratzer am Knie. Welches Pflaster soll es haben, das mit dem Herz oder das mit dem Stern? Kleb es auf das Knie!', h:'Such ein Pflaster aus und kleb es auf das Knie!',
+  pick(id,b){ TST.pfl=id; b.classList.add('ehbweg'); TB.els.baby.classList.remove('aua'); ehbMal(); mood('baby','oh'); },
+  done(){ mood('hexe','happy'); },
+  akt:[
+   {a:{t:'kraulen',id:'baby',box:[.14,.2,.62,.56],n:4,len:14},
+    enter(){ mood('baby','worried'); onPh('Streichel',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+    ready(){ efReady(); },
+    s:'Ein bisschen tat es noch weh. Streichel es ganz sanft!', h:'Streichel das Einhorn-Baby mit dem Finger!',
+    stroked(k){ mood('baby',k<2?'worried':k<4?'smile':'laugh'); },
+    done(){ mood('baby','laugh'); mood('hexe','happy'); uniHop(); },
+    d:[()=>{ talk('hexe','Du bist','sagte','d1'); onPh('Du bist',()=>{ mood('hexe','happy'); mood('baby','smile'); efArm('dn'); },'d1'); onPh('keine Katze',()=>{ ehbSag('socke','Miau!','#e0e0f0'); },'d1'); talk('baby','Aber was','fragte','d1'); onPh('Aber was',()=>{ mood('baby','oh'); ehbSag('baby','?','#ffe0f4',7); mood('hexe','oh'); },'d1'); },
+       'Du bist kein Hund, und du bist auch keine Katze, sagte Ehfje. Aber was bin ich dann? fragte das Einhorn-Baby.', 900]} ]},
+
+ /* 5 – it has wings! Tap them (pat), then fly it through five rings (fliegen), Ehfje and Socke follow on the broom. Ulla: "Huhu!" */
+ {set:'heimwiese', dark:0, u:[11,69,28], ef:[28,70,26,'st'], sk:[40,83,11], baby:[56,74,30], ul:[86,33,13],
+  p:[['eiche','OAK',90,46,68]], front:['eule','baby','hexe','socke'], st:{efm:'happy',efa:'dn',skm:'smile',bbm:'smile'},
+  enter(){ talk('hexe','Du hast','sagte Ehfje'); talk('hexe','Probier','Tipp auf'); onPh('Du hast',()=>{ mood('hexe','laugh'); efArm('fwd'); ehbFlatter(600); }); onPh('Probier',()=>{ mood('baby','oh'); efArm('up'); }); onPh('Tipp auf',()=>{ efArm('fwd'); }); },
+  ready(){ efReady(); efArm('fwd'); },
+  a:{t:'pat',id:'baby',at:[.3,.57],n:3,wait:1300,w:'FLÜGEL'},
+  s:'Du hast doch Flügel! sagte Ehfje. Probier sie mal aus! Tipp auf die Flügel, dann flattern sie!', h:'Tipp auf die Flügel vom Einhorn-Baby!',
+  patStep(k){ const B=TB.els.baby; ehbFlatter(1100); mood('baby',k===3?'laugh':'oh'); if(k<3) famHop(B,56,74,700+k*180,6+k*7,()=>{ slvTone(ehbX('baby'),180,80,160,.1,'sine'); ehbSag('baby',k===1?'plumps!':'hui!','#ffe0f4'); }); else { B.classList.add('ehbschw'); kiPath(B,[[50,56]],1000); mood('hexe','laugh'); uniHop(); } },
+  done(){ efArm('up'); mood('hexe','laugh'); },
+  akt:[
+   {a:{t:'fliegen',id:'baby',nach:'hexe',rings:[[62,42],[48,26],[30,34],[46,52],[66,24]],r:9},
+    enter(){ TB.els.baby.classList.add('ehbschw'); efRings([[62,42],[48,26],[30,34],[46,52],[66,24]],9); onPh('Es flog',()=>{ mood('baby','laugh'); ehbSag('baby','huiii!','#ffe0f4'); }); onPh('holte schnell',()=>ehbBesen()); onPh('durch die',()=>{ TB.rings.forEach((R,i)=>bLater(()=>{ R.classList.add('show'); chime([784+i*120]); },i*220)); }); },
+    ready(){ efReady(); ehbBesen(1); mood('baby','laugh'); },
+    s:'Hui! Es flog! Ehfje holte schnell ihren Besen. Leg den Finger auf das Einhorn-Baby und flieg mit ihm durch die Wolkenringe!', h:'Leg den Finger auf das Einhorn-Baby und flieg durch den glitzernden Ring!',
+    ringPass(k){ mood('hexe','laugh'); ehbSag('baby',rnd(['hui!','juhu!','hihi!']),'#ffe0f4'); },
+    done(){ mood('baby','laugh'); },
+    d:[()=>{ onPh('Oben auf',()=>{ TB.els.eule.classList.add('wave'); mood('eule','joy'); },'d1'); onPh('Huhu! rief Ulla',()=>{ ehbSag('eule','Huhu!','#ffe8c0'); ehbHuhu(ehbX('eule')); },'d1'); onPh('Huhu! rief das',()=>{ mood('baby','oh'); ehbSag('baby','Huhu!','#ffe0f4'); ehbHuhu(ehbX('baby')); mood('hexe','laugh'); },'d1'); onPh('immer höher',()=>{ mood('baby','laugh'); flyOff(TB.els.baby,8,-90,2400); bLater(()=>flyOff(TB.els.hexe,10,-90,2200),500); },'d1'); },
+       'Oben auf der alten Eiche saß Ulla, die Eule. Huhu! rief Ulla. Huhu! rief das Einhorn-Baby und flog vor Freude immer höher.', 1300]} ]},
+
+ /* 6 – lost in a cloud. It calls with all three borrowed voices (tapall), everyone answers but mama. Rub its horn (kraulen): its own voice! */
+ {set:'himmelflug', dark:0, nebel:1, u:[-40,90,36], ef:[27,56,30,'ride'], sk:'ride', baby:[58,58,30,'ehbschw'],
+  p:[['b1','EHBB1',45,27,17],['b2','EHBB2',62,24,17],['b3','EHBB3',79,29,17]], front:['hexe','baby','b1','b2','b3'], weg:['b1','b2','b3'], st:{efm:'oh',efa:'fwd',skm:'oh',bbm:'worried'},
+  enter(){ onPh('Wo war',()=>{ mood('hexe','oh'); wiggle(TB.els.baby); }); talk('baby','Ich will','flüsterte'); onPh('Ich will',()=>mood('baby','worried')); talk('hexe','Ich bin','sagte Ehfje'); onPh('Ich bin',()=>{ mood('hexe','happy'); kiPath(TB.els.hexe,[[33,56]],900); hearts(...ctr(TB.els.baby),3); mood('baby','smile'); }); talk('hexe','Wir rufen','Tipp auf'); onPh('Wir rufen',()=>efArm('up')); onPh('Tipp auf',()=>{ efArm('fwd'); ['b1','b2','b3'].forEach((k,i)=>bLater(()=>{ TB.els[k].classList.remove('ehbweg'); sqs(TB.els[k]); chime([784+i*200]); },i*220)); }); },
+  ready(){ efReady(); ['b1','b2','b3'].forEach(k=>TB.els[k].classList.remove('ehbweg')); mood('hexe','happy'); },
+  a:{t:'tapall',ids:['b1','b2','b3']},
+  s:'Auf einmal war überall dicke weiße Wolke. Wo war die Wiese? Ich will zu meiner Mama! flüsterte das Einhorn-Baby. Ich bin bei dir, sagte Ehfje. Wir rufen sie! Tipp auf die drei Blasen, dann ruft das Einhorn-Baby!', h:'Tipp auf eine Blase, dann ruft das Einhorn-Baby!',
+  x:[['i1','Wau!'],['i2','Miau!'],['i3','Huhu!']],
+  item(id,b){ const k=+id[1], T=['Wau!','Miau!','Huhu!'][k-1]; say(TB.n('i'+k)); mood('baby','oh'); ehbSag('baby',T,'#ffe0f4',6); bLater(()=>b.classList.add('ehbweg'),350);
+    bLater(()=>{ const u=vu(), P=[[innerWidth*.72,innerHeight*.9],relEl(TB.els.socke,[.5,-.2]),[innerWidth*.9,innerHeight*.78]][k-1]; bubble(T,P[0],P[1]-u*4,6,['#fff0d8','#e0e0f0','#ffe8c0'][k-1]); [famWoof,ehbMiau,ehbHuhu][k-1](P[0]); if(k===2) sqs(TB.els.socke); },1000); },
+  done(){ mood('hexe','happy'); },
+  d:[1300,()=>{ onPh('Nur Mama',()=>{ mood('baby','worried'); mood('hexe','oh'); },'d1'); },'Alle riefen zurück. Nur Mama nicht.'],
+  akt:[
+   {a:{t:'kraulen',id:'horn',box:[-.5,-.6,2,2.2],n:5,len:12,w:'HORN'},
+    enter(){ talk('hexe','Mama denkt','sagte Ehfje'); talk('hexe','Ruf doch','Wie ich'); talk('baby','Wie ich','Da kribbelte'); onPh('Mama denkt',()=>{ mood('hexe','oh'); efArm('up'); }); onPh('Ruf doch',()=>{ mood('hexe','happy'); }); onPh('Wie ich',()=>{ mood('baby','oh'); efArm('fwd'); }); onPh('kribbelte',()=>{ ehbHorn(.25); chime([1318,1568]); }); },
+    ready(){ efReady(); ehbHorn(.25); mood('hexe','happy'); },
+    s:'Mama denkt, da oben sind ein Hund, eine Katze und eine Eule, sagte Ehfje. Ruf doch mal wie du! Wie ich? Da kribbelte es in seinem kleinen Horn. Reib mit dem Finger am Horn!', h:'Reib mit dem Finger am Horn, bis es leuchtet!',
+    stroking(p){ ehbHorn(.25+p*.75); ehbNebel((1-p*.55).toFixed(2)); },
+    stroked(k){ mood('baby',k>2?'laugh':'smile'); const [x,y]=ctr(TB.els.horn); glitterBurst(x,y,12,12); },
+    done(){ ehbHorn(1); ehbNebel(.4); mood('baby','laugh'); mood('hexe','laugh'); },
+    d:[()=>{ onPh('Hüüü',()=>{ mood('baby','oh'); ehbSag('baby','Hüüü-hühü!','#fff2a0',8); ehbHue(ehbX('baby')); ehbHorn(1); },'d1'); onPh('Und von unten',()=>{ mood('hexe','oh'); mood('baby','smile'); bLater(()=>{ bubble('Hüüü-hühü!',innerWidth*.3,innerHeight*.88,7,'#ffe0f4'); ehbHue(innerWidth*.25,.04); },900); },'d1'); onPh('Da kam',()=>ehbMama(),'d1'); },
+       'Hüüü-hühü! rief das Einhorn-Baby, so laut es konnte. Und von unten rief es zurück: Hüüü-hühü! Da kam dein Einhorn durch die Wolke geflogen!',
+       ()=>{ ehbMama(1); talk('baby','Ich bin ein','rief','d2'); onPh('Ich bin ein',()=>{ mood('baby','laugh'); glitterBurst(...ctr(TB.els.horn),30,24); mood('hexe','laugh'); efArm('up'); },'d2'); onPh('stupste',()=>{ const U=TB.els.uni, B=TB.els.baby, [bx,by]=ctr(B), [x,y]=wpos(bx-(U.offsetWidth+B.offsetWidth)*.4,by-vu()*2); kiPath(U,[[x,y]],700); hearts(...relEl(TB.els.baby,[.3,.2]),9); sqs(TB.els.baby); uniHop(); mood('baby','laugh'); },'d2'); },
+       'Ich bin ein Einhorn! rief das Einhorn-Baby. Ja, sagte dein Einhorn und stupste es mit der Nase. Und du bist meins.', 1300]} ]},
+
+ /* 7 – evening: bow or flower (wahl), blanket (drag), three stars play a lullaby (tapall). Who neighs now? Boris! */
+ {set:'abendwiese', dark:0, nacht:1, u:[17,66,34], ef:[38,68,27,'st'], boris:[89,85,17,'ehbli'], baby:[64,73,31],
+  p:[['stroh','EHBSTROH',63,88,15],['schleife','EHBSCHLEIFE',43,87,13],['blume','EHBBLUME',31,87,13],['decke','EHBFLACH',40,88,18],['st1','EHBSTERN1',33,45,12,'ehbst'],['st2','EHBSTERN2',50,40.5,12,'ehbst'],['st3','EHBSTERN3',67,45,12,'ehbst']], front:['stroh','baby','decke','schleife','blume'], weg:['schleife','blume','decke','st1','st2','st3'],
+  st:{efm:'smile',efa:'dn',bom:'smile',bbm:'mued'},
+  enter(){ onPh('müde',()=>{ mood('baby','mued'); ehbSag('baby','uaaah!','#ffe0f4'); slvTone(ehbX('baby'),520,300,700,.05,'sine'); }); [['Schleife','schleife'],['Blume','blume']].forEach(([p,k])=>onPh(p,()=>{ TB.els[k].classList.remove('ehbweg'); sqs(TB.els[k]); chime([k==='blume'?988:784]); })); onPh('Such eins',()=>{ efArm('fwd'); mood('hexe','happy'); }); },
+  ready(){ efReady(); ['schleife','blume'].forEach(k=>TB.els[k].classList.remove('ehbweg')); efArm('fwd'); },
+  a:{t:'wahl',ids:['schleife','blume'],to:'maehne'},
+  s:'Am Abend war das Einhorn-Baby müde. Ehfje hatte noch ein Geschenk. Schleife oder Blume? Such eins aus und steck es in die Mähne!', h:'Tipp auf die Schleife oder auf die Blume!',
+  pick(id,b){ TST.dk=id; b.classList.add('ehbweg'); ehbMal(); mood('baby','laugh'); ehbMerken(); },
+  done(){ mood('hexe','laugh'); efArm('up'); hearts(...relEl(TB.els.baby,[.6,.1]),5); },
+  d:[700],
+  akt:[
+   {a:{t:'drag',ids:['decke'],to:'bett'},
+    enter(){ efArm('dn'); mood('baby','mued'); onPh('deck das',()=>{ TB.els.decke.classList.remove('ehbweg'); sqs(TB.els.decke); efArm('fwd'); }); },
+    ready(){ efReady(); TB.els.decke.classList.remove('ehbweg'); },
+    s:'Jetzt deck das Einhorn-Baby zu!', h:'Zieh die Decke auf das Einhorn-Baby!',
+    item(id,b){ const r=TB.els.baby.getBoundingClientRect(); b.style.width=(r.width*.98/innerHeight*100).toFixed(1)+'vh'; b.style.transition='left .45s,top .45s,width .45s'; slvNoise(ehbX('baby'),.03,700,400,500); mood('baby','mued'); },
+    done(){ mood('hexe','happy'); uniHop(); }, d:[500]},
+   {a:{t:'tapall',ids:['st1','st2','st3'],w:'STERN'},
+    enter(){ ehbNacht(.35); onPh('warteten',()=>ehbSterne()); onPh('Tipp auf',()=>{ efArm('up'); ehbSterne(); }); },
+    ready(){ efReady(); ehbSterne(1); mood('baby','mued'); },
+    s:'Am Himmel warteten drei Sterne. Tipp auf die Sterne, dann spielen sie ein Schlaflied!', h:'Tipp auf einen Stern!',
+    item(id,b){ b.classList.add('an'); const k=TB.a.ids.length-TB.left.length; famLull(k-1,ctr(b)[0]); ehbNacht(.35+k*.14); if(k===3){ mood('baby','schlaf'); zzz('baby',.8,'#fff3c0'); } },
+    done(){ mood('baby','schlaf'); mood('hexe','smile'); efArm('dn'); mood('boris','smile'); },
+    d:[1200,()=>{ ehbMamaZu(); onPh('ganz leise',()=>{ mood('hexe','oh'); },'d1'); onPh('Hüüü',()=>{ ehbHue(ehbX('boris'),.03); bubble('Hüüü-hühü!',innerWidth*.5,innerHeight*.45,6,'#fff2a0'); },'d1'); onPh('War das das',()=>{ sqs(TB.els.baby); },'d1'); onPh('War das dein',()=>{ sqs(TB.els.uni); zzz('uni',.8,'#fff3c0'); },'d1'); talk('hexe','Boris','kicherte','d1'); onPh('Boris',()=>{ mood('boris','oh'); ehbSag('boris','Hüüü-hühü!','#fff0d8',6); famWag(1); mood('hexe','laugh'); efArm('fwd'); },'d1'); talk('hexe','Du bist',null,'d1'); onPh('kicherte',()=>{ famGiggle(ehbX('hexe'),6); mood('boris','happy'); },'d1'); },
+       'Alles war still. Da machte es ganz leise: Hüüü-hühü! War das das Einhorn-Baby? Nein, das schlief. War das dein Einhorn? Nein, das schlief auch. Boris! kicherte Ehfje. Du bist doch kein Einhorn!',
+       ()=>{ onPh('dann ruft',()=>{ glitterBurst(...ctr(TB.els.baby),20,20); },'d2'); },
+       'Und wenn das Einhorn-Baby aufgewacht ist, dann ruft es noch heute: Hüüü-hühü!', 1600]} ]}
+ ]};
+/* ---------- stage business ---------- */
+function ehbNach(){ onPh('Baby? Wau',()=>bLater(()=>{ mood('baby','oh'); ehbSag('baby','Wau!','#ffe0f4',7); famWoof(ehbX('baby')); mood('hexe','laugh'); mood('boris','oh'); },550),'d1'); }
+function ehbGrummel(){ const x=ehbX('baby'); slvTone(x,95,62,420,.13,'sawtooth'); slvTone(x,70,110,360,.11,'sawtooth',.4); wiggle(TB.els.baby); const [a,b]=relEl(TB.els.baby,[.4,.66]); bubble('grummel!',a,b,4.4,'#e0d0ff'); }
+function ehbPlatsch(k){ const P=TB.els.pfuetze, [x,y]=ctr(P); famSplash(x); famDrops(x,y,20*k|0,1); ehbSpritz(x,y,26*k|0,'rgba(122,78,40,.95)'); sqs(P); }
+function ehbMatsch(on){ TB.els.baby.classList.toggle('matsch',!!on); }
+function ehbPlumps(){ const B=TB.els.baby; famHop(B,57,72,480,3,()=>{ sqs(B); const [x,y]=relEl(B,[.5,.95]); ehbSpritz(x,y,14,'rgba(210,200,160,.8)'); }); slvTone(ehbX('baby'),220,70,260,.14,'sine',.35); mood('baby','worried'); }
+function ehbFlatter(ms){ const B=TB.els.baby; B.classList.add('ehbschw'); slvNoise(ehbX('baby'),.05,500,900,ms*.7); if(!B.dataset.hoch) bLater(()=>{ if(TB.akt||TB.pk>=3) return; B.classList.remove('ehbschw'); },ms); }
+/* Ehfje gets on her broom, Socke jumps up behind her */
+function ehbBesen(now2){ const E=TB.els.hexe, S=TB.els.socke; if(TB.besen) return; TB.besen=1; E.classList.add('ride'); efArm('fwd'); mood('hexe','laugh'); E.style.transition='left 1s ease-in-out,top 1s ease-in-out'; E.style.left='26%'; E.style.top='56%'; bLater(()=>{ E.style.transition='none'; },1050); trail(E,1200); chime([784,988,1175]);
+  flyStick(S,E.querySelector('.bb'),.24,.58,900,14,()=>{ S.style.width='27%'; mood('socke','happy'); }); }
+function ehbHorn(v){ TB.els.baby.style.setProperty('--hg',v); }
+function ehbMama(inst){ const U=TB.els.uni; if(TB.mamaDa) return; TB.mamaDa=1; uniFly(true); TB.act.insertBefore(U,TB.els.baby); U.style.left='-15%'; U.style.top='70%'; ehbNebel(.15); kiPath(U,[[20,70],[43,55]],inst?600:1900,()=>{ hearts(...relEl(TB.els.baby,[.3,.2]),6); mood('baby','laugh'); }); kiPath(TB.els.hexe,[[15,32]],1200); kiPath(TB.els.baby,[[72,58]],1200); trail(U,1800); }
+/* dein Einhorn closes its eyes */
+function ehbMamaZu(){ const e=TB.els.uni.querySelector('svg.uni ellipse[cx="200"][cy="68"]'); if(!e||TB.zu) return; TB.zu=1; const p=HERD[ehbI()];
+  e.parentNode.insertAdjacentHTML('beforeend',`<g><ellipse cx="200" cy="67" rx="13" ry="14" fill="${p.body}"/><path d="M190 67 q10 9 19 0 M193 71 l-3 4 M200 73 v5 M206 71 l3 4" fill="none" stroke="#3b2a5a" stroke-width="3" stroke-linecap="round"/></g>`); }
+function ehbNacht(v){ if(TB.nachtEl) TB.nachtEl.style.setProperty('--na',v); }
+function ehbSterne(){ ['st1','st2','st3'].forEach((k,i)=>{ const b=TB.els[k]; if(b.classList.contains('ehbweg')) bLater(()=>{ b.classList.remove('ehbweg'); sqs(b); chime([1047+i*200]); },i*220); }); }
+['1','2','3'].forEach(n=>SVGP['EHBSTERN'+n]=[slvSternSVG,1]);
+/*<EINHORNBABY*/
 
 
 
@@ -35040,7 +35355,7 @@ const flaumiOn=()=>!!(S.flaumiOn||/[?&]flaumi=1/.test(location.search));
 /* not a tale: the goodnight ritual (GUTENACHT) as a page in the book; bGo starts it. It has no scenes, its text stands in exc */
 const GUTE2={id:'gute', title:'Alle ins Bett', icon:'🛏️', cover:'linear-gradient(180deg,#15123f 0%,#3a2f78 62%,#6a4a7a 100%)', exc:'Boris, Socke, dein Einhorn und alle anderen sind müde. Bringst du sie ins Bett?'};
 /* every tale in the order it was written (newest last); NEW STORIES: append here AND add the id to KAPITEL below */
-const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2,GUTE2,PWK2];
+const bMainTales=()=>[...((flaumiOn()||!FLAUMI2.wip)?[FLAUMI2]:[]),EEFJE2,FEEN2,KLONKI2,PEPPIO2,TAS2,KIKI2,FAM2,EINK2,MAL2,SPL2,BETT2,WLD2,TUI2,GAS2,KRD2,URK2,WRT2,WKK2,RFM2,ZHS2,LWL2,OMA2,SNW2,HRZ2,WUT2,MTM2,ZNK2,MUT2,ZPZ2,BLS2,WRN2,TSU2,HSO2,BHF2,HFR2,JNK2,WBM2,BHS2,GSK2,VGL2,BWZ2,LGN2,WSZ2,MBR2,KRP2,WPZ2,ESZ2,LBH2,WTZ2,RNT2,EBL2,LKT2,KBU2,TLY2,HLA2,GRT2,VST2,SLV2,GUTE2,PWK2,EHB2];
 const bItems=()=>bNav().items;
 /*BUCHNAV>*/
 /* ================= Inhaltsverzeichnis, Kapitel, Register-Fähnchen und Lesezeichen =================
@@ -35051,7 +35366,7 @@ const bItems=()=>bNav().items;
 const KAPITEL=[
  {id:'start',     n:'Lesen und Advent',       emo:'✨', c:'#2e4196', rep:'lesen',     ids:['lesen','advent']},
  {id:'maerchen',  n:'Märchen aus alter Zeit', emo:'🏰', c:'#7c2d7c', rep:'laterne',   ids:['flaumi','laterne','prinzessin','welle','mondkuchen','schneeflocke','drache']},
- {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer']},
+ {id:'zauber',    n:'Eefjes Zauberwelt',      emo:'🧹', c:'#5a3ab0', rep:'eefje',     ids:['eefje','feenfest','klonki','peppio','tasse','kiki','urknall','kreide','bilderschrift','hasenohren','mondbaer','einhornbaby']},
  {id:'unterwegs', n:'Eefje unterwegs',        emo:'🌳', c:'#2f7a3c', rep:'picknick',  ids:['picknick','einkauf','spielplatz','wald','gassi','omaopa','bauernhof','hoffreunde']},
  {id:'zuhause',   n:'Eefje zu Hause',         emo:'🏠', c:'#b5602a', rep:'zuhause',   ids:['malen','schlafen','aufraeumen','zuhause','langeweile','zahnputz','janneke','baumhaus','badewanne','kissenburg','tilly','garten','verstecken']},
  {id:'gross',     n:'Eefje wird groß',        emo:'💞', c:'#b8335a', rep:'herzlicht', ids:['herzlicht','wutdrache','mitmachen','streit','mutig','tschuess','warten','pipiwecker']},
@@ -35516,6 +35831,9 @@ if(id==='einkauf') return `<div class="eikart" style="position:absolute;inset:0"
     `<div class="tp2" style="left:25%;top:72%;width:36%">${pwkStuhlSVG('#7ab8f4')}</div><div class="tp2 chr eef sitb" data-mood="laugh" data-arm="fwd" style="left:31%;top:62%;width:40%"><div class="bb">${eefjeSVG()}</div></div>`+
     `<div class="tp2" style="left:61%;top:73%;width:33%">${pwkLokSVG()}</div><div class="tp2" style="left:72%;top:27%;width:36%">${pwkWeckerSVG()}</div>`+
     `<div class="tp2 chr famdog" data-mood="happy" style="left:84%;top:88%;width:26%"><div class="bb">${borisSVG()}</div></div>`+tw;/*<PWKART*/
+  if(id==='einhornbaby') return `<div style="position:absolute;inset:0;background:linear-gradient(180deg,#86b4f0 0%,#d8e4f8 50%,#ffe0c0 60%,#a6c864 60%,#5a9a3a 100%)"></div>`+
+    `<div class="tp2" style="left:27%;top:53%;width:62%">${uniSVG(HERD[(trip&&trip.uni)|0],{cls:'uni'})}</div><div class="tp2" style="left:62%;top:72%;width:44%">${foalSVG((trip&&trip.uni)|0)}</div>`+
+    `<div class="tp2 chr famdog" data-mood="happy" style="left:88%;top:86%;width:24%"><div class="bb">${borisSVG()}</div></div><div class="tp2" style="left:78%;top:30%;width:22%">${ehbBlaseSVG('🐶','#e0a060')}</div>`+tw;/*<EHBART*/
   if(id==='picknick') return `<div class="famart" style="position:absolute;inset:0">`+
     `<div class="famband famgold" style="top:30%;height:24%">${famSeeSVG()}</div>`+
     `<div class="tp2 famdk" style="left:52%;top:82%;width:84%">${famDeckeSVG()}</div>`+
@@ -35857,6 +36175,8 @@ regTale2(VST2);
 regTale2(SLV2);
 /* Ehfje und der Pipi-Wecker: after Silvester, so the older lines keep their order in voice/clips.tsv */
 regTale2(PWK2);
+/* Ehfje und das Einhorn-Baby: several actions per scene (akt) */
+regTale2(EHB2);
 if(!S.tales||typeof S.tales!=='object') S.tales={};
 let tale=null, taleRun=0, TA=null, taleT=[];
 const taleOn=()=>$('tale').classList.contains('on');
