@@ -99,10 +99,12 @@ def record(only):
     _, lines = load()
     os.makedirs(RAW, exist_ok=True)
     chars, failed = record_takes(key, takes(lines, only))
-    more, lost = record_takes(key, second(lines, only), apart)
-    print(f"{chars + more} Zeichen aufgenommen, davon {more} für Zeilen, die ineinander liefen.")
-    if failed + lost:
-        sys.exit("Fehlgeschlagen: " + ", ".join(failed + lost))
+    for again in second, third:
+        n, lost = record_takes(key, again(lines, only), apart)
+        chars, failed = chars + n, failed + lost
+    print(f"{chars} Zeichen aufgenommen.")
+    if failed:
+        sys.exit("Fehlgeschlagen: " + ", ".join(failed))
 
 
 def record_takes(key, todo, say=spoken):
@@ -223,15 +225,24 @@ def shorter(y, st, still, most=60):
     return y, st
 
 
-def second(lines, only):
-    """takes for the lines that ran into each other in the first take (no silence at the cut): {name: [(key, number, text)]}"""
+def runon(names):
+    """{name: lines that ran into each other (no silence at the cut)}"""
     out = {}
-    for name in takes(lines, only):
+    for name in names:
         for at in sorted({n + q for n, v in lines_of_take(name, True) if v > RUNON for q in (0, 1)}):
             with open(os.path.join(RAW, name + ".json"), encoding="utf-8") as f:
-                k, i, _ = json.load(f)["lines"][at]
-            out.setdefault(re.sub(r"\d+$", "w1", name), []).append((k, i, lines[k][i][3]))
+                out.setdefault(name, []).append(tuple(json.load(f)["lines"][at][:2]))
     return out
+
+
+def second(lines, only):
+    """{take: lines} for the lines that ran into each other in the first take"""
+    return {re.sub(r"\d+$", "w1", n): [(k, i, lines[k][i][3]) for k, i in v] for n, v in runon(takes(lines, only)).items()}
+
+
+def third(lines, only):
+    """what still runs together in the second take is read line by line"""
+    return {f"{n[:-2]}x_{k.split('_', 2)[2]}_{i}": [(k, i, lines[k][i][3])] for n, v in runon(second(lines, only)).items() for k, i in v}
 
 
 def lines_of_take(name, cuts=False):
@@ -368,7 +379,7 @@ def build_story(args):
     got, hard = {}, []
     for name in takes(lines, {st}):
         got.update(lines_of_take(name))
-    for name in sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(RAW, st + "_?w1.json"))):      # second takes, as long as the text is still the same
+    for name in sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(RAW, st + "_?[wx]*.json"))):      # second and third takes, as long as the text is still the same
         with open(os.path.join(RAW, name + ".json"), encoding="utf-8") as f:
             j = json.load(f)
         if j["text"] == "\n\n".join(apart(lines[k][i][3]) if k in lines and i < len(lines[k]) else "?" for k, i, _ in j["lines"]):

@@ -227,7 +227,7 @@ Neue Geschichte:
 1. Aufnahmen wie gewohnt mit „Stimmen erzeugen“ machen (alles Carlotta) und committen.
 2. Zeilen in `voice/sprecher.tsv` ergänzen, `python tools/figurenstimmen.py pruefen`.
 3. „Stimmen erzeugen“ auf einem eigenen Branch starten, im Feld `figuren` die Geschichte (z. B. `garten`). Die Rohaufnahmen landen in
-   `voice/figuren/`; dieser Branch kommt nicht nach `main`.
+   `voice/figuren/` (Zeilen, die ineinander liefen, werden gleich noch einmal einzeln aufgenommen); dieser Branch kommt nicht nach `main`.
 4. `RAW=<Ordner der Rohaufnahmen> NARRATOR_REV=<Commit aus 1> python tools/figurenstimmen.py einbauen garten` (kostet nichts), dann
    `python tools/offline_list.py`. Die Liste am Ende zeigt Schnitte ohne Pause: dort anhören oder ein `N`-Stück daraus machen.
 5. Test: `node tests/figurenstimmen.js`.
