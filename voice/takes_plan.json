@@ -5480,6 +5480,25 @@
      "say": "Ballon"
     }
    ]
+  },
+  {
+   "id": "w_x097_v3",
+   "model": "eleven_v3",
+   "text": "Lies mit: Teddy. Bild. Teppich.",
+   "items": [
+    {
+     "key": "wort_teddy",
+     "say": "Teddy"
+    },
+    {
+     "key": "wort_bild",
+     "say": "Bild"
+    },
+    {
+     "key": "wort_teppich",
+     "say": "Teppich"
+    }
+   ]
   }
  ]
 }
