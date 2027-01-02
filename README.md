@@ -32,7 +32,7 @@ Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 
 ## Eigene Bilder
 `BILD` in `index.html` (Block `BILDER`) hat zu einem Emoji eine eigene Zeichnung im Feld 100×100; Umriss und runde Ecken kommen von `bild()`. Was noch keine hat, bleibt Emoji.
-Stehen mehrere Bilder zur Wahl, wird nur gezeichnet, wenn alle eine Zeichnung haben (`bilder()`): sonst verrät der Stil die Antwort. Alle Wörter der Zaubertrommel und der Mondwiese sind gezeichnet.
+Stehen mehrere Bilder zur Wahl, wird nur gezeichnet, wenn alle eine Zeichnung haben (`bilder()`): sonst verrät der Stil die Antwort. Alle Wörter von Zaubertrommel, Mondwiese und Echotal und alle Freunde am Glitzerstrand sind gezeichnet; beim Sternenturm (`WORDS`) fehlen noch welche.
 Neue Zeichnung = ein Eintrag in `BILD`, dann `node tests/bilder.js`.
 
 ## Stationen
