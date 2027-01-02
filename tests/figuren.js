@@ -25,7 +25,7 @@ const AUS = () => { localStorage.setItem('funkelsLesereise.v1.zeit', '{"min":0}'
     box.remove(); return out; }, [Object.fromEntries(Object.entries(moods).map(([k, v]) => [k, [...v]])), Object.fromEntries(Object.entries(arms).map(([k, v]) => [k, [...v]]))]);
   ok('every pose shows one body, every mood one face', !res.length, res);
   ok('recoloured drawings of other people stay drawn', await p.evaluate(() => [lotteSVG, neleSVG, greteSVG, miuSVG, tillySVG, hrzBabyEfSVG].every(f => !/<image/.test(f())) && FIG.an));
-  ok('code finds her hand and his nose', await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = eefjeSVG() + borisSVG(); return ['dn', 'up', 'fwd', 'hug', 'putz'].every(a => d.querySelector('.arm-' + a + ' circle')) && !!d.querySelector('.famhd .famnose'); }));
+  ok('code finds her hand, his nose and his collar (leash)', await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = eefjeSVG() + borisSVG(); return ['dn', 'up', 'fwd', 'hug', 'putz'].every(a => d.querySelector('.arm-' + a + ' circle')) && !!d.querySelector('.famhd .famnose') && !!d.querySelector('.famhd circle[fill="#ffd84a"]'); }));
   for (const s of ['famgarten', 'kikidorf']) { const r = await scene(p, s); ok(s + ': painted', r.n > 0 && r.painted === r.n, r); }
   /* without the file */
   const c2 = await ctx(); await c2.route('**/figuren/**', r => r.abort()); const q = await open(c2, URL_), r2 = await scene(q, 'famgarten'); ok('file missing: the drawings stay', r2.n > 0 && !r2.painted, r2);
