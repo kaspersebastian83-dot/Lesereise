@@ -195,6 +195,21 @@ def fade(y, k=int(.008 * SR)):
     return y
 
 
+def shorter(y, st, still, most=60):
+    """no pause longer than 0.6 s inside a line"""
+    i = len(still) - 1
+    while i >= 0:
+        j = i
+        while j >= 0 and still[j]:
+            j -= 1
+        if i - j > most:
+            a, b = j + 1 + most // 2, i + 1 - most // 2       # this middle part goes
+            y = np.concatenate([y[:a * HOP], y[b * HOP:]])
+            st = [t if t * 100 <= a else max(a, t * 100 - (b - a)) / 100 for t in st]
+        i = j - 1 if j < i else i - 1
+    return y, st
+
+
 def lines_of_take(name):
     """{(key, number): (samples, start of every character in s)}"""
     with open(os.path.join(RAW, name + ".json"), encoding="utf-8") as f:
@@ -219,7 +234,8 @@ def lines_of_take(name):
             sys.exit(f"{name}: Zeile {i} von {k} ist still.")
         s, e = s + max(0, on[0] - 3), min(e, s + on[-1] + 8)
         y = x[s * HOP:e * HOP]
-        out[(k, i)] = (y, [min(max(t - s / 100, 0), (e - s) / 100) for t in j["st"][a:b]])
+        st = [min(max(t - s / 100, 0), (e - s) / 100) for t in j["st"][a:b]]
+        out[(k, i)] = shorter(y, st, r[s:e] < lim)
     return out
 
 
