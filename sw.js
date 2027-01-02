@@ -1,9 +1,9 @@
 /* Funkels Lesereise: lets the game start without internet.
-   It only looks after the page itself and two small lists. Recordings never pass through here; downloaded ones are kept and
+   It only looks after the page itself, two small lists and the painted figures (Ehfje and her family, one file). Recordings never pass through here; downloaded ones are kept and
    played by the page (see OFFLINE in index.html).
    The rule is "internet first": with a connection the newest version always comes from the server. The stored copy is used only
    when there is no connection or the server takes too long; the fresh copy is then still fetched and stored for the next start. */
-const KERN='lesereise-kern-1', PAGE='./', LISTS=['audio/manifest.json','audio/offline.json'];
+const KERN='lesereise-kern-1', PAGE='./', LISTS=['audio/manifest.json','audio/offline.json','figuren/figuren.json'];
 const WAIT_HEAD=5000, WAIT_ALL=20000;           // ms until the stored copy is used: no answer at all / answer not complete
 const abs=u=>new URL(u,self.registration.scope).href;
 
