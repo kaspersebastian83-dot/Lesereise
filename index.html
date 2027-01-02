@@ -232,6 +232,18 @@ body:has(#game.on) #sky .moon{right:18vw;top:13vh}
 .blend.merged{background:#fff0bd;border-radius:calc(var(--u)*3.2);padding:0 calc(var(--u)*3);
   box-shadow:0 0 0 .8vh var(--gold),0 0 7vh 2vh rgba(255,201,77,.6);animation:hop .5s}
 
+/* finding pairs (Zauberkarten) */
+.memo{display:flex;flex-wrap:wrap;justify-content:center;align-content:center}
+.memk{position:relative;border-radius:16%;touch-action:manipulation;animation:memleg .45s cubic-bezier(.3,1.4,.5,1) backwards}
+@keyframes memleg{from{transform:translateY(-30vh) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.memk i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .42s ease;box-shadow:0 .7vh 0 rgba(60,30,70,.35)}
+.memk .hin{background:#8a5ad6;border:.6vh solid #fff8e7;transform:perspective(90vh) rotateY(0deg)} .memk .vor{background:#fff8e7;border:.6vh solid #c9a0ff;transform:perspective(90vh) rotateY(-180deg)}
+.memk.auf .hin{transform:perspective(90vh) rotateY(180deg)} .memk.auf .vor{transform:perspective(90vh) rotateY(0deg)}
+.memk svg{display:block;pointer-events:none} .memk .hin svg{width:100%;height:100%} .memk .vor svg{width:84%;height:84%;overflow:visible}
+.memk .vor svg.uni{width:98%;height:98%} #game.abend #ortBild .decke{filter:brightness(.75) saturate(.9)}
+.memk.paar .vor{background:#fff0bd;border-color:var(--gold)} .memk.paar{animation:hop .5s} .memk.nochmal{animation:hop .4s}
+.memk.hint{animation:pulse .9s infinite} .memk.hint i{box-shadow:0 0 0 .8vh var(--gold),0 0 5vh 1vh rgba(255,201,77,.9)}
+
 /* done */
 #done .funkel{width:min(34vw,40vh);animation:hop 1s infinite}
 #done .big{font-size:calc(var(--u)*11);color:var(--gold);letter-spacing:.1em;margin:2vh 0;text-shadow:0 0 3vh rgba(255,201,77,.9)}
@@ -4104,6 +4116,10 @@ const PROMPTS = {
   abc_c:'Tseh, wie Clown.', abc_q:'Kuh, wie Qualle.', abc_v:'Vau, wie Vogel.', abc_x:'Icks, wie in Hexe.', abc_y:'Üpsilon, wie Yoga.', abc_ss:'Ess-Zett, wie in Fuß.',
   p_reim:'Was reimt sich darauf?',
   p_trommel:'Jetzt trommelst du!',
+  p_memo:'Dreh zwei Karten um. Findest du zwei gleiche?',
+  g_memo_guck:'Schau gut hin! Wo liegt was?',
+  g_memo_paar:'Ein Paar! Die zwei sind gleich.',
+  g_memo_fast:'Oh, die sind verschieden. Merk dir, wo sie liegen!',
   /* the story */
   g_intro1:'Es war einmal ein kleines Einhorn. Es heißt Funkel. Jede Nacht schaute Funkel hinauf zu den Buchstabensternen. Sie leuchteten so schön!',
   g_intro2:'Doch eines Nachts kam ein wilder Wind. Huiii! Er pustete alle Buchstabensterne vom Himmel.',
@@ -4116,6 +4132,7 @@ const PROMPTS = {
   g_strand:'Das ist der Glitzerstrand. Hier malst du Buchstaben in den Sand, und sie fangen an zu leuchten.',
   g_echo:'Das ist das Echotal. Hör mal: Hase, Nase! Das klingt fast gleich. Das reimt sich.',
   g_trommel:'Das ist die Zaubertrommel. Sie trommelt gern Wörter. Hör erst zu, dann trommelst du!',
+  g_memo:'Das sind die Zauberkarten. Auf der Picknickdecke verstecken sich immer zwei gleiche Bilder. Findest du sie?',
   g_pfl_bad:'Das Einhorn möchte baden. Machst du ihm ganz viel Schaum?',
   g_pfl_sauber:'Platsch, platsch! Jetzt ist das Einhorn wieder ganz sauber.',
   g_pfl_arzt:'Oje, das Einhorn hat sich wehgetan. Machst du es wieder gesund?',
@@ -4223,7 +4240,8 @@ const STATIONS = [
   {id:'wort',  icon:'🏰', lbl:'MAMA', tale:'g_turm',    art:'<span class="emo">🏰</span><span class="emo sm">📖</span>'},
   {id:'malen', icon:'🏖️', lbl:'✏️',   tale:'g_strand',  art:'<span class="emo">🏖️</span><span class="emo sm">✨</span><span class="emo">🐚</span>'},
   {id:'reim',  icon:'⛰️', lbl:'🐰👃', tale:'g_echo',    art:'<span class="emo">🐰</span><span class="emo sm">🎶</span><span class="emo">👃</span>'},
-  {id:'trommel',icon:'🥁',lbl:'👏',   tale:'g_trommel', art:'<span class="emo">🥁</span><span class="emo sm">🎶</span><span class="emo sm">🍌</span>'}
+  {id:'trommel',icon:'🥁',lbl:'👏',   tale:'g_trommel', art:'<span class="emo">🥁</span><span class="emo sm">🎶</span><span class="emo sm">🍌</span>'},
+  {id:'memo',  icon:'🃏', lbl:'🐰🐰', tale:'g_memo',    art:'<span class="emo">🐰</span><span class="emo sm">✨</span><span class="emo">🐰</span>'}
 ];
 const funkel=()=>uniSVG(HERD[0],{cls:'uni funkel'});
 const skyLetters=(cls)=>['M','A','L','O','I','S','N'].map((l,i)=>
@@ -4259,10 +4277,10 @@ const FREUND={A:['Affe','🐒'],B:['Bär','🐻'],C:[null,'🤡'],D:['Dino','�
 Object.values(FREUND).forEach(([w])=>{ if(w) reg('wort_'+keyOf(w), w, null, 'Wörter'); });
 
 /* ================= STATE ================= */
-const LS='funkelsLesereise.v1', RZ_3=6, RZ_MAX=9;      // S.rz: how sure she is with rhymes; from RZ_3 on she gets three pictures instead of two
+const LS='funkelsLesereise.v1', RZ_3=6, RZ_MAX=9, MEMO_MIN=2, MEMO_MAX=6;      // S.memo: pairs on the table in the Zauberkarten; S.rz: how sure she is with rhymes; from RZ_3 on she gets three pictures instead of two
 let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0,read:true,namen:true};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
-S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(RZ_MAX,S.rz|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
+S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(RZ_MAX,S.rz|0)); S.memo=Math.max(MEMO_MIN,Math.min(MEMO_MAX,S.memo|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
 if(!S.lt||typeof S.lt!=='object'||Array.isArray(S.lt)) S.lt={};
 if(!S.tr||typeof S.tr!=='object'||Array.isArray(S.tr)) S.tr={};
 S.kiste=Math.max(0,Math.min(6,S.kiste|0)); S.fest=!!S.fest; if(!S.nm||typeof S.nm!=='object'||Array.isArray(S.nm)) S.nm={};      // chests she has opened (one for every five golden shells), beach party seen
@@ -4481,17 +4499,19 @@ function flyStar(fromEl,toEl){ try{ const a=fromEl.getBoundingClientRect(), b=to
   setTimeout(()=>{ st.remove(); toEl.classList.add('got'); },820); }catch(e){ toEl.classList.add('got'); } }
 
 /* ================= GAME LOOP ================= */
+/* tasks in a round; a table of Zauberkarten takes longer than one letter, so fewer of them make a round */
+const rLen=m=>m==='memo'?Math.ceil(S.roundLen/2):S.roundLen;
 let G=null;      // {mode, i, got, first, busy, lastKey}
 function startRound(mode){
   if(!S.seen[mode]){ const st=STATIONS.find(x=>x.id===mode); S.seen[mode]=true; save();
     return story([{say:[st.tale], art:st.art+funkel()}], ()=>startRound(mode)); }
   G={mode,i:0,busy:false,last:null,uni:S.herd};      // uni: the unicorn on her beach, the new one is only shown after the round
-  const p=$('prog'); p.innerHTML=''; for(let i=0;i<S.roundLen;i++) p.appendChild(el('span','','★'));
+  const p=$('prog'); p.innerHTML=''; for(let i=0;i<rLen(mode);i++) p.appendChild(el('span','','★'));
   ortBild(mode); show('game'); nextTask(true);
 }
 function nextTask(first){
   if(G.mode==='malen'&&(strandNeu.length||famNeu.length)){ G.busy=false; return strand(()=>nextTask(first)); }      // the new friend moves onto her beach first
-  if(G.i>=S.roundLen) return finishRound();
+  if(G.i>=rLen(G.mode)) return finishRound();
   if(zPause()) return;
   G.busy=false; G.firstTry=true;
   $('stage').innerHTML='';
@@ -4503,7 +4523,7 @@ async function correct(tile, afterKeys){
   chime(); flyStar(tile||$('stage'), $('prog').children[G.i]); flyby();
   if(!g.star) S.stars++; g.star=false; let levelUp=false;      // g.star: this star is already counted (nameZaehlt)
   if(G.firstTry){ S.streak++; if(S.streak>=15 && S.level<SETS.length-1){ S.level++; S.streak=0; levelUp=true; } }
-  if(G.i+1>=S.roundLen) neuesEinhorn(g);
+  if(G.i+1>=rLen(G.mode)) neuesEinhorn(g);
   save();
   await say(rnd(['p_lob1','p_lob2','p_lob3','p_lob4','g_lob1','g_lob2']), ...(afterKeys||[]));
   await wait(350);
@@ -4523,7 +4543,7 @@ let nextChapter=null;
 /* the last star of the round brings a new unicorn at once, so going home during the praise does not lose it */
 function neuesEinhorn(g){ if(g.neu) return; g.neu=true; if(S.herd<HERD.length-1){ S.herd++; nextChapter=S.herd; } else nextChapter=0; }
 async function finishRound(){
-  neuesEinhorn(G); save(); G=null; show('done'); $('doneStars').textContent='★'.repeat(S.roundLen);
+  neuesEinhorn(G); save(); $('doneStars').textContent='★'.repeat(rLen(G.mode)); G=null; show('done');
   for(let i=0;i<24;i++){ const c=el('div','conf',rnd(['⭐','✨','🌟','⭐'])); c.style.left=Math.random()*96+'vw';
     c.style.animationDuration=(2.6+Math.random()*2.5)+'s'; c.style.animationDelay=Math.random()*1.2+'s';
     $('done').appendChild(c); setTimeout(()=>c.remove(),6500); }
@@ -4921,6 +4941,57 @@ TASKS.trommel=function(first){
   idle.arm(); if(g.i<2) demo(true); else say(wk);                             // the first two words are drummed for her, then she starts by herself
 };
 
+/*ZAUBERKARTEN>*/
+/* ================= FINDING PAIRS (Zauberkarten) =================
+   For a three-year-old: she sees all cards first, then they turn over; every picture says its name; there is no losing and no clock.
+   It starts with two pairs. S.memo (2 to 6 pairs) grows after a table she manages well and shrinks after a hard one; the first table of a round is one
+   pair smaller. The last table shows her own unicorns as soon as she has enough that look different. Never moves the letter level (G.firstTry=false). */
+/* only one of each row lies on a table, so two different cards never look nearly the same */
+const MEM_NAH=['HASE TIGER AFFE KATZE LÖWE HAMSTER HUND MAUS','TOMATE BALL SONNE ZITRONE LATERNE','BIENE AMEISE KÄFER','ELEFANT KAMEL GIRAFFE PUDEL','TROMMEL TORTE NUDEL','ROLLER AUTO RAKETE','BAUM ROSE','BANANE KAROTTE TROMPETE'].map(r=>r.split(' '));
+function memDinge(n,used){ const out=[], reihe=w=>MEM_NAH.findIndex(r=>r.includes(w.word)), L=shuffle(TRM_W.filter(w=>BILD[w.emoji]));
+  [...L.filter(w=>!used.includes(w.word)),...L.filter(w=>used.includes(w.word))].forEach(w=>{ const r=reihe(w); if(out.length<n&&!out.includes(w)&&!(r>=0&&out.some(o=>reihe(o)===r))) out.push(w); });
+  out.forEach(w=>used.push(w.word)); return out.map(w=>({k:'wort_'+keyOf(w.word),name:w.word,pic:()=>bild(w.emoji)})); }
+/* unicorns whose manes differ clearly (also after a magic shampoo); null = not enough of them yet */
+function memUni(n){ const rgb=p=>{ const c=parseInt(maneOf(p)[0].slice(1),16); return [c>>16,c>>8&255,c&255]; }, weit=(a,b)=>Math.hypot(...rgb(a).map((v,i)=>v-rgb(b)[i]));
+  const L=shuffle(HERD.slice(0,S.herd+1)), out=L.splice(0,1);
+  while(out.length<n&&L.length){ const d=p=>Math.min(...out.map(o=>weit(o,p))), b=L.reduce((x,y)=>d(y)>d(x)?y:x); if(d(b)<70) return null; out.push(b); L.splice(L.indexOf(b),1); }
+  return out.length<n?null:out.map(p=>({k:'u_'+keyOf(p.name),name:p.name,pic:()=>uniSVG(p,{cls:'uni'})})); }
+const memHinten=()=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#a67ee6">${[[18,20],[82,20],[18,80],[82,80],[50,12],[50,88],[12,50],[88,50]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.500"/>`).join('')}</g><path d="M50 22 l8.500 18.500 20 2.500 -15 13.500 4 20 -17.500 -10 -17.500 10 4 -20 -15 -13.500 20 -2.500Z" fill="#ffd84a" stroke="#fff3b0" stroke-width="3" stroke-linejoin="round"/></svg>`;
+/* the biggest square cards that fit; an incomplete row is centred */
+let memMass=null; addEventListener('resize',()=>{ if(memMass) memMass(); });
+TASKS.memo=function(first){
+  const g=G; g.firstTry=false; g.used=g.used||[];
+  const n=g.i?S.memo:Math.max(MEMO_MIN,S.memo-1), set=(g.i===rLen('memo')-1&&memUni(n))||memDinge(n,g.used), box=el('div','memo'), fehl={};
+  const K=shuffle([...set,...set]).map((it,i)=>{ const b=el('button','memk auf',`<i class="hin">${memHinten()}</i><i class="vor">${it.pic()}</i>`); b.style.animationDelay=i*.07+'s'; b.dataset.k=it.k; box.appendChild(b); return {k:it.k,name:it.name,b,fertig:false}; });
+  let offen=[], rest=n, miss=0, hilfe=false, tok=0, seit=0, los=false;      // tok: the turning back that is waiting; los: she may tap
+  const alive=()=>G===g&&box.isConnected&&!g.busy, still=()=>K.forEach(c=>c.b.classList.remove('hint'));
+  const dreh=(c,auf)=>{ c.b.classList.toggle('auf',auf); c.b.setAttribute('aria-label',auf?c.name:'Karte'); };
+  const zu=()=>{ tok++; offen.forEach(c=>dreh(c,false)); offen=[]; };
+  const zeig=a=>{ const p=K.find(c=>c!==a&&c.k===a.k); hilfe=true; p.b.classList.add('hint'); };
+  const idle=reminder(alive,k=>{ if(offen.length===1){ if(k>1) zeig(offen[0]); } else if(k>1&&!offen.length){ still(); K.find(c=>!c.fertig).b.classList.add('hint'); } return say('p_memo'); });
+  const mass=memMass=()=>{ if(!box.isConnected||!K[0].b.isConnected){ if(memMass===mass) memMass=null; return; }
+    box.style.display='none'; const st=$('stage'), W=Math.min(st.clientWidth,innerWidth)*.94, H=st.clientHeight, u=vu(), gap=2*u; box.style.display='';
+    let best=0, sp=1; for(let c=1;c<=K.length;c++){ const r=Math.ceil(K.length/c), a=Math.min((W-gap*(c-1))/c,(H-gap*(r-1))/r,32*u); if(a>best+.5){ best=a; sp=c; } }
+    best=Math.floor(best); box.style.gap=gap+'px'; box.style.width=Math.ceil(best*sp+gap*(sp-1)+1)+'px'; K.forEach(c=>{ c.b.style.width=c.b.style.height=best+'px'; }); };
+  const tipp=c=>{ if(!alive()||!los) return; idle.arm();
+    if(c.fertig||offen.includes(c)){ c.b.classList.remove('nochmal'); void c.b.offsetWidth; c.b.classList.add('nochmal'); say(c.k); return; }
+    if(offen.length===2){ if(performance.now()-seit<700) return; zu(); }      // she need not wait, but both pictures were there to see
+    still(); dreh(c,true); offen.push(c);
+    if(offen.length===1){ say(c.k); if((fehl[c.k]||0)>=2) setTimeout(()=>{ if(alive()&&offen.length===1&&offen[0]===c) zeig(c); },1600); return; }
+    seit=performance.now(); const [a]=offen;
+    if(a.k===c.k){ offen=[]; rest--; [a,c].forEach(x=>{ x.fertig=true; x.b.classList.remove('nochmal'); x.b.style.animationDelay=''; x.b.classList.add('paar'); glitterBurst(...centerOf(x.b),12,14); });
+      if(rest){ chime([784,1175]); say(c.k,'g_memo_paar'); return; }
+      idle.stop(); if(miss>2*n+1) S.memo=Math.max(MEMO_MIN,S.memo-1); else if(!hilfe&&miss<=n&&n===S.memo) S.memo=Math.min(MEMO_MAX,S.memo+1);
+      correct(c.b,[c.k]); return; }
+    miss++; [a,c].forEach(x=>fehl[x.k]=(fehl[x.k]||0)+1); const my=++tok;
+    Promise.all([say(c.k,...(miss===1&&!g.fast?(g.fast=true,['g_memo_fast']):[])),wait(1500)]).then(()=>wait(500)).then(()=>{ if(my===tok&&alive()) zu(); }); };
+  K.forEach(c=>{ c.b.setAttribute('aria-label',c.name); c.b.onclick=()=>tipp(c); });
+  $('stage').appendChild(box); mass();
+  (async()=>{ const t=1200+n*700; await Promise.race([Promise.all([say('g_memo_guck'),wait(t)]),wait(t+3000)]);      // a recording that does not load must not hold up the game
+    if(!alive()) return; K.forEach(c=>dreh(c,false)); await wait(300); if(!alive()) return; los=true; idle.arm(); if(first) say('p_memo'); })();
+};
+/*<ZAUBERKARTEN*/
+
 /* ================= HOME / NAV ================= */
 /* every letter is a star in the sky; found ones glow and can be tapped to hear them */
 let skyShown=-1;
@@ -4969,6 +5040,8 @@ const turmOrt=()=>castle2SVG().replace('#54467e','#7fb864').replace('#2e2650','#
 const strandOrt=()=>`<svg viewBox="0 0 200 130"><path d="M26 112 V52 L58 90 L90 52 V112" fill="none" stroke="#c99a52" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 112 V54 L58 92 L90 54 V112" fill="none" stroke="#e8c27a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   <g stroke="#8a2a46" stroke-width="4" stroke-linejoin="round"><path d="M122 62 Q148 10 176 62" fill="none"/><path d="M116 60 H182 L172 120 H126Z" fill="#ff7f9f"/><path d="M116 60 H182 L180 74 H118Z" fill="#ffd84a"/></g><path d="M149 82 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#fff"/></svg>`;
 const ballonOrt=()=>`<svg viewBox="0 0 120 170"><g stroke="#5a2f6a" stroke-width="4" stroke-linejoin="round"><path d="M44 112 L48 138 M76 112 L72 138" fill="none"/><path d="M60 6 C18 6 4 40 10 66 C16 90 36 104 42 114 H78 C84 104 104 90 110 66 C116 40 102 6 60 6Z" fill="#ff8fb8"/><path d="M60 6 C36 20 34 90 50 114 H70 C86 90 84 20 60 6Z" fill="#ffe27a"/><rect x="42" y="136" width="36" height="27" rx="6" fill="#c98a4a"/></g><path d="M44 146 H76 M44 154 H76" stroke="#8a5a34" stroke-width="2.5"/></svg>`;
+const kartenOrt=()=>{ const karte=(x,y,r,vor)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="52" height="66" rx="9" fill="${vor?'#fff8e7':'#8a5ad6'}" stroke="#5a2f6a" stroke-width="4"/>${vor?`<svg x="5" y="12" width="42" height="42" viewBox="-4 -4 108 108"><g stroke="#5a3a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${BILD['🐰']}</g></svg>`:'<path d="M26 16 l5 11 12 1.500 -9 8 2.500 12 -10.500 -6 -10.500 6 2.500 -12 -9 -8 12 -1.500Z" fill="#ffd84a"/>'}</g>`;
+  return `<svg viewBox="0 0 220 172"><path d="M44 78 H176 L214 158 Q110 176 6 158Z" fill="#fff6ee" stroke="#8a2a46" stroke-width="4" stroke-linejoin="round"/><g fill="#ff7f9f" opacity=".75"><path d="M62 80 H84 L70 164 L38 161Z M100 80 H121 L126 167 L94 167Z M138 80 H158 L184 161 L152 165Z"/><path d="M37 97 H183 L190 112 H30Z M22 130 H198 L206 146 H14Z"/></g>${karte(22,42,-9,1)}${karte(84,14,2,0)}${karte(146,34,9,1)}</svg>`; };
 const LICHT={haus:'<svg class="licht" viewBox="0 0 220 240"><g fill="#ffe27a"><circle cx="118" cy="160" r="17"/><path d="M152 152 h18 v22 h-18Z" transform="rotate(-3 160 163)"/></g><path d="M99 160 h38 M118 141 v38" stroke="#6a3e22" stroke-width="3.4"/></svg>',
   turm:'<svg class="licht" viewBox="0 0 260 210"><g fill="#ffe27a">'+[[50,96],[200,126],[121,58],[137,58],[86,116],[172,116]].map(([x,y])=>`<rect x="${x+1}" y="${y+1}" width="10" height="15" rx="5"/>`).join('')+'</g></svg>'};
 const ORTE=[
@@ -4983,7 +5056,8 @@ const ORTE=[
   ['','','Zauberbuch: Geschichten',31,94,12.5,()=>owlSVG(),'','btnTale'],
   ['ortTrommel','trommel','Zaubertrommel: Silben klopfen',47,97,12,drumSVG],
   ['ortFunkel','','Funkel: Pflegen',73,92,19,funkel],
-  ['ortStrand','malen','Glitzerstrand: Buchstaben malen',91,93,15,strandOrt]];
+  ['ortStrand','malen','Glitzerstrand: Buchstaben malen',91,93,15,strandOrt],
+  ['ortKarten','memo','Zauberkarten: Pärchen finden',90.5,70.5,16,kartenOrt]];
 const NAMPOS={btnTrip:'--nx:-38%;--ny:-20%',ortBaum:'--nx:-78%',ortWald:'--ny:-70%',ortTurm:'--ny:-70%',ortBerg:'--ny:-75%'};
 $('welt').innerHTML=weltBg();
 ORTE.forEach(([id,st,name,x,y,w,svg,licht,btn])=>{ const b=el('button','ort'+(st?' station':'')+(btn==='btnTale'||id==='ortFunkel'?' hell':''),svg()+(licht||'')+`<span class="ortnam">${name.replace(': ','<i>')}</i></span>`);
@@ -4999,6 +5073,8 @@ const obBoden=(a,b,c,plus)=>`<svg class="bg" viewBox="0 0 1000 700" preserveAspe
   <path d="M0 ${c} Q300 ${c-50} 600 ${c-8} T1000 ${c-30} V700 H0Z" fill="url(#obGr)"/>${plus||''}</svg>`;
 const obBlume=c=>()=>`<svg viewBox="0 0 40 60"><path d="M20 58 V26 M20 46 q-10 -2 -12 -10 M20 50 q10 -2 12 -10" fill="none" stroke="#3a8a3a" stroke-width="4" stroke-linecap="round"/><g fill="${c}" stroke="#5a2f6a" stroke-width="1.6">${[0,72,144,216,288].map(w=>`<circle cx="20" cy="9" r="7" transform="rotate(${w} 20 19)"/>`).join('')}</g><circle cx="20" cy="19" r="5.500" fill="#ffe27a" stroke="#5a2f6a" stroke-width="1.6"/></svg>`;
 const BLU=(y,...x)=>x.map((v,i)=>[v,y+(i%2)*2.5,4.2,obBlume(['#ff8fc8','#fff','#ffb52e','#c8a0ff'][i%4])]);
+const obDecke=()=>{ const o=150,h=670-o, P=(x,y)=>[500+(x-.5)*(780+190*y),o+h*y].map(v=>v.toFixed(0)).join(' '), q=(a,b,c,d)=>`M${P(a,b)} L${P(c,b)} L${P(c,d)} L${P(a,d)}Z`;
+  return `<g class="decke"><path d="${q(0,0,1,1)}" fill="#fff3ea" stroke="#c0607a" stroke-width="5" stroke-linejoin="round"/><path d="${[0,1,2,3,4].map(i=>q(.06+i*.2,0,.14+i*.2,1)+q(0,.06+i*.2,1,.14+i*.2)).join('')}" fill="#ff9ab0" opacity=".42"/></g>`; };
 const OBILD={
   laute:[()=>obBoden(260,330,470),[[22,56,15,pineSVG],[80,55,15,pineSVG],[36,52,11,pineSVG],[66,52,11,pineSVG],[3,82,30,pineSVG],[97,84,31,pineSVG]]],
   anlaut:[()=>obBoden(300,380,500),[[7,80,27,baumOrt],[94,76,24,()=>apfelbaumSVG()],...BLU(97,3,16,84,97)]],
@@ -5006,7 +5082,8 @@ const OBILD={
   wort:[()=>obBoden(280,350,500),[[12,66,36,turmOrt],[92,62,15,pineSVG],[99,82,24,pineSVG]]],
   malen:[()=>obBoden(190,200,210,'<path d="M0 150 H1000 V700 H0Z" style="fill:var(--wa)"/><path d="M0 226 Q250 196 500 226 T1000 220 V700 H0Z" stroke-width="3" style="fill:var(--sa);stroke:var(--sr)"/>'),[]],
   reim:[()=>obBoden(300,392,510),[[52,56,40,bergOrt],[10,58,54,bergOrt],[92,58,56,bergOrt],[4,88,15,pineSVG],[96,90,16,pineSVG]]],
-  trommel:[()=>obBoden(290,370,480),[[5,66,20,pineSVG],[96,64,19,pineSVG],...BLU(96,5,20,80,95)]]};
+  trommel:[()=>obBoden(290,370,480),[[5,66,20,pineSVG],[96,64,19,pineSVG],...BLU(96,5,20,80,95)]],
+  memo:[()=>obBoden(170,215,250,obDecke()),[[4,42,15,pineSVG],[96,41,15,pineSVG],...BLU(98,2,98)]]};
 function ortBild(m){ const [bg,d]=OBILD[m]; $('ortBild').innerHTML=bg()+d.map(([x,y,w,f])=>`<div class="dd" style="left:${x}%;top:${y}%;--w:${w}">${f()}</div>`).join(''); $('game').classList.toggle('abend',gnAbend()); }
 /*<STARTBILD*/
 $('btnStart').onclick=()=>{ chime(); openBook(null,'start'); };
@@ -36564,7 +36641,7 @@ async function zWarn(voice){ const W=$('zWarn'); if(!W.firstChild) W.innerHTML=o
   W.classList.remove('gaehn','spricht'); await wait(500); W.classList.remove('on'); await wait(800); document.body.classList.remove('zwarn'); }
 /* after a finished task: may the next one still start? The last one of a round may, a new friend is waiting behind it */
 function zPause(){ if(Z.p!=='aus') return false; if(ZL.g!==G){ ZL.g=G; ZL.i=G.i; return false; }
-  if(G.i<=ZL.i||G.i===S.roundLen-1) return false; zSchlaf(); return true; }
+  if(G.i<=ZL.i||G.i===rLen(G.mode)-1) return false; zSchlaf(); return true; }
 function zReif(scr){ const still=ZL.still>=1&&!ZL.finger.size;
   if(Z.nach>=ZNACH||(Z.nach>=ZNACH-30&&still)) return true;
   if(['home','gute','meadow','bookScr','trip','advScr'].includes(scr)) return true;
