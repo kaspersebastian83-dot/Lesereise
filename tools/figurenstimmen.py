@@ -6,7 +6,8 @@ Everything that is not listed stays with the narrator. The game knows nothing of
 
   python tools/figurenstimmen.py pruefen                     does sprecher.tsv still fit clips.tsv?
   python tools/figurenstimmen.py aufnehmen [story,story]     record the lines (costs credits, needs ELEVENLABS_API_KEY) into RAW;
-                                                             all lines of one person in one story are read in one go
+                                                             all lines of one person in one story are read in one go;
+                                                             lines that ran into each other are read once more, apart
   python tools/figurenstimmen.py einbauen [story,story]      cut the narrator's recording and put the new lines in (no credits),
                                                              writes audio/<key>.mp3 and audio/align/<key>.json
 
@@ -16,7 +17,7 @@ After "einbauen" run tools/offline_list.py.
 Env: RAW (folder of the raw takes, default voice/figuren), REDO=true (record takes again that exist already),
      STIMME_E, STIMME_P, STIMME_M (other voice ids)
 """
-import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import base64, glob, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -34,6 +35,7 @@ VOICES = {                                  # voice id, speed
 MODEL = "eleven_multilingual_v2"
 SETTINGS = {"": {"stability": 0.5, "similarity_boost": 0.75, "style": 0}, "N": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.2}}   # N as in make_voices.py
 SR, HOP = 44100, 441                        # 10 ms steps for the loudness
+RUNON = .1                                  # louder than this at the cut (1 = speech): two lines ran into each other
 MAXCHARS = 700                              # longest take
 
 
@@ -85,16 +87,29 @@ def spoken(t):
     return t if re.search(r"[.!?…:]$", t) else re.sub(r"[,:;–\s]+$", "", t) + ("," if t.endswith(",") else ".")
 
 
+def apart(t):
+    """for the second take: a full stop keeps the line away from the next one"""
+    return re.sub(r",$", ".", spoken(t))
+
+
 def record(only):
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if not key:
         sys.exit("ELEVENLABS_API_KEY fehlt.")
     _, lines = load()
     os.makedirs(RAW, exist_ok=True)
+    chars, failed = record_takes(key, takes(lines, only))
+    more, lost = record_takes(key, second(lines, only), apart)
+    print(f"{chars + more} Zeichen aufgenommen, davon {more} für Zeilen, die ineinander liefen.")
+    if failed + lost:
+        sys.exit("Fehlgeschlagen: " + ", ".join(failed + lost))
+
+
+def record_takes(key, todo, say=spoken):
     chars, failed = 0, []
-    for name, items in takes(lines, only).items():
+    for name, items in todo.items():
         voice, speed = VOICES[name.split("_")[1][0]]
-        parts = [spoken(t) for _, _, t in items]
+        parts = [say(t) for _, _, t in items]
         text = "\n\n".join(parts)
         dst = os.path.join(RAW, name)
         if os.path.exists(dst + ".json") and os.environ.get("REDO", "") != "true":
@@ -133,9 +148,7 @@ def record(only):
                 time.sleep(4 * (attempt + 1))
         else:
             failed.append(name)
-    print(f"{chars} Zeichen aufgenommen.")
-    if failed:
-        sys.exit("Fehlgeschlagen: " + ", ".join(failed))
+    return chars, failed
 
 
 # ---------- joining ----------
@@ -210,21 +223,37 @@ def shorter(y, st, still, most=60):
     return y, st
 
 
-def lines_of_take(name):
-    """{(key, number): (samples, start of every character in s)}"""
+def second(lines, only):
+    """takes for the lines that ran into each other in the first take (no silence at the cut): {name: [(key, number, text)]}"""
+    out = {}
+    for name in takes(lines, only):
+        for at in sorted({n + q for n, v in lines_of_take(name, True) if v > RUNON for q in (0, 1)}):
+            with open(os.path.join(RAW, name + ".json"), encoding="utf-8") as f:
+                k, i, _ = json.load(f)["lines"][at]
+            out.setdefault(re.sub(r"\d+$", "w1", name), []).append((k, i, lines[k][i][3]))
+    return out
+
+
+def lines_of_take(name, cuts=False):
+    """{(key, number): (samples, start of every character in s)}, or with cuts [(number of the line in the take, loudness at the cut after it)]"""
     with open(os.path.join(RAW, name + ".json"), encoding="utf-8") as f:
         j = json.load(f)
     x = decode(os.path.join(RAW, name + ".mp3"))
     r = loud(x)
-    lim = active(x) * .06
+    mean = active(x)
+    lim = mean * .06
     pos, edges = 0, [0.0]
-    spans = []
+    spans, loudness = [], []
     for k, i, n in j["lines"]:
         spans.append((k, i, pos, pos + n))
         pos += n + 2
     for (_, _, a, b), (_, _, a2, _) in zip(spans, spans[1:]):      # cut in the middle of the longest silence between two lines
         q0, q1, _ = quiet(r, j["st"][b - 1] * 100, j["st"][a2] * 100 + 6, lim)
         edges.append((q0 + q1) / 200)
+        c = (q0 + q1) // 2
+        loudness.append((len(loudness), float(r[max(0, c - 1):c + 2].max() / mean)))
+    if cuts:
+        return loudness
     edges.append(len(x) / SR)
     out = {}
     for n, (k, i, a, b) in enumerate(spans):
@@ -339,6 +368,11 @@ def build_story(args):
     got, hard = {}, []
     for name in takes(lines, {st}):
         got.update(lines_of_take(name))
+    for name in sorted(os.path.basename(p)[:-5] for p in glob.glob(os.path.join(RAW, st + "_?w1.json"))):      # second takes, as long as the text is still the same
+        with open(os.path.join(RAW, name + ".json"), encoding="utf-8") as f:
+            j = json.load(f)
+        if j["text"] == "\n\n".join(apart(lines[k][i][3]) if k in lines and i < len(lines[k]) else "?" for k, i, _ in j["lines"]):
+            got.update(lines_of_take(name))
     for k, ls in lines.items():
         z, rec, h = join(k, texts[k], ls, got)
         hard += h
