@@ -5,7 +5,7 @@
 Two kinds:
   land, landab, schloss, schlossab, tannen   home screen, places and letter games: stored inside index.html (block GEMAELDE), because the
                                              start must work without internet. "...ab" is the evening version, same size and position.
-  every other name = a set of SETS2          background of a story scene: gemaelde/<set>.webp, loaded by the story (see gmdVor in index.html)
+  every other name                           background of story scenes: gemaelde/<name>.webp. GEMALT in index.html says which scenes show it
 
 Afterwards run tools/offline_list.py, so the iPad downloads new or replaced story pictures for the road.
 Needs Pillow.
@@ -49,8 +49,8 @@ for name, path in pics.items():
             sys.exit(f"{name}: no line for it in the block GEMAELDE of index.html")
         print(f"{name}: {len(data) // 1024} KB in index.html, {im.width}x{im.height}")
     else:
-        if not re.search(rf"\b{name}:{{|SETS2\.{name}=", page):
-            sys.exit(f"{name}: no such set in SETS2")
+        if not re.search(rf"(?m)[ {{]{name}:'", page):
+            print(f"{name}: not in GEMALT yet, so no story shows it")
         out = os.path.join(ROOT, "gemaelde", name + ".webp")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "wb") as f:
