@@ -19,7 +19,10 @@ async function size(b, w, h, abend) {
     if (ort && innerWidth >= 1000 && Math.min(q.width, q.height) < 90) out.push([n, 'small', Math.round(q.width), Math.round(q.height)]); }); return out; });
   ok('everything can be touched' + at, !r.length, r);
   for (const [id, scr] of Object.entries(ZIEL)) { await home(); await p.waitForTimeout(350); await p.locator('#' + id).tap({ force: true }); await p.waitForTimeout(500);
-    const s = await p.evaluate(() => document.querySelector('.screen.on').id); ok(id + ' opens ' + scr + at, s === scr, s); }
+    const s = await p.evaluate(() => document.querySelector('.screen.on').id); ok(id + ' opens ' + scr + at, s === scr, s);
+    if (scr === 'game') { await p.waitForTimeout(500); const r = await p.evaluate(() => { if (!$('ortBild').querySelector('svg.bg')) return ['no picture']; const q = [...document.querySelectorAll('#stage button,#btnHome,#ppBtn')]; if (q.length < 3) return ['empty'];
+      return q.filter(e => { const b = e.getBoundingClientRect(), t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !t || t.closest('button') !== e || b.left < -2 || b.right > innerWidth + 2 || b.bottom > innerHeight + 2; }).map(e => e.id || e.className); });
+      ok(id + ': its own picture, everything free to touch' + at, !r.length, r); } }
   await p.context().close();
 }
 (async () => { const b = await chromium.launch(); await Promise.all([size(b, 1180, 820), size(b, 1024, 768, true), size(b, 820, 1180), size(b, 844, 390, true)]); await b.close(); console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0); })();
