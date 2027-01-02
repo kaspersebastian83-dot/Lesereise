@@ -25,6 +25,11 @@ Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den
 Jedes Buchstabenspiel spielt an seinem Ort: `OBILD` malt das Bild dahinter (`ortBild()`), auch hier mit Tag und Abend. Was gefragt ist, liegt immer auf einer hellen Karte.
 Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 
+## Eigene Bilder
+`BILD` in `index.html` (Block `BILDER`) hat zu einem Emoji eine eigene Zeichnung im Feld 100×100; Umriss und runde Ecken kommen von `bild()`. Was noch keine hat, bleibt Emoji.
+Stehen mehrere Bilder zur Wahl, wird nur gezeichnet, wenn alle eine Zeichnung haben (`bilder()`): sonst verrät der Stil die Antwort. Alle Wörter der Zaubertrommel sind gezeichnet.
+Neue Zeichnung = ein Eintrag in `BILD`, dann `node tests/bilder.js`.
+
 ## Stationen
 1. **Flüsterwald (Laute hören)** – Laut hören, Buchstaben finden
 2. **Mondwiese (Anlaut)** – Womit fängt das Wort an?
