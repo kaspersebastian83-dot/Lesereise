@@ -36,7 +36,16 @@ async function size(b, w, h) {
     return [...new Set([...bMainTales(), ...Object.values(ADVD)].flatMap(t => t.sc || []).map(s => s.a && s.a.w).filter(x => typeof x === 'string'))].filter(w => { bw.innerHTML = wordHTML(w); bw.className = 'mini';
       const r = bw.getBoundingClientRect(); return r.right > t.left && r.left < t.right && r.bottom > t.top && r.top < t.bottom; }); });
   ok('stories: no small word under the button' + at, !W.length, W);
+  const V = await p.evaluate(() => { const bw = $('bigWord'), B = [...document.querySelectorAll('#tale .bar button')].map(e => e.getBoundingClientRect()), bad = []; bw.style.animation = 'none';
+    [...new Set([...bMainTales(), ...Object.values(ADVD)].flatMap(t => t.sc || []).map(s => s.a && s.a.w).filter(x => typeof x === 'string'))].forEach(w => ['hold', 'mini'].forEach(c => { bw.innerHTML = wordHTML(w); bw.className = c; const r = bw.getBoundingClientRect();
+      if (B.some(b => r.left < b.right && r.right > b.left && r.top < b.bottom && r.bottom > b.top)) bad.push(w + ' ' + c); })); bw.className = ''; bw.style.animation = ''; return bad; });
+  ok('stories: no word over the buttons on the left' + at, !V.length, V);
   u = await under(p, '#tale button,#taleDots'); ok('stories: buttons and dots are free' + at, !u.length, u);
+
+  const mond = []; for (const s of ['done', 'meadow', 'trip', 'land', 'ride', 'bookScr', 'game', 'home']) { await p.evaluate(s => { goHome(); s === 'bookScr' ? openBook(null, 'contents') : s === 'game' ? startRound('laute') : s === 'trip' ? $('btnTrip').click() : show(s); }, s); await p.waitForFunction(s => $('ppBtn').dataset.s === s, s);
+    if (await p.evaluate(() => { const a = $('ppBtn').getBoundingClientRect(), b = document.querySelector('#sky .moon').getBoundingClientRect(); return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top; })) mond.push(s);
+    const auf = await p.evaluate(() => [...document.querySelectorAll('.screen')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.id)); if (auf.length !== 1 || auf[0] !== s) mond.push('visible: ' + auf); }
+  ok('the moon is clear of the button, one screen at a time' + at, !mond.length, mond);
 
   await p.evaluate(() => { goHome(); openBook(bItems().findIndex(x => x.k === 'kap' && x.ch.mem.length > 15), 'back'); }); await p.waitForTimeout(2200);
   const m = await p.evaluate(() => { const L = bItems().find(x => x.k === 'kap' && x.ch.mem.length > 15).ch.mem, e = [...document.querySelectorAll('.bmi')]; return { want: L.length, n: new Set(e.map(x => x.dataset.go)).size,
