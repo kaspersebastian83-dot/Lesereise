@@ -4277,7 +4277,7 @@ const FREUND={A:['Affe','🐒'],B:['Bär','🐻'],C:[null,'🤡'],D:['Dino','�
 Object.values(FREUND).forEach(([w])=>{ if(w) reg('wort_'+keyOf(w), w, null, 'Wörter'); });
 
 /* ================= STATE ================= */
-const LS='funkelsLesereise.v1', RZ_3=6, RZ_MAX=9, MEMO_MIN=2, MEMO_MAX=6;      // S.memo: pairs on the table in the Zauberkarten; S.rz: how sure she is with rhymes; from RZ_3 on she gets three pictures instead of two
+const LS='funkelsLesereise.v1', RZ_3=6, RZ_MAX=9, MEMO_MIN=2, MEMO_MAX=4;      // S.memo: pairs on the table in the Zauberkarten; S.rz: how sure she is with rhymes; from RZ_3 on she gets three pictures instead of two
 let S={stars:0,level:0,streak:0,mixed:false,roundLen:5,seen:{},herd:0,read:true,namen:true};
 try{ Object.assign(S, JSON.parse(localStorage.getItem(LS)||'{}')); }catch(e){}
 S.level=Math.max(0,Math.min(SETS.length-1,S.level|0)); S.rz=Math.max(0,Math.min(RZ_MAX,S.rz|0)); S.memo=Math.max(MEMO_MIN,Math.min(MEMO_MAX,S.memo|0)); if(!S.seen||typeof S.seen!=='object') S.seen={}; S.herd=Math.max(0,Math.min(HERD.length-1,S.herd|0));
@@ -4944,7 +4944,7 @@ TASKS.trommel=function(first){
 /*ZAUBERKARTEN>*/
 /* ================= FINDING PAIRS (Zauberkarten) =================
    For a three-year-old: she sees all cards first, then they turn over; every picture says its name; there is no losing and no clock.
-   It starts with two pairs. S.memo (2 to 6 pairs) grows after a table she manages well and shrinks after a hard one; the first table of a round is one
+   It starts with two pairs. S.memo (2 to 4 pairs) grows after a table she manages well and shrinks after a hard one; the first table of a round is one
    pair smaller. The last table shows her own unicorns as soon as she has enough that look different. Never moves the letter level (G.firstTry=false). */
 /* only one of each row lies on a table, so two different cards never look nearly the same */
 const MEM_NAH=['HASE TIGER AFFE KATZE LÖWE HAMSTER HUND MAUS','TOMATE BALL SONNE ZITRONE LATERNE','BIENE AMEISE KÄFER','ELEFANT KAMEL GIRAFFE PUDEL','TROMMEL TORTE NUDEL','ROLLER AUTO RAKETE','BAUM ROSE','BANANE KAROTTE TROMPETE'].map(r=>r.split(' '));
@@ -5040,6 +5040,7 @@ const turmOrt=()=>castle2SVG().replace('#54467e','#7fb864').replace('#2e2650','#
 const strandOrt=()=>`<svg viewBox="0 0 200 130"><path d="M26 112 V52 L58 90 L90 52 V112" fill="none" stroke="#c99a52" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 112 V54 L58 92 L90 54 V112" fill="none" stroke="#e8c27a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   <g stroke="#8a2a46" stroke-width="4" stroke-linejoin="round"><path d="M122 62 Q148 10 176 62" fill="none"/><path d="M116 60 H182 L172 120 H126Z" fill="#ff7f9f"/><path d="M116 60 H182 L180 74 H118Z" fill="#ffd84a"/></g><path d="M149 82 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#fff"/></svg>`;
 const ballonOrt=()=>`<svg viewBox="0 0 120 170"><g stroke="#5a2f6a" stroke-width="4" stroke-linejoin="round"><path d="M44 112 L48 138 M76 112 L72 138" fill="none"/><path d="M60 6 C18 6 4 40 10 66 C16 90 36 104 42 114 H78 C84 104 104 90 110 66 C116 40 102 6 60 6Z" fill="#ff8fb8"/><path d="M60 6 C36 20 34 90 50 114 H70 C86 90 84 20 60 6Z" fill="#ffe27a"/><rect x="42" y="136" width="36" height="27" rx="6" fill="#c98a4a"/></g><path d="M44 146 H76 M44 154 H76" stroke="#8a5a34" stroke-width="2.5"/></svg>`;
+/* the place of the Zauberkarten (picnic blanket), for the listening wood */
 const kartenOrt=()=>{ const karte=(x,y,r,vor)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="52" height="66" rx="9" fill="${vor?'#fff8e7':'#8a5ad6'}" stroke="#5a2f6a" stroke-width="4"/>${vor?`<svg x="5" y="12" width="42" height="42" viewBox="-4 -4 108 108"><g stroke="#5a3a2a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">${BILD['🐰']}</g></svg>`:'<path d="M26 16 l5 11 12 1.500 -9 8 2.500 12 -10.500 -6 -10.500 6 2.500 -12 -9 -8 12 -1.500Z" fill="#ffd84a"/>'}</g>`;
   return `<svg viewBox="0 0 220 172"><path d="M44 78 H176 L214 158 Q110 176 6 158Z" fill="#fff6ee" stroke="#8a2a46" stroke-width="4" stroke-linejoin="round"/><g fill="#ff7f9f" opacity=".75"><path d="M62 80 H84 L70 164 L38 161Z M100 80 H121 L126 167 L94 167Z M138 80 H158 L184 161 L152 165Z"/><path d="M37 97 H183 L190 112 H30Z M22 130 H198 L206 146 H14Z"/></g>${karte(22,42,-9,1)}${karte(84,14,2,0)}${karte(146,34,9,1)}</svg>`; };
 const LICHT={haus:'<svg class="licht" viewBox="0 0 220 240"><g fill="#ffe27a"><circle cx="118" cy="160" r="17"/><path d="M152 152 h18 v22 h-18Z" transform="rotate(-3 160 163)"/></g><path d="M99 160 h38 M118 141 v38" stroke="#6a3e22" stroke-width="3.4"/></svg>',
@@ -5056,8 +5057,7 @@ const ORTE=[
   ['','','Zauberbuch: Geschichten',31,94,12.5,()=>owlSVG(),'','btnTale'],
   ['ortTrommel','trommel','Zaubertrommel: Silben klopfen',47,97,12,drumSVG],
   ['ortFunkel','','Funkel: Pflegen',73,92,19,funkel],
-  ['ortStrand','malen','Glitzerstrand: Buchstaben malen',91,93,15,strandOrt],
-  ['ortKarten','memo','Zauberkarten: Pärchen finden',90.5,70.5,16,kartenOrt]];
+  ['ortStrand','malen','Glitzerstrand: Buchstaben malen',91,93,15,strandOrt]];
 const NAMPOS={btnTrip:'--nx:-38%;--ny:-20%',ortBaum:'--nx:-78%',ortWald:'--ny:-70%',ortTurm:'--ny:-70%',ortBerg:'--ny:-75%'};
 $('welt').innerHTML=weltBg();
 ORTE.forEach(([id,st,name,x,y,w,svg,licht,btn])=>{ const b=el('button','ort'+(st?' station':'')+(btn==='btnTale'||id==='ortFunkel'?' hell':''),svg()+(licht||'')+`<span class="ortnam">${name.replace(': ','<i>')}</i></span>`);

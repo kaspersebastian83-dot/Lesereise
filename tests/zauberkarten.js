@@ -16,11 +16,11 @@ const ready = p => p.waitForFunction(() => G && !G.busy && K().length && K().eve
 const table = async p => { await ready(p); await p.waitForTimeout(450); return p.evaluate(() => K().length); };
 const pair = p => p.evaluate(() => { const a = zu()[0], c = partner(a); a.click(); c.click(); });
 
-async function good(b) { const p = await page(b, 1180, 820); await p.locator('#ortKarten').tap({ force: true }); const sizes = [], uni = [];
+async function good(b) { const p = await page(b, 1180, 820); await p.evaluate(() => startRound('memo')); const sizes = [], uni = [];
   for (let t = 0; t < 3; t++) { const n = await table(p); sizes.push(n); uni.push(await p.evaluate(() => K().every(c => c.querySelector('.vor .uni')))); for (let i = 0; i < n / 2; i++) { await pair(p); await p.waitForTimeout(80); } }
   ok('the table grows: 4, 6, 8 cards', String(sizes) === '4,6,8', sizes); ok('only the last table shows unicorns', String(uni) === 'false,false,true', uni);
   await p.waitForSelector('#done.on'); const r = await p.evaluate(() => [S.memo, S.stars, S.herd, S.level, S.streak, $('doneStars').textContent, JSON.parse(localStorage.getItem(LS)).memo]);
-  ok('three stars, one new unicorn, letter level untouched, size saved', JSON.stringify(r) === '[5,13,10,1,7,"★★★",5]', r); await p.context().close(); }
+  ok('three stars, one new unicorn, letter level untouched, size saved', JSON.stringify(r) === '[4,13,10,1,7,"★★★",4]', r); await p.context().close(); }
 
 async function badly(b) { const p = await page(b, 1180, 820); await p.evaluate(() => { S.memo = 3; startRound('memo'); G.i = 1; stopAll(); nextTask(false); }); const n = await table(p); ok('S.memo = 3 lays six cards', n === 6, n);
   await p.evaluate(() => { window.A = K()[0]; A.click(); other(A).click(); }); ok('two different cards stay open at first', await p.evaluate(() => zu().length) === 4);
@@ -48,13 +48,13 @@ async function sizes(b, w, h, min) { const p = await page(b, w, h, 15), at = ` (
     K().forEach((c, i) => { const q = R[i], t = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (!t || t.closest('.memk') !== c) out.push('covered'); if (q.left < 0 || q.top < 0 || q.right > innerWidth || q.bottom > innerHeight) out.push('off the screen'); if (q.width < min) out.push('small ' + Math.round(q.width));
       const bar = ['btnHome', 'ppBtn'].some(id => { const e = $(id).getBoundingClientRect(); return e.width && q.left < e.right && q.right > e.left && q.top < e.bottom && q.bottom > e.top; }); if (bar) out.push('under a button'); });
     return [...new Set(out)]; }, min);
-  for (const n of [2, 3, 4, 5, 6]) for (const i of [1, 2]) { await p.evaluate(([n, i]) => { S.memo = n; startRound('memo'); G.i = i; stopAll(); nextTask(false); }, [n, i]); await p.waitForTimeout(1500);
+  for (const n of [2, 3, 4]) for (const i of [1, 2]) { await p.evaluate(([n, i]) => { S.memo = n; startRound('memo'); G.i = i; stopAll(); nextTask(false); }, [n, i]); await p.waitForTimeout(1500);
     const r = await fehl(), c = await p.evaluate(() => K().length); if (r.length || c !== 2 * n) ok(n + ' pairs fit' + at, false, [c, r]); }
   ok('every table fits' + at, true); await p.setViewportSize({ width: h, height: w }); let r; for (let i = 0; i < 20; i++) { await p.waitForTimeout(300); r = (await fehl()).filter(x => !/small/.test(x)); if (!r.length) break; } ok('turning the iPad lays them out again' + at, !r.length, r); await p.context().close(); }
 
 async function picks(b) { const p = await page(b, 1180, 820, 15);
   const r = await p.evaluate(() => { const out = new Set(), R = w => MEM_NAH.findIndex(r => r.includes(w)); MEM_NAH.flat().forEach(w => { if (!TRM_W.some(x => x.word === w)) out.add('unknown ' + w); });
-    for (let i = 0; i < 400; i++) { const u = [], n = 2 + i % 5, d = [memDinge(n, u), memDinge(n, u)]; d.forEach(s => { const q = s.map(x => R(x.name)).filter(x => x >= 0); if (s.length !== n || new Set(s.map(x => x.k)).size !== n || new Set(q).size !== q.length) out.add('things ' + n); }); if (d[0].some(x => d[1].some(y => y.k === x.k))) out.add('repeats'); const e = memUni(n); if (!e || e.length !== n) out.add('unicorns ' + n); }
+    for (let i = 0; i < 400; i++) { const u = [], n = 2 + i % 3, d = [memDinge(n, u), memDinge(n, u)]; d.forEach(s => { const q = s.map(x => R(x.name)).filter(x => x >= 0); if (s.length !== n || new Set(s.map(x => x.k)).size !== n || new Set(q).size !== q.length) out.add('things ' + n); }); if (d[0].some(x => d[1].some(y => y.k === x.k))) out.add('repeats'); const e = memUni(n); if (!e || e.length !== n) out.add('unicorns ' + n); }
     S.herd = 0; if (memUni(2)) out.add('one unicorn is no table'); S.herd = 1; S.farbe = { 0: Object.keys(SHAMPOO)[0], 1: Object.keys(SHAMPOO)[0] }; if (memUni(2)) out.add('same colours'); S.farbe = {}; return [...out]; });
   ok('no lookalikes, no repeats, unicorns only when they differ', !r.length, r); await p.context().close(); }
 (async () => { const b = await chromium.launch(); await Promise.all([good(b), badly(b), leave(b)]); await Promise.all([picks(b), sizes(b, 1180, 820, 95), sizes(b, 820, 1180, 95), sizes(b, 844, 390, 40)]); await b.close(); console.log(bad ? bad + ' FAILED' : 'all ok'); process.exit(bad ? 1 : 0); })();

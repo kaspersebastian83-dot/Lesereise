@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const PAGE = 'file://' + require('path').resolve(__dirname, '../index.html');
 let bad = 0; const ok = (name, v, info) => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(info)); };
-const ZIEL = { ortBerg: 'game', ortWald: 'game', ortTurm: 'game', ortBaum: 'game', ortBruecke: 'game', ortTrommel: 'game', ortStrand: 'game', ortKarten: 'game', btnTrip: 'trip', btnMeadow: 'meadow', btnGute: 'gute', btnTale: 'bookScr', ortFunkel: 'pflege' };
+const ZIEL = { ortBerg: 'game', ortWald: 'game', ortTurm: 'game', ortBaum: 'game', ortBruecke: 'game', ortTrommel: 'game', ortStrand: 'game', btnTrip: 'trip', btnMeadow: 'meadow', btnGute: 'gute', btnTale: 'bookScr', ortFunkel: 'pflege' };
 
 async function size(b, w, h, abend) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: true })).newPage(), at = ` (${w}x${h}${abend ? ', evening' : ''})`; p.setDefaultTimeout(15000);

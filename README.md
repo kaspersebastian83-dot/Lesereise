@@ -19,7 +19,7 @@ Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** i
 
 ## Startbild
 Eine Landschaft statt runder Knöpfe: jeder Ort ist ein Knopf (Block `STARTBILD` in `index.html`, Liste `ORTE`). Flüsterwald, Mondwiese (Apfelbaum mit Mond),
-Zauberbrücke, Sternenturm, Glitzerstrand, Echotal (Berge), Zaubertrommel und Zauberkarten (Picknickdecke) sind die Stationen; Stall = Einhornwiese, Ballon = Zauberreise, Ulla = Zauberbuch,
+Zauberbrücke, Sternenturm, Glitzerstrand, Echotal (Berge) und Zaubertrommel sind die Stationen; Stall = Einhornwiese, Ballon = Zauberreise, Ulla = Zauberbuch,
 Eefjes Haus = Alle ins Bett bringen, Funkel selbst = Einhorn-Pflege. Ihre Buchstaben hängen als Wimpel an der Girlande (antippen = Laut), das Zahnrad ist unten links.
 Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den Fenstern. Orte stehen in Prozent des Bildschirms auf ihrem Fußpunkt.
 Der Wegweiser unten links zeigt oder versteckt die Namensschilder (`S.namen`, anfangs an); der Text kommt aus `ORTE` („Name: was man dort tut“), `NAMPOS` rückt ein Schild zurecht.
@@ -46,7 +46,7 @@ Neue Zeichnung = ein Eintrag in `BILD`, dann `node tests/bilder.js`.
 7. **Zaubertrommel (Silben)** – ein Wort in Silben trommeln: Ba-na-ne. Jeder Schlag spricht die nächste Silbe, die Kreise zeigen, wie viele es sind. Falsch machen kann man nichts;
    die ersten zwei Wörter einer Runde werden vorgetrommelt. Wörter: `TRM_W`. Beide Hörspiele zählen Sterne, aber nicht für die Buchstaben-Stufe.
 8. **Zauberkarten (gleiche Bilder finden)** – Code zwischen `/*ZAUBERKARTEN>*/` … `/*<ZAUBERKARTEN*/`. Erst liegen alle Karten offen, dann drehen sie sich um. Jedes Bild sagt beim Aufdecken seinen Namen; es gibt kein Verlieren und keine Zeit.
-   Los geht es mit zwei Paaren (4 Karten). Klappt es gut, wird es ein Paar mehr, höchstens sechs (`S.memo`), war es schwer, eins weniger. Nach zwei Fehlversuchen mit demselben Bild oder längerem Warten leuchtet die passende Karte.
+   Los geht es mit zwei Paaren (4 Karten). Klappt es gut, wird es ein Paar mehr, höchstens vier (8 Karten, `S.memo`), war es schwer, eins weniger. Nach zwei Fehlversuchen mit demselben Bild oder längerem Warten leuchtet die passende Karte.
    Der letzte Tisch einer Runde zeigt ihre eigenen Einhörner, sobald genug verschiedenfarbige da sind. Ein Tisch dauert länger als ein Buchstabe, deshalb hat eine Runde weniger Tische als Aufgaben (`rLen`: 3 statt 5).
    Sehr ähnliche Bilder liegen nie zusammen (`MEM_NAH`, neue Trommelwörter dort einsortieren). Zählt Sterne, aber nicht für die Buchstaben-Stufe. Test: `node tests/zauberkarten.js`.
 
