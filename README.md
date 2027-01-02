@@ -22,6 +22,7 @@ Eine Landschaft statt runder Knöpfe: jeder Ort ist ein Knopf (Block `STARTBILD`
 Zauberbrücke, Sternenturm, Glitzerstrand, Echotal (Berge) und Zaubertrommel sind die Stationen; Stall = Einhornwiese, Ballon = Zauberreise, Ulla = Zauberbuch,
 Eefjes Haus = Alle ins Bett bringen, Funkel selbst = Einhorn-Pflege. Ihre Buchstaben hängen als Wimpel an der Girlande (antippen = Laut), das Zahnrad ist unten links.
 Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den Fenstern. Orte stehen in Prozent des Bildschirms auf ihrem Fußpunkt.
+Der Wegweiser unten links zeigt oder versteckt die Namensschilder (`S.namen`, anfangs an); der Text kommt aus `ORTE` („Name: was man dort tut“), `NAMPOS` rückt ein Schild zurecht.
 Jedes Buchstabenspiel spielt an seinem Ort: `OBILD` malt das Bild dahinter (`ortBild()`), auch hier mit Tag und Abend. Was gefragt ist, liegt immer auf einer hellen Karte.
 Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 
