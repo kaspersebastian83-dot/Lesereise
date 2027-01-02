@@ -237,7 +237,10 @@ def runon(names):
 
 def second(lines, only):
     """{take: lines} for the lines that ran into each other in the first take"""
-    return {re.sub(r"\d+$", "w1", n): [(k, i, lines[k][i][3]) for k, i in v] for n, v in runon(takes(lines, only)).items()}
+    out = {}
+    for n, v in runon(takes(lines, only)).items():
+        out.setdefault(re.sub(r"\d+$", "w1", n), []).extend((k, i, lines[k][i][3]) for k, i in v)      # P1 and P2 share one second take
+    return out
 
 
 def third(lines, only):
