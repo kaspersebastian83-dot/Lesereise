@@ -6317,6 +6317,8 @@ function gmdBild(st,set){ const f=GMDS[set]; if(!f) return; const L=el('div','ly
 function gmdNeu(f,ms,st){ st=st||(TB&&TB.st); const L=st&&st.querySelector(':scope>.l-gem'); if(!L) return; const o=gmdHol(f); L._f=f;      // _f: the newest wish; an older picture that arrives late is dropped
   const an=()=>{ const i=new Image(); i.alt=''; i.src=o.img.src; if(ms&&L.firstChild) i.animate([{opacity:0},{opacity:1}],{duration:ms,easing:'ease-in-out'}); L.appendChild(i); st.classList.add('gem'); };
   if(o.ok) an(); else o.p.then(()=>{ if(o.ok&&L._f===f) an(); }); }
+/* a painting that moves with the story: css on its layer, from the first frame (ms 0) or gliding */
+const gmdZug=(css,ms,ez)=>{ const L=TB&&TB.st&&TB.st.querySelector(':scope>.l-gem'); if(!L) return; L.style.transition=ms?`translate ${ms}ms ${ez||'ease-out'},scale ${ms}ms ${ez||'ease-out'}`:'none'; Object.assign(L.style,css); };
 /* the light in a painted room: the same classes as on the drawn one */
 const gmdTon=(c,on)=>{ const L=TB&&TB.st&&TB.st.querySelector(':scope>.l-gem'); if(L) L.classList.toggle(c,!!on); };
 function buildStage(sc){
@@ -8425,7 +8427,11 @@ const WVERS='Wellchen, Wellchen, hin und her – ich bring dir was vom großen M
 /* real clip lengths in s, filled in after the voice job; timed enter() animations use the position of a phrase × the length */
 const WDUR={t2_welle_1:31.90,t2_welle_1d1:4.26,t2_welle_1d2:8.78,t2_welle_1d3:7.65,t2_welle_1h:5.46,t2_welle_2:26.04,t2_welle_2d1:6.50,t2_welle_2d2:9.98,t2_welle_2h:3.66,t2_welle_3:23.72,t2_welle_3d1:3.37,t2_welle_3d2:5.28,t2_welle_3d3:11.00,t2_welle_3h:2.17,t2_welle_4:22.28,t2_welle_4d1:8.78,t2_welle_4d2:6.45,t2_welle_4h:4.18,t2_welle_5:23.72,t2_welle_5d1:6.30,t2_welle_5d2:5.98,t2_welle_5h:5.20,t2_welle_6:22.60,t2_welle_6d1:8.80,t2_welle_6d2:6.35,t2_welle_6h:4.41,t2_welle_6w2:3.47,t2_welle_6w3:3.84,t2_welle_7:21.73,t2_welle_7d1:10.58,t2_welle_7d2:8.31,t2_welle_7d3:13.27,t2_welle_7d4:11.23,t2_welle_7h:5.33};
 function atPh(ph,sfx){ const k=TB.n(sfx||''), c=CLIPS[k]; if(!c) return 0; const i=Math.max(0,c.text.indexOf(ph)); const dur=(tale&&tale.t&&tale.t.dur)||{}; return Math.round(i/c.text.length*(dur[k]||c.text.length/12.6)*1000); }
-function tide(top){ TST.tide=top; if(TB&&TB.sea) TB.sea.style.setProperty('--sea',top+'%'); }
+function tide(top){ TST.tide=top; if(TB&&TB.sea) TB.sea.style.setProperty('--sea',top+'%');
+  const f=Math.max(1,innerWidth/innerHeight/1.5), hz=(.617*f-(f-1)/2)*142;      // where the painted horizon lies (object-fit cover), enlarged
+  gmdZug({transformOrigin:'50% 0',scale:1.42,translate:`0 ${(top-1-hz).toFixed(1)}%`},top<70?1800:0,'cubic-bezier(.3,.8,.3,1)');      // painted: the whole sea rises
+  const B=TB&&TB.els.bank; if(B){ const r=B.getBoundingClientRect(), S=TB.st.getBoundingClientRect();      // and the sandbank goes under
+    if(r.height){ B.style.transition=top<70?'clip-path 1.8s cubic-bezier(.3,.8,.3,1)':'none'; B.style.clipPath=`inset(0 0 ${Math.max(0,Math.min(100,(r.bottom-S.top-S.height*top/100)/r.height*100)).toFixed(1)}% 0)`; } } }
 function behindSea(ids){ if(!TB.sea) return; ids.forEach(id=>{ const e=TB.els[id]; if(e&&e.parentNode===TB.act) TB.act.insertBefore(e,TB.sea); }); }
 function toAct(e){ const r=e.getBoundingClientRect(); e.getAnimations().forEach(q=>q.cancel()); e.classList.remove('onkr'); e.style.cssText=''; TB.act.appendChild(e);
   putAt(e,r.left+r.width/2,r.top+r.height/2); e.style.width=(r.width/innerHeight*100).toFixed(2)+'vh'; if(e.classList.contains('wel')) e.style.setProperty('--wz',TST.wz||1); return e; }
@@ -14527,9 +14533,9 @@ const KIKI2={id:'kiki', v2:true, eef:1, dur:KDUR2, title:'Eefje und Kiki fliegen
   h:'Wisch mit dem Finger rauf und runter, dann schlägt Kiki mit den Flügeln!',
   flapping(k,p){ this.rise(p); if(k===1){ uniFly(true); TB.uniFree=0; kiUniFollow(-30,8); } if(k===3) mood('kiki','happy'); if(k===4){ mood('hexe','laugh'); const [x,y]=efHead(); bubble('hui!',x,y-vu()*8,3.6,'#e8d8ff'); } },
   rise(p){ const K=TB.els.kiki; K.style.transition='top .6s cubic-bezier(.3,.7,.4,1)'; K.style.top=(72-p*26)+'%';
-    ['.l-far','.l-mid','.gnd'].forEach((s,i)=>{ const L=TB.st.querySelector(s); if(L){ L.style.transition='translate 1.2s ease-out'; L.style.translate=`0 ${p*[14,22,30][i]}vh`; } }); },
+    ['.l-far','.l-mid','.gnd'].forEach((s,i)=>{ const L=TB.st.querySelector(s); if(L){ L.style.transition='translate 1.2s ease-out'; L.style.translate=`0 ${p*[14,22,30][i]}vh`; } }); gmdZug({transformOrigin:'50% 0',scale:1+p*.35},1200); },
   done(){ kiFly(true); mood('kiki','happy'); },
-  d:[()=>{ onPh('Höher',()=>{ const K=TB.els.kiki; K.style.transition='top 3s ease-in-out'; K.style.top='38%'; ['.l-far','.l-mid','.gnd'].forEach((s,i)=>{ const L=TB.st.querySelector(s); if(L){ L.style.transition='translate 3.4s ease-in-out'; L.style.translate=`0 ${[24,40,56][i]}vh`; } }); },'d1'); },
+  d:[()=>{ onPh('Höher',()=>{ const K=TB.els.kiki; K.style.transition='top 3s ease-in-out'; K.style.top='38%'; ['.l-far','.l-mid','.gnd'].forEach((s,i)=>{ const L=TB.st.querySelector(s); if(L){ L.style.transition='translate 3.4s ease-in-out'; L.style.translate=`0 ${[24,40,56][i]}vh`; } }); gmdZug({transformOrigin:'50% 0',scale:1.6},3400,'ease-in-out'); },'d1'); },
      'Flapp, flapp, flapp! Höher und höher stiegen sie, über die Bäume und über die Dächer vom Dorf.',
      ()=>{ talk('hexe','Juhu','rief Ehfje','d2'); onPh('Juhu',()=>{ mood('hexe','laugh'); efArm('up'); mood('kiki','laugh'); },'d2'); },
      'Dein Einhorn flog neben ihnen her. Juhu! rief Ehfje.', 900]},
@@ -19559,6 +19565,8 @@ function urkZoom(ms){ const st=TB.st; if(!st) return; const [ax,ay]=wpx(62,8); m
 function urkConverge(ms){ ms=ms||5200; const [cx,cy]=wpx(50,46), st=TB.st;
   [...st.querySelectorAll('.l-far>.m-e, .l-sky>i, .l-sky>.moon2')].forEach((e,i)=>{ const r=e.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
     try{ e.animate([{transform:'none',opacity:1},{transform:`translate(${(cx-x)*.55}px,${(cy-y)*.55}px) scale(.5)`,opacity:1,offset:.6},{transform:`translate(${cx-x}px,${cy-y}px) scale(.05)`,opacity:0}],{duration:ms*(.8+Math.random()*.2),delay:Math.random()*400,easing:'ease-in',fill:'forwards'}); }catch(e){} });
+  const G=st.querySelector(':scope>.l-gem'); if(G&&st.classList.contains('gem')) try{ G.style.transformOrigin='50% 46%';      // painted: the whole sky shrinks into the dot
+    G.animate([{clipPath:'circle(80% at 50% 46%)',scale:1,opacity:1},{clipPath:'circle(36% at 50% 46%)',scale:.9,opacity:1,offset:.25},{clipPath:'circle(34% at 50% 46%)',scale:.5,opacity:1,offset:.65},{clipPath:'circle(30% at 50% 46%)',scale:.03,opacity:0}],{duration:ms,easing:'ease-in',fill:'forwards'}); }catch(e){}
   urkWarp(0); const D=el('div','tp2 urkpkt'); D.style.cssText='left:50%;top:46%;opacity:0'; TB.act.appendChild(D); TB.els.dot=D;
   bLater(()=>{ D.style.transition='opacity 1.2s'; D.style.opacity=1; urkHum(cx); glitterBurst(cx,cy,20,8); },ms*.75); }
 /* scene 4: the little balloon that shows how everything grows (dots on it move apart) */

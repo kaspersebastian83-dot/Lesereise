@@ -19,6 +19,11 @@ const scene = async (p, set) => { await p.evaluate(s => { const t = bMainTales()
   /* one scene for each painting (the sets that share it work the same way), four pages side by side */
   const je = await p.evaluate(() => { const S = bMainTales().concat(TALES).flatMap(t => (t.sc || []).map(x => x.set)); return Object.values(GEMALT).map(v => v.split(' ').find(s => S.includes(s))).filter(Boolean); });
   const P = [p, ...await Promise.all([1, 2, 3].map(() => open(c1, URL_)))]; await Promise.all(P.map(async p => { while (je.length) { const s = je.shift(), r = await scene(p, s); ok(s + ': painted, old drawing hidden', r.g && r.w > 500 && !r.drawn, r); } }));
+  /* the painting takes part where the story moves the sky, the ground or the water */
+  const box = () => p.evaluate(() => { const r = TB.st.querySelector('.l-gem').getBoundingClientRect(); return [r.top, r.width]; });
+  await scene(p, 'sandbank'); const w0 = await box(); await p.evaluate(() => tide(53)); await p.waitForTimeout(2000); const w1 = await box(); ok('sandbank: the painted water rises', w1[0] < w0[0] - 80, [w0, w1]);
+  await scene(p, 'kikidorf'); const k0 = await box(); await p.evaluate(() => TB.sc.rise(1)); await p.waitForTimeout(1400); const k1 = await box(); ok('kikidorf: the ground drops away', k1[1] > k0[1] * 1.3, [k0, k1]);
+  await scene(p, 'urkall'); await p.evaluate(() => urkConverge(800)); ok('urkall: the painted sky shrinks into the dot', await p.waitForFunction(() => getComputedStyle(TB.st.querySelector('.l-gem')).opacity === '0', null, { timeout: 5000 }).then(() => true, () => false));
   const c2 = await ctx(); await c2.route('**/gemaelde/**', r => r.abort()); const q = await open(c2, URL_); for (const s of ['bhfhof', 'bhfstall']) { const r = await scene(q, s); ok(s + ': picture missing, the drawing stays', !r.g && r.drawn, r); }
   /* slow internet: the first painting arrives after the one that replaced it */
   const c4 = await ctx(); await c4.route('**/gemaelde/wohnregen.webp', async r => { await new Promise(f => setTimeout(f, 2500)); await r.continue(); }); const l = await open(c4, URL_);
