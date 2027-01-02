@@ -198,6 +198,9 @@ Nicht geladene Geschichten sind ohne Internet im Buch blass; dort spricht die Ge
 - Gemalte Bilder: Startbild, Orte und Buchstabenspiele stehen in `index.html` (Block `GEMAELDE`), die Hintergründe der Geschichten in `gemaelde/<set>.webp`
   (Liste `GEMALT`). `python tools/gemaelde.py ORDNER` baut beides aus den großen PNGs, danach `python tools/offline_list.py`. Fehlt ein Bild,
   bleibt die alte Zeichnung stehen. Test: `node tests/gemaelde.js`.
+- Gemalte Figuren: Ehfje, Mama, Papa, Oma, Opa, Boris, Janneke und Socke kommen aus `figuren/figuren.json` (Block `FIGUREN` am Ende von `index.html`).
+  Posen und Gesichter steuern wie bisher `data-arm`, `data-mood` und die Klassen; ohne die Datei erscheinen die alten Zeichnungen. Einzelne Bilder
+  tauschen: `python tools/figuren.py raus ORDNER`, ändern, `python tools/figuren.py rein ORDNER`. Test: `node tests/figuren.js`.
 - `audio/offline.json` listet alle Aufnahmen mit Prüfsumme und Größe. „Stimmen erzeugen“ schreibt sie mit; wer `audio/` anders ändert, ruft
   `python tools/offline_list.py` auf. Ersetzte und neue Aufnahmen gewählter Geschichten holt das Spiel beim nächsten Start mit Internet nach.
 
