@@ -4,7 +4,7 @@ Lesen-lern-Spiel für Kinder ab ca. 3 Jahren – eine einzige HTML-Datei, keine 
 
 ## Das Zauberbuch (Start)
 Nach dem Start-Knopf begrüßt Ulla, die Erzähl-Eule, das Kind und macht ein großes Buch auf. Jede Doppelseite ist eine Titelseite:
-Seite 1 ist das Lesespiel mit Funkel (die Stationen unten), danach kommt je ein Märchen. Blättern wie in einem echten Buch: die Seite mit
+Seite 1 ist das Lesespiel mit Funkel (Startbild mit den Stationen), danach kommt je ein Märchen. Blättern wie in einem echten Buch: die Seite mit
 dem Finger ziehen (sie folgt dem Finger) oder die runden Ecken antippen; antippen sonst irgendwo öffnet die Seite. Ulla liest beim
 Blättern den Titel vor und zeigt nach einer Weile, wie man blättert. Nach einem Märchen geht es zurück auf dieselbe Seite.
 
@@ -16,6 +16,13 @@ Bunte Leder-Fähnchen am Buchrand springen zu den Kapiteln. Das samtblaue Leseze
 Buch: antippen = dorthin blättern, auf das offene Buch ziehen = dort hineinlegen (Standard: die neueste Geschichte).
 Weite Sprünge blättern mehrere Seiten auf einmal durch. **Neue Geschichte:** in `bMainTales` anhängen und die id in
 `KAPITEL` eintragen – sonst landet sie im Kapitel „Neue Geschichten“ am Ende.
+
+## Startbild
+Eine Landschaft statt runder Knöpfe: jeder Ort ist ein Knopf (Block `STARTBILD` in `index.html`, Liste `ORTE`). Flüsterwald, Mondwiese (Apfelbaum mit Mond),
+Zauberbrücke, Sternenturm, Glitzerstrand, Echotal (Berge) und Zaubertrommel sind die Stationen; Stall = Einhornwiese, Ballon = Zauberreise, Ulla = Zauberbuch,
+Eefjes Haus = Alle ins Bett bringen, Funkel selbst = Einhorn-Pflege. Ihre Buchstaben hängen als Wimpel an der Girlande (antippen = Laut), das Zahnrad ist unten links.
+Ab 17 Uhr (`gnAbend`) ist es Abend: Sternenhimmel, dunklere Farben, Licht in den Fenstern. Orte stehen in Prozent des Bildschirms auf ihrem Fußpunkt.
+Nach einem neuen Ort `node tests/startbild.js` laufen lassen.
 
 ## Stationen
 1. **Flüsterwald (Laute hören)** – Laut hören, Buchstaben finden
@@ -40,7 +47,7 @@ Die Liste steht im Elternbereich, auch mit dem Buchstaben, auf den stattdessen �
 
 ## Einhörner
 Funkel und 15 Einhorn-Freundinnen. Nach jeder geschafften Runde kommt eine neue dazu – jede mit eigener kleiner
-Geschichte und Animation (aus der Wolke, vom Regenbogen, hinter dem Mond …). Auf der Einhornwiese (🦄-Knopf) wohnen alle;
+Geschichte und Animation (aus der Wolke, vom Regenbogen, hinter dem Mond …). Auf der Einhornwiese (der Stall auf dem Startbild) wohnen alle;
 antippen = zu ihr gehen. Nach jeder richtigen Antwort fliegt ein Einhorn mit Glitzerspur vorbei.
 
 **Einhörner pflegen** (Code zwischen `/*PFLEGE>*/` … `/*<PFLEGE*/`): freies Spiel ohne Punkte und ohne Falsch. Vom Regal zum Einhorn ziehen: Apfel, Karotte oder
@@ -56,7 +63,7 @@ drei Zauber-Shampoos färben Mähne und Schweif, dieselbe Flasche noch einmal = 
 Beim Tierarzt wechseln die Wehwehchen (Kratzer, Fieber, Schluckauf, Bauchweh, Splitter im Huf). Was ein Einhorn hat, samt Pflaster und Verband, bleibt beim Ortswechsel erhalten (`PFL_K`, bis das Spiel neu geladen wird);
 wieder krank wird es erst, wenn es gesund war und neu aus der Herde ausgesucht wird. Ein ruhender Finger blockiert keinen zweiten (`pflFrei`).
 
-## Zauberreise (🗺️)
+## Zauberreise (der Ballon)
 Einhorn aussuchen → Ort aussuchen (Zauberwald, Glitzermeer, Blumenwiese, Wolkenschloss, Zuckerland, Sternenreise) →
 Ritt durch die Landschaft, unterwegs Glitzer fangen → am Ziel wartet ein kleines Abenteuer: Jemand braucht Hilfe
 (Eule, Waldfee, Meerjungfrau, Papagei Polly, Marienkäfer, Schmetterling, Wolkenprinzessin, kleiner Drache, Bäcker-Bär,
@@ -138,7 +145,7 @@ Gezählt wird nur sichtbare Spielzeit (nicht Startbildschirm und Elternbereich).
 Eine Nacht, die niemand beantwortet hat, bleibt auch am nächsten Tag stehen. Automatische Tests anderer Teile: dort `{"min":0}` eintragen. Eigener Test: `node tests/spielzeit.js`.
 
 ## Alle ins Bett bringen (Gute-Nacht-Ritual)
-Knopf 🛏️ oben auf dem Startbild (Block `GUTENACHT` in `index.html`, ab 17 Uhr wippt er) oder im Zauberbuch das Kapitel „Gute Nacht“ (Seite `GUTE2`, das Lesezeichen liegt dort bis zur nächsten neuen Geschichte). Sie sucht sich aus, wer als Nächstes schlafen geht: antippen, Decke hochziehen (Tippen reicht), Kuss geben,
+Eefjes Haus auf dem Startbild (Block `GUTENACHT` in `index.html`, ab 17 Uhr leuchten die Fenster) oder im Zauberbuch das Kapitel „Gute Nacht“ (Seite `GUTE2`, das Lesezeichen liegt dort bis zur nächsten neuen Geschichte). Sie sucht sich aus, wer als Nächstes schlafen geht: antippen, Decke hochziehen (Tippen reicht), Kuss geben,
 gähnen, schlafen. Nach Boris, Socke, dem Einhorn, Janneke, Mama und Papa (zusammen) und dem Teddy kommt Eefje. Dann macht sie die Lampe aus, die Sterne kommen heraus, die Spieluhr spielt „Guten Abend, gut’ Nacht“, und das Zauberbuch klappt zu und schläft.
 Falsch machen kann man nichts: Nach 5 s zeigt ein 👆, was zu tun ist, nach 24 s geht es von selbst weiter. Dauer etwa drei bis vier Minuten.
 Ab 17 Uhr folgt das Nachtbild der Spielzeit, wecken können dann nur Eltern; übrige Spielzeit bleibt erhalten (`Z.gn`). Tagsüber oder ohne Spielzeit weckt sie das Buch mit der Sonne ☀️.

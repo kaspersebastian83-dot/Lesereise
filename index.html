@@ -79,24 +79,41 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 @keyframes wake{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:scale(1)}}
 #story .go{width:calc(var(--u)*16);height:calc(var(--u)*16);margin:0 0 2vh}
 
-/* home */
-#home{justify-content:flex-end;padding-bottom:4vh}
-#home .top{position:absolute;top:2vh;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 3vw;z-index:2}
-.stars{font-size:calc(var(--u)*5);font-weight:800;display:flex;align-items:center;gap:.4em}
-.stars b{color:var(--gold);font-size:1.25em;text-shadow:0 0 2vh rgba(255,201,77,.8)}
+/* home: one landscape, its places are the buttons. left/top of a place = the middle of its foot in % of the screen, --w = its width in --u */
+#home{padding:0;overflow:hidden}
+#home .top{position:absolute;inset:0;z-index:6;pointer-events:none} #home .top button{pointer-events:auto}
+.stars{font-size:calc(var(--u)*3.7);font-weight:800;display:flex;align-items:center;gap:.25em}
+.stars b{color:var(--gold);font-size:1.25em;-webkit-text-stroke:.05em #a8701a}
+#home .stars{position:absolute;left:1.6vw;top:2vh;padding:.1em .4em .1em .3em;border-radius:.5em;background:#fff8e7;border:calc(var(--u)*.35) solid #8a5a34;color:#5a3a1a;line-height:1.3}
 .gear{width:calc(var(--u)*7);height:calc(var(--u)*7);opacity:.4;font-size:calc(var(--u)*3.8)}
-#letterSky{position:absolute;left:0;right:0;top:calc(2vh + var(--u)*12);height:calc(100vh - 8vh - var(--u)*28.5 - min(19vw,24vh)*.86)}   /* between the round buttons and Funkel */
-#letterSky button{position:absolute;translate:-50% -50%;line-height:1;font-weight:800;font-size:min(calc(var(--u)*6),6.6vh);color:var(--gold);
-  width:calc(var(--u)*8);height:calc(var(--u)*7);
-  text-shadow:0 0 1.6vh rgba(255,201,77,.95),0 0 4vh rgba(255,201,77,.5);animation:float 3.4s ease-in-out infinite}
-#letterSky button.off{color:rgba(255,255,255,.22);text-shadow:none;font-size:calc(var(--u)*3);animation:none;pointer-events:none}
-#letterSky button.new{animation:wake 1.2s ease-out backwards,float 3.4s ease-in-out 1.2s infinite}
-#home .funkel{width:min(19vw,24vh);margin-bottom:1vh;animation:float 3s ease-in-out infinite;position:relative}
-#home .row{display:flex;gap:calc(var(--u)*1.6);align-items:flex-end;justify-content:center;position:relative}
-.station{display:flex;flex-direction:column;align-items:center;gap:1vh}
-.station .round{width:calc(var(--u)*12);height:calc(var(--u)*12);font-size:calc(var(--u)*6.2)}
-.station .lbl{font-size:calc(var(--u)*3.5);font-weight:800;letter-spacing:.06em;color:var(--light);text-shadow:0 0 1.5vh rgba(0,0,0,.6)}
-.station.fresh .round{animation:pulse 1.8s infinite;border-color:var(--gold)}
+#home .gear{position:absolute;left:1.6vw;bottom:1.6vh;color:#2f4a22;background:rgba(255,255,255,.35);opacity:.6}
+#welt{position:absolute;inset:0;--h1:#a9c8e6;--h2:#a5d97e;--h3:#8fd06a;--h4:#5fae48;--wa:#5ab4f0;--wr:#3f8fd0;--sa:#fbe3a6;--sr:#e0bd72;--wg:#f2dfae}
+#welt>.bg{position:absolute;inset:0;width:100%;height:100%} #welt .tag{transition:opacity .6s}
+#welt .wolke{position:absolute;width:calc(var(--u)*var(--w));aspect-ratio:2.4;opacity:.9;animation:wolkezug 46s ease-in-out infinite alternate}
+@keyframes wolkezug{from{transform:translateX(-4vw)}to{transform:translateX(9vw)}}
+.ort{position:absolute;translate:-50% -100%;width:calc(var(--u)*var(--w));transition:transform .15s;transform-origin:50% 90%;touch-action:manipulation}
+.ort>svg{display:block;width:100%;height:auto;overflow:visible} .ort:active{transform:scale(.94)}
+.ort .licht{position:absolute;inset:0;opacity:0;pointer-events:none;filter:drop-shadow(0 0 1.4vh #ffcf5a)}
+.ort .wn{fill:#4a3a78}
+.ort.fresh{animation:pulse 1.8s infinite}
+#ortBallon{animation:float 5s ease-in-out infinite}
+#welt #herdCount{position:absolute;right:-4%;top:4%}
+/* in the evening the starry sky behind the page shows through, the windows are lit */
+#home.abend #welt{--h1:#4a4890;--h2:#4a7088;--h3:#427a74;--h4:#2a5658;--wa:#4a74cc;--wr:#34559c;--sa:#b8a096;--sr:#8a7478;--wg:#96929c}
+#home.abend .tag{opacity:0} #home.abend .ort>svg{filter:brightness(.8) saturate(.9)} #home.abend .ort.hell>svg{filter:none}
+#home.abend .ort .licht{opacity:1;filter:drop-shadow(0 0 1.4vh #ffcf5a)}
+#home.abend #btnGute .licht{animation:fensterl 1.8s ease-in-out infinite alternate} @keyframes fensterl{from{opacity:.65}to{opacity:1}}
+body:has(#home.on) #sky .moon{right:27vw;top:19vh}
+/* her letters hang on a garland */
+#letterSky{position:absolute;inset:0;z-index:3;pointer-events:none}
+.girl{position:absolute;height:calc(var(--u)*9);top:1.2vh;left:calc(2vw + var(--u)*20);right:calc(3.4vw + var(--u)*10)} .girl+.girl{top:calc(1.2vh + var(--u)*8);left:2vw}
+.girl>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.girl button{position:absolute;translate:-50% 0;max-width:calc(var(--u)*7.4);height:calc(var(--u)*7);padding-bottom:calc(var(--u)*1.5);line-height:1;font-weight:800;font-size:calc(var(--u)*3.9);color:#fff;
+  pointer-events:auto;clip-path:polygon(0 0,100% 0,100% 64%,50% 100%,0 64%);transform-origin:50% 0;animation:wimpel 3.4s ease-in-out infinite alternate;text-shadow:0 .1em .1em rgba(40,20,60,.45)}
+@keyframes wimpel{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.girl button.off{opacity:.42;pointer-events:none;animation:none}
+.girl button.new{animation:wake 1.2s ease-out backwards,wimpel 3.4s ease-in-out 1.2s infinite alternate}
+@media (min-aspect-ratio:17/10){ .girl{right:53vw} .girl+.girl{top:1.2vh;left:48vw;right:calc(3.4vw + var(--u)*10)} .girl button{font-size:calc(var(--u)*3)} }
 
 /* game */
 #game{justify-content:space-between;padding-top:2vh;padding-bottom:4vh}
@@ -222,8 +239,7 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 #drift .d{position:absolute;left:0;width:min(11vw,14vh);opacity:.85;animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
 #drift .d.back{animation-name:driftb} @keyframes driftb{from{transform:translateX(120vw)}to{transform:translateX(-20vw)}}
-#btnMeadow{width:calc(var(--u)*11);height:calc(var(--u)*11);font-size:calc(var(--u)*6);position:relative}
-#btnMeadow b{position:absolute;right:-.3em;top:-.3em;background:var(--gold);color:var(--ink);border-radius:1em;font-size:.45em;padding:.15em .45em}
+#btnMeadow b{position:absolute;right:-.3em;top:-.3em;background:var(--gold);color:var(--ink);border-radius:1em;font-size:calc(var(--u)*2.6);padding:.15em .45em}
 /* meadow */
 #meadow{justify-content:flex-start;padding-top:2vh}
 #meadow .bar{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 2vw}
@@ -361,7 +377,6 @@ body:has(.screen.on .strand) #sky .moon{opacity:0}      /* the buttons of her be
 .dance .uni{width:min(17vw,23vh)}
 
 /* journeys */
-#btnTrip{width:calc(var(--u)*11);height:calc(var(--u)*11);font-size:calc(var(--u)*6);margin-left:1.2vw}
 #trip,#ride,#land{padding:0;justify-content:flex-start}
 #trip{padding-top:2vh}
 #trip .bar,#land .bar,#ride .bar{position:absolute;top:2vh;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 2vw;z-index:6}
@@ -421,9 +436,7 @@ i.fly{position:absolute;width:1vh;height:1vh;border-radius:50%;background:#fff6a
 .gift.away{transition:transform .8s ease-in,opacity .8s;transform:translate(-50%,-160%) scale(.2);opacity:0}
 
 /* fairy tales */
-#btnTale{width:calc(var(--u)*11);height:calc(var(--u)*11);font-size:calc(var(--u)*6);margin-left:1.2vw}
-#home .stars{gap:calc(var(--u)*.8)}      /* four round buttons and a long star count still leave the 🚽 free */
-#btnGute{width:calc(var(--u)*11);height:calc(var(--u)*11);font-size:calc(var(--u)*6);margin-left:1.2vw}
+
 .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5vh 3vw;width:90vw;margin-top:10vh}
 .book{display:flex;flex-direction:column;align-items:center;gap:.8vh;animation:float 3.6s ease-in-out infinite}
 .book .cover{position:relative;width:min(22vw,26vh);height:min(24vw,29vh);border-radius:1.2vh 3vh 3vh 1.2vh;display:flex;align-items:center;justify-content:center;font-size:min(12vw,15vh);
@@ -3561,7 +3574,7 @@ body.zwarn #owl{visibility:hidden}
 /*PIPI>*/
 #ppBtn{position:fixed;z-index:8;right:2vw;top:2vh;width:calc(var(--u)*10);height:calc(var(--u)*10);font-size:calc(var(--u)*5.4);background:rgba(224,244,255,.94);border:.4vh solid #8fd0ff;box-shadow:0 0 2.5vh rgba(143,208,255,.45)}
 #ppBtn[hidden]{display:none}
-#ppBtn[data-s=home],#ppBtn[data-s=bookScr]{right:calc(3vw + var(--u)*8.5)} #ppBtn[data-s=trip]{right:calc(2vw + var(--u)*12)} #ppBtn[data-s=ride],#ppBtn[data-s=pflege]{top:calc(2vh + var(--u)*12)}
+#ppBtn[data-s=bookScr]{right:calc(3vw + var(--u)*8.5)} #ppBtn[data-s=trip]{right:calc(2vw + var(--u)*12)} #ppBtn[data-s=ride],#ppBtn[data-s=pflege]{top:calc(2vh + var(--u)*12)}
 /* in a story it sits in the free corner on the right, the small reading word in the middle stays whole; the page dots make room */
 body:has(#ppBtn:not([hidden])) #taleDots{margin-right:calc(var(--u)*11)}
 /* her beach: her own buttons are on the right, so it stands beside the house and the stars move over */
@@ -3645,7 +3658,7 @@ body:has(#gute.on) #sky .moon{opacity:0}
 #gnDeckel .gnv svg{position:absolute;inset:8%;width:84%;height:84%;overflow:visible}
 #gute.zu #gnDeckel{animation:gnatem 4.6s ease-in-out 1.4s infinite;transform-origin:50% 100%}
 #gnWach{position:absolute;left:50%;bottom:4vh;translate:-50% 0;z-index:5;width:calc(var(--u)*14);height:calc(var(--u)*14);font-size:calc(var(--u)*7.5);opacity:0;pointer-events:none;transition:opacity 1s} #gnWach.on{opacity:1;pointer-events:auto}
-#btnGute.abend{animation:pulse 1.8s infinite}
+
 /*<GUTENACHT*/
 </style>
 </head>
@@ -3672,18 +3685,13 @@ body:has(#gute.on) #sky .moon{opacity:0}
 </section>
 
 <section id="home" class="screen">
-  <div class="top">
-    <div class="stars"><b>★</b><span id="starCount">0</span>
-      <button class="round orb" id="btnMeadow" aria-label="Einhornwiese" style="margin-left:2vw">🦄<b id="herdCount">1</b></button>
-      <button class="round orb" id="btnTrip" aria-label="Reise">🗺️</button>
-      <button class="round orb" id="btnTale" aria-label="Märchenbuch">📖</button>
-      <button class="round orb" id="btnGute" aria-label="Alle ins Bett bringen">🛏️</button></div>
-    <button class="round gear" id="btnGear" aria-label="Elternbereich (lange drücken)">⚙</button>
-  </div>
+  <div id="welt"></div>
   <div id="drift"></div>
   <div id="letterSky"></div>
-  <div class="funkel-slot"></div>
-  <div class="row" id="stations"></div>
+  <div class="top">
+    <div class="stars"><b>★</b><span id="starCount">0</span></div>
+    <button class="round gear" id="btnGear" aria-label="Elternbereich (lange drücken)">⚙</button>
+  </div>
 </section>
 
 <section id="game" class="screen">
@@ -4773,15 +4781,16 @@ TASKS.trommel=function(first){
 
 /* ================= HOME / NAV ================= */
 /* every letter is a star in the sky; found ones glow and can be tapped to hear them */
-const SKYPOS=(()=>{ const all=SETS.join('').split(''), rows=[[6,16,78,14],[9,8,90,50],[9,8,90,86]], out={}; let n=0;
-  rows.forEach(([cnt,x0,x1,y])=>{ for(let i=0;i<cnt;i++,n++) out[all[n]]=[x0+(x1-x0)*i/(cnt-1), y+((n*37)%7-3)]; }); return out; })();
 let skyShown=-1;
-function drawSky(){ const box=$('letterSky'), have=letters(); box.innerHTML='';
-  SETS.join('').split('').forEach((l,i)=>{ const on=have.includes(l), b=el('button',on?'':'off',on?l:'✦');
-    if(on && skyShown>=0 && SETS[S.level].includes(l) && skyShown<S.level) b.classList.add('new');
-    b.style.left=SKYPOS[l][0]+'%'; b.style.top=SKYPOS[l][1]+'%'; b.style.animationDelay=(-i*.4)+'s';
-    if(on) b.onclick=()=>{ chime([1318]); say('laut_'+keyOf(l)); };
-    box.appendChild(b); });
+const WIMPEL=['#ff6fa8','#ffb52e','#4fb6e8','#9a6ae0','#55b85a','#ff7f50'];
+function drawSky(){ const box=$('letterSky'), have=letters(), all=SETS.join('').split(''), half=Math.round(all.length*.42); box.innerHTML='';
+  [all.slice(0,half),all.slice(half)].forEach((row,k)=>{ const R=el('div','girl','<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 2 Q50 34 100 2" fill="none" stroke="#8a5a34" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>');
+    row.forEach((l,i)=>{ const on=have.includes(l), b=el('button',on?'':'off',on?l:''), x=(i+.5)/row.length;
+      if(on && skyShown>=0 && SETS[S.level].includes(l) && skyShown<S.level) b.classList.add('new');
+      b.style.cssText=`left:${x*100}%;width:${(100/row.length-.5).toFixed(2)}%;top:${2+64*x*(1-x)}%;background:${on?WIMPEL[(i+k*3)%6]:'#fff'};animation-delay:${-i*.4}s`;
+      if(on){ b.setAttribute('aria-label',l); b.onclick=()=>{ chime([1318]); say('laut_'+keyOf(l)); }; }
+      R.appendChild(b); });
+    box.appendChild(R); });
   skyShown=S.level; }
 function drawDrift(){ const D=$('drift'); D.innerHTML='';
   const n=Math.min(3,S.herd); const ids=shuffle(HERD.map((_,i)=>i).slice(1,S.herd+1)).slice(0,n);
@@ -4789,14 +4798,57 @@ function drawDrift(){ const D=$('drift'); D.innerHTML='';
     d.style.animationDuration=(22+Math.random()*12)+'s'; d.style.animationDelay=(-Math.random()*20)+'s';
     d.innerHTML=uniSVG(HERD[i],{cls:'uni flying'+(k%2?' flip':'')}); D.appendChild(d); }); }
 function goHome(){ stopAll(); stopScene(); try{ qClear(); tClear(); fxStop(); ghostOff(); tale=null; TA=null; TB=null; }catch(e){} pflClose(); gnZu(); G=null; storyQ=null; $('starCount').textContent=S.stars; drawSky(); drawDrift();
-  $('herdCount').textContent=S.herd+1; document.querySelectorAll('#start>.funkel,#home>.funkel,#done>.funkel').forEach(v=>v.outerHTML=funkel());
-  document.querySelectorAll('.station').forEach((b,i)=>b.classList.toggle('fresh',!S.seen[STATIONS[i].id]));
-  $('btnGute').classList.toggle('abend',gnAbend()); show('home'); }
-STATIONS.forEach(st=>{
-  const b=el('button','station'); b.append(el('div','round',st.icon), el('div','lbl',st.lbl));
-  b.onclick=()=>{ startRound(st.id); };
-  $('stations').appendChild(b);
-});
+  $('herdCount').textContent=S.herd+1; document.querySelectorAll('#start>.funkel,#home .funkel,#done>.funkel').forEach(v=>v.outerHTML=funkel());
+  document.querySelectorAll('.station').forEach(b=>b.classList.toggle('fresh',!S.seen[b.dataset.id]));
+  $('home').classList.toggle('abend',gnAbend()); show('home'); }
+/*STARTBILD>*/
+/* ================= THE HOME SCREEN =================
+   ORTE: [element id or '', station id or '', label for screen readers, x%, y% of the foot, width in --u, drawing, lit windows for the evening].
+   Everything is placed in % of the screen, so the ground (weltBg, stretched to the screen) and the places stay together on every size. */
+const weltBg=()=>`<svg class="bg" viewBox="0 0 1000 700" preserveAspectRatio="none"><defs>
+  <linearGradient id="wHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f4"/><stop offset=".55" stop-color="#e6f4ff"/></linearGradient>
+  <linearGradient id="wGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h3)"/><stop offset="1" style="stop-color:var(--h4)"/></linearGradient></defs>
+  <rect class="tag" width="1000" height="700" fill="url(#wHi)"/>
+  <path d="M0 296 Q140 226 290 276 T600 262 T1000 262 V700 H0Z" style="fill:var(--h1)"/>
+  <path d="M0 330 Q210 262 475 296 T1000 292 V700 H0Z" style="fill:var(--h2)"/>
+  <path d="M0 452 Q250 378 540 418 T1000 396 V700 H0Z" fill="url(#wGr)"/>
+  <path d="M516 296 Q538 350 480 408 Q408 478 510 552 Q592 612 586 700 H742 Q716 600 618 536 Q528 480 576 412 Q606 346 534 296Z" stroke-width="2.5" style="fill:var(--wa);stroke:var(--wr)"/>
+  <path d="M150 590 Q290 512 432 524 M606 514 Q676 490 708 438 Q770 372 850 312 M214 566 Q288 632 410 654" fill="none" stroke-width="18" stroke-linecap="round" style="stroke:var(--wg)"/>
+  <path d="M742 700 Q762 606 850 570 Q930 540 1000 546 V700Z" stroke-width="2.5" style="fill:var(--sa);stroke:var(--sr)"/>
+  <path d="M868 700 Q896 662 1000 652 V700Z" style="fill:var(--wa)"/></svg>
+  <svg class="wolke tag" viewBox="0 0 120 50" style="left:22%;top:24%;--w:11"><path d="M18 46 a14 14 0 0 1 2 -28 a20 20 0 0 1 36 -8 a17 17 0 0 1 30 8 a14 14 0 0 1 12 28Z" fill="#fff"/></svg>
+  <svg class="wolke tag" viewBox="0 0 120 50" style="left:66%;top:21%;--w:9;animation-delay:-20s"><path d="M18 46 a14 14 0 0 1 2 -28 a20 20 0 0 1 36 -8 a17 17 0 0 1 30 8 a14 14 0 0 1 12 28Z" fill="#fff"/></svg>`;
+const svgIn=s=>s.slice(s.indexOf('>')+1,s.lastIndexOf('</svg>'));
+const waldOrt=()=>{ const p=svgIn(pineSVG()); return `<svg viewBox="0 0 240 176"><g transform="translate(0 26) scale(.92)">${p}</g><g transform="translate(146 30) scale(.9)">${p}</g><g transform="translate(66 0) scale(1.08)">${p}</g></svg>`; };
+const bergOrt=()=>`<svg viewBox="0 0 240 142"><g stroke="#5a5f86" stroke-width="3" stroke-linejoin="round"><path d="M4 140 L82 12 L128 76 L168 30 L236 140Z" fill="#9aa4c8"/><path d="M82 12 L109 50 L94 60 L80 47 L62 58 L58 52Z M168 30 L194 72 L180 78 L166 64 L150 68 L143 59Z" fill="#fff"/></g></svg>`;
+const baumOrt=()=>`<svg viewBox="0 0 200 240">${svgIn(apfelbaumSVG())}<path d="M176 6 A30 30 0 1 0 196 56 A25 25 0 1 1 176 6Z" fill="#ffe27a" stroke="#c8962a" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const brueckeOrt=()=>`<svg viewBox="0 0 250 140"><g stroke="#5a3418" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M10 132 L4 100 Q125 2 246 100 L240 132 Q125 42 10 132Z" fill="#c98a4a"/><path d="M46 73 l8 27 M86 53 l5 28 M125 48 v28 M164 53 l-5 28 M204 73 l-8 27" stroke-width="2.5" stroke="#8a5a34"/><path d="M18 90 V52 M70 58 V22 M125 50 V12 M180 58 V22 M232 90 V52" stroke-width="7"/><path d="M18 54 Q125 -24 232 54" fill="none" stroke-width="6"/></g></svg>`;
+const turmOrt=()=>castle2SVG().replace('#54467e','#7fb864').replace('#2e2650','#3f7a3a').replace('</svg>','<path d="M130 -38 l6 13 14 2 -10 10 2 14 -12 -7 -12 7 2 -14 -10 -10 14 -2Z" fill="#ffd84a" stroke="#a8701a" stroke-width="3" stroke-linejoin="round"/></svg>');
+const strandOrt=()=>`<svg viewBox="0 0 200 130"><path d="M26 112 V52 L58 90 L90 52 V112" fill="none" stroke="#c99a52" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 112 V54 L58 92 L90 54 V112" fill="none" stroke="#e8c27a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#8a2a46" stroke-width="4" stroke-linejoin="round"><path d="M122 62 Q148 10 176 62" fill="none"/><path d="M116 60 H182 L172 120 H126Z" fill="#ff7f9f"/><path d="M116 60 H182 L180 74 H118Z" fill="#ffd84a"/></g><path d="M149 82 l4 9 10 1 -7 7 2 10 -9 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#fff"/></svg>`;
+const ballonOrt=()=>`<svg viewBox="0 0 120 170"><g stroke="#5a2f6a" stroke-width="4" stroke-linejoin="round"><path d="M44 112 L48 138 M76 112 L72 138" fill="none"/><path d="M60 6 C18 6 4 40 10 66 C16 90 36 104 42 114 H78 C84 104 104 90 110 66 C116 40 102 6 60 6Z" fill="#ff8fb8"/><path d="M60 6 C36 20 34 90 50 114 H70 C86 90 84 20 60 6Z" fill="#ffe27a"/><rect x="42" y="136" width="36" height="27" rx="6" fill="#c98a4a"/></g><path d="M44 146 H76 M44 154 H76" stroke="#8a5a34" stroke-width="2.5"/></svg>`;
+const LICHT={haus:'<svg class="licht" viewBox="0 0 220 240"><g fill="#ffe27a"><circle cx="118" cy="160" r="17"/><path d="M152 152 h18 v22 h-18Z" transform="rotate(-3 160 163)"/></g><path d="M99 160 h38 M118 141 v38" stroke="#6a3e22" stroke-width="3.4"/></svg>',
+  turm:'<svg class="licht" viewBox="0 0 260 210"><g fill="#ffe27a">'+[[50,96],[200,126],[121,58],[137,58],[86,116],[172,116]].map(([x,y])=>`<rect x="${x+1}" y="${y+1}" width="10" height="15" rx="5"/>`).join('')+'</g></svg>'};
+const ORTE=[
+  ['ortBerg','reim','Echotal: Reime',53,43,21,bergOrt],
+  ['','','Reise',30.5,42.5,9.2,ballonOrt,'','btnTrip'],
+  ['ortWald','laute','Flüsterwald: Laute hören',13,49,23,waldOrt],
+  ['ortTurm','wort','Sternenturm: Wörter lesen',86,46,18,turmOrt,LICHT.turm],
+  ['ortBaum','anlaut','Mondwiese: Anlaute',38,67,12,baumOrt],
+  ['','','Einhornwiese',70,64,14.5,stallSVG,'','btnMeadow'],
+  ['ortBruecke','blend','Zauberbrücke: Laute verbinden',52,80,20,brueckeOrt],
+  ['','','Alle ins Bett bringen',13,86,21,hexhausSVG,LICHT.haus,'btnGute'],
+  ['','','Märchenbuch',31,94,12.5,()=>owlSVG(),'','btnTale'],
+  ['ortTrommel','trommel','Zaubertrommel: Silben',47,97,12,drumSVG],
+  ['ortFunkel','','Funkel pflegen',73,92,19,funkel],
+  ['ortStrand','malen','Glitzerstrand: Buchstaben malen',91,93,15,strandOrt]];
+$('welt').innerHTML=weltBg();
+ORTE.forEach(([id,st,name,x,y,w,svg,licht,btn])=>{ const b=el('button','ort'+(st?' station':'')+(btn==='btnTale'||id==='ortFunkel'?' hell':''),svg()+(licht||''));
+  b.id=btn||id; if(st){ b.dataset.id=st; b.onclick=()=>startRound(st); } b.setAttribute('aria-label',name); b.style.cssText=`left:${x}%;top:${y}%;--w:${w}`; $('welt').appendChild(b); });
+$('welt').insertBefore($('drift'),document.querySelector('.ort'));      // the unicorns fly past behind the places
+$('btnMeadow').appendChild(el('b','','1')).id='herdCount';
+$('ortFunkel').onclick=()=>{ stopAll(); openPflege(0); };
+/*<STARTBILD*/
 $('btnStart').onclick=()=>{ chime(); openBook(null,'start'); };
 $('btnStory').onclick=storyNext;
 $('btnHome').onclick=goHome;
